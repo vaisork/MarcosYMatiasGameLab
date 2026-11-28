@@ -205,6 +205,11 @@ export class ThreeView {
     this.contacts = new THREE.InstancedMesh(contactGeo, contactMaterial, 256);
     this.contacts.frustumCulled = false; this.contacts.count = 0;
     this.contacts.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.scene.add(this.contacts);
+    if (this.game.mission) {
+      this.loads = new THREE.InstancedMesh(new THREE.OctahedronGeometry(.115), this.material('#ffffff'), 12);
+      this.loads.frustumCulled = false; this.loads.count = 0; this.scene.add(this.loads);
+      this.loadTone = new THREE.Color();
+    }
     const pgeo = new THREE.BufferGeometry(); pgeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(600), 3)); this.sparkles = new THREE.Points(pgeo, new THREE.PointsMaterial({ color: '#fff0a6', size: .17, transparent: true, opacity: .9 })); this.scene.add(this.sparkles);
   }
   buildMinimap() {
@@ -270,6 +275,19 @@ export class ThreeView {
     for (const [name, parts] of this.models) { const list = grouped.get(name) || []; for (const { p, mesh, outline, scale } of parts) { const count = Math.min(list.length, mesh.instanceMatrix.count); mesh.count = outline.count = count; for (let i = 0; i < count; i++) { const e = list[i], cell = Math.floor(e.z) * 48 + Math.floor(e.x), ground = this.game.map.terrain[cell] === 1 ? .48 : 0, moving = !!e.path?.length, bob = moving ? Math.sin(this.game.tick * .28 + e.id) * .07 : 0, attack = e.order?.action === 'attack' && e.cooldown > 13 ? Math.sin(this.game.tick * .9) * .16 : 0, unitScale = e.type === 'building' ? 1 : scale; const baseY = e.type === 'building' ? ground : ground + bob;
       d.position.set(e.x + .5 + p.x * unitScale, baseY + p.y * unitScale + (p.y > 1 ? attack : 0), e.z + .5 + p.z * unitScale); d.rotation.set(0, (moving ? Math.atan2(e.path[0][0] - e.x, e.path[0][1] - e.z) : 0) + p.rot, 0); d.scale.set(p.sx * unitScale, p.sy * unitScale, p.sz * unitScale); d.updateMatrix(); mesh.setMatrixAt(i, d.matrix); d.scale.multiplyScalar(1.06); d.updateMatrix(); outline.setMatrixAt(i, d.matrix); }
       mesh.instanceMatrix.needsUpdate = outline.instanceMatrix.needsUpdate = true; } }
+    if (this.loads) {
+      let at = 0;
+      for (const e of grouped.get('Semillero') ?? []) {
+        if (!e.cargo || at === this.loads.instanceMatrix.count) continue;
+        const hill = this.game.map.terrain[Math.floor(e.z) * 48 + Math.floor(e.x)] === 1 ? .48 : 0;
+        d.position.set(e.x + .5, hill + .74 + Math.sin(this.game.tick * .22 + e.id) * .035, e.z + .5);
+        d.rotation.set(0, this.game.tick * .035, 0); d.scale.set(1, 1, 1); d.updateMatrix();
+        this.loads.setMatrixAt(at, d.matrix);
+        this.loads.setColorAt(at++, this.loadTone.set(e.cargoKind === 'Prisma' ? colors.prisma : colors.brote));
+      }
+      this.loads.count = at; this.loads.instanceMatrix.needsUpdate = true;
+      if (this.loads.instanceColor) this.loads.instanceColor.needsUpdate = true;
+    }
     const fog = this.game.map.fog[0]; if (this.lastFogTick < 0 || this.game.tick % 15 === 0 && this.lastFogTick !== this.game.tick) { const o = new THREE.Object3D(); let explored = 0, unknown = 0; for (let i = 0; i < fog.length; i++) { if (fog[i] === 2) continue; const x = i % 48, z = Math.floor(i / 48); o.position.set(x + .5, this.game.map.terrain[i] === 1 ? .56 : .18, z + .5); o.rotation.set(-Math.PI / 2, 0, 0); o.scale.set(1, 1, 1); o.updateMatrix(); if (fog[i] === 1) this.exploredFog.setMatrixAt(explored++, o.matrix); else this.unknownFog.setMatrixAt(unknown++, o.matrix); } this.exploredFog.count = explored; this.unknownFog.count = unknown; this.exploredFog.instanceMatrix.needsUpdate = this.unknownFog.instanceMatrix.needsUpdate = true; this.lastFogTick = this.game.tick; this.updateScenery(fog); }
     if (this.mapDirty || this.game.tick % 6 === 0 && this.lastMapTick !== this.game.tick) {
       this.drawMinimap(seen); this.lastMapTick = this.game.tick;

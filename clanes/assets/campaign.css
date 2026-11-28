@@ -42,3 +42,39 @@ html:has(.campaign-page){height:auto;min-height:100%;overflow:auto;touch-action:
  .campaign-mission .mission-panel{padding-left:0;margin-top:5px;max-width:30ch}
  .campaign-mission .bottom .panel{flex-basis:100%;order:2}
 }
+
+.campaign-mission .bottom{display:none}
+.campaign-mission .mission-panel{padding-inline:0}
+#mission-meter{appearance:none;width:100%;height:7px;margin-top:4px;border:0;border-radius:9px;overflow:hidden;background:#11261b;accent-color:var(--moss)}
+#mission-meter::-webkit-progress-bar{background:#11261b}
+#mission-meter::-webkit-progress-value{background:var(--moss)}
+.opening-fx{position:fixed;inset:0;pointer-events:none}
+.opening-label,.opening-popup{position:absolute;transform:translate(-50%,-50%);width:max-content;font-weight:800}
+.opening-label{color:var(--bone);background:#192b21eb;border:1px solid #789168;padding:3px 7px;border-radius:6px;font-size:12px}
+.opening-label[data-kind="Prisma"]{border-color:var(--aqua)}
+.opening-label[data-active="true"]{outline:2px solid var(--gold);outline-offset:2px}
+.opening-popup{color:var(--moss);text-shadow:0 2px 3px #15251c,0 0 6px #15251c;font-size:20px;animation:deposit .8s ease-out both}
+.opening-popup.prisma{color:var(--aqua)}
+@keyframes deposit{0%{opacity:1;transform:translate(-50%,-50%)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-115%)}}
+.opening-dock{position:absolute;inset:auto max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom));margin-inline:auto;width:min(100% - 24px,520px);padding:9px}
+#opening-status{color:var(--soft);font-size:13px;margin:0 2px 7px;min-height:1.35em}
+.opening-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.opening-actions button{min-height:48px;min-width:0;padding-inline:4px;font-size:13px}
+.opening-actions .gather-brote,.opening-actions .gather-prisma{grid-column:span 2;background:#37452d;border-color:#a0b475;color:#efffd9}
+.opening-actions .gather-prisma{background:#23504c;border-color:#7fc7b8;color:#defef7}
+.opening-actions .gather-brote:hover{background:#45583a}
+.opening-actions .gather-prisma:hover{background:#2d605a}
+@media(max-width:520px) and (orientation:portrait){
+ .opening-dock{width:auto}
+ .campaign-mission .mission-panel{max-width:30ch}
+ .campaign-mission .identity{max-width:calc(100vw - 16px)}
+}
+@media(max-height:450px) and (orientation:landscape){
+ .opening-dock{left:auto;right:max(10px,env(safe-area-inset-right));width:min(48vw,360px)}
+ .campaign-mission .mission-panel{max-width:26ch}
+ .campaign-mission .identity>h1,#mission-brief{display:none}
+}
+@media(prefers-reduced-motion:reduce){.opening-popup{animation:none}}
+
+#opening-sound{min-height:44px;margin-left:6px;padding-inline:7px;font-size:12px}
+#opening-move[aria-pressed="true"]{color:var(--ink);background:var(--gold)}
