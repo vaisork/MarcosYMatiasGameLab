@@ -15,5 +15,6 @@
 <symbol id="guardian" viewBox="0 0 24 24"><path d="m12 3 7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/><path d="m9 13 2 2 4-5"/></symbol>
 <symbol id="ala" viewBox="0 0 24 24"><path d="M4 18c1-9 8-13 16-13-1 7-6 13-14 13H4Zm0 2 11-10"/></symbol>
 <symbol id="estrella" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6H22l-6 4.6 2.2 7.4-6.2-4.5-6.2 4.5 2.2-7.4L2 9.6h7.6L12 2Z"/></symbol>
+<symbol id="centrar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 3v4m0 10v4M3 12h4m10 0h4"/></symbol>
 <symbol id="brujula" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></symbol>
 </svg>
