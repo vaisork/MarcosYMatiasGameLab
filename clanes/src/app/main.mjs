@@ -131,7 +131,7 @@ export const gestures = new Gestures(event => {
   else if (event.type === 'boxCancel') { $('#selection-box').hidden = true; boxEnd = null; }
   else if (event.type === 'placement') updatePlacement(event.x, event.y);
   else if (event.type === 'sheet') openSheet();
-});
+}, { invert: true });   // Javier 29/11: un dedo mueve el mapa, dos hacen zoom; mantener y arrastrar = caja
 const canvas = view.renderer.domElement;
 canvas.addEventListener('pointerdown', e => {
   if (e.button !== 0) return;
@@ -187,7 +187,7 @@ $('#pause').onclick = () => pause(); $('#home').onclick = () => view.home();
 $('#speed').onclick = () => { speed = speed === 1 ? 2 : 1; $('#speed').textContent = `${speed}×`; tell(`Práctica a ${speed}×. El reloj sigue el tiempo del juego.`); };
 function objective() {
   $('#settings').hidden = false; $('#details-title').textContent = mission?.title ?? 'Pruebas de Rutas';
-  $('#details-copy').textContent = mission ? `${mission.brief} ${game.opening.deadline === 420 * 30 ? '80 Carga antes de 7:00 (Brisa).' : mission.objective} ${mission.bonuses.join(' ')} El huerto lejano se cubre a 4:00; cada salteador que escapa con carga resta 10 s. Un puesto de cosecha por huerto: reparte Hortelanos. Un dedo dibuja caja; dos mueven la cámara.` : 'Selecciona con caja y toca para ordenar. Ctrl+1–4 guarda grupos; F1 libres; F2 ejército.';
+  $('#details-copy').textContent = mission ? `${mission.brief} ${game.opening.deadline === 420 * 30 ? `${OPENING.goal} Carga antes de 7:00 (Brisa).` : mission.objective} ${mission.bonuses.join(' ')} El huerto lejano se cubre a 4:00; cada salteador que escapa con carga resta 10 s. Un puesto de cosecha por huerto: reparte Hortelanos. Un dedo mueve el mapa; dos dedos hacen zoom; mantén y arrastra para agarrar tropas.` : 'Selecciona con caja y toca para ordenar. Ctrl+1–4 guarda grupos; F1 libres; F2 ejército.';
   $('#recruit').hidden = !mission; $('#details').showModal();
 }
 $('#objective').onclick = objective; $('#close-details').onclick = () => $('#details').close();
@@ -298,8 +298,8 @@ function hud() {
   text($('#mission-title'), mission?.title ?? 'Pruebas de Rutas'); $('#mission-meter').hidden = !mission;
   if (game.opening) {
     const s = game.opening, seconds = Math.max(0, Math.ceil((s.deadline - s.elapsed - s.penalty) / 30));
-    text($('#timer'), `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`); text($('#mission-progress'), `${Math.min(80, s.deposited.Carga)}/80 Carga`); $('#mission-meter').value = s.deposited.Carga;
-    text($('#stars-live'), `1★ ${s.deposited.Carga}/80 · 2★ ${s.thefts ? 'perdida: robo' : 'sin robos'} · 3★ ${s.thefts || s.elapsed >= OPENING.speedTicks ? 'perdida' : 'antes de 3:30'}`);
+    text($('#timer'), `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`); text($('#mission-progress'), `${Math.min(OPENING.goal, s.deposited.Carga)}/${OPENING.goal} Carga`); $('#mission-meter').max = OPENING.goal; $('#mission-meter').value = s.deposited.Carga;
+    text($('#stars-live'), `1★ ${s.deposited.Carga}/${OPENING.goal} · 2★ ${s.thefts ? 'perdida: robo' : 'sin robos'} · 3★ ${s.thefts || s.elapsed >= OPENING.speedTicks ? 'perdida' : 'antes de 3:30'}`);
     $('#recruit').disabled = !!s.choice || p.resources.Carga < 20 || !!game.result;
   } else $('#stars-live').hidden = true;
   if (performance.now() > noticeUntil) text($('#notice'), mode ? `Orden: ${descriptions[mode]?.split(':')[0] ?? mode}. X cancela.` : paused ? 'Pausa táctica · puedes ordenar' : '');
@@ -369,4 +369,4 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
-hud(); tell('Dos dedos: mover el mapa · un dedo: agarrar tropas. Ovi: «Reparte la cosecha y cuida a quienes la llevan».', 9000); requestAnimationFrame(frame);
+hud(); tell('Un dedo: mover el mapa · dos: zoom · mantén y arrastra: agarrar tropas. Ovi: «Reparte la cosecha y cuida a quienes la llevan».', 9000); requestAnimationFrame(frame);

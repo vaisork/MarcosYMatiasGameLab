@@ -41,3 +41,13 @@ La llamada directa a `view.draw()` sí dibujó un cuadro: 149 draw calls y 10422
 | PR, CI, Android físico y video de 60 s | Sin publicación por encargo; no realizados |
 
 Próxima consumidora: Claudi para revisar diff y pruebas, registrar commit e integrar por el flujo autorizado. Repetir la muestra de rendimiento con Chrome entregando cuadros; luego comprobar Android físico y sesiones de Javier/Marcos. La aceptación completa de Etapa 0 sigue pendiente.
+
+## Ajustes tras la prueba de Javier (29/11/2026)
+
+Javier jugó la etapa 0 en su celular: «no puedo moverme en el mapa», «me atacaron y los monitos no hacían nada», «los pones a recabar recursos y no regresan con el recurso», «me atacaron demasiado pronto», «se mueven muy rápido como hormigas».
+
+- Gestos: un dedo mueve el mapa, dos dedos hacen zoom (y mueven); mantener y arrastrar = caja. El ajuste «Un dedo: cámara» queda activado por defecto.
+- Cosecha: 8 s por carga (antes 30 s, se veía como obrero parado). Huerto ocupado o agotado: el Hortelano pasa solo al huerto libre más cercano. Tras huir de un golpe vuelve a su trabajo.
+- Defensa: soldados desocupados a ≤8 celdas responden al atacante de un aliado.
+- Ritmo: todas las unidades caminan a la mitad (`WALK = .5` en `engine.mjs`); primer asalto a 1:15 (antes 0:40), luego cada 25 s.
+- Meta: 200 Carga (huertos 60/80/220). Simulación con órdenes normales: desatendido pierde; defensa + ruta cercana gana 1★ con robos; defensa + huerto lejano 3★ a 2:22 sin robos.

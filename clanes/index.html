@@ -12,7 +12,7 @@
       <div class="resources"><span>Carga <b id="carga">0</b></span><span>Cuarzo <b id="cuarzo">0</b></span><span>⌂ <b id="population">6/12</b></span></div>
       <nav><button id="pause" aria-label="Pausa táctica">Ⅱ</button><button id="speed" title="Velocidad de práctica">1×</button><button id="home" aria-label="Centrar base">⌂</button><button id="objective" aria-label="Objetivo y ajustes">⚑</button></nav>
       <div id="mission-line"><strong id="mission-title"></strong><span id="timer"></span><span id="mission-progress"></span></div>
-      <progress id="mission-meter" max="80" value="0" aria-label="Carga depositada"></progress>
+      <progress id="mission-meter" max="200" value="0" aria-label="Carga depositada"></progress>
     </header>
     <aside class="navigator"><div id="minimap" aria-label="Minimapa táctil"></div><div id="groups">
       <button data-group="1">○ 1 <small>0</small></button><button data-group="2">◇ 2 <small>0</small></button>
@@ -31,7 +31,7 @@
     <div id="placement" class="card" hidden><span id="placement-label"></span><button id="confirm">Confirmar</button><button id="cancel-build">Cancelar</button></div>
     <section id="sheet" class="card" hidden aria-label="Producción y construcción"><button id="close-sheet">Cerrar ×</button><h2>Valdren</h2><p id="sheet-help"></p><div id="sheet-items"></div></section>
   </main>
-  <dialog id="details"><h2 id="details-title"></h2><p id="details-copy"></p><div id="settings"><label><input type="checkbox" id="left-hand"> Mano izquierda</label><label><input type="checkbox" id="invert"> Un dedo: cámara; mantener y arrastrar: caja</label><button id="recruit">Quinto Hortelano · 20 Carga</button><a href="./campana.html">Campaña</a></div><button id="close-details">Cerrar</button></dialog>
+  <dialog id="details"><h2 id="details-title"></h2><p id="details-copy"></p><div id="settings"><label><input type="checkbox" id="left-hand"> Mano izquierda</label><label><input type="checkbox" id="invert" checked> Un dedo: cámara; mantener y arrastrar: caja</label><button id="recruit">Quinto Hortelano · 20 Carga</button><a href="./campana.html">Campaña</a></div><button id="close-details">Cerrar</button></dialog>
   <dialog id="mission-result"><h2 id="result-title"></h2><p id="result-rating"></p><p id="result-hint"></p><p id="save-status"></p><button id="retry-save" hidden>Reintentar guardado</button><button id="replay">Repetir misión</button><a href="./campana.html">Campaña</a></dialog>
   <output id="fps" hidden></output>
   <script type="module" src="./src/app/main.mjs"></script>

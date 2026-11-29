@@ -17,7 +17,7 @@ export function createGame({ seed = 917, catalog, mission = null, difficulty = '
     entities: [], players: [], commands: [], result: null, nextId: 1, events: [], eventId: 0 };
   if (opening) game.opening = { deposited: { Carga: 0, Cuarzo: 0 }, elapsed: 0, phase: 'harvest', choice: null,
     milestone: 0, thefts: 0, penalty: 0, deadline: (difficulty === 'Brisa' ? 420 : 360) * TICKS,
-    raidTicks: (difficulty === 'Brisa' ? 60 : 40) * TICKS, nextRaid: (difficulty === 'Brisa' ? 60 : 40) * TICKS,
+    raidTicks: (difficulty === 'Brisa' ? 60 : 25) * TICKS, nextRaid: OPENING.firstRaidTicks + (difficulty === 'Brisa' ? 20 * TICKS : 0),
     reserve: 18, waves: 0, warned: false };
   for (const [id, clan, x, z] of [[0, 'Valdren', 8, 24], [1, opening ? 'Banda' : 'Brumak', 39, 24]]) {
     const p = { id, clan, resources: opening ? { Carga: id ? 18 * 70 : 0, Cuarzo: 0 } : { Carga: 650, Cuarzo: 220 }, population: opening && id ? 30 : 12, used: 0, buildings: [], queue: [], ai: !opening && id === 1 };
@@ -181,9 +181,11 @@ function updateOpening(game) {
   if (game.result) { s.phase = game.result.winner ? 'lost' : 'won'; emit(game, game.result.winner ? 'defeat' : 'victory', game.result); }
 }
 
+// balance.csv speeds read as ant-like on screen; WALK slows every unit evenly (Javier, 29/11).
+const WALK = .5;
 function move(e) {
   if (!e.path?.length) return;
-  const [x, z] = e.path[0], speed = (e.stats.velocidad || 2) / TICKS, dx = x - e.x, dz = z - e.z, d = Math.hypot(dx, dz);
+  const [x, z] = e.path[0], speed = (e.stats.velocidad || 2) * WALK / TICKS, dx = x - e.x, dz = z - e.z, d = Math.hypot(dx, dz);
   if (d <= speed) { e.x = x; e.z = z; e.path.shift(); } else { e.x += dx / d * speed; e.z += dz / d * speed; }
 }
 function hit(game, e, target) {
@@ -275,7 +277,12 @@ function updateUnit(game, e) {
       emit(game, 'deposit', { unitId: e.id, homeId: home.id, kind, amount, x: home.x, z: home.z });
       e.cargo = 0; e.cargoKind = null; route(game, e, node); return;
     }
-    if (node.amount <= 0 || node.covered) { e.order = null; e.path = []; e.workTicks = 0; emit(game, 'worker-idle', { unitId: e.id }); return; }
+    if (node.amount <= 0 || node.covered) {
+      // Parcel spent: keep harvesting at the nearest parcel of the same kind before going idle.
+      const next = game.map.resources.filter(n => n.kind === node.kind && n.amount > 0 && !n.covered).sort((x, y) => distance(e, x) - distance(e, y))[0];
+      if (next) { order.targetId = next.id; e.path = []; e.workTicks = 0; route(game, e, next); return; }
+      e.order = null; e.path = []; e.workTicks = 0; emit(game, 'worker-idle', { unitId: e.id }); return;
+    }
     if (distance(e, node) > 1) { if (!e.path?.length) route(game, e, node); return move(e); }
     // Opening parcels have one harvest station: spreading workers beats stacking them.
     if (game.opening && game.entities.some(t => t.id < e.id && alive(t) && t.order?.action === 'gather' && t.order.targetId === node.id && !t.cargo && distance(t, node) <= 1)) {

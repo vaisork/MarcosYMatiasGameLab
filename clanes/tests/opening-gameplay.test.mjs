@@ -17,19 +17,19 @@ test('mission starts with four Hortelanos, two Zanqueros and a live six-minute d
   assert.equal(g.opening.deadline, 10800); assert.equal(fresh('Brisa').opening.deadline, 12600); assert.equal(fresh('Brisa').opening.raidTicks, 1800);
 });
 test('star boundaries: one advances, two requires no theft, three also requires <3:30; deadline loses', () => {
-  assert.equal(openingResult({ Carga: 79 }, 100), null);
-  assert.equal(openingResult({ Carga: 80 }, 6299).stars, 3);
-  assert.equal(openingResult({ Carga: 80 }, 6300).stars, 2);
-  assert.equal(openingResult({ Carga: 80 }, 100, { thefts: 1 }).stars, 1);
-  assert.equal(openingResult({ Carga: 79 }, 10800).winner, 1);
-  assert.equal(openingResult({ Carga: 80 }, 10800).winner, 1);
-  assert.equal(openingResult({ Carga: 80 }, 10500, { penalty: 300 }).winner, 1);
+  assert.equal(openingResult({ Carga: OPENING.goal - 1 }, 100), null);
+  assert.equal(openingResult({ Carga: OPENING.goal }, 6299).stars, 3);
+  assert.equal(openingResult({ Carga: OPENING.goal }, 6300).stars, 2);
+  assert.equal(openingResult({ Carga: OPENING.goal }, 100, { thefts: 1 }).stars, 1);
+  assert.equal(openingResult({ Carga: OPENING.goal - 1 }, 10800).winner, 1);
+  assert.equal(openingResult({ Carga: OPENING.goal }, 10800).winner, 1);
+  assert.equal(openingResult({ Carga: OPENING.goal }, 10500, { penalty: 300 }).winner, 1);
 });
-test('raids arrive in paid pairs at 40 s; finite stock and no replenishment', () => {
-  const g = fresh(); step(g, 1199); assert.equal(g.entities.filter(e => e.raid).length, 0);
+test('first raid arrives in a paid pair at 1:15; finite stock and no replenishment', () => {
+  const g = fresh(); step(g, OPENING.firstRaidTicks - 1); assert.equal(g.entities.filter(e => e.raid).length, 0);
   step(g); assert.equal(g.entities.filter(e => e.raid).length, 2); assert.equal(g.players[1].resources.Carga, 16 * 70); assert.equal(g.opening.reserve, 16);
   assert.equal(g.events.filter(e => e.type === 'raid-warning').length, 1);
-  step(g, 1200); assert.equal(g.opening.waves, 2); assert.equal(g.opening.reserve, 14);
+  step(g, g.opening.raidTicks); assert.equal(g.opening.waves, 2); assert.equal(g.opening.reserve, 14);
 });
 test('AI cannot choose hidden workers; prefers visible workers, retreats wounded without healing', () => {
   const g = fresh(), w = workers(g)[0], e = raider(g, 20, 24);
@@ -56,7 +56,7 @@ test('dust covers far orchard at 4:00 and keeps it empty; remaining cargo is del
   g.opening.reserve = 0; gather(g, w, 4); w.cargo = 2; w.cargoKind = 'Carga'; w.path = [];
   g.tick = OPENING.dustTicks - 1; step(g); assert.equal(node.covered, true); assert.equal(node.amount, 0);
   until(g, () => g.opening.deposited.Carga === 2); assert.equal(g.opening.deposited.Carga, 2); step(g, 600); assert.equal(node.amount, 0);
-  assert.equal(w.order, null);
+  assert.notEqual(w.order?.targetId, 4);   // moves on to a parcel that still has Carga
 });
 test('gather reassign/stop/move preserve cargo without duplication; empty nodes leave workers idle', () => {
   const g = fresh(), w = workers(g)[0]; g.opening.reserve = 0; g.map.resources[0].amount = 2;
@@ -81,7 +81,7 @@ test('build validation is shared; construction waits for workers; queue refunds 
   const g = fresh(); g.players[0].resources = { Carga: 1000, Cuarzo: 100 }; const w=workers(g)[0];
   assert.equal(canPlace(g,0,'Era',-1,24),false); assert.equal(placeBuilding(g,0,'Era',NaN,24),null);
   const site=placeBuilding(g,0,'Cobertizo de Campo',12,26); assert.ok(site); step(g,30); assert.equal(site.progress,0);
-  issue(g,{action:'build',ids:[w.id],targetId:site.id}); step(g,22*30+100); assert.equal(site.complete,true);
+  issue(g,{action:'build',ids:[w.id],targetId:site.id}); step(g,40*30); assert.equal(site.complete,true);
   const home=g.entities[0]; assert.equal(issue(g,{action:'rally',ids:[home.id],x:12,z:24}).accepted,true);
   const before=g.players[0].resources.Carga; assert.equal(enqueue(g,0,'Zanquero',home.id),true); assert.equal(cancelQueue(g,0,0),true); assert.equal(g.players[0].resources.Carga,before);
   enqueue(g,0,'Hondero de Surcos',home.id); step(g,20*30); const unit=g.entities.find(e=>e.name==='Hondero de Surcos'); assert.equal(unit.order.action,'attackMove');
@@ -106,7 +106,7 @@ test('no-input run loses with a concrete hint and freezes; events remain bounded
   assert.equal(h.events.length,128); assert.equal(h.commands[0].ids.length,1);
 });
 
-test('normal orders: unattended opening loses; defended harvests win with 3 stars (busy parcels spill to free ones)', () => {
+test('normal orders: unattended opening loses; defended harvests win; only the theft-free far route earns 3 stars', () => {
   for (const strategy of ['unattended', 'near', 'far']) {
     const defend = strategy !== 'unattended';
     const g = fresh(), w = workers(g), scouts = g.entities.filter(e => e.name === 'Zanquero');
@@ -123,9 +123,9 @@ test('normal orders: unattended opening loses; defended harvests win with 3 star
     }
     assert.equal(g.result.winner, defend ? 0 : 1);
     if (defend) {
-      assert.equal(g.result.stars, 3);
-      assert.equal(g.opening.thefts, 0);
-      assert.equal(g.opening.deposited.Carga, OPENING.goal);
+      assert.equal(g.result.stars, strategy === 'far' ? 3 : 1);
+      assert.equal(g.opening.thefts === 0, strategy === 'far');
+      assert.ok(g.opening.deposited.Carga >= OPENING.goal);
       assert.ok(g.tick < OPENING.speedTicks);
       assert.ok(g.opening.waves >= 3);
     }
