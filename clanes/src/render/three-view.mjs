@@ -2,6 +2,7 @@ import * as THREE from '../../vendor/three/three.module.js';
 
 import { colors, dawn, groundTone, sample } from './nimbora.mjs';
 import { walk, squash, hop, orderKey, milestone, turn } from './motion.mjs';
+import { OPENING } from '../content/campaign.mjs';
 
 // Part extras: swing ±1 animates around `pivot` (legs), arm marks arms, sway bends in the wind,
 // glow adds a warm emissive, plain skips the outline (eyes, cheeks, tiny trims).
@@ -302,7 +303,7 @@ export class ThreeView {
     this.range = new THREE.Mesh(new THREE.RingGeometry(.98, 1, 64), new THREE.MeshBasicMaterial({ color: '#4fb3d9', side: THREE.DoubleSide }));
     this.range.rotation.x = -Math.PI / 2; this.range.visible = false; this.scene.add(this.range);
     this.pins = new THREE.InstancedMesh(new THREE.ConeGeometry(.17, .34, 6), new THREE.MeshBasicMaterial({ color: '#ffe066' }), 256); this.pins.count = 0; this.pins.frustumCulled = false; this.scene.add(this.pins);
-    this.hpBack = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.25, .13), new THREE.MeshBasicMaterial({ color: '#27332b' }), 256); this.hpFront = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.15, .075), new THREE.MeshBasicMaterial({ color: '#77d579', side: THREE.DoubleSide }), 256); this.hpBack.frustumCulled = this.hpFront.frustumCulled = false; this.scene.add(this.hpBack, this.hpFront);
+    this.hpBack = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.25, .13), new THREE.MeshBasicMaterial({ color: '#27332b' }), 256); this.hpFront = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.15, .075), new THREE.MeshBasicMaterial({ color: '#ffffff', side: THREE.DoubleSide }), 256); this.hpBack.frustumCulled = this.hpFront.frustumCulled = false; this.hpBack.material.depthTest = this.hpFront.material.depthTest = false; this.hpBack.renderOrder = 3; this.hpFront.renderOrder = 4; this.hpFront.setColorAt(0, new THREE.Color('#ffffff')); this.scene.add(this.hpBack, this.hpFront);   // barras siempre encima: sin depth el frente ya no pelea con el fondo
     const starShape = new THREE.Shape();
     for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 + Math.PI / 2, r = i % 2 ? .18 : .42; if (i) starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r); else starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
     starShape.closePath();
@@ -507,7 +508,7 @@ export class ThreeView {
         const target = moving ? Math.atan2(e.path[0][0] - e.x, e.path[0][1] - e.z) : working ? Math.atan2(node.x - e.x, node.z - e.z) : null;
         if (target != null) { yaw = turn(yaw, target, .22); this.facing.set(e.id, yaw); }
         const pose = walk(this.now * .011 + e.id, moving);
-        if (working) { pose.arm = -1.1 + Math.sin(this.now * .012) * .7; pose.bob = Math.max(0, Math.sin(this.now * .012)) * .04; }
+        if (working) { const k = Math.sin(this.now * .016 + e.id); pose.arm = -1.3 + k * 1.05; pose.leg = .22; pose.bob = -.05 + Math.max(0, k) * .09; }   // cosecha: se agacha y golpea con ritmo, distinto de caminar
         const anim = this.anims.get(e.id), u = anim ? (this.now - anim.t0) / anim.length : 1;
         if (anim && u >= 1) this.anims.delete(e.id);
         const sq = anim?.kind === 'squash' && this.motion ? squash(u, building ? .14 : .32) : { sx: 1, sy: 1 };
@@ -549,9 +550,12 @@ export class ThreeView {
       this.drawMinimap(seen); this.lastMapTick = this.game.tick;
     }
     for (const [r, g] of this.resources) { g.visible = r.amount > 0 && !!fog[Math.floor(r.z) * 48 + Math.floor(r.x)]; if (this.motion) g.rotation.z = Math.sin(t * 1.6 + r.id) * .04; }
-    const bars = this.game.entities.filter(e => e.hp > 0 && (e.owner === 0 || seen[Math.floor(e.z) * 48 + Math.floor(e.x)] === 2) && (e.hp < e.maxHp || selected.has(e.id))), bd = new THREE.Object3D(); this.hpBack.count = this.hpFront.count = Math.min(256, bars.length);
-    for (let i = 0; i < this.hpBack.count; i++) { const e = bars[i], pct = Math.max(0, e.hp / e.maxHp), y = (e.type === 'building' ? 3.1 : 1.85); bd.position.set(e.x + .5, y, e.z + .5); bd.rotation.copy(this.camera.rotation); bd.scale.set(1, 1, 1); bd.updateMatrix(); this.hpBack.setMatrixAt(i, bd.matrix); bd.position.x -= (1 - pct) * .56; bd.scale.set(Math.max(.02, pct), 1, 1); bd.updateMatrix(); this.hpFront.setMatrixAt(i, bd.matrix); this.hpFront.setColorAt(i, new THREE.Color(pct < .35 ? '#ed6b54' : e.owner ? '#e9955c' : '#80d875')); }
-    this.hpBack.instanceMatrix.needsUpdate = this.hpFront.instanceMatrix.needsUpdate = true;
+    const bars = this.game.entities.filter(e => e.hp > 0 && (e.owner === 0 || seen[Math.floor(e.z) * 48 + Math.floor(e.x)] === 2) && (e.hp < e.maxHp || selected.has(e.id))).map(e => ({ e, pct: Math.max(0, e.hp / e.maxHp), y: e.type === 'building' ? 3.1 : 1.85 }));
+    // Harvest progress: a gold bar over each Hortelano while he works the parcel.
+    if (this.game.opening) for (const e of this.game.entities) if (e.owner === 0 && e.hp > 0 && e.order?.action === 'gather' && e.workTicks > 0 && !e.cargo) bars.push({ e, pct: Math.min(1, e.workTicks / OPENING.harvestTicks), y: 1.5, work: true });
+    const bd = new THREE.Object3D(); this.hpBack.count = this.hpFront.count = Math.min(256, bars.length);
+    for (let i = 0; i < this.hpBack.count; i++) { const { e, pct, y, work } = bars[i]; bd.position.set(e.x + .5, this.ground(e.x, e.z) + y, e.z + .5); bd.rotation.copy(this.camera.rotation); bd.scale.set(1, 1, 1); bd.updateMatrix(); this.hpBack.setMatrixAt(i, bd.matrix); bd.position.x -= (1 - pct) * .56; bd.scale.set(Math.max(.02, pct), 1, 1); bd.updateMatrix(); this.hpFront.setMatrixAt(i, bd.matrix); this.hpFront.setColorAt(i, new THREE.Color(work ? '#f2c14e' : pct < .35 ? '#ed6b54' : e.owner ? '#e9955c' : '#80d875')); }
+    this.hpBack.instanceMatrix.needsUpdate = this.hpFront.instanceMatrix.needsUpdate = true; if (this.hpFront.instanceColor) this.hpFront.instanceColor.needsUpdate = true;
     // Selection: a pulsing ring at the feet and a bouncing pin over the head of every selected entity.
     let ringed = 0;
     for (const id of selected) {
