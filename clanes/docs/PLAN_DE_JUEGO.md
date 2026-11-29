@@ -623,3 +623,10 @@ Etapas 0→5 en secuencia: ~12.5 semanas con una programadora principal más una
 8. **Roster:** 10 comunes + 2 héroes por clan con los nombres de §4.4; nuevas filas en `balance.csv`.
 9. **Gastos opcionales:** servicio image-to-3D de pago (sin cotizar aquí) sí/no; registrar MCP de Blender sí/no. El camino principal no los necesita.
 10. **Alcance autorizado:** la nota del 28/11 en ENTREGAS_CAMPAÑA.md limita el trabajo a la misión 1 en Android. Este plan propone que la etapa 0 **sea** esa misión 1 (controles nuevos, reto real, lote de arte 1) y pide autorización explícita para las etapas 1–5.
+
+### Decisiones tomadas (Javier, 28/11/2026)
+
+- Misión 1 = «La acequia seca» (reemplaza a «Semillas al alba»).
+- Autorizadas las etapas 1, 2 y 3; la etapa 0 se ejecuta como base. Etapas 4 y 5 pendientes de autorización.
+- Gesto principal: **arrastrar con un dedo = caja para agarrar tropas** (elección de Marcos); la cámara se mueve con dos dedos.
+- Historia, nombres y canon: los valida Claudi como directora de Vaisgard; todo lo nuevo sigue marcado «propuesta, no canon» hasta su revisión.
