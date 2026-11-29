@@ -395,7 +395,8 @@ export class ThreeView {
   }
   say(text) { this.toast.textContent = text; this.toast.classList.remove('show'); void this.toast.offsetWidth; this.toast.classList.add('show'); }
   celebrate(home) {
-    this.celebrated = true; this.partyUntil = this.now + (this.motion ? 3200 : 600); this.party = home;
+    this.celebrated = true; this.toast.classList.remove('show');   // el aviso de hito no queda detrás de «Misión cumplida»
+    this.partyUntil = this.now + (this.motion ? 3200 : 600); this.party = home;
     this.burst(home.x + .5, 3.4, home.z + .5, 90, CONFETTI, 2.2);
   }
   deposit(home, unit, kind) {
