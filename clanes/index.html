@@ -1,79 +1,39 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-  <meta name="theme-color" content="#192c21">
-  <title>Guerra de Clanes</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#263d2c"><title>Guerra de Clanes · Vaisgard</title>
   <link rel="stylesheet" href="./assets/battlefield.css">
-  <link rel="stylesheet" href="./assets/campaign.css">
 </head>
 <body>
-  <div id="world" aria-label="Mapa 3D de Guerra de Clanes"></div><div id="fps" class="fps" hidden></div>
+  <div id="world" aria-label="Mapa de Vaisgard"></div>
   <main class="hud">
-    <div class="row top">
-      <section class="card identity">
-        <h1>Guerra de Clanes</h1>
-        <div class="match" id="match">
-          <span class="clan dosel"><svg aria-hidden="true"><use href="./assets/emblems.svg#dosel"/></svg>Dosel</span>
-          <span class="versus">contra</span>
-          <span class="clan forja"><svg aria-hidden="true"><use href="./assets/emblems.svg#forja"/></svg>Forja Errante</span>
-        </div>
-        <p class="battle-meta" id="battle-meta">Nimbora <span>·</span> Paseo <span>·</span> <span class="seed">semilla <span id="seed">917</span></span></p>
-        <a class="campaign-link" id="campaign-link" href="./campana.html">Campaña</a>
-        <button type="button" id="opening-sound" aria-pressed="false" hidden>Activar sonido</button>
-        <div class="mission-panel" id="mission-panel" hidden>
-          <h2 id="mission-title"></h2>
-          <p id="mission-brief"></p>
-          <p class="mission-progress" id="mission-progress"></p>
-          <progress id="mission-meter" max="80" value="0" aria-label="Brotes depositados"></progress>
-          <p id="mission-guide"></p>
-          <details><summary>Historia y estrellas extra</summary><p id="mission-brief-small"></p><ul id="mission-optional"></ul></details>
-        </div>
-      </section>
-      <section class="card stats" aria-label="Recursos y población">
-        <div class="stat brote"><svg aria-hidden="true"><use href="./assets/emblems.svg#brote"/></svg><span>Brote<strong id="brote">0</strong></span></div>
-        <div class="stat prisma"><svg aria-hidden="true"><use href="./assets/emblems.svg#prisma"/></svg><span>Prisma<strong id="prisma">0</strong></span></div>
-        <div class="stat poblacion"><svg aria-hidden="true"><use href="./assets/emblems.svg#poblacion"/></svg><span>Población<strong id="population">0 / 0</strong></span></div>
-      </section>
-    </div>
-    <div class="notice" id="notice" role="status"></div>
-    <div class="opening-fx" id="opening-fx" aria-hidden="true" hidden></div>
-    <section class="card opening-dock" id="opening-dock" aria-label="Órdenes de Semillas al alba" hidden>
-      <p id="opening-status" role="status"></p>
-      <div class="opening-actions">
-        <button type="button" class="gather-brote" id="send-brote">Recolectar Brote</button>
-        <button type="button" class="gather-prisma" id="send-prisma">Recolectar Prisma</button>
-        <button type="button" id="opening-move" aria-pressed="false">Mover</button>
-        <button type="button" id="opening-stop" disabled>Parar</button>
-        <button type="button" id="opening-home">Centrar</button>
-        <button type="button" id="opening-pause">Pausa</button>
-      </div>
+    <header class="top card">
+      <div class="resources"><span>Carga <b id="carga">0</b></span><span>Cuarzo <b id="cuarzo">0</b></span><span>⌂ <b id="population">6/12</b></span></div>
+      <nav><button id="pause" aria-label="Pausa táctica">Ⅱ</button><button id="speed" title="Velocidad de práctica">1×</button><button id="home" aria-label="Centrar base">⌂</button><button id="objective" aria-label="Objetivo y ajustes">⚑</button></nav>
+      <div id="mission-line"><strong id="mission-title"></strong><span id="timer"></span><span id="mission-progress"></span></div>
+      <progress id="mission-meter" max="80" value="0" aria-label="Carga depositada"></progress>
+    </header>
+    <aside class="navigator"><div id="minimap" aria-label="Minimapa táctil"></div><div id="groups">
+      <button data-group="1">○ 1 <small>0</small></button><button data-group="2">◇ 2 <small>0</small></button>
+      <button data-group="3">□ 3 <small>0</small></button><button data-group="4">△ 4 <small>0</small></button>
+      <button id="army">Ejército</button><button id="idle">Libres</button>
+    </div></aside>
+    <button id="alert" hidden aria-label="Centrar última alerta">!</button>
+    <div id="notice" role="status"></div><div id="stars-live" class="card"></div>
+    <div id="selection-box" hidden><span></span></div><div id="cursor" hidden aria-hidden="true"></div>
+    <section class="dock card">
+      <div id="selection">Sin selección</div><div id="portraits" aria-label="Retratos de selección"></div>
+      <div id="actions" aria-label="Tarjeta de órdenes"></div>
+      <div id="queue" aria-label="Cola de producción"></div>
+      <button id="open-sheet">Producción / Construcción ▴</button>
     </section>
-    <div class="row bottom">
-      <section class="card panel">
-        <div class="title" id="selection">Sin selección</div><div class="bar context" id="actions"></div>
-        <div class="title" id="build-heading" hidden>Edificios</div><div class="bar builds" id="buildings" hidden></div>
-        <div class="title" id="production-heading" hidden>Producción</div><div class="queue queue-line" id="queue-line" hidden><span id="queue">Cola vacía</span></div><div class="bar builds" id="units" hidden></div><div class="bar builds" id="heroes" hidden></div>
-      </section>
-      <aside class="card navigator" aria-label="Mapa y controles">
-        <div class="minimap"><h2><svg aria-hidden="true"><use href="./assets/emblems.svg#brujula"/></svg> Mapa</h2><div id="minimap"></div></div>
-        <div class="navigator-controls">
-          <div class="groups" aria-label="Grupos"><button data-group="1" aria-label="Grupo 1">1</button><button data-group="2" aria-label="Grupo 2">2</button><button data-group="3" aria-label="Grupo 3">3</button><button data-group="4" aria-label="Grupo 4">4</button></div>
-          <div class="camera-tools"><button id="home" aria-label="Inicio" title="Centrar en tu base"><svg aria-hidden="true"><use href="./assets/emblems.svg#inicio"/></svg><span>Inicio</span></button><button id="pause" aria-label="Pausa" title="Pausar partida"><svg aria-hidden="true"><use href="./assets/emblems.svg#pausa"/></svg><span>Pausa</span></button></div>
-          <p class="input-note"><span class="desktop-hint">Rueda: zoom · arrastra: cámara · clic derecho: orden</span><span class="touch-hint">Pellizca: zoom · arrastra: cámara</span></p>
-        </div>
-      </aside>
-    </div>
+    <div id="placement" class="card" hidden><span id="placement-label"></span><button id="confirm">Confirmar</button><button id="cancel-build">Cancelar</button></div>
+    <section id="sheet" class="card" hidden aria-label="Producción y construcción"><button id="close-sheet">Cerrar ×</button><h2>Valdren</h2><p id="sheet-help"></p><div id="sheet-items"></div></section>
   </main>
-  <dialog id="mission-result" aria-labelledby="mission-result-title">
-    <h2 id="mission-result-title">Misión cumplida</h2>
-    <p id="mission-rating"></p>
-    <p>El Nido de Raíces ya está abastecido.</p>
-    <ul id="mission-bonuses"></ul>
-    <p id="mission-save-status"></p>
-    <div class="result-actions"><button id="mission-replay">Repetir misión</button><a href="./campana.html">Volver a la campaña</a></div>
-  </dialog>
+  <dialog id="details"><h2 id="details-title"></h2><p id="details-copy"></p><div id="settings"><label><input type="checkbox" id="left-hand"> Mano izquierda</label><label><input type="checkbox" id="invert"> Un dedo: cámara; mantener y arrastrar: caja</label><button id="recruit">Quinto Hortelano · 20 Carga</button><a href="./campana.html">Campaña</a></div><button id="close-details">Cerrar</button></dialog>
+  <dialog id="mission-result"><h2 id="result-title"></h2><p id="result-rating"></p><p id="result-hint"></p><p id="save-status"></p><button id="retry-save" hidden>Reintentar guardado</button><button id="replay">Repetir misión</button><a href="./campana.html">Campaña</a></dialog>
+  <output id="fps" hidden></output>
   <script type="module" src="./src/app/main.mjs"></script>
 </body>
 </html>

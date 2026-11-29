@@ -1,4 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+import * as THREE from '../../vendor/three/three.module.js';
 
 import { colors, dawn, groundTone, sample } from './nimbora.mjs';
 import { walk, squash, hop, orderKey, milestone, turn } from './motion.mjs';
@@ -6,7 +6,7 @@ import { walk, squash, hop, orderKey, milestone, turn } from './motion.mjs';
 // Part extras: swing ±1 animates around `pivot` (legs), arm marks arms, sway bends in the wind,
 // glow adds a warm emissive, plain skips the outline (eyes, cheeks, tiny trims).
 const model = (clan, name, type) => {
-  const green = clan === 'Dosel', c = green ? '#72ad65' : '#b87549', light = green ? '#d5e99b' : '#e7c991', dark = green ? '#397350' : '#466d72', pink = '#e89779';
+  const green = clan === 'Valdren', c = clan === 'Banda' ? '#c94a3b' : green ? '#72ad65' : '#b87549', light = green ? '#d5e99b' : '#e7c991', dark = green ? '#397350' : '#466d72', pink = '#e89779';
   const shape = (kind, x, y, z, sx, sy, sz, color = c, rot = 0, extra = {}) => ({ kind, x, y, z, sx, sy, sz, color, rot, ...extra });
   if (type === 'building') {
     const base = green
@@ -25,7 +25,7 @@ const model = (clan, name, type) => {
          shape('box', 0, .85, 0, 1.48, .24, 1.38, '#377073'),
          shape('box', .1, .52, .65, .42, .4, .11, '#262f37')];
     const forms = {
-      'Nido de Raices': [
+      'Granero Mayor': [
         shape('cylinder', 0, 1.07, 0, .55, 1.68, .52, '#986744'),
         shape('leaf', -.33, 1.54, -.1, 1.56, .74, 1.27, '#5a7e44', -.36, { sway: 1 }),
         shape('leaf', .47, 1.55, .05, 1.20, .65, 1.17, '#98af60', .37, { sway: 1 }),
@@ -40,28 +40,28 @@ const model = (clan, name, type) => {
         shape('cylinder', .66, .36, .78, .08, .14, .08, '#f1e2c4', 0, { plain: true }),
         shape('sphere', .66, .46, .78, .24, .14, .24, '#ef8a5e', 0, { plain: true })
       ],
-      'Huerto de Bruma': [shape('leaf', -.45, .9, 0, .75, .3, .48, '#8ccc79'), shape('leaf', .48, .9, .05, .68, .27, .43, light)],
-      'Arco de Savia': [shape('cylinder', 0, .8, 0, .23, 1.5, .23, dark), shape('cone', 0, 1.8, 0, .72, .5, .72, pink)],
-      'Taller de Brotes': [shape('box', 0, 1.25, 0, .55, .95, .55, light), shape('cylinder', 0, 1.9, 0, .3, .55, .3, dark)],
-      'Mirador Florido': [shape('cylinder', 0, 1.35, 0, .2, 2.1, .2, dark), shape('leaf', 0, 2.35, 0, .75, .28, .72, light)],
-      'Refugio de Polen': [shape('sphere', 0, 1.08, 0, .8, .68, .8, light), shape('sphere', 0, 1.08, 0, .3, .29, .3, pink)],
-      'Corazon de Copa': [shape('sphere', 0, 1.4, 0, .55, .7, .55, pink), shape('leaf', 0, 2, 0, .8, .23, .8, light)],
-      'Puente Trenzado': [shape('box', 0, .78, 0, 2.1, .22, .55, light), shape('cylinder', -.75, .42, 0, .1, .8, .1, dark), shape('cylinder', .75, .42, 0, .1, .8, .1, dark)],
-      'Patio de Remaches': [
+      'Cobertizo de Campo': [shape('leaf', -.45, .9, 0, .75, .3, .48, '#8ccc79'), shape('leaf', .48, .9, .05, .68, .27, .43, light)],
+      'Torre de Hondas': [shape('cylinder', 0, .8, 0, .23, 1.5, .23, dark), shape('cone', 0, 1.8, 0, .72, .5, .72, pink)],
+      'Era': [shape('box', 0, 1.25, 0, .55, .95, .55, light), shape('cylinder', 0, 1.9, 0, .3, .55, .3, dark)],
+      'Palomar': [shape('cylinder', 0, 1.35, 0, .2, 2.1, .2, dark), shape('leaf', 0, 2.35, 0, .75, .28, .72, light)],
+      'Casa de Hierbas': [shape('sphere', 0, 1.08, 0, .8, .68, .8, light), shape('sphere', 0, 1.08, 0, .3, .29, .3, pink)],
+      'Casa del Consejo': [shape('sphere', 0, 1.4, 0, .55, .7, .55, pink), shape('leaf', 0, 2, 0, .8, .23, .8, light)],
+      'Pasarela de Tablas': [shape('box', 0, .78, 0, 2.1, .22, .55, light), shape('cylinder', -.75, .42, 0, .1, .8, .1, dark), shape('cylinder', .75, .42, 0, .1, .8, .1, dark)],
+      'Patio de Medidas': [
         shape('cylinder', .31, 1.24, -.17, .45, 1.49, .45, '#bc8554'),
         shape('cylinder', .31, 1.37, -.17, .53, .14, .53, '#e7b775'),
         shape('cone', .31, 2.01, -.17, .76, .57, .76, '#418388'),
         shape('box', -.4, 1.07, .09, .62, .18, 1.08, '#dac28d'),
         shape('torus', -.38, .54, .69, .55, .55, .65, '#dfad73')
       ],
-      'Galpon de Ruedas': [shape('cylinder', 0, .9, 0, .65, .3, .65, '#e2b956'), shape('box', 0, 1.45, 0, .65, .8, .65, '#5f8790')],
+      'Taller de Cuñas': [shape('cylinder', 0, .9, 0, .65, .3, .65, '#e2b956'), shape('box', 0, 1.45, 0, .65, .8, .65, '#5f8790')],
       'Colector Eolico': [shape('cylinder', 0, 1.2, 0, .16, 2, .16, '#d9c18d'), shape('leaf', 0, 2.3, 0, .82, .12, .2, '#d8e7d0'), shape('leaf', 0, 2.3, 0, .2, .12, .82, '#d8e7d0')],
       'Campana de Alerta': [shape('cylinder', 0, 1.25, 0, .44, .55, .44, '#ebc460'), shape('cone', 0, 1.68, 0, .48, .42, .48, '#d78c52')],
       'Cometa de Senales': [shape('kite', 0, 1.75, 0, .75, .85, .22, '#e6dca7'), shape('cylinder', 0, 1, 0, .12, 1.5, .12, '#526e6d')],
       'Banco de Bobinas': [shape('cylinder', 0, 1, 0, .72, .25, .72, '#bd8857'), shape('torus', 0, 1.36, 0, .47, .13, .47, '#e6c163')],
       'Prensa de Cielo': [shape('box', 0, 1.35, 0, .95, 1.35, .95, '#617982'), shape('cylinder', 0, 2.15, 0, .38, .38, .38, '#e5bd61')],
       'Pasarela Plegable': [shape('box', 0, .75, 0, 2, .2, .5, '#d4b36c'), shape('cylinder', -.68, .43, 0, .11, .75, .11, '#596e67'), shape('cylinder', .68, .43, 0, .11, .75, .11, '#596e67')],
-      'Faro de Concordia': [shape('cylinder', 0, 1.45, 0, .42, 2.4, .42, '#e6d48b'), shape('sphere', 0, 2.85, 0, .6, .6, .6, '#83e7ef'), shape('cone', 0, .5, 0, .9, .55, .9, '#826a51')]
+      'Contrapeso de Viento': [shape('cylinder', 0, 1.45, 0, .42, 2.4, .42, '#e6d48b'), shape('sphere', 0, 2.85, 0, .6, .6, .6, '#83e7ef'), shape('cone', 0, .5, 0, .9, .55, .9, '#826a51')]
     };
     return base.concat(forms[name] || [shape('sphere', 0, 1.1, 0, .6, .7, .6, light)]);
   }
@@ -73,7 +73,7 @@ const model = (clan, name, type) => {
   ];
   const body = [shape('capsule', 0, .54, 0, .4, .58, .36, c)];
   const form = {
-    Semillero: [
+    Hortelano: [
       shape('cylinder', 0, .44, 0, .42, .07, .38, '#a07a48', 0, { plain: true }),
       shape('cylinder', -.27, .6, 0, .12, .34, .12, light, 0, { swing: -1, pivot: .76, arm: true }),
       shape('cylinder', .27, .6, 0, .12, .34, .12, light, 0, { swing: 1, pivot: .76, arm: true }),
@@ -90,12 +90,13 @@ const model = (clan, name, type) => {
       shape('leaf', .06, 1.55, .02, .22, .12, .14, '#a9d06a', .5, { plain: true }),
       shape('sphere', 0, .76, -.27, .38, .42, .24, '#a77e4d')
     ],
-    Zarzapaso: [shape('cone', 0, 1.05, 0, .38, .64, .38, dark), shape('cone', .31, .48, 0, .13, .48, .13, '#5a874d')],
-    Lanzafruto: [shape('sphere', 0, 1.06, .22, .23, .23, .23, pink), shape('cylinder', 0, .69, .36, .12, .55, .12, dark)], Musgaguarda: [shape('box', 0, .67, .25, .62, .72, .2, '#87a77b'), shape('cone', 0, 1.22, 0, .47, .37, .47, light)],
+    'Salteador desesperado': [shape('sphere', 0, .99, .08, .48, .46, .46, '#e7b887'), shape('cone', 0, 1.3, 0, .8, .3, .8, '#2b2b30'), shape('box', 0, .81, .3, .48, .16, .1, '#c94a3b'), shape('torus', .35, .5, 0, .4, .4, .12, '#c98b4a')],
+    Zanquero: [shape('cone', 0, 1.05, 0, .38, .64, .38, dark), shape('cone', .31, .48, 0, .13, .48, .13, '#5a874d')],
+    'Hondero de Surcos': [shape('sphere', 0, 1.06, .22, .23, .23, .23, pink), shape('cylinder', 0, .69, .36, .12, .55, .12, dark)], Carretero: [shape('box', 0, .67, .25, .62, .72, .2, '#87a77b'), shape('cone', 0, 1.22, 0, .47, .37, .47, light)],
     'Planeador de Copa': [shape('leaf', 0, .75, 0, 1.0, .13, .43, light), shape('cone', 0, .65, 0, .18, .58, .18, pink)], Nudoguardia: [shape('torus', 0, .63, 0, .5, .14, .5, '#b29b61'), shape('cone', 0, 1.13, 0, .34, .46, .34, dark)],
     Polinizadora: [shape('sphere', -.35, .7, 0, .28, .19, .18, light), shape('sphere', .35, .7, 0, .28, .19, .18, light), shape('sphere', 0, 1.03, .32, .13, .13, .13, pink)], Trepacopas: [shape('cylinder', 0, .68, .26, .22, .58, .22, '#9a7652'), shape('leaf', -.37, .94, 0, .3, .35, .26, light), shape('leaf', .37, .94, 0, .3, .35, .26, light)],
     Brizna: [shape('leaf', 0, 1.13, 0, .57, .45, .5, pink), shape('cone', 0, 1.45, 0, .28, .42, .28, light), shape('torus', 0, 1.75, 0, .38, .08, .38, '#f6d782')], Olmo: [shape('cylinder', 0, 1.08, 0, .26, 1.1, .26, '#8c6849'), shape('leaf', -.4, 1.43, 0, .42, .42, .34, light), shape('leaf', .4, 1.43, 0, .42, .42, .34, dark)],
-    Remachador: [shape('box', 0, .94, .16, .34, .2, .48, '#dbbd80'), shape('cylinder', 0, 1.08, 0, .25, .25, .25, '#8ca1a0')], Rodacobre: [shape('torus', 0, .38, 0, .49, .15, .49, '#b97b48'), shape('box', 0, .81, 0, .47, .38, .53, '#708b8e')], 'Bumeran de Chispa': [shape('boomerang', 0, .91, .3, .6, .16, .15, '#f0c65c')], 'Escudo de Teja': [shape('box', 0, .65, .34, .7, .82, .18, '#d0a86b'), shape('cone', 0, 1.17, 0, .32, .35, .32, '#769599')], Saltanubes: [shape('sphere', 0, .68, 0, .43, .36, .42, '#c3d7d0'), shape('cone', 0, 1.13, 0, .24, .48, .24, '#d69d60')], Tizafaro: [shape('cylinder', 0, .53, .28, .16, .75, .16, '#e5c16b'), shape('box', 0, .91, .42, .24, .24, .55, '#586f77')], Cargabobina: [shape('torus', 0, .84, 0, .36, .15, .36, '#e6bf59'), shape('cylinder', 0, 1.07, 0, .18, .4, .18, '#749a9a')], 'Andamio Andante': [shape('box', 0, .66, 0, .8, .73, .72, '#b78759'), shape('cylinder', -.36, .18, 0, .18, .28, .18, '#596e71'), shape('cylinder', .36, .18, 0, .18, .28, .18, '#596e71')], Mica: [shape('cone', 0, 1.17, 0, .55, .65, .55, '#dd9579'), shape('torus', 0, 1.52, 0, .46, .1, .46, '#e7cd82')], Tono: [shape('box', 0, .9, 0, .55, .72, .42, '#718c8e'), shape('cylinder', 0, 1.42, 0, .3, .25, .3, '#dfbd68')]
+    Cantero: [shape('box', 0, .94, .16, .34, .2, .48, '#dbbd80'), shape('cylinder', 0, 1.08, 0, .25, .25, .25, '#8ca1a0')], Rodacanto: [shape('torus', 0, .38, 0, .49, .15, .49, '#b97b48'), shape('box', 0, .81, 0, .47, .38, .53, '#708b8e')], 'Tirador de Cuñas': [shape('boomerang', 0, .91, .3, .6, .16, .15, '#f0c65c')], 'Escudo de Teja': [shape('box', 0, .65, .34, .7, .82, .18, '#d0a86b'), shape('cone', 0, 1.17, 0, .32, .35, .32, '#769599')], Saltanubes: [shape('sphere', 0, .68, 0, .43, .36, .42, '#c3d7d0'), shape('cone', 0, 1.13, 0, .24, .48, .24, '#d69d60')], Tizafaro: [shape('cylinder', 0, .53, .28, .16, .75, .16, '#e5c16b'), shape('box', 0, .91, .42, .24, .24, .55, '#586f77')], Cargabobina: [shape('torus', 0, .84, 0, .36, .15, .36, '#e6bf59'), shape('cylinder', 0, 1.07, 0, .18, .4, .18, '#749a9a')], 'Andamio Andante': [shape('box', 0, .66, 0, .8, .73, .72, '#b78759'), shape('cylinder', -.36, .18, 0, .18, .28, .18, '#596e71'), shape('cylinder', .36, .18, 0, .18, .28, .18, '#596e71')], Mica: [shape('cone', 0, 1.17, 0, .55, .65, .55, '#dd9579'), shape('torus', 0, 1.52, 0, .46, .1, .46, '#e7cd82')], Tono: [shape('box', 0, .9, 0, .55, .72, .42, '#718c8e'), shape('cylinder', 0, 1.42, 0, .3, .25, .3, '#dfbd68')]
   };
   return legs.concat(body, form[name] || [shape('sphere', 0, 1.03, .12, .29, .29, .29, light)]);
 };
@@ -105,7 +106,7 @@ const CONFETTI = ['#ff8fa3', '#ffd166', '#8be28f', '#7fd9ff', '#c9a3ff', '#fff6d
 
 export class ThreeView {
   constructor(host, game) {
-    this.game = game; this.selected = new Set(); this.box = null; this.ghost = null; this.spawnView = game.mission ? [10.8, 0, 25.3, .8] : [8.95, 0, 24.55, 1]; this.zoom = this.spawnView[3]; this.center = new THREE.Vector3(...this.spawnView.slice(0, 3)); this.particles = []; this.lastHp = new Map(); this.lastFogTick = -1; this.lastMapTick = -1;
+    this.game = game; this.selected = new Set(); this.box = null; this.ghost = null; this.spawnView = game.mission ? [11.2, 0, 26.8, .52] : [8.95, 0, 24.55, 1]; this.zoom = this.spawnView[3]; this.center = new THREE.Vector3(...this.spawnView.slice(0, 3)); this.particles = []; this.lastHp = new Map(); this.lastFogTick = -1; this.lastMapTick = -1;
     this.dawn = !!game.mission; this.palette = this.dawn ? dawn : colors;
     this.motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.time = { value: 0 }; this.pixel = { value: Math.min(devicePixelRatio, 1.5) };
@@ -233,7 +234,7 @@ export class ThreeView {
     const gemMaterials = [this.material('#80d8db', false, this.dawn ? '#0e4a50' : null), this.material('#c5f6ee', false, this.dawn ? '#155c62' : null), this.material('#adc75c'), this.material('#ffcd8c')];
     const berry = this.material('#ff9a6b', false, this.dawn ? '#4a1c0c' : null);
     this.resources = resources.map(r => {
-      const group = new THREE.Group(), plant = r.kind === 'Brote';
+      const group = new THREE.Group(), plant = r.kind === 'Carga';
       for (const [offset, y, depth, scale, turn] of [[0, .48, 0, 1.2, .2], [-.27, .25, -.1, .65, -.5], [.28, .28, .13, .73, .6]]) {
         const item = new THREE.Mesh(plant ? petalGeometry : gemGeometry, gemMaterials[plant ? Number(y > .4) + 2 : Number(y > .4)]);
         item.position.set(offset, y, depth); item.scale.set(scale * (plant ? .52 : .78), scale * (plant ? .46 : 1.35), scale * .65);
@@ -250,6 +251,10 @@ export class ThreeView {
       }
       group.position.set(r.x + .5, terrain[r.z * S + r.x] === 1 ? .48 : 0, r.z + .5);
       this.scene.add(group); return [r, group];
+    });
+    this.dust = resources.filter(r => r.kind === 'Carga').map(r => {
+      const mesh = new THREE.Mesh(new THREE.CircleGeometry(1.25, 12), new THREE.MeshBasicMaterial({ color: '#9e9485', transparent: true, opacity: .75, depthWrite: false }));
+      mesh.rotation.x = -Math.PI / 2; mesh.position.set(r.x + .5, .12, r.z + .5); mesh.visible = false; this.scene.add(mesh); return [r, mesh];
     });
     const fogGeo = new THREE.PlaneGeometry(1.001, 1.001);
     this.exploredFog = new THREE.InstancedMesh(fogGeo, new THREE.MeshBasicMaterial({ color: palette.fog, transparent: true, opacity: this.dawn ? .42 : .57, depthWrite: false }), S * S);
@@ -279,12 +284,12 @@ export class ThreeView {
     }
   }
   buildModels() {
-    const by = new Map(), entities = this.game.catalog.filter(x => x.clan === 'Dosel' || x.clan === 'Forja').map(x => x.nombre).concat(['Nido de Raices', 'Patio de Remaches', 'Faro de Concordia']);
-    for (const name of new Set(entities)) { const clan = this.game.catalog.find(x => x.nombre === name)?.clan || (name === 'Patio de Remaches' ? 'Forja' : 'Dosel'), type = name === 'Faro de Concordia' || name.includes('Nido') || name.includes('Patio') || this.game.catalog.find(x => x.nombre === name)?.tipo === 'edificio' ? 'building' : 'unit'; by.set(name, model(clan, name, type)); }
+    const by = new Map(), entities = this.game.catalog.filter(x => ['Valdren', 'Brumak', 'Banda'].includes(x.clan)).map(x => x.nombre).concat(['Granero Mayor', 'Patio de Medidas', 'Contrapeso de Viento']);
+    for (const name of new Set(entities)) { const clan = this.game.catalog.find(x => x.nombre === name)?.clan || (name === 'Patio de Medidas' ? 'Brumak' : 'Valdren'), type = name === 'Contrapeso de Viento' || name.includes('Nido') || name.includes('Patio') || this.game.catalog.find(x => x.nombre === name)?.tipo === 'edificio' ? 'building' : 'unit'; by.set(name, model(clan, name, type)); }
     this.models = new Map();
-    const limit = this.game.mission ? 16 : 256;
+    const limit = 256;
     for (const [name, parts] of by) {
-      const list = [], building = name.includes('Nido') || name.includes('Patio') || name === 'Faro de Concordia' || this.game.catalog.find(x => x.nombre === name)?.tipo === 'edificio';
+      const list = [], building = name.includes('Nido') || name.includes('Patio') || name === 'Contrapeso de Viento' || this.game.catalog.find(x => x.nombre === name)?.tipo === 'edificio';
       for (const p of parts) {
         const mesh = new THREE.InstancedMesh(this.geometry(p.kind), this.material(p.color, false, p.glow), limit); mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); mesh.frustumCulled = false; this.scene.add(mesh);
         let outline = null;
@@ -293,15 +298,20 @@ export class ThreeView {
       }
       this.models.set(name, list);
     }
-    this.rings = new THREE.InstancedMesh(new THREE.TorusGeometry(.66, .055, 6, 28), new THREE.MeshBasicMaterial({ color: '#ffe066' }), 16); this.rings.count = 0; this.rings.frustumCulled = false; this.scene.add(this.rings);
-    this.pins = new THREE.InstancedMesh(new THREE.ConeGeometry(.17, .34, 6), new THREE.MeshBasicMaterial({ color: '#ffe066' }), 16); this.pins.count = 0; this.pins.frustumCulled = false; this.scene.add(this.pins);
+    this.rings = new THREE.InstancedMesh(new THREE.TorusGeometry(.66, .055, 6, 28), new THREE.MeshBasicMaterial({ color: '#ffe066' }), 256); this.rings.count = 0; this.rings.frustumCulled = false; this.scene.add(this.rings);
+    this.pins = new THREE.InstancedMesh(new THREE.ConeGeometry(.17, .34, 6), new THREE.MeshBasicMaterial({ color: '#ffe066' }), 256); this.pins.count = 0; this.pins.frustumCulled = false; this.scene.add(this.pins);
     this.hpBack = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.25, .13), new THREE.MeshBasicMaterial({ color: '#27332b' }), 256); this.hpFront = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.15, .075), new THREE.MeshBasicMaterial({ color: '#77d579', side: THREE.DoubleSide }), 256); this.hpBack.frustumCulled = this.hpFront.frustumCulled = false; this.scene.add(this.hpBack, this.hpFront);
+    const starShape = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 + Math.PI / 2, r = i % 2 ? .18 : .42; if (i) starShape.lineTo(Math.cos(a) * r, Math.sin(a) * r); else starShape.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+    starShape.closePath();
+    this.defeatStars = new THREE.InstancedMesh(new THREE.ShapeGeometry(starShape), new THREE.MeshBasicMaterial({ color: '#ffe066', side: THREE.DoubleSide }), 256);
+    this.defeatStars.count = 0; this.defeatStars.frustumCulled = false; this.scene.add(this.defeatStars);
     this.ghostMesh = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, .04, 24), new THREE.MeshBasicMaterial({ color: '#42db81', transparent: true, opacity: .46 })); this.ghostMesh.position.y = .05; this.scene.add(this.ghostMesh); this.ghostMesh.visible = false;
     this.contacts = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2), this.contactMaterial(), 256);
     this.contacts.frustumCulled = false; this.contacts.count = 0;
     this.contacts.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.scene.add(this.contacts);
     if (this.game.mission) {
-      this.loads = { Brote: new THREE.InstancedMesh(new THREE.SphereGeometry(.5, 7, 5), this.material(colors.brote), 12), Prisma: new THREE.InstancedMesh(new THREE.OctahedronGeometry(.5), this.material(colors.prisma, false, '#0e4a50'), 12) };
+      this.loads = { Carga: new THREE.InstancedMesh(new THREE.SphereGeometry(.5, 7, 5), this.material(colors.brote), 12), Cuarzo: new THREE.InstancedMesh(new THREE.OctahedronGeometry(.5), this.material(colors.prisma, false, '#0e4a50'), 12) };
       for (const mesh of Object.values(this.loads)) { mesh.frustumCulled = false; mesh.count = 0; this.scene.add(mesh); }
     }
   }
@@ -343,7 +353,7 @@ export class ThreeView {
     canvas.width = canvas.height = this.game.map.size * 3;
     canvas.className = 'minimap-map';
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'Minimapa: aliados verdes, rivales cobre y recursos de color');
+    canvas.setAttribute('aria-label', 'Minimapa táctil: aliados verdes y salteadores rojos');
     this.minimap = canvas.getContext('2d');
     const layer = document.createElement('canvas');
     layer.width = layer.height = canvas.width;
@@ -364,12 +374,12 @@ export class ThreeView {
     }
     ctx.drawImage(this.mapTerrain.canvas, 0, 0);
     for (const r of resources) if (r.amount && fog[r.z * size + r.x]) {
-      ctx.fillStyle = r.kind === 'Brote' ? colors.brote : colors.prisma;
+      ctx.fillStyle = r.kind === 'Carga' ? colors.brote : colors.prisma;
       ctx.fillRect(r.x * 3, r.z * 3, 2, 2);
     }
     for (const e of this.game.entities) {
       if (e.hp <= 0 || e.owner && fog[Math.floor(e.z) * size + Math.floor(e.x)] !== 2) continue;
-      ctx.fillStyle = e.owner ? colors.rival : colors.friendly;
+      ctx.fillStyle = e.owner ? '#c94a3b' : colors.friendly;
       const width = e.type === 'building' ? 5 : 3;
       ctx.fillRect(e.x * 3, e.z * 3, width, width);
     }
@@ -402,7 +412,7 @@ export class ThreeView {
   deposit(home, unit, kind) {
     this.play(home.id, 'squash', 600);
     if (unit) this.play(unit.id, 'squash', 520);
-    this.burst(home.x + .5, 2.6, home.z + .5, 18, kind === 'Prisma' ? [colors.prisma, '#ffffff'] : [colors.brote, '#fff1a8'], 1.1);
+    this.burst(home.x + .5, 2.6, home.z + .5, 18, kind === 'Cuarzo' ? [colors.prisma, '#ffffff'] : [colors.brote, '#fff1a8'], 1.1);
   }
   cheer(home, percent) {
     if (this.game.result) return;
@@ -411,7 +421,7 @@ export class ThreeView {
   }
   pickup(unit, kind) {
     this.play(unit.id, 'hop', 420);
-    this.burst(unit.x + .5, .9, unit.z + .5, 6, kind === 'Prisma' ? [colors.prisma] : [colors.brote, '#ffffff'], .6);
+    this.burst(unit.x + .5, .9, unit.z + .5, 6, kind === 'Cuarzo' ? [colors.prisma] : [colors.brote, '#ffffff'], .6);
   }
   // Simulation events carry an id, so the view consumes each one once without the app relaying them.
   consume(home) {
@@ -426,7 +436,7 @@ export class ThreeView {
       else if (event.type === 'milestone') this.cheer(home, event.percent);
       else if (event.type === 'victory' && home && !this.celebrated) this.celebrate(home);
       else if (event.type === 'worker-joined' && who) this.burst(who.x + .5, 1, who.z + .5, 24, ['#fff0a6', '#ffffff', colors.brote], 1);
-      else if (event.type === 'challenge-earned') { this.say(event.challenge === 'prisma' ? '¡Estrella de Prisma!' : '¡Estrella extra!'); if (home) this.burst(home.x + .5, 3, home.z + .5, 30, [colors.prisma, '#ffffff', '#fff0a6'], 1.5); }
+      else if (event.type === 'challenge-earned') { this.say(event.challenge === 'prisma' ? '¡Estrella de Cuarzo!' : '¡Estrella extra!'); if (home) this.burst(home.x + .5, 3, home.z + .5, 30, [colors.prisma, '#ffffff', '#fff0a6'], 1.5); }
       else if (event.type === 'choice-made' && home) this.burst(home.x + .5, 2.8, home.z + .5, 20, ['#fff0a6', '#ffffff'], 1.2);
       else if (event.type === 'worker-idle' && who) this.burst(who.x + .5, .8, who.z + .5, 8, ['#d9d2c2'], .5);
     }
@@ -444,14 +454,14 @@ export class ThreeView {
       if (!cargo && before) this.play(e.id, 'squash', 520);
       this.lastCargo.set(e.id, cargo);
     }
-    if (this.lastResources && home) for (const kind of ['Brote', 'Prisma']) {
+    if (this.lastResources && home) for (const kind of ['Carga', 'Cuarzo']) {
       const gain = p.resources[kind] - this.lastResources[kind];
       if (gain <= 0) continue;
       this.deposit(home, null, kind);
-      const mark = kind === 'Brote' ? milestone(this.lastResources[kind], p.resources[kind]) : null;
+      const mark = kind === 'Carga' ? milestone(this.lastResources[kind], p.resources[kind]) : null;
       if (mark) this.cheer(home, mark * 100);
     }
-    this.lastResources = { Brote: p.resources.Brote, Prisma: p.resources.Prisma };
+    this.lastResources = { Carga: p.resources.Carga, Cuarzo: p.resources.Cuarzo };
     if (this.game.result?.winner === 0 && !this.celebrated && home) this.celebrate(home);
   }
   react() {
@@ -516,30 +526,30 @@ export class ThreeView {
       for (const { mesh, outline } of parts) { mesh.count = count; mesh.instanceMatrix.needsUpdate = true; if (outline) { outline.count = count; outline.instanceMatrix.needsUpdate = true; } }
     }
     if (this.loads) {
-      const at = { Brote: 0, Prisma: 0 };
-      for (const e of grouped.get('Semillero') ?? []) {
-        const kind = e.cargoKind === 'Prisma' ? 'Prisma' : 'Brote', mesh = this.loads[kind], pose = poses.get(e.id);
+      const at = { Carga: 0, Cuarzo: 0 };
+      for (const e of grouped.get('Hortelano') ?? []) {
+        const kind = e.cargoKind === 'Cuarzo' ? 'Cuarzo' : 'Carga', mesh = this.loads[kind], pose = poses.get(e.id);
         if (!e.cargo || !pose || at[kind] === mesh.instanceMatrix.count) continue;
         const fx = Math.sin(pose.yaw) * .27, fz = Math.cos(pose.yaw) * .27;
         d.position.set(e.x + .5 + fx, this.ground(e.x, e.z) + .47 + pose.pose.bob + pose.lift, e.z + .5 + fz);
-        d.rotation.set(0, kind === 'Prisma' ? t * 1.5 : pose.yaw, 0, 'YXZ'); d.scale.set(.34, kind === 'Prisma' ? .44 : .26, .3); d.updateMatrix();
+        d.rotation.set(0, kind === 'Cuarzo' ? t * 1.5 : pose.yaw, 0, 'YXZ'); d.scale.set(.34, kind === 'Cuarzo' ? .44 : .26, .3); d.updateMatrix();
         mesh.setMatrixAt(at[kind]++, d.matrix);
       }
-      for (const kind of ['Brote', 'Prisma']) { this.loads[kind].count = at[kind]; this.loads[kind].instanceMatrix.needsUpdate = true; }
+      for (const kind of ['Carga', 'Cuarzo']) { this.loads[kind].count = at[kind]; this.loads[kind].instanceMatrix.needsUpdate = true; }
     }
     const fog = this.game.map.fog[0]; if (this.lastFogTick < 0 || this.game.tick % 15 === 0 && this.lastFogTick !== this.game.tick) { const o = new THREE.Object3D(); let explored = 0, unknown = 0; for (let i = 0; i < fog.length; i++) { if (fog[i] === 2) continue; const x = i % 48, z = Math.floor(i / 48); o.position.set(x + .5, this.game.map.terrain[i] === 1 || this.dawn && !fog[i] ? .56 : .18, z + .5); o.rotation.set(-Math.PI / 2, 0, 0); o.scale.set(1, 1, 1); o.updateMatrix(); if (fog[i] === 1) this.exploredFog.setMatrixAt(explored++, o.matrix); else this.unknownFog.setMatrixAt(unknown++, o.matrix); } this.exploredFog.count = explored; this.unknownFog.count = unknown; this.exploredFog.instanceMatrix.needsUpdate = this.unknownFog.instanceMatrix.needsUpdate = true; this.lastFogTick = this.game.tick; this.updateScenery(fog); }
     if (this.mapDirty || this.game.tick % 6 === 0 && this.lastMapTick !== this.game.tick) {
       this.drawMinimap(seen); this.lastMapTick = this.game.tick;
     }
     for (const [r, g] of this.resources) { g.visible = r.amount > 0 && !!fog[Math.floor(r.z) * 48 + Math.floor(r.x)]; if (this.motion) g.rotation.z = Math.sin(t * 1.6 + r.id) * .04; }
-    const bars = this.game.entities.filter(e => e.hp > 0 && (e.owner === 0 || seen[Math.floor(e.z) * 48 + Math.floor(e.x)] === 2) && (e.hp < e.maxHp || selected.has(e.id) && !this.game.mission)), bd = new THREE.Object3D(); this.hpBack.count = this.hpFront.count = Math.min(256, bars.length);
+    const bars = this.game.entities.filter(e => e.hp > 0 && (e.owner === 0 || seen[Math.floor(e.z) * 48 + Math.floor(e.x)] === 2) && (e.hp < e.maxHp || selected.has(e.id))), bd = new THREE.Object3D(); this.hpBack.count = this.hpFront.count = Math.min(256, bars.length);
     for (let i = 0; i < this.hpBack.count; i++) { const e = bars[i], pct = Math.max(0, e.hp / e.maxHp), y = (e.type === 'building' ? 3.1 : 1.85); bd.position.set(e.x + .5, y, e.z + .5); bd.rotation.copy(this.camera.rotation); bd.scale.set(1, 1, 1); bd.updateMatrix(); this.hpBack.setMatrixAt(i, bd.matrix); bd.position.x -= (1 - pct) * .56; bd.scale.set(Math.max(.02, pct), 1, 1); bd.updateMatrix(); this.hpFront.setMatrixAt(i, bd.matrix); this.hpFront.setColorAt(i, new THREE.Color(pct < .35 ? '#ed6b54' : e.owner ? '#e9955c' : '#80d875')); }
     this.hpBack.instanceMatrix.needsUpdate = this.hpFront.instanceMatrix.needsUpdate = true;
     // Selection: a pulsing ring at the feet and a bouncing pin over the head of every selected entity.
     let ringed = 0;
     for (const id of selected) {
       const e = this.game.entities.find(x => x.id === id);
-      if (!e || e.hp <= 0 || ringed >= 16) continue;
+      if (!e || e.hp <= 0 || ringed >= 256) continue;
       const pulse = this.motion ? 1 + Math.sin(t * 5) * .06 : 1, radius = e.type === 'building' ? 1.6 : 1, hurt = e.hp / e.maxHp < .35;
       bd.position.set(e.x + .5, this.ground(e.x, e.z) + .04, e.z + .5); bd.rotation.set(-Math.PI / 2, 0, this.motion ? t * .8 : 0); bd.scale.set(radius * pulse, radius * pulse, 1); bd.updateMatrix(); this.rings.setMatrixAt(ringed, bd.matrix);
       bd.position.y = this.ground(e.x, e.z) + (e.type === 'building' ? 3.6 : 1.55) + (this.motion ? Math.abs(Math.sin(t * 4)) * .14 : 0); bd.rotation.set(Math.PI, 0, 0); bd.scale.set(1, 1, 1); bd.updateMatrix(); this.pins.setMatrixAt(ringed, bd.matrix);
@@ -554,6 +564,12 @@ export class ThreeView {
     }
     this.markers = this.markers.filter(m => m.mesh.visible);
     if (this.party && this.now >= this.partyUntil) this.party = null;
+    for (const [r, mesh] of this.dust) mesh.visible = !!r.covered && !!fog[Math.floor(r.z) * 48 + Math.floor(r.x)];
+    let starCount = 0;
+    for (const e of this.game.entities) if (e.hp <= 0 && e.stars > 0 && starCount < 256 && (e.owner === 0 || seen[Math.floor(e.z) * 48 + Math.floor(e.x)] === 2)) {
+      bd.position.set(e.x + .5, 1 + (20 - e.stars) * .05, e.z + .5); bd.rotation.copy(this.camera.rotation); bd.scale.setScalar(.8 + e.stars / 40); bd.updateMatrix(); this.defeatStars.setMatrixAt(starCount++, bd.matrix);
+    }
+    this.defeatStars.count = starCount; this.defeatStars.instanceMatrix.needsUpdate = true;
     this.updateParticles(); this.renderer.render(this.scene, this.camera);
   }
   burst(x, y, z, count, palette, speed) {
@@ -575,5 +591,8 @@ export class ThreeView {
   }
   home() { this.center.set(...this.spawnView.slice(0, 3)); this.zoom = this.spawnView[3]; this.resize(); }
   pan(dx, dy) { const scale = (this.camera.top - this.camera.bottom) / innerHeight, right = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(this.camera.matrixWorld, 1); right.y = 0; up.y = 0; right.normalize(); up.normalize(); this.center.addScaledVector(right, -dx * scale).addScaledVector(up, dy * scale); this.center.x = THREE.MathUtils.clamp(this.center.x, 2, 46); this.center.z = THREE.MathUtils.clamp(this.center.z, 2, 46); this.resize(); }
-  zoomBy(factor) { this.zoom = THREE.MathUtils.clamp(this.zoom * factor, .13, 1.8); this.resize(); }
+  zoomBy(factor, x = innerWidth / 2, y = innerHeight / 2) {
+    const before = this.world(x, y); this.zoom = THREE.MathUtils.clamp(this.zoom * factor, .06, 1.8); this.resize();
+    const after = this.world(x, y); this.center.x = THREE.MathUtils.clamp(this.center.x + before[0] - after[0], 0, 48); this.center.z = THREE.MathUtils.clamp(this.center.z + before[1] - after[1], 0, 48); this.resize();
+  }
 }

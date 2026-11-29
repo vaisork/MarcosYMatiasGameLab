@@ -58,7 +58,7 @@ test('order keys change only when the order changes', () => {
   assert.notEqual(a, orderKey({ action: 'move', targetId: null, x: 13, z: 24 }));
 });
 
-test('milestones fire once per quarter of the 80 Brote goal', () => {
+test('milestones fire once per quarter of the 80 Carga goal', () => {
   assert.equal(milestone(10, 20), .25);
   assert.equal(milestone(20, 30), null);
   assert.equal(milestone(30, 40), .5);
