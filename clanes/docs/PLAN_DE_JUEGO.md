@@ -630,3 +630,4 @@ Etapas 0→5 en secuencia: ~12.5 semanas con una programadora principal más una
 - Autorizadas las etapas 1, 2 y 3; la etapa 0 se ejecuta como base. Etapas 4 y 5 pendientes de autorización.
 - Gesto principal: **arrastrar con un dedo = caja para agarrar tropas** (elección de Marcos); la cámara se mueve con dos dedos.
 - Historia, nombres y canon: los valida Claudi como directora de Vaisgard; todo lo nuevo sigue marcado «propuesta, no canon» hasta su revisión.
+- Estilo de arte aprobado: conceptos 2D v2 (`entregas/equipo/clanes/concepto-2d/concepto-1..4.png` y `felaryn-1..2.png`). Proporciones heroicas de estrategia móvil, sin chibi ni anime; guerreros de campo rudos y gastados, nada de caballeros de armadura brillante; Felaryn como montañeses felinos, sin estética japonesa. Los modelos 3D se construyen para parecerse a estas hojas.
