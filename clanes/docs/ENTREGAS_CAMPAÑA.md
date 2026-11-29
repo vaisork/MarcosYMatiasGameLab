@@ -1,6 +1,8 @@
 # Guerra de Clanes: campaña y calidad
 
-Encargo continuo de Javier, 28 de noviembre de 2026. Mantener el mundo, los personajes y el RTS propio de Nimbora. La referencia es el pulido de Clash of Clans, no su estética literal, sus aldeas ni su economía. De su [campaña individual](https://support.supercell.com/clash-of-clans/en/articles/single-player-attacks-2.html) tomamos el patrón de una estrella suficiente para avanzar, reintentos libres y objetivos adicionales para quien quiera dominar la misión.
+Encargo continuo de Javier, 28 de noviembre de 2026. El mundo vigente es Vaisgard según `PLAN_DE_JUEGO.md`; Nimbora pertenece a las entregas históricas. La referencia es el pulido de Clash of Clans, no su estética literal, sus aldeas ni su economía. De su [campaña individual](https://support.supercell.com/clash-of-clans/en/articles/single-player-attacks-2.html) tomamos el patrón de una estrella suficiente para avanzar, reintentos libres y objetivos adicionales para quien quiera dominar la misión.
+
+Retoma de Codi del 29/11/2026: alcance directo limitado a Etapa 0 no artística, sobre `e3b3cce5`, sin push, PR ni merge. Las 53 pruebas pasan; [VALIDACION_ETAPA0.md](VALIDACION_ETAPA0.md) registra la corrección de la prueba, capturas y criterios pendientes. La etapa no se declara cerrada: faltan rendimiento válido, sesiones humanas y el lote artístico separado.
 
 ## Alcance vigente: etapas 0 a 3 de PLAN_DE_JUEGO.md
 

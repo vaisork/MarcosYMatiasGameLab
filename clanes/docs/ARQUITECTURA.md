@@ -1,6 +1,6 @@
 # Arquitectura técnica — Guerra de Clanes
 
-Estado: Etapa 0 no artística, 29/11/2026, sobre el WIP `ec836c6d`. `src/render/three-view.mjs` usa Three.js 0.180.0 vendorizado en `vendor/three/`; la simulación sigue en módulos puros y sin dependencias gráficas. Las páginas `?prueba=50` (40 tropas + 10 salteadores en patrulla) y `?prueba=200` muestran mediana y p1 de FPS locales; no certifica rendimiento en teléfonos reales ni prepara conexión multijugador.
+Estado: Etapa 0 no artística, retoma del 29/11/2026 sobre el WIP `e3b3cce5`. `src/render/three-view.mjs` usa Three.js 0.180.0 vendorizado en `vendor/three/`; la simulación sigue en módulos puros y sin dependencias gráficas. Las páginas `?prueba=50` (40 tropas + 10 salteadores en patrulla) y `?prueba=200` muestran mediana y p1 de FPS locales; no certifica rendimiento en teléfonos reales ni prepara conexión multijugador. Evidencia y límites de esta retoma en [VALIDACION_ETAPA0.md](VALIDACION_ETAPA0.md).
 
 ## Plataforma y módulos
 
@@ -42,6 +42,7 @@ Estado: Etapa 0 no artística, 29/11/2026, sobre el WIP `ec836c6d`. `src/render/
 - `La acequia seca`: cuatro Hortelanos y dos Zanqueros; 80 Carga depositada antes de 6:00 (Brisa 7:00). Dos salteadores cada 40 s (Brisa 60 s), aviso 20 s antes. Huerto lejano cubierto a 4:00; los otros a 5:00 y 5:30. Los robos que escapan restan 10 s.
 - La banda parte con una expedición finita de 18 y paga precio de catálogo por cada miembro; no recibe recursos ni curación periódica. Patrulla rutas fijas, solo persigue trabajadores visibles, roba hasta cinco de su carga y se retira herida, ante torre o cuatro defensores. Las tropas vencidas salen en estrellas y se eliminan definitivamente.
 - 1★ por objetivo; 2★ sin robos; 3★ además antes de 3:30. Gastar 20 Carga en el quinto Hortelano no reduce el total ya depositado. Un puesto de cosecha por huerto evita resolver la misión amontonando trabajadores; es una regla local de apertura, no de la futura economía completa.
+- Regresión de partida completa sin modificar recursos ni reloj: apertura desatendida pierde; defensa con reasignación al huerto cercano obtiene 2★ a 4:01; priorizar el lejano obtiene 3★ a 2:43. Estos escenarios no aíslan el efecto de defender: también varían las órdenes de reasignación. La IA, la retirada y los robos tienen pruebas independientes.
 - Guardado local v3 con respaldo y mejor puntuación. El v2 de Semillas al alba no se migra por decisión del plan. Una estrella satisface el requisito previo, pero la misión 2 sigue sin implementación y bloqueada.
 - Se conservan las primitivas existentes; solo se añaden selección, vida, alcance de Zancada, distinción de salteadores, estrellas y polvo. El lote artístico, héroes completos, tecnologías y rosters futuros no se certifican aquí.
 

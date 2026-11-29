@@ -106,19 +106,28 @@ test('no-input run loses with a concrete hint and freezes; events remain bounded
   assert.equal(h.events.length,128); assert.equal(h.commands[0].ids.length,1);
 });
 
-test('a defended harvest wins through normal orders; the same undefended opening loses', () => {
-  for (const defend of [false, true]) {
+test('normal orders distinguish an unattended loss, a careful 2-star win and a fast 3-star win', () => {
+  for (const strategy of ['unattended', 'near', 'far']) {
+    const defend = strategy !== 'unattended';
     const g = fresh(), w = workers(g), scouts = g.entities.filter(e => e.name === 'Zanquero');
     [1, 3, 4, 4].forEach((node, i) => gather(g, w[i], node));
     if (defend) issue(g, { action: 'attackMove', ids: scouts.map(e => e.id), x: 22, z: 24 });
     for (let t = 0; t < OPENING.deadline && !g.result; t++) {
       step(g);
       if (defend && t % 30 === 0) for (const e of w) if (e.hp > 0 && (!e.order || e.order.action === 'move')) {
-        const node = g.map.resources.filter(n => n.kind === 'Carga' && n.amount && !n.covered).sort((a, b) => a.x - b.x)[0];
+        // Reassign fleeing/idle workers; prioritizing the far orchard before dust saves time.
+        const node = g.map.resources.filter(n => n.kind === 'Carga' && n.amount && !n.covered)
+          .sort((a, b) => strategy === 'far' ? b.x - a.x : a.x - b.x)[0];
         if (node) gather(g, e, node.id);
       }
     }
     assert.equal(g.result.winner, defend ? 0 : 1);
-    if (defend) { assert.equal(g.result.stars, 3); assert.ok(g.opening.waves >= 3); }
+    if (defend) {
+      assert.equal(g.result.stars, strategy === 'far' ? 3 : 2);
+      assert.equal(g.opening.thefts, 0);
+      assert.equal(g.opening.deposited.Carga, OPENING.goal);
+      assert.equal(g.tick < OPENING.speedTicks, strategy === 'far');
+      assert.ok(g.opening.waves >= 3);
+    }
   }
 });
