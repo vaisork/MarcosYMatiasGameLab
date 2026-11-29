@@ -6,6 +6,22 @@ import { OPENING } from '../content/campaign.mjs';
 
 // Part extras: swing ±1 animates around `pivot` (legs), arm marks arms, sway bends in the wind,
 // glow adds a warm emissive, plain skips the outline (eyes, cheeks, tiny trims).
+// shape args: kind, x, y, z, sx, sy, sz, color, rot, extra. Right hand is -x (troops face +z).
+const HEROES = {
+  Zanquero: { skin: '#e0a57a', pants: '#77736a', boots: '#6b4426', bracer: '#7a4f2c', torso: '#3f64a3', neck: '#c8372d', hair: '#5a3a22',
+    body: [['box', .2, .98, .23, .14, .13, .04, '#7c5a3a', 0, { plain: true }], ['sphere', .44, 1.42, 0, .36, .26, .38, '#a3aab2'], ['box', -.12, 1.35, -.24, .2, .26, .05, '#c8372d', 0, { plain: true }]],
+    right: [['box', -.43, .85, .2, .08, .12, .26, '#5b3b24'], ['box', -.43, .85, .5, .07, .1, .54, '#c4ccd4']],
+    left: [['sphere', .58, 1.0, .12, .12, .7, .7, '#4a4f56'], ['sphere', .62, 1.0, .12, .1, .62, .62, '#8a5a32'], ['sphere', .68, 1.0, .12, .05, .26, .18, '#e8b93a', 0, { plain: true }]],
+    head: [['sphere', 0, 1.88, -.03, .42, .24, .4, '#5a3a22'], ['cone', .1, 1.98, -.05, .14, .16, .14, '#5a3a22'], ['cone', -.12, 1.97, -.02, .13, .14, .13, '#5a3a22'], ['sphere', 0, 1.58, .12, .3, .16, .2, '#a5784f']] },
+  Hortelano: { skin: '#e8b48a', pants: '#8a8170', boots: '#6b4426', bracer: '#e8b48a', torso: '#5f86b8', sleeve: '#5f86b8', neck: '#c8372d', hair: '#6b4a2c',
+    body: [['box', 0, .92, .23, .5, .48, .04, '#b7ab8f', 0, { plain: true }], ['sphere', 0, .98, .26, .1, .14, .03, '#e2b33f', 0, { plain: true }]],
+    right: [], left: [['cylinder', .52, .8, .18, .34, .24, .34, '#b0803f'], ['sphere', .52, .94, .18, .26, .12, .26, '#e3c25a', 0, { plain: true }]],
+    head: [['sphere', 0, 1.86, -.04, .4, .2, .38, '#6b4a2c'], ['sphere', 0, 1.6, .14, .24, .1, .12, '#c89070']] },
+  'Salteador desesperado': { thin: true, skin: '#d9a07a', pants: '#5c5348', boots: '#3f3127', bracer: '#6a5a44', torso: '#6e5a42', neck: '#b08a3c', hair: '#2b2420',
+    body: [['box', 0, 1.1, -.2, .5, .7, .06, '#4a4038']],
+    right: [['cylinder', -.43, 1.05, .16, .1, .55, .1, '#7a5634'], ['sphere', -.43, 1.32, .16, .18, .2, .18, '#6a4a2c']], left: [],
+    head: [['cone', 0, 1.9, -.03, .5, .5, .48, '#4a4038'], ['box', 0, 1.62, .17, .32, .14, .06, '#b08a3c', 0, { plain: true }]] }
+};
 const model = (clan, name, type) => {
   const green = clan === 'Valdren', c = clan === 'Banda' ? '#c94a3b' : green ? '#72ad65' : '#b87549', light = green ? '#d5e99b' : '#e7c991', dark = green ? '#397350' : '#466d72', pink = '#e89779';
   const shape = (kind, x, y, z, sx, sy, sz, color = c, rot = 0, extra = {}) => ({ kind, x, y, z, sx, sy, sz, color, rot, ...extra });
@@ -65,6 +81,35 @@ const model = (clan, name, type) => {
       'Contrapeso de Viento': [shape('cylinder', 0, 1.45, 0, .42, 2.4, .42, '#e6d48b'), shape('sphere', 0, 2.85, 0, .6, .6, .6, '#83e7ef'), shape('cone', 0, .5, 0, .9, .55, .9, '#826a51')]
     };
     return base.concat(forms[name] || [shape('sphere', 0, 1.1, 0, .6, .7, .6, light)]);
+  }
+  // Valdren troops and raiders follow the approved 2D concepts (29/11): heroic proportions, head 1/5 of the
+  // height, broad shoulders, big forearms, short sturdy legs; rugged field gear, no shining knights.
+  if (HEROES[name]) {
+    const g = HEROES[name], skin = g.skin, hip = .62, shoulder = 1.38;
+    const leg = side => [
+      shape('cylinder', side * .15, .44, 0, g.thin ? .17 : .21, .4, g.thin ? .17 : .21, g.pants, 0, { swing: side, pivot: hip }),
+      shape('box', side * .15, .13, .04, .25, .26, .34, g.boots, 0, { swing: side, pivot: hip })
+    ];
+    const arm = (side, extra = []) => [
+      shape('cylinder', side * .43, 1.2, 0, g.thin ? .15 : .19, .34, g.thin ? .15 : .19, g.sleeve ?? skin, 0, { swing: -side, pivot: shoulder, arm: true }),
+      shape('cylinder', side * .43, .97, .02, g.thin ? .18 : .23, .2, g.thin ? .18 : .23, g.bracer, 0, { swing: -side, pivot: shoulder, arm: true }),
+      shape('sphere', side * .43, .84, .04, .2, .2, .2, skin, 0, { swing: -side, pivot: shoulder, arm: true }),
+      ...extra.map(p => ({ ...p, swing: -side, pivot: shoulder, arm: true }))
+    ];
+    return [
+      ...leg(-1), ...leg(1),
+      shape('cylinder', 0, .7, 0, g.thin ? .48 : .62, .12, g.thin ? .38 : .46, '#5b3b24'),
+      shape('box', 0, .7, g.thin ? .2 : .24, .13, .1, .05, '#e2b33f', 0, { plain: true }),
+      shape('capsule', 0, 1.05, 0, g.thin ? .54 : .74, .5, g.thin ? .38 : .48, g.torso),
+      ...g.body.map(a => shape(...a)),
+      ...arm(-1, g.right.map(a => shape(...a))), ...arm(1, g.left.map(a => shape(...a))),
+      shape('cylinder', 0, 1.47, 0, g.thin ? .3 : .38, .12, g.thin ? .3 : .36, g.neck),
+      shape('sphere', 0, 1.7, .02, .38, .42, .38, skin),
+      shape('sphere', -.08, 1.72, .19, .06, .07, .04, '#2b2420', 0, { plain: true }),
+      shape('sphere', .08, 1.72, .19, .06, .07, .04, '#2b2420', 0, { plain: true }),
+      shape('box', 0, 1.79, .18, .26, .05, .04, g.hair, 0, { plain: true }),
+      ...g.head.map(a => shape(...a))
+    ];
   }
   const legs = [
     shape('cylinder', -.15, .18, 0, .14, .36, .14, dark, 0, { swing: 1, pivot: .36 }),
