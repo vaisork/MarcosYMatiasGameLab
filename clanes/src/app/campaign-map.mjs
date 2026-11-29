@@ -22,7 +22,7 @@ function render() {
     content.append(number, copy);
     if (index % 4 === 0) {
       const clan = document.createElement('h2');
-      clan.textContent = ['Guardianes del Dosel', 'Forja Errante', 'Marea Clara'][index / 4];
+      clan.textContent = ['Clan de Valdren', 'Clan de Brumak', 'Clan de Narevia'][index / 4];
       item.append(clan);
     }
     item.append(content);

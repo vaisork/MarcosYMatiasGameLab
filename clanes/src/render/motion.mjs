@@ -1,3 +1,4 @@
+import { OPENING } from '../content/campaign.mjs';
 // Pure animation curves for the renderer. No Three.js or DOM here so Node tests can cover them.
 
 // Walk cycle: legs swing, arms counter-swing and the body bobs twice per stride.
@@ -18,7 +19,7 @@ export const hop = (u, height = .3) => u > 0 && u < 1 ? Math.sin(u * Math.PI) * 
 export const orderKey = o => o ? `${o.action}:${o.targetId ?? ''}:${Math.round(o.x ?? -1)}:${Math.round(o.z ?? -1)}` : '';
 
 // Which quarter mark (0.25, 0.5, 0.75) was crossed between two progress values, if any.
-export const milestone = (before, after, goal = 80) => [.25, .5, .75].find(f => before < goal * f && after >= goal * f) ?? null;
+export const milestone = (before, after, goal = OPENING.goal) => [.25, .5, .75].find(f => before < goal * f && after >= goal * f) ?? null;
 
 // Shortest-way angle interpolation so units turn instead of snapping.
 export function turn(from, to, rate) {

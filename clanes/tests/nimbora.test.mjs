@@ -58,12 +58,12 @@ test('order keys change only when the order changes', () => {
   assert.notEqual(a, orderKey({ action: 'move', targetId: null, x: 13, z: 24 }));
 });
 
-test('milestones fire once per quarter of the 80 Brote goal', () => {
-  assert.equal(milestone(10, 20), .25);
-  assert.equal(milestone(20, 30), null);
-  assert.equal(milestone(30, 40), .5);
-  assert.equal(milestone(50, 60), .75);
-  assert.equal(milestone(70, 80), null);
+test('milestones fire once per quarter of the 80 Carga goal', () => {
+  assert.equal(milestone(10, 20, 80), .25);
+  assert.equal(milestone(20, 30, 80), null);
+  assert.equal(milestone(30, 40, 80), .5);
+  assert.equal(milestone(50, 60, 80), .75);
+  assert.equal(milestone(70, 80, 80), null);
 });
 
 test('turn takes the shortest way around and never overshoots', () => {

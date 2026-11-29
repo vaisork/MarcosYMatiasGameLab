@@ -1,18 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MISSIONS, loadProgress, saveMission, isUnlocked } from '../src/content/campaign.mjs';
-const key = 'guerra-de-clanes.campana.v2', id = MISSIONS[0].id;
+const key = 'guerra-de-clanes.campana.v3', id = MISSIONS[0].id;
 function storage(values = {}) {
   const data = new Map(Object.entries(values));
   return { data, getItem: name => data.get(name) ?? null, setItem: (name, value) => data.set(name, value) };
 }
-const record = stars => JSON.stringify({ version: 2, missions: { [id]: stars } });
+const record = stars => JSON.stringify({ version: 3, missions: { [id]: stars } });
 
-test('legacy results migrate to version 2 and poorer retries never overwrite the best stars', () => {
-  const s = storage({ 'guerra-de-clanes.campana.v1': JSON.stringify({ [id]: 3 }) });
-  assert.equal(saveMission(s, id, 1), true);
-  assert.deepEqual(JSON.parse(s.data.get(key)), { version: 2, missions: { [id]: 3 } });
-  assert.equal(loadProgress(s)[id], 3);
+test('old mission v2 is deliberately not migrated to the new challenge', () => {
+  const s = storage({ 'guerra-de-clanes.campana.v2': JSON.stringify({ version: 2, missions: { 'semillas-al-alba': 3 } }) });
+  assert.deepEqual(loadProgress(s), {}); assert.equal(saveMission(s, id, 1), true);
+  assert.deepEqual(JSON.parse(s.data.get(key)), { version: 3, missions: { [id]: 1 } });
 });
 
 test('corrupt primary recovers from backup; malformed records and unknown mission ids are discarded', () => {
@@ -20,7 +19,7 @@ test('corrupt primary recovers from backup; malformed records and unknown missio
   assert.equal(loadProgress(s)[id], 3);
   assert.equal(saveMission(s, id, 2), true);
   assert.equal(loadProgress(s)[id], 3);
-  for (const value of [null, [], { version: 2, missions: [] }, { version: 2, missions: { [id]: '3', stranger: 3 } }]) {
+  for (const value of [null, [], { version: 3, missions: [] }, { version: 3, missions: { [id]: '3', stranger: 3 } }]) {
     assert.deepEqual(loadProgress(storage({ [key]: JSON.stringify(value) })), {});
   }
   assert.equal(saveMission(storage(), MISSIONS[1].id, 3), false);

@@ -15,7 +15,7 @@ export function makeMap(seed) {
   for (let n = 0; n < 24; n++) {
     const x = 3 + Math.floor(random() * 42), z = 3 + Math.floor(random() * 42);
     if ((x < 13 && z > 16 && z < 32) || (x > 34 && z > 16 && z < 32)) continue;
-    resources.push({ id: n + 1, x, z, kind: n % 3 ? 'Brote' : 'Prisma', amount: n % 3 ? 550 : 180, max: n % 3 ? 550 : 180 });
+    resources.push({ id: n + 1, x, z, kind: n % 3 ? 'Carga' : 'Cuarzo', amount: n % 3 ? 550 : 180, max: n % 3 ? 550 : 180 });
   }
   return { size: SIZE, terrain, resources, fog: [new Uint8Array(SIZE * SIZE), new Uint8Array(SIZE * SIZE)] };
 }

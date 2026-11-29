@@ -1,296 +1,372 @@
-import { parseBalance, FARO } from '../content/catalog.mjs';
-import { createGame, enqueue, issue, placeBuilding, step } from '../sim/engine.mjs';
+import { findPath } from '../path/grid.mjs';
+import { parseBalance } from '../content/catalog.mjs';
+import { createGame, issue, enqueue, cancelQueue, placeBuilding, canPlace, step, spawnUnit, visibleTo } from '../sim/engine.mjs';
 import { ThreeView } from '../render/three-view.mjs';
-import { openingAudio, openingGuide, openingOrders, workerStatus, workersForOrder, workersOf } from './opening-controls.mjs';
+import { Gestures, hitTest, boxSelection, smartOrder } from './gestures.mjs';
 import { OPENING, MISSIONS, isUnlocked, loadProgress, saveMission } from '../content/campaign.mjs';
 
-const $ = q => document.querySelector(q), catalog = parseBalance(await (await fetch('./docs/balance.csv')).text());
-const params = new URLSearchParams(location.search);
+const $ = q => document.querySelector(q), params = new URLSearchParams(location.search);
+const catalog = parseBalance(await (await fetch('./docs/balance.csv')).text());
 const storage = { getItem: (...args) => localStorage.getItem(...args), setItem: (...args) => localStorage.setItem(...args) };
-const requested = params.get('mision');
-const mission = MISSIONS.find(item => item.id === requested && isUnlocked(item, loadProgress(storage))) || null;
-if (requested && !mission) {
-  location.replace('./campana.html');
-  await new Promise(() => {});
-}
-const game = createGame({ seed: mission?.seed ?? Number(params.get('seed') || 917), catalog, mission });
-const benchmark = !mission && params.get('prueba') === '200';
-if (benchmark) { const stats = catalog.find(x => x.nombre === 'Semillero'), extra = Math.max(0, 200 - game.entities.filter(e => e.type === 'unit').length); for (let i = 0; i < extra; i++) game.entities.push({ id: game.nextId++, type: 'unit', owner: 0, name: 'Semillero', x: 2 + (i % 20) * 2.1, z: 2 + Math.floor(i / 20) * 4.2, hp: stats.vida, maxHp: stats.vida, stats, complete: true, progress: 0, order: null, path: [], cooldown: 0, cargo: 0, workTicks: 0, group: 0, stars: 0 }); game.players[0].population = 200; game.players[0].used = game.entities.filter(e => e.owner === 0 && e.type === 'unit').length; }
-const view = new ThreeView($('#world'), game), selected = new Set(), own = () => game.entities.filter(e => selected.has(e.id));
-$('#fps').hidden = !benchmark;
-$('#seed').textContent = game.seed;
-if (mission) {
-  document.body.classList.add('campaign-mission');
-  $('#match').hidden = $('#battle-meta').hidden = true;
-  $('#campaign-link').textContent = 'Volver a la campaña';
-  $('#mission-panel').hidden = false;
-  $('#mission-title').textContent = mission.title;
-  $('#mission-brief').textContent = $('#mission-brief-small').textContent = mission.brief;
-  $('#mission-optional').replaceChildren(...mission.bonuses.map(label => {
-    const item = document.createElement('li'); item.textContent = label; return item;
-  }));
-  $('#mission-replay').onclick = () => location.reload();
-}
-let mode = null, buildName = null, buildMenu = false, pointers = new Map(), drag = null, pinch = null, previous = performance.now(), bank = 0, paused = false, controlsKey = '';
-
-const audio = openingAudio(), labels = new Map(), deposits = [];
-const workerButtons = new Map();
-let lastEventId = 0;
-let feedback = '', feedbackUntil = 0;
-function tell(message) { feedback = message; feedbackUntil = performance.now() + 1750; }
-if (mission) {
-  $('#opening-dock').hidden = $('#opening-fx').hidden = $('#opening-sound').hidden = false;
-  for (const r of game.map.resources) {
-    const node = document.createElement('span');
-    node.className = 'opening-label'; node.dataset.kind = r.kind;
-    node.textContent = r.kind; labels.set(r.id, node); $('#opening-fx').append(node);
+const benchmark = params.get('prueba') === '50' || params.get('prueba') === '200';
+const requested = params.get('mision') ?? (benchmark || params.has('escaramuza') ? null : MISSIONS[0].id);
+const mission = MISSIONS.find(m => m.id === requested && isUnlocked(m, loadProgress(storage))) || null;
+if (requested && !mission) { location.replace('./campana.html'); await new Promise(() => {}); }
+export const game = createGame({ catalog, mission, difficulty: params.get('dificultad') ?? 'Viento', seed: mission?.seed ?? 917 });
+if (benchmark) {
+  game.entities = game.entities.filter(e => e.type === 'building');
+  game.players[0].used = game.players[1].used = 0; game.players[0].population = 200;
+  game.players[1].clan = 'Banda'; game.players[1].ai = false;
+  const count = params.get('prueba') === '200' ? 190 : 40;
+  for (let i = 0; i < count; i++) spawnUnit(game, 0, ['Hortelano', 'Zanquero', 'Hondero de Surcos', 'Carretero'][i % 4], 8 + i % 10 * .75, 21 + Math.floor(i / 10) * .8);
+  for (let i = 0; i < 10; i++) spawnUnit(game, 1, 'Salteador desesperado', 15 + i % 2 * .75, 21 + Math.floor(i / 2) * .8);
+  // Repeatable moving load; no combat casualties can silently reduce the measured population.
+  for (const e of game.entities.filter(e => e.type === 'unit')) {
+    const destination = { x: e.x + 2, z: e.z + 2 };
+    e.order = { action: 'patrol', ...destination, origin: { x: e.x, z: e.z } };
+    e.path = findPath(game.map, e.x, e.z, destination.x, destination.z);
   }
-  const roster = document.createElement('div');
-  roster.id = 'opening-workers'; roster.className = 'opening-actions';
-  roster.setAttribute('aria-label', 'Elige un Semillero para cambiar su tarea');
-  $('#opening-status').after(roster);
-  const choices = document.createElement('div');
-  choices.id = 'opening-choices'; choices.className = 'opening-actions'; choices.hidden = true;
-  for (const [action, label, className] of [
-    ['recruit', '+1 Semillero · 20 Brotes', 'gather-brote'],
-    ['upgrade', 'Cestas grandes · 5 Prismas', 'gather-prisma']
-  ]) {
-    const button = document.createElement('button');
-    button.id = `opening-${action}`; button.type = 'button'; button.className = className; button.textContent = label;
-    button.onclick = () => { if (!paused && !game.result) { issue(game, { action }); hud(); } };
-    choices.append(button);
-  }
-  $('#opening-dock').append(choices);
-  $('#send-brote').onclick = () => sendResource('Brote');
-  $('#send-prisma').onclick = () => sendResource('Prisma');
-  $('#opening-move').onclick = () => {
-    if (paused || game.result) return;
-    mode = mode === 'move' ? null : 'move';
-    tell(mode ? 'Toca en el terreno para mover a tus Semilleros.' : 'Movimiento cancelado.');
-    hud();
-  };
-  $('#opening-stop').onclick = () => {
-    if (paused || game.result) return;
-    const workers = workersOf(game.entities);
-    const picked = workers.filter(e => selected.has(e.id));
-    const targets = picked.length ? picked : workers;
-    issue(game, { action: 'stop', ids: targets.map(e => e.id) });
-    mode = null; hud();
-  };
-  $('#opening-home').onclick = () => { mode = null; view.home(); hud(); };
-  $('#opening-pause').onclick = () => {
-    paused = !paused; bank = 0; previous = performance.now();
-    $('#opening-pause').textContent = paused ? 'Reanudar' : 'Pausa';
-    $('#opening-pause').setAttribute('aria-pressed', String(paused));
-    hud();
-  };
-  $('#opening-sound').onclick = async () => {
-    const enabled = await audio.toggle();
-    $('#opening-sound').setAttribute('aria-pressed', String(enabled));
-    $('#opening-sound').textContent = enabled ? 'Silenciar' : 'Activar sonido';
-    if (enabled) audio.play('order');
-  };
+  step(game, 15);
 }
-function sendResource(kind, node) {
-  if (paused || game.result) return;
-  const workers = workersForOrder(workersOf(game.entities), selected);
-  const source = node ?? game.map.resources.find(r => r.kind === kind && r.amount > 0);
-  issue(game, { action: 'gather', ids: workers.map(e => e.id), targetId: source?.id });
-  mode = null;
+export const view = new ThreeView($('#world'), game), selected = new Set();
+if (benchmark) { view.center.set(13, 0, 24); view.zoom = .35; view.resize(); }
+const chosen = () => game.entities.filter(e => selected.has(e.id) && e.owner === 0 && e.hp > 0);
+let infoTimer;
+let mode = null, buildName = null, placement = null, additive = false, paused = false, speed = 1;
+let previous = performance.now(), bank = 0, lastHud = 0, lastEvent = 0, lastAlert = null, noticeUntil = 0, resultShown = false, boxEnd = null;
+const groups = new Map([1, 2, 3, 4].map(n => [n, new Set()]));
+const stats = { attempts: 0, failed: 0, percent: 0, frames: [], medianFPS: 0, p1FPS: 0 };
+let subgroups = [], subgroupIndex = -1;
+// Public, read-only-by-convention diagnostics for recorded usability/performance sessions.
+window.clanesMetrics = stats;
+function record(success) {
+  stats.attempts++; if (!success) stats.failed++;
+  stats.percent = Math.round(stats.failed / stats.attempts * 1000) / 10;
+  console.info(`[Clanes] toques fallidos ${stats.failed}/${stats.attempts} (${stats.percent}%)`);
+}
+function tell(text, ms = 3200) { $('#notice').textContent = text; noticeUntil = performance.now() + ms; }
+function select(ids, add = false, cycling = false) {
+  if (!cycling) { subgroups = []; subgroupIndex = -1; }
+  if (!add) selected.clear();
+  for (const id of ids) { if (add && selected.has(id)) selected.delete(id); else selected.add(id); }
   hud();
 }
-function openingTap(x, z) {
-  if (paused || game.result) return;
-  const workers = workersOf(game.entities);
-  if (mode === 'move') {
-    const targets = workersForOrder(workers, selected, true);
-    issue(game, { action: 'move', ids: targets.map(e => e.id), x, z });
-    mode = null;
-    return hud();
-  }
-  const target = workers.map(e => [e, Math.hypot(e.x + .5 - x, e.z + .5 - z)]).sort((a, b) => a[1] - b[1])[0];
-  const node = game.map.resources.find(r => r.amount > 0 && Math.hypot(r.x + .5 - x, r.z + .5 - z) < .95);
-  if (target?.[1] < .76 && (!node || target[1] < .43)) {
-    const id = target[0].id;
-    if (selected.has(id)) selected.delete(id);
-    else { selected.clear(); selected.add(id); }
-    feedback = '';
-    return hud();
-  }
-  if (node) return sendResource(node.kind, node);
-  selected.clear(); feedback = ''; hud();
-}
-function openingFeedback() {
-  consumeOpeningEvents();
-  const { workers, n, picked } = openingOrders(game, selected);
-  const status = paused ? 'Partida en pausa' : feedback && performance.now() < feedbackUntil ? feedback :
-    picked ? 'Semillero seleccionado. Dale una orden.' : n ? `${n} de ${workers.length} Semilleros trabajando.` : 'Toca Brote para enviar un Semillero.';
-  const indicator = $('#opening-status');
-  if (indicator.textContent !== status) indicator.textContent = status;
-  const moving = String(mode === 'move');
-  if ($('#opening-move').getAttribute('aria-pressed') !== moving) $('#opening-move').setAttribute('aria-pressed', moving);
-  const locked = paused || Boolean(game.result);
-  $('#opening-stop').disabled = locked || !n;
-  $('#send-brote').textContent = game.opening.phase === 'intro' ? 'Empezar: Brote' : 'Recolectar Brote';
-  $('#send-brote').dataset.suggested = String(game.opening.phase === 'intro');
-  $('#opening-dock').dataset.phase = game.opening.phase;
-  for (const [index, unit] of workers.entries()) {
-    let button = workerButtons.get(unit.id);
-    if (!button) {
-      button = document.createElement('button'); button.type = 'button';
-      button.id = `opening-worker-${unit.id}`; button.dataset.unitId = unit.id;
-      button.onclick = () => {
-        if (paused || game.result) return;
-        const wasSelected = selected.has(unit.id); selected.clear();
-        if (!wasSelected) selected.add(unit.id);
-        feedback = ''; hud();
-      };
-      workerButtons.set(unit.id, button); $('#opening-workers').append(button);
-    }
-    const label = `${index + 1} · ${workerStatus(unit)}`;
-    if (button.textContent !== label) button.textContent = label;
-    button.setAttribute('aria-label', `Semillero ${index + 1}: ${workerStatus(unit)}`);
-    button.setAttribute('aria-pressed', String(selected.has(unit.id)));
-    button.classList.toggle('active', selected.has(unit.id)); button.disabled = locked;
-  }
-  $('#opening-choices').hidden = game.opening.deposited.Brote < OPENING.choiceAt || Boolean(game.opening.choice) || Boolean(game.result);
-  for (const action of ['recruit', 'upgrade']) $(`#opening-${action}`).disabled = locked;
-  for (const id of ['#send-brote', '#send-prisma', '#opening-move']) $(id).disabled = locked;
-  for (const r of game.map.resources) {
-    const label = labels.get(r.id);
+function candidates() {
+  return game.entities.filter(e => visibleTo(game, 0, e)).map(e => {
+    const [x, y] = view.project(e.x + .5, e.z + .5);
+    const [edge] = view.project(e.x + (e.type === 'building' ? 1.8 : .95), e.z + .5);
+    return { id: e.id, entity: e, kind: e.type, owner: e.owner, x, y, radius: Math.abs(edge - x), visible: x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight };
+  }).concat(game.map.resources.filter(r => !r.covered && r.amount && game.map.fog[0][Math.floor(r.z) * 48 + Math.floor(r.x)]).map(r => {
     const [x, y] = view.project(r.x + .5, r.z + .5);
-    label.hidden = !r.amount || x < 22 || x > innerWidth - 22 || y < 15 || y > innerHeight - 24;
-    label.style.left = `${x}px`; label.style.top = `${y - 13}px`;
-    label.dataset.active = String(workers.some(e => e.order?.targetId === r.id));
-  }
-  const home = game.entities.find(e => e.type === 'building' && e.owner === 0);
-  for (let i = deposits.length - 1; i >= 0; i--) {
-    const deposit = deposits[i];
-    if (performance.now() >= deposit.expires || !home) { deposit.popup.remove(); deposits.splice(i, 1); continue; }
-    const [x, y] = view.project(home.x + .5, home.z + .5);
-    deposit.popup.style.left = `${x}px`; deposit.popup.style.top = `${y - (deposit.kind === 'Brote' ? 37 : 63)}px`;
-  }
-}
-function consumeOpeningEvents() {
-  for (const event of game.events) {
-    if (event.id <= lastEventId) continue;
-    lastEventId = event.id;
-    if (event.type === 'order-confirmed' || event.type === 'order-rejected') {
-      tell(event.message);
-      if (event.type === 'order-confirmed') audio.play('order');
-    } else if (event.type === 'deposit') {
-      const old = deposits.findIndex(d => d.kind === event.kind);
-      const amount = event.amount + (old >= 0 ? deposits[old].amount : 0);
-      if (old >= 0) { deposits[old].popup.remove(); deposits.splice(old, 1); }
-      const popup = document.createElement('span');
-      popup.className = `opening-popup ${event.kind.toLowerCase()}`;
-      popup.textContent = `+${amount} ${event.kind}`; $('#opening-fx').append(popup);
-      deposits.push({ popup, expires: performance.now() + 850, kind: event.kind, amount });
-      audio.play(event.kind.toLowerCase());
-    } else if (event.type === 'milestone') {
-      tell(event.percent === 75 ? `¡Última cosecha! Faltan ${event.remaining} Brotes.` : `¡${event.percent}% del Nido lleno!`);
-    } else if (event.type === 'challenge-earned') tell('¡Estrella de Prisma conseguida! Completa los Brotes.');
-    else if (event.type === 'challenge-expired') tell('La estrella rápida queda para otro intento. ¡Sigue con la cosecha!');
-    else if (event.type === 'worker-idle') tell('Un huerto quedó vacío. Toca al Semillero y elige otro recurso.');
-  }
-}
-
-const icons = {
-  'Nido de Raices': 'dosel', 'Huerto de Bruma': 'brote', 'Arco de Savia': 'atacar',
-  'Taller de Brotes': 'construir', 'Mirador Florido': 'brujula', 'Refugio de Polen': 'inicio',
-  'Corazon de Copa': 'dosel', 'Puente Trenzado': 'ala', 'Faro de Concordia': 'torre',
-  Semillero: 'brote', Zarzapaso: 'mover', Lanzafruto: 'atacar', Musgaguarda: 'guardian',
-  'Planeador de Copa': 'ala', Nudoguardia: 'guardian', Polinizadora: 'brote', Trepacopas: 'dosel',
-  Brizna: 'estrella', Olmo: 'dosel', Mover: 'mover', Atacar: 'atacar',
-  Recolectar: 'brote', Construir: 'construir', Parar: 'parar'
-};
-const svgIcon = id => `<svg aria-hidden="true"><use href="./assets/emblems.svg#${id}"/></svg>`;
-const icon = name => svgIcon(icons[name] || 'estrella');
-let resultShown = false;
-function showMission(p) {
-  if (!mission) return;
-  for (const [id, value] of [['#brote', p.resources.Brote], ['#prisma', p.resources.Prisma], ['#population', `${p.used} / ${p.population}`]]) {
-    const field = $(id);
-    if (field.textContent !== String(value)) field.textContent = value;
-  }
-  const state = game.opening, seconds = Math.max(0, Math.ceil((OPENING.speedTicks - state.elapsed) / 30));
-  const progress = `Brotes: ${Math.min(OPENING.goal, state.deposited.Brote)} / ${OPENING.goal} · Prismas: ${Math.min(OPENING.prismGoal, state.deposited.Prisma)} / ${OPENING.prismGoal}`;
-  if ($('#mission-progress').textContent !== progress) $('#mission-progress').textContent = progress;
-  $('#mission-meter').value = Math.min(OPENING.goal, state.deposited.Brote);
-  const guide = openingGuide(game);
-  if ($('#mission-guide').textContent !== guide) $('#mission-guide').textContent = guide;
-  const challenges = [
-    `${state.prismEarned ? 'Logrado' : `${state.deposited.Prisma}/10`}: deposita 10 Prismas. Gastarlos no resta.`,
-    state.speedExpired ? 'La estrella rápida queda para otro intento; puedes seguir jugando.' : `Estrella rápida: ${seconds} s${state.startedTick === null ? ' desde la primera orden' : ' restantes'}.`
-  ];
-  challenges.forEach((label, i) => {
-    const item = $('#mission-optional').children[i];
-    if (item.textContent !== label) item.textContent = label;
-  });
-  openingFeedback();
-  if (!game.result || resultShown) return;
-  resultShown = true; audio.play('win');
-  const { stars, bonuses } = game.result;
-  const saved = saveMission(storage, mission.id, stars);
-  $('#mission-rating').textContent = `${stars} de 3 estrellas`;
-  $('#mission-bonuses').replaceChildren(...mission.bonuses.map((label, i) => {
-    const item = document.createElement('li'); item.textContent = `${bonuses[i] ? 'Logrado' : 'Pendiente'}: ${label}`; return item;
+    return { id: r.id, entity: r, kind: 'resource', x, y, radius: 24 };
   }));
-  $('#mission-save-status').textContent = saved ? 'Mejor resultado guardado en este dispositivo.' : 'No se pudo guardar aquí. Tu resultado sigue visible; puedes volver a intentar guardarlo.';
-  if (!saved) {
-    const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'Reintentar guardado';
-    retry.onclick = () => { if (saveMission(storage, mission.id, stars)) { $('#mission-save-status').textContent = 'Mejor resultado guardado en este dispositivo.'; retry.remove(); } };
-    $('#mission-save-status').after(retry);
+}
+function pickedAt(x, y) { return hitTest({ x, y }, candidates()); }
+function showInfo(target) {
+  const e = target.entity;
+  $('#settings').hidden = true; $('#details-title').textContent = e.name ?? e.kind;
+  $('#details-copy').textContent = e.stats ? `${Math.ceil(e.hp)}/${e.maxHp} vida · ${e.stats.danio} fuerza · alcance ${e.stats.alcance}. ${e.name === 'Salteador desesperado' ? 'Roba 5 Carga de quien la lleva. Huye herido; vulnerable a Zanqueros y Carreteros.' : e.name === 'Zanquero' ? 'Fuerte contra trabajadores y distancia. Débil contra tanques. Zancada: 3 celdas, recarga 12 s.' : e.name === 'Carretero' ? 'Protege de hostigadores y tiradores. Débil contra asedio y control. Cura 2 vida/s junto a Cobertizos.' : e.name === 'Hondero de Surcos' ? 'Ataca a distancia. Protege detrás de un Carretero; evita el choque cercano.' : e.stats.rol === 'trabajador' ? 'Recoge 10 Carga o 5 Cuarzo. Construye, ayuda y repara. Huye al recibir un golpe.' : 'Edificio de Valdren.'}` : `${e.amount} ${e.kind} disponibles.`;
+  $('#details').showModal();
+}
+function dispatch(command) {
+  const result = issue(game, { ids: [...selected], ...command });
+  if (result.accepted) {
+    mode = null;
+    if (Number.isFinite(command.x)) cursorAt(...view.project(command.x, command.z), command.action);
+  } else tell(result.message);
+  hud(); return result.accepted;
+}
+function cursorAt(x, y, action) {
+  const node = $('#cursor'); node.hidden = false; node.style.left = `${x}px`; node.style.top = `${y}px`;
+  node.textContent = ({ gather: 'Carga', attack: '⚔', attackMove: '⚔ →', build: '⌂', repair: '+', ability: '↗' })[action] ?? '→';
+  clearTimeout(cursorAt.timer); cursorAt.timer = setTimeout(() => { node.hidden = true; }, 900);
+}
+function mapTap(x, y, { double = false, hold = false, add = false, orderOnly = false } = {}) {
+  if (game.result) return;
+  clearTimeout(infoTimer);
+  const target = pickedAt(x, y), [wx, wz] = view.world(x, y), point = { x: wx, z: wz };
+  if (buildName) { updatePlacement(x, y); return; }
+  if (hold) {
+    if (target?.owner === 0 && target.kind === 'unit') select(game.entities.filter(e => e.owner === 0 && e.name === target.entity.name && e.hp > 0).map(e => e.id));
+    else if (target) showInfo(target);
+    record(!!target); return;
   }
-  $('#mission-result').addEventListener('cancel', event => event.preventDefault());
-  $('#mission-result').showModal();
+  if (double && target?.owner === 0 && target.kind === 'unit') {
+    select(candidates().filter(e => e.owner === 0 && e.visible && e.entity.name === target.entity.name).map(e => e.id)); record(true); return;
+  }
+  const repairable = target?.kind === 'building' && target.owner === 0 && (!target.entity.complete || target.entity.hp < target.entity.maxHp) && chosen().some(e => e.stats.rol === 'trabajador');
+  if (!mode && !orderOnly && target?.owner === 0 && (!repairable || add || additive)) {
+    if (selected.size === 1 && selected.has(target.id) && !add && !additive) infoTimer = setTimeout(() => showInfo(target), 300);
+    else select([target.id], add || additive);
+    record(true); return;
+  }
+  const order = mode ? { action: mode, ...point, targetId: target?.id } : smartOrder(chosen(), target, point);
+  if (mode === 'attack' && target?.owner !== 1) order.action = 'attackMove';
+  if (order) { const ok = dispatch(order); record(ok); if (ok) cursorAt(x, y, order.action); }
+  else record(false);
 }
-function hud() {
-  if (mission) return showMission(game.players[0]);
-  const p = game.players[0], chosen = own(), worker = chosen.some(e => e.type === 'unit' && e.stats?.rol === 'trabajador'), building = chosen.find(e => e.type === 'building'); $('#brote').textContent = Math.floor(p.resources.Brote); $('#prisma').textContent = Math.floor(p.resources.Prisma);
-  $('#population').textContent = `${p.used} / ${p.population}`; $('#selection').textContent = chosen.map(e => e.name).filter((x, i, a) => a.indexOf(x) === i).join(', ') || 'Sin selección';
-  $('#queue').textContent = p.queue.map((q, i) => `${q.name} ${Math.ceil(q.time / 30)}s`).join('  ›  ') || 'Cola vacía';
-  $('#notice').textContent = game.result ? (game.result.winner === 0 ? '¡Victoria!' : 'Derrota') + ` · ${game.result.reason}` : buildName ? `Coloca ${buildName}` : mode ? `Orden: ${mode}` : paused ? 'Partida en pausa' : '';
-  const key = `${[...selected].sort((a, b) => a - b)}|${mode}|${buildName}|${buildMenu}|${p.queue.length}`; if (key === controlsKey) return; controlsKey = key;
-  $('#actions').replaceChildren(); const add = (label, action, fn, active = false) => { const b = document.createElement('button'); b.innerHTML = `${icon(label)}<span>${label}</span>`; b.title = label; b.classList.toggle('active', active); b.onclick = fn; $('#actions').append(b); };
-  $('.panel').hidden = Boolean(mission) && !chosen.length;
-  if (!mission && !chosen.length) add('Construir', 'build', () => { buildMenu = !buildMenu; hud(); }, buildMenu);
-  else if (chosen.length && !building) for (const [label, action] of [['Mover', 'move'], ...(!mission ? [['Atacar', 'attack']] : []), ...(worker ? [['Recolectar', 'gather']] : []), ['Parar', 'stop']]) add(label, action, () => { mode = action === 'stop' ? (issue(game, { action, ids: [...selected] }), null) : action; buildName = null; hud(); }, mode === action);
-  $('#buildings').replaceChildren(); $('#units').replaceChildren(); $('#heroes').replaceChildren();
-  const button = (parent, item, handler, disabled = false) => { const b = document.createElement('button'); b.innerHTML = `${icon(item.nombre)}<span>${item.nombre}<small>${item.costo_brote} Brote · ${item.costo_prisma} Prisma</small></span>`; b.title = `${item.nombre} · ${item.costo_brote} Brote · ${item.costo_prisma} Prisma`; b.setAttribute('aria-label', b.title); b.disabled = disabled; b.onclick = handler; parent.append(b); };
-  const buildings = $('#buildings'), units = $('#units'), heroes = $('#heroes'), buildList = catalog.filter(x => x.clan === 'Dosel' && x.tipo === 'edificio').concat(FARO);
-  buildings.hidden = Boolean(mission) || !(worker || !chosen.length && buildMenu); units.hidden = heroes.hidden = !building || building.name !== 'Taller de Brotes';
-  $('#build-heading').hidden = buildings.hidden; $('#production-heading').hidden = units.hidden; $('#queue-line').hidden = units.hidden;
-  if (!buildings.hidden) for (const item of buildList) button(buildings, item, () => { buildName = item.nombre; mode = 'build'; buildMenu = false; hud(); });
-  if (!units.hidden) { const queueFull = p.queue.length >= 5; for (const item of catalog.filter(x => x.clan === 'Dosel' && ['unidad', 'heroe'].includes(x.tipo))) button(item.tipo === 'heroe' ? heroes : units, item, () => { if (!enqueue(game, 0, item.nombre)) flash('Faltan recursos, población o Taller de Brotes.'); hud(); }, queueFull); }
+function updatePlacement(x, y) {
+  const [wx, wz] = view.world(x, y); placement = { x: Math.floor(wx) + .5, z: Math.floor(wz) + .5 }; refreshGhost();
 }
-function flash(text) { $('#notice').textContent = text; setTimeout(hud, 1800); }
-function canPlace(name, x, z) { const s = catalog.find(i => i.nombre === name) || FARO, p = game.players[0]; return p.resources.Brote >= s.costo_brote && p.resources.Prisma >= s.costo_prisma && !game.entities.some(e => e.type === 'building' && Math.abs(e.x - x) < 2 && Math.abs(e.z - z) < 2) && game.map.terrain[Math.floor(z) * 48 + Math.floor(x)] !== 2; }
-function selectAt(x, z, additive = false) {
-  if (mission) return openingTap(x, z);
-  const target = game.entities.filter(e => (e.owner === 0 || game.map.fog[0][Math.floor(e.z) * 48 + Math.floor(e.x)] === 2) && Math.hypot(e.x + .5 - x, e.z + .5 - z) < (e.type === 'building' ? 1.1 : .8)).sort((a, b) => Math.hypot(a.x + .5 - x, a.z + .5 - z) - Math.hypot(b.x + .5 - x, b.z + .5 - z))[0];
-  const node = game.map.resources.find(r => Math.hypot(r.x + .5 - x, r.z + .5 - z) < .8);
-  if (buildName && own().some(e => e.stats?.rol === 'trabajador')) { const site = placeBuilding(game, 0, buildName, x, z); if (!site) { flash('No se puede construir ahí.'); return; } issue(game, { action: 'build', ids: [...selected], x: site.x, z: site.z, targetId: site.id }); buildName = mode = null; hud(); return; }
-  if (mode && own().length) { if (mode === 'gather' && !node) { flash('Elige un nodo Brote o Prisma.'); return; } if (mode === 'attack' && (!target || target.owner === 0)) { issue(game, { action: 'move', ids: [...selected], x, z }); mode = null; hud(); return; } issue(game, { action: mode, ids: [...selected], x, z, targetId: mode === 'gather' ? node?.id : mode === 'attack' ? target?.id : null }); mode = null; hud(); return; }
-  if (target) { if (target.owner === 0 || target.owner === 1 && own().length === 0) { if (!additive) selected.clear(); selected.add(target.id); hud(); return; } if (own().some(e => e.type === 'unit')) { issue(game, { action: 'attack', ids: [...selected], x, z, targetId: target.id }); return; } }
-  if (node && own().some(e => e.stats?.rol === 'trabajador')) { issue(game, { action: 'gather', ids: [...selected], x: node.x, z: node.z, targetId: node.id }); hud(); return; }
-  selected.clear(); hud();
+function refreshGhost() {
+  if (!buildName || !placement) return;
+  const valid = canPlace(game, 0, buildName, placement.x, placement.z);
+  view.setGhost(buildName, placement.x, placement.z, valid); $('#confirm').disabled = !valid;
+  $('#placement-label').textContent = `${buildName} · ${valid ? 'Listo' : 'Lugar o recursos no válidos'}`;
 }
+function cancel() { mode = buildName = placement = null; additive = false; view.setGhost(null); $('#placement').hidden = true; $('#sheet').hidden = true; hud(); }
+function box(event, commit = false) {
+  const ids = boxSelection(event.start, event.end, candidates());
+  const node = $('#selection-box'); boxEnd = event.end;
+  node.hidden = commit; node.style.left = `${Math.min(event.start.x, event.end.x)}px`; node.style.top = `${Math.min(event.start.y, event.end.y)}px`;
+  node.style.width = `${Math.abs(event.end.x - event.start.x)}px`; node.style.height = `${Math.abs(event.end.y - event.start.y)}px`;
+  const names = new Map(); for (const e of game.entities) if (ids.includes(e.id)) names.set(e.name, (names.get(e.name) || 0) + 1);
+  node.firstElementChild.textContent = `${ids.length} · ${[...names].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'tropas'}`;
+  if (commit) { select(ids, additive); boxEnd = null; record(ids.length > 0); }
+}
+export const gestures = new Gestures(event => {
+  if (event.type === 'tap' || event.type === 'double' || event.type === 'hold') mapTap(event.x, event.y, { double: event.type === 'double', hold: event.type === 'hold', add: event.additive });
+  else if (event.type === 'camera') { view.pan(event.dx, event.dy); view.zoomBy(event.factor, event.x, event.y); }
+  else if (event.type === 'box' || event.type === 'boxEnd') { clearTimeout(infoTimer); box(event, event.type === 'boxEnd'); }
+  else if (event.type === 'boxCancel') { $('#selection-box').hidden = true; boxEnd = null; }
+  else if (event.type === 'placement') updatePlacement(event.x, event.y);
+  else if (event.type === 'sheet') openSheet();
+}, { invert: true });   // Javier 29/11: un dedo mueve el mapa, dos hacen zoom; mantener y arrastrar = caja
 const canvas = view.renderer.domElement;
-canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false }; if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), zoom: view.zoom }; drag = null; } });
-canvas.addEventListener('pointermove', e => { if (!pointers.has(e.pointerId)) return; const old = pointers.get(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); if (pointers.size > 1) { const [a, b] = [...pointers.values()]; if (pinch) { view.zoom = Math.max(.13, Math.min(1.8, pinch.zoom * Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(1, pinch.d))); view.resize(); } return; } if (!drag) return; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) drag.moved = true; if (buildName) { const [x, z] = view.world(e.clientX, e.clientY); view.setGhost(buildName, x, z, canPlace(buildName, x, z)); } else if (drag.moved) view.pan(e.clientX - old[0], e.clientY - old[1]); drag.lastX = e.clientX; drag.lastY = e.clientY; });
-function end(e) { if (e.type === 'pointerup' && drag && pointers.size === 1 && !drag.moved) { const [x, z] = view.world(e.clientX, e.clientY); selectAt(x, z, e.shiftKey); } pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) drag = null; }
-canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
-canvas.addEventListener('wheel', e => { view.zoomBy(Math.exp(-e.deltaY * .001)); }, { passive: true }); canvas.addEventListener('contextmenu', e => { e.preventDefault(); if (mission) return; if (!selected.size) return; const [x, z] = view.world(e.clientX, e.clientY), target = game.entities.find(t => t.owner === 1 && t.hp > 0 && game.map.fog[0][Math.floor(t.z) * 48 + Math.floor(t.x)] === 2 && Math.hypot(t.x - x, t.z - z) < 1); issue(game, { action: target ? 'attack' : 'move', ids: [...selected], x, z, targetId: target?.id }); });
-addEventListener('pointermove', e => { if (buildName && pointers.size === 0) { const [x, z] = view.world(e.clientX, e.clientY); view.setGhost(buildName, x, z, canPlace(buildName, x, z)); } });
-addEventListener('keydown', e => { if (mission) { if (e.key === 'Escape') { mode = null; selected.clear(); hud(); } return; } const actions = { m: 'move', a: 'attack', s: 'stop', q: 'cancel' }; if (e.key >= '1' && e.key <= '4') { const n = Number(e.key); if (e.shiftKey) for (const id of selected) { const unit = game.entities.find(x => x.id === id); if (unit) unit.group = n; } else { selected.clear(); game.entities.filter(x => x.owner === 0 && x.group === n).forEach(x => selected.add(x.id)); } } else if (actions[e.key.toLowerCase()] === 'cancel') { mode = buildName = null; buildMenu = false; view.setGhost(null); } else if (actions[e.key.toLowerCase()]) mode = actions[e.key.toLowerCase()]; hud(); });
-$('#pause').onclick = () => { paused = !paused; const button = $('#pause'), label = paused ? 'Reanudar' : 'Pausa'; button.innerHTML = svgIcon(paused ? 'reanudar' : 'pausa') + `<span>${label}</span>`; button.setAttribute('aria-label', label); button.title = paused ? 'Reanudar partida' : 'Pausar partida'; previous = performance.now(); };
-$('#home').onclick = () => view.home();
-document.querySelectorAll('[data-group]').forEach(b => { b.onclick = () => { const n = Number(b.dataset.group), group = game.entities.filter(e => e.owner === 0 && e.type === 'unit' && e.group === n); if (group.length) { selected.clear(); group.forEach(e => selected.add(e.id)); hud(); } }; b.oncontextmenu = e => { e.preventDefault(); const n = Number(b.dataset.group); for (const id of selected) { const unit = game.entities.find(x => x.id === id); if (unit?.type === 'unit') unit.group = n; } hud(); }; });
-document.addEventListener('visibilitychange', () => {
-  if (!mission || !document.hidden || game.result) return;
-  paused = true; bank = 0; previous = performance.now(); pointers.clear(); drag = pinch = null;
-  $('#opening-pause').textContent = 'Reanudar'; $('#opening-pause').setAttribute('aria-pressed', 'true'); hud();
+canvas.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  canvas.setPointerCapture(e.pointerId); gestures.down(e.pointerId, e.clientX, e.clientY, performance.now(), { bottom: e.clientY > innerHeight - 24, placement: !!buildName });
 });
-let fpsFrames = 0, fpsStart = performance.now(); function frame(now) { bank += Math.min(.2, (now - previous) / 1000); previous = now; let updates = 0; if (!paused) while (bank >= 1 / 30 && updates++ < 4) { step(game); bank -= 1 / 30; } else bank = 0; if (updates >= 4) bank = 0; view.draw(selected); hud(); fpsFrames++; if (benchmark && now - fpsStart >= 500) { $('#fps').textContent = `${Math.round(fpsFrames * 1000 / (now - fpsStart))} FPS · ${game.entities.filter(e => e.type === 'unit').length} unidades`; fpsFrames = 0; fpsStart = now; } requestAnimationFrame(frame); }
-hud(); requestAnimationFrame(frame);
+canvas.addEventListener('pointermove', e => { gestures.move(e.pointerId, e.clientX, e.clientY, performance.now()); if (e.pointerType === 'mouse' && mode && !e.buttons) cursorAt(e.clientX, e.clientY, mode); });
+canvas.addEventListener('pointerup', e => { const wasAdditive = additive; additive ||= e.shiftKey; gestures.up(e.pointerId, performance.now()); additive = wasAdditive; });
+canvas.addEventListener('pointercancel', () => gestures.cancel());
+canvas.addEventListener('lostpointercapture', e => { if (gestures.points.has(e.pointerId)) gestures.cancel(); });
+canvas.addEventListener('contextmenu', e => { e.preventDefault(); mapTap(e.clientX, e.clientY, { orderOnly: true }); });
+canvas.addEventListener('wheel', e => { e.preventDefault(); view.zoomBy(Math.exp(-e.deltaY * .001), e.clientX, e.clientY); }, { passive: false });
+
+// A held button never also fires click. Small scrolling gestures cancel the hold.
+function bindButton(button, { tap, double, hold, delaySingle = false }) {
+  let singleTimer, timer, held = false, start, previousTap = -Infinity, previousAction;
+  button.addEventListener('pointerdown', e => { held = false; start = [e.clientX, e.clientY]; if (hold) timer = setTimeout(() => { held = true; clearTimeout(singleTimer); previousTap = -Infinity; hold(); }, 400); });
+  button.addEventListener('pointermove', e => { if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) >= 8) clearTimeout(timer); });
+  for (const event of ['pointerup', 'pointercancel', 'pointerleave']) button.addEventListener(event, () => clearTimeout(timer));
+  button.addEventListener('click', e => {
+    if (held) { held = false; return; }
+    const now = performance.now();
+    const action = button.dataset.action;
+    if (double && action === previousAction && now - previousTap < 300) { clearTimeout(singleTimer); double(); previousTap = -Infinity; }
+    else { if (delaySingle) singleTimer = setTimeout(() => tap?.(e), 300); else tap?.(e); previousTap = now; previousAction = action; }
+  });
+}
+function center(ids) {
+  const units = game.entities.filter(e => ids.has(e.id) && e.hp > 0); if (!units.length) return;
+  view.center.set(units.reduce((n, e) => n + e.x, 0) / units.length, 0, units.reduce((n, e) => n + e.z, 0) / units.length); view.resize();
+}
+function groupSelect(n) { select([...groups.get(n)].filter(id => game.entities.some(e => e.id === id && e.hp > 0))); }
+function groupAssign(n) { groups.set(n, new Set(chosen().map(e => e.id))); navigator.vibrate?.(25); tell(`Grupo ${n} guardado.`); hud(); }
+for (const button of document.querySelectorAll('[data-group]')) {
+  const n = Number(button.dataset.group); bindButton(button, { tap: () => groupSelect(n), double: () => center(groups.get(n)), hold: () => groupAssign(n) });
+}
+const free = () => game.entities.filter(e => e.owner === 0 && e.hp > 0 && e.stats.rol === 'trabajador' && (!e.order || e.order.action === 'move' && !e.path?.length));
+function army() { select(game.entities.filter(e => e.owner === 0 && e.type === 'unit' && e.hp > 0 && e.stats.rol !== 'trabajador').map(e => e.id)); }
+bindButton($('#army'), { tap: army, double: () => center(selected), hold: () => tell('Ejército: todas tus tropas de combate.') });
+bindButton($('#idle'), { tap: () => { const list = free(), next = list[(list.findIndex(e => selected.has(e.id)) + 1) % list.length]; select(next ? [next.id] : []); }, double: () => select(free().map(e => e.id)), hold: () => tell('Libres: un toque elige uno; doble toque elige todos.') });
+const mini = view.minimap.canvas;
+let miniPointer = null;
+function miniAction(e) {
+  const r = mini.getBoundingClientRect(), x = Math.max(0, Math.min(47.9, (e.clientX - r.left) / r.width * 48)), z = Math.max(0, Math.min(47.9, (e.clientY - r.top) / r.height * 48));
+  if (mode === 'attack' || mode === 'attackMove') { if (e.type === 'pointerup') record(dispatch({ action: 'attackMove', x, z })); }
+  else { view.center.set(x, 0, z); view.resize(); }
+}
+mini.addEventListener('pointerdown', e => { miniPointer = e.pointerId; mini.setPointerCapture(e.pointerId); miniAction(e); });
+mini.addEventListener('pointermove', e => { if (miniPointer === e.pointerId) miniAction(e); });
+mini.addEventListener('pointerup', e => { if (miniPointer === e.pointerId) miniAction(e); miniPointer = null; });
+mini.addEventListener('pointercancel', () => { miniPointer = null; });
+function pause(value = !paused) { paused = value; bank = 0; previous = performance.now(); $('#pause').textContent = paused ? '▶' : 'Ⅱ'; $('#pause').setAttribute('aria-pressed', String(paused)); tell(paused ? 'Pausa táctica: puedes dar órdenes.' : 'En marcha.'); }
+$('#pause').onclick = () => pause(); $('#home').onclick = () => view.home();
+$('#speed').onclick = () => { speed = speed === 1 ? 2 : 1; $('#speed').textContent = `${speed}×`; tell(`Práctica a ${speed}×. El reloj sigue el tiempo del juego.`); };
+function objective() {
+  $('#settings').hidden = false; $('#details-title').textContent = mission?.title ?? 'Pruebas de Rutas';
+  $('#details-copy').textContent = mission ? `${mission.brief} ${game.opening.deadline === 420 * 30 ? `${OPENING.goal} Carga antes de 7:00 (Brisa).` : mission.objective} ${mission.bonuses.join(' ')} El huerto lejano se cubre a 4:00; cada salteador que escapa con carga resta 10 s. Un puesto de cosecha por huerto: reparte Hortelanos. Un dedo mueve el mapa; dos dedos hacen zoom; mantén y arrastra para agarrar tropas.` : 'Selecciona con caja y toca para ordenar. Ctrl+1–4 guarda grupos; F1 libres; F2 ejército.';
+  $('#recruit').hidden = !mission; $('#details').showModal();
+}
+$('#objective').onclick = objective; $('#close-details').onclick = () => $('#details').close();
+$('#left-hand').onchange = e => document.body.classList.toggle('left-hand', e.target.checked);
+$('#invert').onchange = e => { gestures.cancel(); gestures.invert = e.target.checked; };
+$('#recruit').onclick = () => { const ok = dispatch({ action: 'recruit' }); if (ok) { $('#details').close(); tell('Quinto Hortelano listo. Asígnale un huerto.'); } };
+function jumpAlert() { if (lastAlert) { view.center.set(lastAlert.x, 0, lastAlert.z); view.resize(); } }
+$('#alert').onclick = jumpAlert;
+$('#confirm').onclick = () => {
+  if (!placement || !buildName) return;
+  const workers = chosen().filter(e => e.stats.rol === 'trabajador');
+  if (!workers.length) { tell('Selecciona un Hortelano antes de construir.'); return; }
+  if (workers.some(w => !findPath(game.map, w.x, w.z, placement.x, placement.z).length)) { tell('No hay paso hasta la obra.'); return; }
+  const site = placeBuilding(game, 0, buildName, placement.x, placement.z);
+  if (!site) { tell('No se puede construir aquí.'); refreshGhost(); return; }
+  dispatch({ action: 'build', ids: workers.map(e => e.id), targetId: site.id }); cancel();
+};
+$('#cancel-build').onclick = cancel;
+function beginBuild(name) {
+  if (!chosen().some(e => e.stats.rol === 'trabajador')) { tell('Selecciona un Hortelano para construir.'); return; }
+  buildName = name; mode = null; placement = { x: Math.floor(view.center.x) + .5, z: Math.floor(view.center.z) + .5 };
+  $('#sheet').hidden = true; $('#placement').hidden = false; refreshGhost(); hud();
+}
+const descriptions = { attack: 'Atacar: toca un enemigo para concentrar golpes o suelo para atacar-mover. Doble toque: patrullar.', hold: 'Mantener: no persigue ni contraataca.', rally: 'Reunir: toca el destino del grupo o el punto de reunión del edificio.', stop: 'Parar: cancela la tarea y conserva la carga.', gather: 'Recolectar: toca Carga o Cuarzo. Un puesto de cosecha por huerto.', build: 'Construir: elige edificio, mueve la sombra y confirma.', repair: 'Reparar: toca un edificio propio dañado o en obra. 1 Carga por 10 vida.', hide: 'Esconderse: vuelve al Granero Mayor.', ability: 'Zancada: hasta 3 celdas. Recarga 12 s.', add: '+: mantén para añadir o quitar tropas al tocar.', cancel: 'X: cancela la orden armada; sin orden, limpia la selección.' };
+const actionButtons = Array.from({ length: 8 }, (_, i) => {
+  const button = document.createElement('button'); button.id = `action-${i}`; $('#actions').append(button);
+  bindButton(button, { tap: () => runAction(button.dataset.action), double: () => { const action = button.dataset.action; if (action === 'attack') { mode = 'patrol'; hud(); } else if (action?.startsWith('train:')) train(action.slice(6), 4); }, hold: () => tell(button.title) });
+  return button;
+});
+// + is a modifier while held; a tap also latches it for one-handed play.
+let plusHeld = false, plusPrevious = false;
+for (const button of actionButtons) {
+  button.addEventListener('pointerdown', () => { if (button.dataset.action === 'add') { plusPrevious = additive; additive = true; plusHeld = true; } });
+  button.addEventListener('pointerup', () => { if (plusHeld && button.dataset.action === 'add') { additive = plusPrevious; plusHeld = false; hud(); } });
+  button.addEventListener('pointercancel', () => { additive = plusHeld = false; });
+}
+function train(name, count = 1) {
+  const building = chosen().find(e => e.type === 'building'); let made = 0;
+  for (let i = 0; i < count; i++) if (enqueue(game, 0, name, building?.id)) made++;
+  tell(made ? `${made} en cola: ${name}.` : 'Faltan recursos, población o un edificio de producción.'); hud();
+}
+function runAction(action) {
+  if (!action || game.result) return;
+  if (action.startsWith('train:')) return train(action.slice(6));
+  if (action === 'cancel') { if (!mode && !buildName) selected.clear(); cancel(); return; }
+  if (action === 'add') additive = !additive;
+  else if (action === 'sheet' || action === 'build') openSheet(action === 'build');
+  else if (action === 'cancelQueue') cancelQueue(game, 0, game.players[0].queue.length - 1);
+  else if (['hold', 'stop', 'hide'].includes(action)) dispatch({ action });
+  else mode = action === 'rally' && !chosen().some(e => e.type === 'building') ? 'move' : action;
+  hud();
+}
+const portraitButtons = Array.from({ length: 9 }, () => {
+  const b = document.createElement('button'), label = document.createElement('span'), life = document.createElement('meter'); life.min = 0; life.max = 1;
+  b.append(label, life); $('#portraits').append(b); b.hidden = true;
+  bindButton(b, { delaySingle: true, tap: () => { const ids = JSON.parse(b.dataset.ids || '[]'); select(ids); }, double: () => { for (const id of JSON.parse(b.dataset.ids || '[]')) selected.delete(id); hud(); }, hold: () => { const e = game.entities.find(e => e.id === JSON.parse(b.dataset.ids || '[]')[0]); if (e) showInfo({ entity: e }); } });
+  return b;
+});
+const queueButtons = Array.from({ length: 5 }, (_, i) => {
+  const b = document.createElement('button'); b.hidden = true; b.onclick = () => { cancelQueue(game, 0, i); hud(); }; $('#queue').append(b); return b;
+});
+const sheetButtons = [];
+for (const item of catalog.filter(s => s.clan === 'Valdren' && (s.tipo === 'edificio' || ['Hortelano', 'Zanquero', 'Hondero de Surcos', 'Carretero'].includes(s.nombre)))) {
+  const b = document.createElement('button'), title = document.createElement('span'), cost = document.createElement('small');
+  title.textContent = item.nombre; cost.textContent = `${item.costo_carga} Carga · ${item.costo_cuarzo} Cuarzo · ${item.tiempo_s}s${item.tipo !== 'edificio' ? ` · ${['defensa', 'distancia'].includes(item.rol) ? 2 : 1} población` : ''}`;
+  b.append(title, cost); b.title = item.nombre === 'Zanquero' ? 'Vence a trabajadores y distancia; evita tanques.' : item.nombre === 'Hondero de Surcos' ? 'Distancia; vulnerable al choque.' : item.nombre === 'Carretero' ? 'Defensa; protege del hostigo.' : item.rol;
+  bindButton(b, { tap: () => item.tipo === 'edificio' ? beginBuild(item.nombre) : train(item.nombre), double: item.tipo !== 'edificio' ? () => train(item.nombre, 4) : undefined, hold: () => tell(`${item.nombre}: ${cost.textContent}. ${b.title}`) });
+  $('#sheet-items').append(b); sheetButtons.push([b, item]);
+}
+function openSheet(buildOnly = false) {
+  $('#sheet').hidden = false; $('#sheet-help').textContent = buildOnly ? 'Elige edificio. Arrastra la sombra y confirma.' : 'Toca para encolar; doble toque encola cinco. Mantén para ver detalles.';
+  for (const [b, item] of sheetButtons) b.hidden = buildOnly && item.tipo !== 'edificio';
+}
+$('#open-sheet').onclick = () => openSheet(); $('#close-sheet').onclick = () => { $('#sheet').hidden = true; };
+let swipeStart = null;
+$('#open-sheet').addEventListener('pointerdown', e => { swipeStart = e.clientY; });
+$('#open-sheet').addEventListener('pointermove', e => { if (swipeStart != null && swipeStart - e.clientY >= 48) { openSheet(); swipeStart = null; } });
+$('#open-sheet').addEventListener('pointerup', () => { swipeStart = null; });
+function text(node, value) { const s = String(value); if (node.textContent !== s) node.textContent = s; }
+function hud() {
+  for (const id of selected) if (!game.entities.some(e => e.id === id && e.hp > 0)) selected.delete(id);
+  const p = game.players[0], units = chosen(), building = units.find(e => e.type === 'building'), workers = units.some(e => e.stats.rol === 'trabajador');
+  view.setRange(mode === 'ability' ? units.find(e => e.name === 'Zanquero' && !e.abilityCooldown) : null, 3);
+  text($('#carga'), Math.floor(p.resources.Carga)); text($('#cuarzo'), Math.floor(p.resources.Cuarzo)); text($('#population'), `${p.used}/${p.population}`);
+  text($('#selection'), units.length ? `${units.length} · ${[...new Set(units.map(e => e.name))].join(', ')}` : 'Dibuja una caja para seleccionar');
+  const types = [...new Set(units.map(e => e.name))];
+  portraitButtons.forEach((b, i) => {
+    const name = types[i]; b.hidden = !name || i === 8 && types.length <= 8;
+    if (b.hidden) return;
+    const members = i === 8 ? units.filter(e => types.indexOf(e.name) >= 8) : units.filter(e => e.name === name);
+    b.dataset.ids = JSON.stringify(members.map(e => e.id)); b.title = name; b.setAttribute('aria-label', `${name}: ${members.length}`);
+    text(b.firstElementChild, i === 8 ? `+${members.length}` : `${name === 'Hortelano' ? '♧' : name === 'Zanquero' ? '↗' : name === 'Carretero' ? '▣' : '◉'} ×${members.length}`);
+    b.lastElementChild.value = members.reduce((n, e) => n + e.hp / e.maxHp, 0) / members.length;
+  });
+  let actions = building ? [['Hortelano', 'train:Hortelano'], ['Zanquero', 'train:Zanquero'], ['Hondero', 'train:Hondero de Surcos'], ['Carretero', 'train:Carretero'], ['Reunión', 'rally'], ['Hoja', 'sheet'], ['Cancelar cola', 'cancelQueue'], ['X', 'cancel']]
+    : workers ? [['Recolectar', 'gather'], ['Construir', 'build'], ['Reparar', 'repair'], ['Esconderse', 'hide'], ['Parar', 'stop'], ['Mover', 'move'], ['+', 'add'], ['X', 'cancel']]
+    : [['Atacar', 'attack'], ['Mantener', 'hold'], ['Reunir', 'rally'], ['Parar', 'stop'], ['Zancada', 'ability'], ['Hoja', 'sheet'], ['+', 'add'], ['X', 'cancel']];
+  actions.forEach(([label, action], i) => {
+    if (action === 'ability') { const scouts = units.filter(e => e.name === 'Zanquero'); if (scouts.length && scouts.every(e => e.abilityCooldown)) label = `Zancada ${Math.ceil(Math.min(...scouts.map(e => e.abilityCooldown)) / 30)}s`; }
+    const b = actionButtons[i]; text(b, label); b.dataset.action = action; b.title = descriptions[action] ?? label;
+    b.disabled = !!game.result || !units.length && !['sheet', 'cancel', 'add'].includes(action) || action === 'ability' && !units.some(e => e.name === 'Zanquero' && !e.abilityCooldown) || action === 'cancelQueue' && !p.queue.length || action.startsWith('train:') && !['centro', 'produccion'].includes(building?.stats.rol);
+    b.classList.toggle('mode', mode === action); b.classList.toggle('cancel-armed', action === 'cancel' && !!(mode || buildName)); b.setAttribute('aria-pressed', String(action === 'add' ? additive : mode === action));
+  });
+  for (const [n, ids] of groups) { const b = $(`[data-group="${n}"]`); text(b.lastElementChild, [...ids].filter(id => game.entities.some(e => e.id === id && e.hp > 0)).length); }
+  text($('#idle'), `Libres ${free().length}`);
+  $('#queue').hidden = !p.queue.length;
+  queueButtons.forEach((b, i) => { const q = p.queue[i]; b.hidden = !q; if (q) { text(b, `${q.name} ${Math.ceil(q.time / 30)}s ×`); b.title = 'Cancelar y recuperar costo'; } });
+  text($('#mission-title'), mission?.title ?? 'Pruebas de Rutas'); $('#mission-meter').hidden = !mission;
+  if (game.opening) {
+    const s = game.opening, seconds = Math.max(0, Math.ceil((s.deadline - s.elapsed - s.penalty) / 30));
+    text($('#timer'), `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`); text($('#mission-progress'), `${Math.min(OPENING.goal, s.deposited.Carga)}/${OPENING.goal} Carga`); $('#mission-meter').max = OPENING.goal; $('#mission-meter').value = s.deposited.Carga;
+    text($('#stars-live'), `1★ ${s.deposited.Carga}/${OPENING.goal} · 2★ ${s.thefts ? 'perdida: robo' : 'sin robos'} · 3★ ${s.thefts || s.elapsed >= OPENING.speedTicks ? 'perdida' : 'antes de 3:30'}`);
+    $('#recruit').disabled = !!s.choice || p.resources.Carga < 20 || !!game.result;
+  } else $('#stars-live').hidden = true;
+  if (performance.now() > noticeUntil) text($('#notice'), mode ? `Orden: ${descriptions[mode]?.split(':')[0] ?? mode}. X cancela.` : paused ? 'Pausa táctica · puedes ordenar' : '');
+  if (buildName) refreshGhost();
+  if (game.result && !resultShown) showResult();
+}
+function persistResult() {
+  const ok = saveMission(storage, mission.id, game.result.stars); text($('#save-status'), ok ? 'Mejor resultado guardado. Una estrella permite avanzar cuando esté lista la misión 2.' : 'No se pudo guardar en este dispositivo.'); $('#retry-save').hidden = ok;
+}
+function showResult() {
+  resultShown = true; text($('#result-title'), game.result.winner === 0 ? '¡Misión cumplida!' : 'Inténtalo de nuevo'); text($('#result-rating'), game.result.stars == null ? game.result.reason : `${'★'.repeat(game.result.stars)} ${game.result.stars}/3 estrellas`);
+  text($('#result-hint'), game.result.hint ?? game.result.reason); if (mission && game.result.winner === 0) persistResult(); $('#mission-result').showModal();
+}
+$('#retry-save').onclick = persistResult; $('#replay').onclick = () => location.reload();
+$('#mission-result').addEventListener('cancel', e => e.preventDefault());
+function events() {
+  for (const event of game.events) {
+    if (event.id <= lastEvent) continue; lastEvent = event.id;
+    if (['raid-warning', 'theft', 'escaped', 'dust'].includes(event.type)) tell(event.message);
+    if (event.type === 'attacked' && game.entities.some(e => e.id === event.unitId && e.owner === 0) || ['raid-warning', 'theft'].includes(event.type)) {
+      lastAlert = { ...event, until: performance.now() + 8000 }; view.alert = lastAlert; view.mapDirty = true;
+      if (event.type === 'attacked' && game.entities.some(e => e.id === event.unitId && e.type === 'building')) navigator.vibrate?.(30);
+    }
+  }
+  $('#alert').hidden = !lastAlert || performance.now() > lastAlert.until;
+  if ($('#alert').hidden && view.alert) { view.alert = null; view.mapDirty = true; }
+  if (!$('#alert').hidden) {
+    const [x, y] = view.project(lastAlert.x + .5, lastAlert.z + .5);
+    $('#alert').style.left = `${Math.max(125, Math.min(innerWidth - 56, x - 24))}px`; $('#alert').style.top = `${Math.max(205, Math.min(innerHeight - 310, y - 24))}px`;
+  }
+}
+document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]') || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const key = e.key.toLowerCase();
+  if (/^[1-4]$/.test(key)) { e.preventDefault(); e.ctrlKey || e.shiftKey ? groupAssign(Number(key)) : groupSelect(Number(key)); return; }
+  if (['a', 'm', 'p'].includes(key)) { mode = { a: 'attack', m: 'move', p: 'patrol' }[key]; hud(); }
+  if (key === 's' || key === 'h') dispatch({ action: key === 's' ? 'stop' : 'hold' });
+  if (key === 'q' || key === 'escape') cancel();
+  if (key === 'f1') { e.preventDefault(); select(free().map(e => e.id)); }
+  if (key === 'f2') { e.preventDefault(); army(); }
+  if (key === ' ') { e.preventDefault(); jumpAlert(); }
+  if (key === 'tab') {
+    e.preventDefault();
+    if (!subgroups.length) { const units = chosen(); subgroups = [...new Set(units.map(e => e.name))].map(name => units.filter(e => e.name === name).map(e => e.id)); }
+    if (subgroups.length) { subgroupIndex = (subgroupIndex + (e.shiftKey ? subgroups.length - 1 : 1)) % subgroups.length; select(subgroups[subgroupIndex], false, true); }
+  }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); gestures.cancel(); } });
+window.addEventListener('blur', () => { gestures.cancel(); additive = plusHeld = false; });
+$('#fps').hidden = !benchmark;
+let fpsAt = performance.now();
+function frame(now) {
+  const dt = now - previous; previous = now; gestures.tick(now);
+  bank += Math.min(.2, dt / 1000) * speed; let updates = 0;
+  if (!paused) while (bank >= 1 / 30 && updates < 4) { step(game); bank -= 1 / 30; updates++; }
+  else bank = 0;
+  if (updates === 4) bank = 0;
+  if (boxEnd) {
+    const dx = boxEnd.x < 24 ? 2 : boxEnd.x > innerWidth - 24 ? -2 : 0, dy = boxEnd.y < 24 ? 2 : boxEnd.y > innerHeight - 24 ? -2 : 0;
+    if (dx || dy) { view.pan(dx, dy); box({ start: gestures.start, end: boxEnd }); }
+  }
+  view.draw(selected); events();
+  if (now - lastHud >= 100) { hud(); lastHud = now; }
+  if (benchmark && dt > 0) {
+    stats.frames.push(dt); if (stats.frames.length > 3600) stats.frames.shift();
+    if (now - fpsAt >= 1000) { const sorted = [...stats.frames].sort((a, b) => a - b); stats.medianFPS = 1000 / sorted[Math.floor(sorted.length * .5)]; stats.p1FPS = 1000 / sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * .99))]; text($('#fps'), `${game.entities.filter(e => e.type === 'unit').length} tropas · mediana ${stats.medianFPS.toFixed(1)} · p1 ${stats.p1FPS.toFixed(1)} FPS`); fpsAt = now; }
+  }
+  requestAnimationFrame(frame);
+}
+hud(); tell('Un dedo: mover el mapa · dos: zoom · mantén y arrastra: agarrar tropas. Ovi: «Reparte la cosecha y cuida a quienes la llevan».', 9000); requestAnimationFrame(frame);
