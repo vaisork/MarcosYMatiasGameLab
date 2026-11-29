@@ -1,3 +1,5 @@
+import { OPENING } from '../content/campaign.mjs';
+
 // Semillas al alba only: an order without selection never interrupts a worker.
 export const workersOf = entities => entities.filter(e => e.owner === 0 && e.hp > 0 && e.stats?.rol === 'trabajador');
 export function workersForOrder(workers, selected, all = false) {
@@ -11,6 +13,23 @@ export function openingOrders(game, selected) {
   const workers = workersOf(game.entities);
   const n = workers.filter(e => e.order && (e.order.action !== 'move' || e.path?.length)).length;
   return { workers, n, picked: workers.filter(e => selected.has(e.id)).length };
+}
+
+export function workerStatus(unit) {
+  if (!unit.order || unit.order.action === 'move' && !unit.path?.length) return unit.cargo ? `Carga ${unit.cargo} ${unit.cargoKind}` : 'Libre';
+  if (unit.order.action === 'move') return 'Caminando';
+  if (unit.cargo) return `Trae ${unit.cargo} ${unit.cargoKind}`;
+  return unit.workTicks ? 'Cosechando' : 'Hacia el huerto';
+}
+
+export function openingGuide(game) {
+  const s = game.opening;
+  if (s.phase === 'intro') return 'Toca «Empezar: Brote». Un Semillero irá por la primera cosecha.';
+  if (s.phase === 'won') return '¡El Nido está lleno! Puedes repetir para conseguir más estrellas.';
+  if (s.phase === 'finale') return `¡Última cosecha! Faltan ${Math.max(0, OPENING.goal - s.deposited.Brote)} Brotes. ${s.prismEarned ? '¡La estrella de Prisma ya es tuya!' : 'Trae 10 Prismas antes del final para otra estrella.'}`;
+  if (s.deposited.Brote >= OPENING.choiceAt && !s.choice) return 'Elige una ayuda: otro Semillero (20 Brotes) o cestas de 10 Brotes o 5 Prismas (5 Prismas). Lo depositado sigue contando.';
+  if (game.entities.some(e => e.owner === 0 && e.type === 'unit' && !e.order)) return 'Toca Brote para enviar otro Semillero libre, o Prisma para buscar la estrella extra.';
+  return s.choice ? 'Tu ayuda ya está activa. Toca una tarjeta de Semillero para cambiar su tarea.' : 'Todos están en marcha. Toca una tarjeta de Semillero para cambiar entre Brote y Prisma.';
 }
 
 export function openingAudio() {

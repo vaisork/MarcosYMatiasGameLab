@@ -1,11 +1,13 @@
 import { SIZE, idx } from '../path/grid.mjs';
 
+export const OPENING = Object.freeze({ goal: 80, prismGoal: 10, speedTicks: 45 * 30, choiceAt: 20, recruitCost: 20, upgradeCost: 5 });
+
 export const MISSIONS = [
   {
     id: 'semillas-al-alba', number: 1, seed: 1331, title: 'Semillas al alba',
     brief: 'La corriente movió los huertos durante la noche. Ayuda a Nara a volver a llenar el Nido de Raíces.',
     objective: 'Deposita 80 Brotes en el Nido.',
-    bonuses: ['Deposita 10 Prismas.', 'Termina en menos de 3 minutos.'],
+    bonuses: ['Deposita 10 Prismas (aunque los gastes).', 'Termina en menos de 45 segundos desde tu primera orden.'],
     ready: true
   },
   { id: 'puente-para-todos', number: 2, title: 'Un puente para todos' },
@@ -25,7 +27,7 @@ export function openingMap() {
   const terrain = new Uint8Array(SIZE * SIZE);
   const resources = [
     { id: 1, x: 13, z: 24, kind: 'Brote', amount: 210, max: 210 },
-    { id: 2, x: 12, z: 28, kind: 'Prisma', amount: 55, max: 55 },
+    { id: 2, x: 12, z: 26, kind: 'Prisma', amount: 55, max: 55 },
     { id: 3, x: 15, z: 27, kind: 'Brote', amount: 160, max: 160 }
   ];
   for (let z = 0; z < SIZE; z++) for (let x = 0; x < SIZE; x++) {
@@ -38,26 +40,46 @@ export function openingMap() {
 }
 
 export function openingResult({ Brote, Prisma }, tick) {
-  if (Brote < 80) return null;
-  const bonuses = [Prisma >= 10, tick < 3 * 60 * 30];
+  if (Brote < OPENING.goal) return null;
+  const bonuses = [Prisma >= OPENING.prismGoal, tick < OPENING.speedTicks];
   return { winner: 0, reason: 'El Nido ya tiene sus Brotes', stars: 1 + bonuses.filter(Boolean).length, bonuses };
 }
 
-const SAVE_KEY = 'guerra-de-clanes.campana.v1';
-export function loadProgress(storage) {
-  try {
-    const value = JSON.parse(storage.getItem(SAVE_KEY) || '{}');
-    return Object.fromEntries(MISSIONS.flatMap(({ id }) =>
-      Number.isInteger(value?.[id]) && value[id] >= 1 && value[id] <= 3 ? [[id, value[id]]] : []));
-  } catch {
-    return {};
+const SAVE_KEY = 'guerra-de-clanes.campana.v2';
+const LEGACY_KEY = 'guerra-de-clanes.campana.v1';
+function readProgress(storage) {
+  const progress = {};
+  let future = false;
+  for (const key of [LEGACY_KEY, `${SAVE_KEY}.backup`, SAVE_KEY]) {
+    const raw = storage.getItem(key);
+    let value;
+    try { value = JSON.parse(raw); } catch { continue; }
+    if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+    if (key !== LEGACY_KEY) {
+      if (value.version > 2) future = true;
+      if (value.version !== 2) continue;
+      value = value.missions;
+    }
+    if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+    for (const { id, ready } of MISSIONS) {
+      const stars = value[id];
+      if (ready && Number.isInteger(stars) && stars >= 1 && stars <= 3) progress[id] = Math.max(progress[id] || 0, stars);
+    }
   }
+  return { progress, future };
+}
+export function loadProgress(storage) {
+  try { return readProgress(storage).progress; } catch { return {}; }
 }
 export function saveMission(storage, id, stars) {
   if (!MISSIONS.some(m => m.ready && m.id === id) || !Number.isInteger(stars) || stars < 1 || stars > 3) return false;
   try {
-    const previous = loadProgress(storage);
-    storage.setItem(SAVE_KEY, JSON.stringify({ ...previous, [id]: Math.max(previous[id] || 0, stars) }));
+    const { progress, future } = readProgress(storage);
+    if (future) return false;
+    progress[id] = Math.max(progress[id] || 0, stars);
+    const data = JSON.stringify({ version: 2, missions: progress });
+    storage.setItem(`${SAVE_KEY}.backup`, data);
+    storage.setItem(SAVE_KEY, data);
     return true;
   } catch {
     return false;
