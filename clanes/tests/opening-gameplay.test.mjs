@@ -106,7 +106,7 @@ test('no-input run loses with a concrete hint and freezes; events remain bounded
   assert.equal(h.events.length,128); assert.equal(h.commands[0].ids.length,1);
 });
 
-test('normal orders distinguish an unattended loss, a careful 2-star win and a fast 3-star win', () => {
+test('normal orders: unattended opening loses; defended harvests win with 3 stars (busy parcels spill to free ones)', () => {
   for (const strategy of ['unattended', 'near', 'far']) {
     const defend = strategy !== 'unattended';
     const g = fresh(), w = workers(g), scouts = g.entities.filter(e => e.name === 'Zanquero');
@@ -123,11 +123,28 @@ test('normal orders distinguish an unattended loss, a careful 2-star win and a f
     }
     assert.equal(g.result.winner, defend ? 0 : 1);
     if (defend) {
-      assert.equal(g.result.stars, strategy === 'far' ? 3 : 2);
+      assert.equal(g.result.stars, 3);
       assert.equal(g.opening.thefts, 0);
       assert.equal(g.opening.deposited.Carga, OPENING.goal);
-      assert.equal(g.tick < OPENING.speedTicks, strategy === 'far');
+      assert.ok(g.tick < OPENING.speedTicks);
       assert.ok(g.opening.waves >= 3);
     }
   }
+});
+
+test('attacked workers return to their job; nearby idle soldiers answer the attacker', () => {
+  const g = fresh(), [w] = workers(g), scout = g.entities.find(e => e.name === 'Zanquero');
+  gather(g, w, 1);
+  const r = raider(g, w.x + .5, w.z); r.cooldown = 0; scout.x = w.x + 2; scout.z = w.z; scout.order = null;
+  step(g, 30);
+  assert.equal(w.order?.action === 'gather' || w.order?.resume?.action === 'gather', true);
+  assert.ok(scout.order?.action === 'attack' || scout.fighting === r.id);
+  until(g, () => w.order?.action === 'gather');
+});
+
+test('workers sent to a busy parcel move to a free one instead of waiting', () => {
+  const g = fresh(), w = workers(g);
+  w.forEach(e => gather(g, e, 1));
+  step(g, 900);
+  assert.ok(new Set(w.filter(e => e.order?.action === 'gather').map(e => e.order.targetId)).size > 1);
 });

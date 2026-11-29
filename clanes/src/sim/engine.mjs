@@ -193,8 +193,14 @@ function hit(game, e, target) {
   if (target.hp <= 0) { target.stars = 20; target.order = null; target.path = []; emit(game, 'defeated', { unitId: target.id, x: target.x, z: target.z }); }
   else if (worker(target) && !target.raid) {
     const home = homeOf(game, target.owner);
-    if (home) { target.order = { action: 'move', x: home.x, z: home.z }; target.workTicks = 0; route(game, target, home); }
+    // Flee home, then go back to the same job (a flight order keeps the job in `resume`).
+    const job = target.order?.resume ?? (target.order?.action === 'gather' ? target.order : null);
+    if (home) { target.order = { action: 'move', x: home.x, z: home.z, resume: job }; target.workTicks = 0; route(game, target, home); }
   }
+  // Allies call for help: idle or attack-moving soldiers nearby answer the attacker.
+  if (target.hp > 0 && e.owner !== target.owner)
+    for (const u of game.entities) if (u.owner === target.owner && u.type === 'unit' && alive(u) && !worker(u) && distance(u, target) <= 8 &&
+      (!u.order || ['attackMove', 'patrol', 'escort'].includes(u.order.action))) { u.order = { action: 'attack', targetId: e.id, resume: u.order }; u.path = []; }
 }
 function chase(game, e, target) {
   if (distance(e, target) <= e.stats.alcance) { e.path = []; hit(game, e, target); }
@@ -272,7 +278,13 @@ function updateUnit(game, e) {
     if (node.amount <= 0 || node.covered) { e.order = null; e.path = []; e.workTicks = 0; emit(game, 'worker-idle', { unitId: e.id }); return; }
     if (distance(e, node) > 1) { if (!e.path?.length) route(game, e, node); return move(e); }
     // Opening parcels have one harvest station: spreading workers beats stacking them.
-    if (game.opening && game.entities.some(t => t.id < e.id && alive(t) && t.order?.action === 'gather' && t.order.targetId === node.id && !t.cargo && distance(t, node) <= 1)) return;
+    if (game.opening && game.entities.some(t => t.id < e.id && alive(t) && t.order?.action === 'gather' && t.order.targetId === node.id && !t.cargo && distance(t, node) <= 1)) {
+      // Station busy: move on to the nearest free parcel instead of standing still.
+      const free = game.map.resources.filter(n => n.kind === node.kind && n.id !== node.id && n.amount > 0 && !n.covered &&
+        !game.entities.some(t => alive(t) && t.order?.action === 'gather' && t.order.targetId === n.id)).sort((x, y) => distance(e, x) - distance(e, y))[0];
+      if (free) { order.targetId = free.id; e.path = []; route(game, e, free); }
+      return;
+    }
     if (++e.workTicks >= (game.opening ? OPENING.harvestTicks : 54)) {
       e.workTicks = 0; const amount = Math.min(node.kind === 'Carga' ? 10 : 5, node.amount);
       node.amount -= amount; e.cargo = amount; e.cargoKind = node.kind; e.path = [];
@@ -295,7 +307,7 @@ function updateUnit(game, e) {
   }
   if (order.action === 'attack') {
     const target = game.entities.find(t => t.id === order.targetId && visibleTo(game, e.owner, t));
-    if (!target) { e.order = null; e.path = []; return; }
+    if (!target) { e.order = order.resume ?? null; e.path = []; return; }
     return chase(game, e, target);
   }
   if (order.action === 'escort') {
@@ -307,7 +319,7 @@ function updateUnit(game, e) {
   move(e);
   if (!e.path?.length) {
     if (order.action === 'patrol') { const origin = order.origin; order.origin = { x: order.x, z: order.z }; Object.assign(order, origin); route(game, e, order); }
-    else e.order = null;
+    else e.order = order.resume ?? null;
   }
 }
 function updateBuildings(game) {

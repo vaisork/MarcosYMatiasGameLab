@@ -44,7 +44,7 @@ function record(success) {
   stats.percent = Math.round(stats.failed / stats.attempts * 1000) / 10;
   console.info(`[Clanes] toques fallidos ${stats.failed}/${stats.attempts} (${stats.percent}%)`);
 }
-function tell(text) { $('#notice').textContent = text; noticeUntil = performance.now() + 3200; }
+function tell(text, ms = 3200) { $('#notice').textContent = text; noticeUntil = performance.now() + ms; }
 function select(ids, add = false, cycling = false) {
   if (!cycling) { subgroups = []; subgroupIndex = -1; }
   if (!add) selected.clear();
@@ -369,4 +369,4 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
-hud(); tell('Ovi: «Reparte la cosecha y cuida a quienes la llevan».'); requestAnimationFrame(frame);
+hud(); tell('Dos dedos: mover el mapa · un dedo: agarrar tropas. Ovi: «Reparte la cosecha y cuida a quienes la llevan».', 9000); requestAnimationFrame(frame);
