@@ -1,8 +1,8 @@
 import { parseBalance, FARO } from '../content/catalog.mjs';
 import { createGame, enqueue, issue, placeBuilding, step } from '../sim/engine.mjs';
 import { ThreeView } from '../render/three-view.mjs';
-import { openingAudio, openingOrders, workersForOrder, workersOf } from './opening-controls.mjs';
-import { MISSIONS, isUnlocked, loadProgress, saveMission } from '../content/campaign.mjs';
+import { openingAudio, openingGuide, openingOrders, workerStatus, workersForOrder, workersOf } from './opening-controls.mjs';
+import { OPENING, MISSIONS, isUnlocked, loadProgress, saveMission } from '../content/campaign.mjs';
 
 const $ = q => document.querySelector(q), catalog = parseBalance(await (await fetch('./docs/balance.csv')).text());
 const params = new URLSearchParams(location.search);
@@ -34,7 +34,8 @@ if (mission) {
 let mode = null, buildName = null, buildMenu = false, pointers = new Map(), drag = null, pinch = null, previous = performance.now(), bank = 0, paused = false, controlsKey = '';
 
 const audio = openingAudio(), labels = new Map(), deposits = [];
-const counts = { Brote: 0, Prisma: 0 };
+const workerButtons = new Map();
+let lastEventId = 0;
 let feedback = '', feedbackUntil = 0;
 function tell(message) { feedback = message; feedbackUntil = performance.now() + 1750; }
 if (mission) {
@@ -44,6 +45,22 @@ if (mission) {
     node.className = 'opening-label'; node.dataset.kind = r.kind;
     node.textContent = r.kind; labels.set(r.id, node); $('#opening-fx').append(node);
   }
+  const roster = document.createElement('div');
+  roster.id = 'opening-workers'; roster.className = 'opening-actions';
+  roster.setAttribute('aria-label', 'Elige un Semillero para cambiar su tarea');
+  $('#opening-status').after(roster);
+  const choices = document.createElement('div');
+  choices.id = 'opening-choices'; choices.className = 'opening-actions'; choices.hidden = true;
+  for (const [action, label, className] of [
+    ['recruit', '+1 Semillero · 20 Brotes', 'gather-brote'],
+    ['upgrade', 'Cestas grandes · 5 Prismas', 'gather-prisma']
+  ]) {
+    const button = document.createElement('button');
+    button.id = `opening-${action}`; button.type = 'button'; button.className = className; button.textContent = label;
+    button.onclick = () => { if (!paused && !game.result) { issue(game, { action }); hud(); } };
+    choices.append(button);
+  }
+  $('#opening-dock').append(choices);
   $('#send-brote').onclick = () => sendResource('Brote');
   $('#send-prisma').onclick = () => sendResource('Prisma');
   $('#opening-move').onclick = () => {
@@ -58,12 +75,13 @@ if (mission) {
     const picked = workers.filter(e => selected.has(e.id));
     const targets = picked.length ? picked : workers;
     issue(game, { action: 'stop', ids: targets.map(e => e.id) });
-    mode = null; tell('Semilleros detenidos.'); hud();
+    mode = null; hud();
   };
   $('#opening-home').onclick = () => { mode = null; view.home(); hud(); };
   $('#opening-pause').onclick = () => {
     paused = !paused; bank = 0; previous = performance.now();
     $('#opening-pause').textContent = paused ? 'Reanudar' : 'Pausa';
+    $('#opening-pause').setAttribute('aria-pressed', String(paused));
     hud();
   };
   $('#opening-sound').onclick = async () => {
@@ -76,12 +94,9 @@ if (mission) {
 function sendResource(kind, node) {
   if (paused || game.result) return;
   const workers = workersForOrder(workersOf(game.entities), selected);
-  if (!workers.length) { tell('Todos están ocupados. Toca un Semillero para cambiar su orden.'); return; }
   const source = node ?? game.map.resources.find(r => r.kind === kind && r.amount > 0);
-  if (!source?.amount) { tell(`No queda ${kind} en ese punto.`); return; }
-  issue(game, { action: 'gather', ids: workers.map(e => e.id), x: source.x, z: source.z, targetId: source.id });
-  mode = null; audio.play('order');
-  tell(workers.length === 1 ? `Semillero en camino por ${kind}.` : `${workers.length} Semilleros en camino por ${kind}.`);
+  issue(game, { action: 'gather', ids: workers.map(e => e.id), targetId: source?.id });
+  mode = null;
   hud();
 }
 function openingTap(x, z) {
@@ -89,11 +104,8 @@ function openingTap(x, z) {
   const workers = workersOf(game.entities);
   if (mode === 'move') {
     const targets = workersForOrder(workers, selected, true);
-    if (!targets.length) { tell('Toca un Semillero ocupado para cambiar su orden.'); mode = null; return hud(); }
     issue(game, { action: 'move', ids: targets.map(e => e.id), x, z });
     mode = null;
-    if (!targets.some(e => e.path?.length)) tell('No hay paso hacia ahí.');
-    else { audio.play('order'); tell('Movimiento en marcha.'); }
     return hud();
   }
   const target = workers.map(e => [e, Math.hypot(e.x + .5 - x, e.z + .5 - z)]).sort((a, b) => a[1] - b[1])[0];
@@ -108,16 +120,42 @@ function openingTap(x, z) {
   if (node) return sendResource(node.kind, node);
   selected.clear(); feedback = ''; hud();
 }
-function openingFeedback(p) {
+function openingFeedback() {
+  consumeOpeningEvents();
   const { workers, n, picked } = openingOrders(game, selected);
   const status = paused ? 'Partida en pausa' : feedback && performance.now() < feedbackUntil ? feedback :
-    picked ? 'Semillero seleccionado. Dale una orden.' : n ? `${n} de ${workers.length} Semilleros trabajando.` : 'Elige qué recurso recolectar.';
+    picked ? 'Semillero seleccionado. Dale una orden.' : n ? `${n} de ${workers.length} Semilleros trabajando.` : 'Toca Brote para enviar un Semillero.';
   const indicator = $('#opening-status');
   if (indicator.textContent !== status) indicator.textContent = status;
   const moving = String(mode === 'move');
   if ($('#opening-move').getAttribute('aria-pressed') !== moving) $('#opening-move').setAttribute('aria-pressed', moving);
-  $('#opening-stop').disabled = paused || !n;
-  for (const id of ['#send-brote', '#send-prisma', '#opening-move']) $(id).disabled = paused;
+  const locked = paused || Boolean(game.result);
+  $('#opening-stop').disabled = locked || !n;
+  $('#send-brote').textContent = game.opening.phase === 'intro' ? 'Empezar: Brote' : 'Recolectar Brote';
+  $('#send-brote').dataset.suggested = String(game.opening.phase === 'intro');
+  $('#opening-dock').dataset.phase = game.opening.phase;
+  for (const [index, unit] of workers.entries()) {
+    let button = workerButtons.get(unit.id);
+    if (!button) {
+      button = document.createElement('button'); button.type = 'button';
+      button.id = `opening-worker-${unit.id}`; button.dataset.unitId = unit.id;
+      button.onclick = () => {
+        if (paused || game.result) return;
+        const wasSelected = selected.has(unit.id); selected.clear();
+        if (!wasSelected) selected.add(unit.id);
+        feedback = ''; hud();
+      };
+      workerButtons.set(unit.id, button); $('#opening-workers').append(button);
+    }
+    const label = `${index + 1} · ${workerStatus(unit)}`;
+    if (button.textContent !== label) button.textContent = label;
+    button.setAttribute('aria-label', `Semillero ${index + 1}: ${workerStatus(unit)}`);
+    button.setAttribute('aria-pressed', String(selected.has(unit.id)));
+    button.classList.toggle('active', selected.has(unit.id)); button.disabled = locked;
+  }
+  $('#opening-choices').hidden = game.opening.deposited.Brote < OPENING.choiceAt || Boolean(game.opening.choice) || Boolean(game.result);
+  for (const action of ['recruit', 'upgrade']) $(`#opening-${action}`).disabled = locked;
+  for (const id of ['#send-brote', '#send-prisma', '#opening-move']) $(id).disabled = locked;
   for (const r of game.map.resources) {
     const label = labels.get(r.id);
     const [x, y] = view.project(r.x + .5, r.z + .5);
@@ -126,20 +164,6 @@ function openingFeedback(p) {
     label.dataset.active = String(workers.some(e => e.order?.targetId === r.id));
   }
   const home = game.entities.find(e => e.type === 'building' && e.owner === 0);
-  for (const kind of ['Brote', 'Prisma']) {
-    const amount = p.resources[kind] - counts[kind];
-    if (amount > 0 && home) {
-      const old = deposits.findIndex(d => d.kind === kind);
-      if (old >= 0) { deposits[old].popup.remove(); deposits.splice(old, 1); }
-      const popup = document.createElement('span');
-      popup.className = `opening-popup ${kind.toLowerCase()}`;
-      popup.textContent = `+${amount} ${kind}`;
-      $('#opening-fx').append(popup);
-      deposits.push({ popup, expires: performance.now() + 850, kind });
-      audio.play(kind.toLowerCase());
-    }
-    counts[kind] = p.resources[kind];
-  }
   for (let i = deposits.length - 1; i >= 0; i--) {
     const deposit = deposits[i];
     if (performance.now() >= deposit.expires || !home) { deposit.popup.remove(); deposits.splice(i, 1); continue; }
@@ -147,6 +171,30 @@ function openingFeedback(p) {
     deposit.popup.style.left = `${x}px`; deposit.popup.style.top = `${y - (deposit.kind === 'Brote' ? 37 : 63)}px`;
   }
 }
+function consumeOpeningEvents() {
+  for (const event of game.events) {
+    if (event.id <= lastEventId) continue;
+    lastEventId = event.id;
+    if (event.type === 'order-confirmed' || event.type === 'order-rejected') {
+      tell(event.message);
+      if (event.type === 'order-confirmed') audio.play('order');
+    } else if (event.type === 'deposit') {
+      const old = deposits.findIndex(d => d.kind === event.kind);
+      const amount = event.amount + (old >= 0 ? deposits[old].amount : 0);
+      if (old >= 0) { deposits[old].popup.remove(); deposits.splice(old, 1); }
+      const popup = document.createElement('span');
+      popup.className = `opening-popup ${event.kind.toLowerCase()}`;
+      popup.textContent = `+${amount} ${event.kind}`; $('#opening-fx').append(popup);
+      deposits.push({ popup, expires: performance.now() + 850, kind: event.kind, amount });
+      audio.play(event.kind.toLowerCase());
+    } else if (event.type === 'milestone') {
+      tell(event.percent === 75 ? `¡Última cosecha! Faltan ${event.remaining} Brotes.` : `¡${event.percent}% del Nido lleno!`);
+    } else if (event.type === 'challenge-earned') tell('¡Estrella de Prisma conseguida! Completa los Brotes.');
+    else if (event.type === 'challenge-expired') tell('La estrella rápida queda para otro intento. ¡Sigue con la cosecha!');
+    else if (event.type === 'worker-idle') tell('Un huerto quedó vacío. Toca al Semillero y elige otro recurso.');
+  }
+}
+
 const icons = {
   'Nido de Raices': 'dosel', 'Huerto de Bruma': 'brote', 'Arco de Savia': 'atacar',
   'Taller de Brotes': 'construir', 'Mirador Florido': 'brujula', 'Refugio de Polen': 'inicio',
@@ -165,12 +213,21 @@ function showMission(p) {
     const field = $(id);
     if (field.textContent !== String(value)) field.textContent = value;
   }
-  const progress = `Brotes: ${Math.min(80, p.resources.Brote)} / 80 · Prismas: ${Math.min(10, p.resources.Prisma)} / 10`;
+  const state = game.opening, seconds = Math.max(0, Math.ceil((OPENING.speedTicks - state.elapsed) / 30));
+  const progress = `Brotes: ${Math.min(OPENING.goal, state.deposited.Brote)} / ${OPENING.goal} · Prismas: ${Math.min(OPENING.prismGoal, state.deposited.Prisma)} / ${OPENING.prismGoal}`;
   if ($('#mission-progress').textContent !== progress) $('#mission-progress').textContent = progress;
-  $('#mission-meter').value = Math.min(80, p.resources.Brote);
-  const guide = $('#mission-guide');
-  if (!guide.textContent) guide.textContent = 'Junta 80 Brotes. Los Semilleros llevan la cosecha al Nido.';
-  openingFeedback(p);
+  $('#mission-meter').value = Math.min(OPENING.goal, state.deposited.Brote);
+  const guide = openingGuide(game);
+  if ($('#mission-guide').textContent !== guide) $('#mission-guide').textContent = guide;
+  const challenges = [
+    `${state.prismEarned ? 'Logrado' : `${state.deposited.Prisma}/10`}: deposita 10 Prismas. Gastarlos no resta.`,
+    state.speedExpired ? 'La estrella rápida queda para otro intento; puedes seguir jugando.' : `Estrella rápida: ${seconds} s${state.startedTick === null ? ' desde la primera orden' : ' restantes'}.`
+  ];
+  challenges.forEach((label, i) => {
+    const item = $('#mission-optional').children[i];
+    if (item.textContent !== label) item.textContent = label;
+  });
+  openingFeedback();
   if (!game.result || resultShown) return;
   resultShown = true; audio.play('win');
   const { stars, bonuses } = game.result;
@@ -179,7 +236,13 @@ function showMission(p) {
   $('#mission-bonuses').replaceChildren(...mission.bonuses.map((label, i) => {
     const item = document.createElement('li'); item.textContent = `${bonuses[i] ? 'Logrado' : 'Pendiente'}: ${label}`; return item;
   }));
-  $('#mission-save-status').textContent = saved ? '' : 'Este navegador no pudo guardar tu resultado.';
+  $('#mission-save-status').textContent = saved ? 'Mejor resultado guardado en este dispositivo.' : 'No se pudo guardar aquí. Tu resultado sigue visible; puedes volver a intentar guardarlo.';
+  if (!saved) {
+    const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'Reintentar guardado';
+    retry.onclick = () => { if (saveMission(storage, mission.id, stars)) { $('#mission-save-status').textContent = 'Mejor resultado guardado en este dispositivo.'; retry.remove(); } };
+    $('#mission-save-status').after(retry);
+  }
+  $('#mission-result').addEventListener('cancel', event => event.preventDefault());
   $('#mission-result').showModal();
 }
 function hud() {
@@ -218,11 +281,16 @@ canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointer
 canvas.addEventListener('pointermove', e => { if (!pointers.has(e.pointerId)) return; const old = pointers.get(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); if (pointers.size > 1) { const [a, b] = [...pointers.values()]; if (pinch) { view.zoom = Math.max(.13, Math.min(1.8, pinch.zoom * Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(1, pinch.d))); view.resize(); } return; } if (!drag) return; if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) drag.moved = true; if (buildName) { const [x, z] = view.world(e.clientX, e.clientY); view.setGhost(buildName, x, z, canPlace(buildName, x, z)); } else if (drag.moved) view.pan(e.clientX - old[0], e.clientY - old[1]); drag.lastX = e.clientX; drag.lastY = e.clientY; });
 function end(e) { if (e.type === 'pointerup' && drag && pointers.size === 1 && !drag.moved) { const [x, z] = view.world(e.clientX, e.clientY); selectAt(x, z, e.shiftKey); } pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) drag = null; }
 canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
-canvas.addEventListener('wheel', e => { view.zoomBy(Math.exp(-e.deltaY * .001)); }, { passive: true }); canvas.addEventListener('contextmenu', e => { e.preventDefault(); if (!selected.size) return; const [x, z] = view.world(e.clientX, e.clientY), target = game.entities.find(t => t.owner === 1 && t.hp > 0 && game.map.fog[0][Math.floor(t.z) * 48 + Math.floor(t.x)] === 2 && Math.hypot(t.x - x, t.z - z) < 1); issue(game, { action: target ? 'attack' : 'move', ids: [...selected], x, z, targetId: target?.id }); });
+canvas.addEventListener('wheel', e => { view.zoomBy(Math.exp(-e.deltaY * .001)); }, { passive: true }); canvas.addEventListener('contextmenu', e => { e.preventDefault(); if (mission) return; if (!selected.size) return; const [x, z] = view.world(e.clientX, e.clientY), target = game.entities.find(t => t.owner === 1 && t.hp > 0 && game.map.fog[0][Math.floor(t.z) * 48 + Math.floor(t.x)] === 2 && Math.hypot(t.x - x, t.z - z) < 1); issue(game, { action: target ? 'attack' : 'move', ids: [...selected], x, z, targetId: target?.id }); });
 addEventListener('pointermove', e => { if (buildName && pointers.size === 0) { const [x, z] = view.world(e.clientX, e.clientY); view.setGhost(buildName, x, z, canPlace(buildName, x, z)); } });
-addEventListener('keydown', e => { const actions = { m: 'move', a: 'attack', s: 'stop', q: 'cancel' }; if (e.key >= '1' && e.key <= '4') { const n = Number(e.key); if (e.shiftKey) for (const id of selected) { const unit = game.entities.find(x => x.id === id); if (unit) unit.group = n; } else { selected.clear(); game.entities.filter(x => x.owner === 0 && x.group === n).forEach(x => selected.add(x.id)); } } else if (actions[e.key.toLowerCase()] === 'cancel') { mode = buildName = null; buildMenu = false; view.setGhost(null); } else if (actions[e.key.toLowerCase()]) mode = actions[e.key.toLowerCase()]; hud(); });
+addEventListener('keydown', e => { if (mission) { if (e.key === 'Escape') { mode = null; selected.clear(); hud(); } return; } const actions = { m: 'move', a: 'attack', s: 'stop', q: 'cancel' }; if (e.key >= '1' && e.key <= '4') { const n = Number(e.key); if (e.shiftKey) for (const id of selected) { const unit = game.entities.find(x => x.id === id); if (unit) unit.group = n; } else { selected.clear(); game.entities.filter(x => x.owner === 0 && x.group === n).forEach(x => selected.add(x.id)); } } else if (actions[e.key.toLowerCase()] === 'cancel') { mode = buildName = null; buildMenu = false; view.setGhost(null); } else if (actions[e.key.toLowerCase()]) mode = actions[e.key.toLowerCase()]; hud(); });
 $('#pause').onclick = () => { paused = !paused; const button = $('#pause'), label = paused ? 'Reanudar' : 'Pausa'; button.innerHTML = svgIcon(paused ? 'reanudar' : 'pausa') + `<span>${label}</span>`; button.setAttribute('aria-label', label); button.title = paused ? 'Reanudar partida' : 'Pausar partida'; previous = performance.now(); };
 $('#home').onclick = () => view.home();
 document.querySelectorAll('[data-group]').forEach(b => { b.onclick = () => { const n = Number(b.dataset.group), group = game.entities.filter(e => e.owner === 0 && e.type === 'unit' && e.group === n); if (group.length) { selected.clear(); group.forEach(e => selected.add(e.id)); hud(); } }; b.oncontextmenu = e => { e.preventDefault(); const n = Number(b.dataset.group); for (const id of selected) { const unit = game.entities.find(x => x.id === id); if (unit?.type === 'unit') unit.group = n; } hud(); }; });
-let fpsFrames = 0, fpsStart = performance.now(); function frame(now) { bank += Math.min(.2, (now - previous) / 1000); previous = now; let updates = 0; if (!paused) while (bank >= 1 / 30 && updates++ < 4) { step(game); bank -= 1 / 30; } else bank = 0; view.draw(selected); hud(); fpsFrames++; if (benchmark && now - fpsStart >= 500) { $('#fps').textContent = `${Math.round(fpsFrames * 1000 / (now - fpsStart))} FPS · ${game.entities.filter(e => e.type === 'unit').length} unidades`; fpsFrames = 0; fpsStart = now; } requestAnimationFrame(frame); }
+document.addEventListener('visibilitychange', () => {
+  if (!mission || !document.hidden || game.result) return;
+  paused = true; bank = 0; previous = performance.now(); pointers.clear(); drag = pinch = null;
+  $('#opening-pause').textContent = 'Reanudar'; $('#opening-pause').setAttribute('aria-pressed', 'true'); hud();
+});
+let fpsFrames = 0, fpsStart = performance.now(); function frame(now) { bank += Math.min(.2, (now - previous) / 1000); previous = now; let updates = 0; if (!paused) while (bank >= 1 / 30 && updates++ < 4) { step(game); bank -= 1 / 30; } else bank = 0; if (updates >= 4) bank = 0; view.draw(selected); hud(); fpsFrames++; if (benchmark && now - fpsStart >= 500) { $('#fps').textContent = `${Math.round(fpsFrames * 1000 / (now - fpsStart))} FPS · ${game.entities.filter(e => e.type === 'unit').length} unidades`; fpsFrames = 0; fpsStart = now; } requestAnimationFrame(frame); }
 hud(); requestAnimationFrame(frame);
