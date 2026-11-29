@@ -20,15 +20,23 @@ if (benchmark) {
   const count = params.get('prueba') === '200' ? 190 : 40;
   for (let i = 0; i < count; i++) spawnUnit(game, 0, ['Hortelano', 'Zanquero', 'Hondero de Surcos', 'Carretero'][i % 4], 8 + i % 10 * .75, 21 + Math.floor(i / 10) * .8);
   for (let i = 0; i < 10; i++) spawnUnit(game, 1, 'Salteador desesperado', 15 + i % 2 * .75, 21 + Math.floor(i / 2) * .8);
+  // Repeatable moving load; no combat casualties can silently reduce the measured population.
+  for (const e of game.entities.filter(e => e.type === 'unit')) {
+    const destination = { x: e.x + 2, z: e.z + 2 };
+    e.order = { action: 'patrol', ...destination, origin: { x: e.x, z: e.z } };
+    e.path = findPath(game.map, e.x, e.z, destination.x, destination.z);
+  }
   step(game, 15);
 }
 export const view = new ThreeView($('#world'), game), selected = new Set();
+if (benchmark) { view.center.set(13, 0, 24); view.zoom = .35; view.resize(); }
 const chosen = () => game.entities.filter(e => selected.has(e.id) && e.owner === 0 && e.hp > 0);
 let infoTimer;
 let mode = null, buildName = null, placement = null, additive = false, paused = false, speed = 1;
 let previous = performance.now(), bank = 0, lastHud = 0, lastEvent = 0, lastAlert = null, noticeUntil = 0, resultShown = false, boxEnd = null;
 const groups = new Map([1, 2, 3, 4].map(n => [n, new Set()]));
 const stats = { attempts: 0, failed: 0, percent: 0, frames: [], medianFPS: 0, p1FPS: 0 };
+let subgroups = [], subgroupIndex = -1;
 // Public, read-only-by-convention diagnostics for recorded usability/performance sessions.
 window.clanesMetrics = stats;
 function record(success) {
@@ -37,7 +45,8 @@ function record(success) {
   console.info(`[Clanes] toques fallidos ${stats.failed}/${stats.attempts} (${stats.percent}%)`);
 }
 function tell(text) { $('#notice').textContent = text; noticeUntil = performance.now() + 3200; }
-function select(ids, add = false) {
+function select(ids, add = false, cycling = false) {
+  if (!cycling) { subgroups = []; subgroupIndex = -1; }
   if (!add) selected.clear();
   for (const id of ids) { if (add && selected.has(id)) selected.delete(id); else selected.add(id); }
   hud();
@@ -129,7 +138,7 @@ canvas.addEventListener('pointerdown', e => {
   canvas.setPointerCapture(e.pointerId); gestures.down(e.pointerId, e.clientX, e.clientY, performance.now(), { bottom: e.clientY > innerHeight - 24, placement: !!buildName });
 });
 canvas.addEventListener('pointermove', e => { gestures.move(e.pointerId, e.clientX, e.clientY, performance.now()); if (e.pointerType === 'mouse' && mode && !e.buttons) cursorAt(e.clientX, e.clientY, mode); });
-canvas.addEventListener('pointerup', e => { gestures.up(e.pointerId, performance.now()); });
+canvas.addEventListener('pointerup', e => { const wasAdditive = additive; additive ||= e.shiftKey; gestures.up(e.pointerId, performance.now()); additive = wasAdditive; });
 canvas.addEventListener('pointercancel', () => gestures.cancel());
 canvas.addEventListener('lostpointercapture', e => { if (gestures.points.has(e.pointerId)) gestures.cancel(); });
 canvas.addEventListener('contextmenu', e => { e.preventDefault(); mapTap(e.clientX, e.clientY, { orderOnly: true }); });
@@ -137,15 +146,16 @@ canvas.addEventListener('wheel', e => { e.preventDefault(); view.zoomBy(Math.exp
 
 // A held button never also fires click. Small scrolling gestures cancel the hold.
 function bindButton(button, { tap, double, hold, delaySingle = false }) {
-  let singleTimer, timer, held = false, start, previousTap = -Infinity;
-  button.addEventListener('pointerdown', e => { held = false; start = [e.clientX, e.clientY]; if (hold) timer = setTimeout(() => { held = true; hold(); }, 400); });
+  let singleTimer, timer, held = false, start, previousTap = -Infinity, previousAction;
+  button.addEventListener('pointerdown', e => { held = false; start = [e.clientX, e.clientY]; if (hold) timer = setTimeout(() => { held = true; clearTimeout(singleTimer); previousTap = -Infinity; hold(); }, 400); });
   button.addEventListener('pointermove', e => { if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) >= 8) clearTimeout(timer); });
   for (const event of ['pointerup', 'pointercancel', 'pointerleave']) button.addEventListener(event, () => clearTimeout(timer));
   button.addEventListener('click', e => {
     if (held) { held = false; return; }
     const now = performance.now();
-    if (double && now - previousTap < 300) { clearTimeout(singleTimer); double(); previousTap = -Infinity; }
-    else { if (delaySingle) singleTimer = setTimeout(() => tap?.(e), 300); else tap?.(e); previousTap = now; }
+    const action = button.dataset.action;
+    if (double && action === previousAction && now - previousTap < 300) { clearTimeout(singleTimer); double(); previousTap = -Infinity; }
+    else { if (delaySingle) singleTimer = setTimeout(() => tap?.(e), 300); else tap?.(e); previousTap = now; previousAction = action; }
   });
 }
 function center(ids) {
@@ -208,10 +218,10 @@ const actionButtons = Array.from({ length: 8 }, (_, i) => {
   return button;
 });
 // + is a modifier while held; a tap also latches it for one-handed play.
-let plusHeld = false;
+let plusHeld = false, plusPrevious = false;
 for (const button of actionButtons) {
-  button.addEventListener('pointerdown', () => { if (button.dataset.action === 'add') { additive = true; plusHeld = true; } });
-  button.addEventListener('pointerup', () => { if (plusHeld && button.dataset.action === 'add') { additive = false; plusHeld = false; } });
+  button.addEventListener('pointerdown', () => { if (button.dataset.action === 'add') { plusPrevious = additive; additive = true; plusHeld = true; } });
+  button.addEventListener('pointerup', () => { if (plusHeld && button.dataset.action === 'add') { additive = plusPrevious; plusHeld = false; hud(); } });
   button.addEventListener('pointercancel', () => { additive = plusHeld = false; });
 }
 function train(name, count = 1) {
@@ -260,6 +270,7 @@ function text(node, value) { const s = String(value); if (node.textContent !== s
 function hud() {
   for (const id of selected) if (!game.entities.some(e => e.id === id && e.hp > 0)) selected.delete(id);
   const p = game.players[0], units = chosen(), building = units.find(e => e.type === 'building'), workers = units.some(e => e.stats.rol === 'trabajador');
+  view.setRange(mode === 'ability' ? units.find(e => e.name === 'Zanquero' && !e.abilityCooldown) : null, 3);
   text($('#carga'), Math.floor(p.resources.Carga)); text($('#cuarzo'), Math.floor(p.resources.Cuarzo)); text($('#population'), `${p.used}/${p.population}`);
   text($('#selection'), units.length ? `${units.length} · ${[...new Set(units.map(e => e.name))].join(', ')}` : 'Dibuja una caja para seleccionar');
   const types = [...new Set(units.map(e => e.name))];
@@ -275,6 +286,7 @@ function hud() {
     : workers ? [['Recolectar', 'gather'], ['Construir', 'build'], ['Reparar', 'repair'], ['Esconderse', 'hide'], ['Parar', 'stop'], ['Mover', 'move'], ['+', 'add'], ['X', 'cancel']]
     : [['Atacar', 'attack'], ['Mantener', 'hold'], ['Reunir', 'rally'], ['Parar', 'stop'], ['Zancada', 'ability'], ['Hoja', 'sheet'], ['+', 'add'], ['X', 'cancel']];
   actions.forEach(([label, action], i) => {
+    if (action === 'ability') { const scouts = units.filter(e => e.name === 'Zanquero'); if (scouts.length && scouts.every(e => e.abilityCooldown)) label = `Zancada ${Math.ceil(Math.min(...scouts.map(e => e.abilityCooldown)) / 30)}s`; }
     const b = actionButtons[i]; text(b, label); b.dataset.action = action; b.title = descriptions[action] ?? label;
     b.disabled = !!game.result || !units.length && !['sheet', 'cancel', 'add'].includes(action) || action === 'ability' && !units.some(e => e.name === 'Zanquero' && !e.abilityCooldown) || action === 'cancelQueue' && !p.queue.length || action.startsWith('train:') && !['centro', 'produccion'].includes(building?.stats.rol);
     b.classList.toggle('mode', mode === action); b.classList.toggle('cancel-armed', action === 'cancel' && !!(mode || buildName)); b.setAttribute('aria-pressed', String(action === 'add' ? additive : mode === action));
@@ -308,11 +320,12 @@ function events() {
     if (event.id <= lastEvent) continue; lastEvent = event.id;
     if (['raid-warning', 'theft', 'escaped', 'dust'].includes(event.type)) tell(event.message);
     if (event.type === 'attacked' && game.entities.some(e => e.id === event.unitId && e.owner === 0) || ['raid-warning', 'theft'].includes(event.type)) {
-      lastAlert = { ...event, until: performance.now() + 8000 };
+      lastAlert = { ...event, until: performance.now() + 8000 }; view.alert = lastAlert; view.mapDirty = true;
       if (event.type === 'attacked' && game.entities.some(e => e.id === event.unitId && e.type === 'building')) navigator.vibrate?.(30);
     }
   }
   $('#alert').hidden = !lastAlert || performance.now() > lastAlert.until;
+  if ($('#alert').hidden && view.alert) { view.alert = null; view.mapDirty = true; }
   if (!$('#alert').hidden) {
     const [x, y] = view.project(lastAlert.x + .5, lastAlert.z + .5);
     $('#alert').style.left = `${Math.max(125, Math.min(innerWidth - 56, x - 24))}px`; $('#alert').style.top = `${Math.max(205, Math.min(innerHeight - 310, y - 24))}px`;
@@ -328,7 +341,11 @@ document.addEventListener('keydown', e => {
   if (key === 'f1') { e.preventDefault(); select(free().map(e => e.id)); }
   if (key === 'f2') { e.preventDefault(); army(); }
   if (key === ' ') { e.preventDefault(); jumpAlert(); }
-  if (key === 'tab') { e.preventDefault(); const types = [...new Set(chosen().map(e => e.name))]; if (types.length) select(chosen().filter(e => e.name === types[0]).map(e => e.id)); }
+  if (key === 'tab') {
+    e.preventDefault();
+    if (!subgroups.length) { const units = chosen(); subgroups = [...new Set(units.map(e => e.name))].map(name => units.filter(e => e.name === name).map(e => e.id)); }
+    if (subgroups.length) { subgroupIndex = (subgroupIndex + (e.shiftKey ? subgroups.length - 1 : 1)) % subgroups.length; select(subgroups[subgroupIndex], false, true); }
+  }
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); gestures.cancel(); } });
 window.addEventListener('blur', () => { gestures.cancel(); additive = plusHeld = false; });

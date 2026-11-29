@@ -30,8 +30,8 @@ export function smartOrder(selection, target, point) {
 export class Gestures {
   constructor(emit, { invert = false } = {}) { this.emit = emit; this.invert = invert; this.points = new Map(); this.state = 'idle'; this.lastTap = null; }
   down(id, x, y, time, { bottom = false, placement = false } = {}) {
-    if (this.points.size >= 2) { this.cancel(); this.state = 'blocked'; return; }
     this.points.set(id, { x, y, startX: x, startY: y, time });
+    if (this.points.size > 2 || this.state === 'blocked') { this.state = 'blocked'; this.lastTap = null; this.emit({ type: 'boxCancel' }); return; }
     if (this.points.size === 1) { this.state = placement ? 'placement' : 'pending'; this.start = { x, y }; this.bottom = bottom; }
     else {
       this.emit({ type: 'boxCancel' }); this.pair = this.metrics();

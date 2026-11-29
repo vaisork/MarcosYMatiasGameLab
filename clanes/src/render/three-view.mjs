@@ -299,6 +299,8 @@ export class ThreeView {
       this.models.set(name, list);
     }
     this.rings = new THREE.InstancedMesh(new THREE.TorusGeometry(.66, .055, 6, 28), new THREE.MeshBasicMaterial({ color: '#ffe066' }), 256); this.rings.count = 0; this.rings.frustumCulled = false; this.scene.add(this.rings);
+    this.range = new THREE.Mesh(new THREE.RingGeometry(.98, 1, 64), new THREE.MeshBasicMaterial({ color: '#4fb3d9', side: THREE.DoubleSide }));
+    this.range.rotation.x = -Math.PI / 2; this.range.visible = false; this.scene.add(this.range);
     this.pins = new THREE.InstancedMesh(new THREE.ConeGeometry(.17, .34, 6), new THREE.MeshBasicMaterial({ color: '#ffe066' }), 256); this.pins.count = 0; this.pins.frustumCulled = false; this.scene.add(this.pins);
     this.hpBack = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.25, .13), new THREE.MeshBasicMaterial({ color: '#27332b' }), 256); this.hpFront = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.15, .075), new THREE.MeshBasicMaterial({ color: '#77d579', side: THREE.DoubleSide }), 256); this.hpBack.frustumCulled = this.hpFront.frustumCulled = false; this.scene.add(this.hpBack, this.hpFront);
     const starShape = new THREE.Shape();
@@ -389,10 +391,15 @@ export class ThreeView {
       if (i) ctx.lineTo(...p); else ctx.moveTo(...p);
     });
     ctx.closePath(); ctx.lineWidth = 2; ctx.strokeStyle = '#ffeabc'; ctx.stroke();
+    if (this.alert) {
+      ctx.beginPath(); ctx.arc(this.alert.x * 3, this.alert.z * 3, 6, 0, Math.PI * 2);
+      ctx.fillStyle = '#c94a3b'; ctx.fill(); ctx.strokeStyle = '#fff3dc'; ctx.stroke();
+    }
     this.mapDirty = false;
   }
   resize() { this.mapDirty = true; const w = innerWidth, h = innerHeight, span = (w / h < .85 ? 4.6 : 3.2) / this.zoom; this.renderer.setSize(w, h); this.camera.left = -span * w / h; this.camera.right = span * w / h; this.camera.top = span; this.camera.bottom = -span; this.camera.position.set(this.center.x + 40, this.center.y + 40, this.center.z + 40); this.camera.lookAt(this.center); this.camera.updateProjectionMatrix(); this.camera.updateMatrixWorld(); }
   setGhost(name, x, z, valid) { this.ghost = name ? { name, x, z, valid } : null; this.ghostMesh.visible = !!this.ghost; if (this.ghost) { const cell = Math.floor(z) * 48 + Math.floor(x); this.ghostMesh.position.set(Math.floor(x) + .5, this.game.map.terrain[cell] === 1 ? .48 : .06, Math.floor(z) + .5); this.ghostMesh.material.color.set(valid ? '#42db81' : '#ed5960'); } }
+  setRange(unit, radius) { this.range.visible = !!unit; if (unit) { this.range.position.set(unit.x + .5, this.ground(unit.x, unit.z) + .08, unit.z + .5); this.range.scale.setScalar(radius); } }
   world(clientX, clientY) { const p = new THREE.Vector2(clientX / innerWidth * 2 - 1, -(clientY / innerHeight) * 2 + 1), ray = new THREE.Raycaster(); ray.setFromCamera(p, this.camera); const hit = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0); const out = new THREE.Vector3(); ray.ray.intersectPlane(hit, out); return [THREE.MathUtils.clamp(out.x, 0, 47.9), THREE.MathUtils.clamp(out.z, 0, 47.9)]; }
   project(x, z) { const p = new THREE.Vector3(x, .5, z).project(this.camera); return [(p.x + 1) * innerWidth / 2, (1 - p.y) * innerHeight / 2]; }
   ground(x, z) { return this.game.map.terrain[Math.floor(z) * 48 + Math.floor(x)] === 1 ? .48 : 0; }

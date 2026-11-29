@@ -65,3 +65,11 @@ test('smart orders cover worker/combat/production, resources, attack, repair and
   assert.equal(smartOrder([soldier], { owner: 0, id: 7 }, p).action, 'escort');
   assert.equal(smartOrder([{ type: 'building' }], null, p).action, 'rally'); assert.equal(smartOrder([], null, p), null);
 });
+
+test('three fingers block all remaining pointers until release, then a fresh tap works', () => {
+  const { g, events } = rig();
+  g.down(1, 10, 10, 0); g.down(2, 20, 20, 10); g.down(3, 30, 30, 20);
+  g.move(2, 50, 50, 30); g.up(3, 40); g.up(2, 50); g.move(1, 100, 100, 60); g.up(1, 70);
+  assert.ok(events.every(e => e.type === 'boxCancel')); assert.equal(g.state, 'idle');
+  g.down(4, 10, 10, 100); g.up(4, 140); assert.equal(events.at(-1).type, 'tap');
+});

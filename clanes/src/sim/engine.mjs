@@ -209,6 +209,7 @@ function nearestEnemy(game, e, radius) {
 }
 function updateRaider(game, e) {
   const r = e.raid;
+  const previousPhase = r.phase;
   if (e.hp <= e.maxHp * .65) r.phase = 'retreat';
   if (game.tick % 15 === e.id % 15 || !e.order) {
     const seen = game.entities.filter(t => t.owner === 0 && visibleTo(game, 1, t) && distance(e, t) <= 5);
@@ -219,6 +220,7 @@ function updateRaider(game, e) {
     }
   }
   if (r.phase === 'retreat') {
+    if (previousPhase !== 'retreat') e.path = [];
     if (distance(e, r.home) < 1) {
       if (r.stolen) { game.opening.penalty += 10 * TICKS; emit(game, 'escaped', { x: e.x, z: e.z, message: 'Escapó con Carga: quedan 10 s menos.' }); }
       e.escaped = true; return;
