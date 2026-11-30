@@ -1,35 +1,40 @@
+import { readLanguage, saveLanguage, unitName, portrait as unitPortrait, handlePortraits } from './locale.mjs';
+import { localizeCoach, english } from './coach-en.mjs';
 import { STARTER_IDS, PHASES } from './game.mjs';
 import { card } from './card.mjs';
 import { trainer, transition, MOMENTS, ACTIONS, actionSteps, attackNumbers, speed, supply, roll, validTrainer } from './trainer.mjs';
 const app = document.querySelector('#app');
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ref = text => `<details class="reference"><summary>¿De dónde sale esto?</summary><p>${esc(text)}</p></details>`;
-const diagram = (name, alt) => `<img class="diagram" src="img/diagramas/${name}.svg" alt="${esc(alt)}">`;
+const diagramImages = {};
+const diagram = (name, alt) => `<img class="diagram" src="${language === 'en' ? diagramImages[name] : `img/diagramas/${name}.svg`}" alt="${esc(alt)}">`;
 const button = (text, data, primary = false) => `<button type="button" ${data} class="${primary ? 'primary' : ''}">${text}</button>`;
 const input = (name, label, value, min, max) => `<label>${label}<input name="${name}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${value ?? ''}" required></label>`;
 const check = (name, label) => `<label class="check"><input type="checkbox" name="${name}" required> <span>${label}</span></label>`;
 const source = 'Inicio rápido, pp. 4–8; Data Disc 67b4011ab183';
 const KEY = 'starcraft-tmg-entrenador-v1';
-let units, es, state = null, history = [], warning = '';
+let units, es, glossary, glossaryEs, tips, language = 'es', storage, state = null, history = [], warning = '';
+const moment = i => language === 'en' ? ['Movement','Assault','Combat','Scoring & Cleanup'][i] : MOMENTS[i];
+const cardOptions = () => ({language, glossary, glossaryEs, tips});
 const unit = id => units.find(u => u.id === id);
 const group = () => state.groups.find(g => g.key === state.selected);
 const mine = () => unit(group()?.id);
-const name = u => ({ marine:'Marines', marauder:'Marauders', medic:'Médicos', raynor:'Jim Raynor', zergling:'Zerglings', roach:'Roaches', queen:'Queen', kerrigan:'Kerrigan' }[u.id] ?? es.units[u.id].name);
-const portrait = u => `<span class="portrait ${u.race}" aria-hidden="true"><span>${esc(name(u)[0])}</span><img src="img/unidades/${u.id}.webp" alt=""></span>`;
+const name = u => (language === 'en' ? {marine:'Marines',marauder:'Marauders',medic:'Medics',zergling:'Zerglings',roach:'Roaches',queen:'Queens'} : {marine:'Soldados',marauder:'Merodeadores',medic:'Médicas',zergling:'Zerglings',roach:'Cucarachas',queen:'Reinas'})[u.id] ?? unitName(u, es, language);
+const portrait = u => unitPortrait(u, es, language);
 function commit(fn) {
   const previous = structuredClone(state);
   try { fn(); history.push(previous); if (history.length > 100) history.shift(); persist(); render(); }
-  catch (error) { state = previous; const el = document.querySelector('#error'); el.textContent = error.message; el.focus(); }
+  catch (error) { state = previous; const el = document.querySelector('#error'); el.textContent = language === 'en' ? english(error.message) : error.message; el.focus(); }
 }
 function dispatch(event) { state = transition(state, event, units); }
 function persist() {
-  try { localStorage.setItem(KEY, JSON.stringify({ state })); }
+  try { if (!storage) throw Error('Storage unavailable'); storage.setItem(KEY, JSON.stringify({ state })); }
   catch { warning = 'No se pudo guardar. Mantén esta ventana abierta para conservar los pasos.'; }
 }
 function top() {
   if (!state) return '<p class="eyebrow">UNA MESA · DOS JUGADORES</p>';
-  return `<div class="round"><strong>Ronda ${state.game.round} de ${state.game.rounds}</strong><span>${esc(state.game.players[state.game.active].name)}</span></div>
-    <ol class="moments" aria-label="Los cuatro momentos">${MOMENTS.map((m, i) => `<li ${i === state.game.phase ? 'aria-current="step"' : ''}><b>${i + 1}</b><span>${m}</span></li>`).join('')}</ol>`;
+  return `<div class="round"><strong>Ronda ${state.game.round} de ${state.game.rounds}</strong><span data-player-name>${esc(state.game.players[state.game.active].name)}</span></div>
+    <ol class="moments" aria-label="Los cuatro momentos">${MOMENTS.map((m, i) => `<li ${i === state.game.phase ? 'aria-current="step"' : ''}><b>${i + 1}</b><span>${moment(i)}</span></li>`).join('')}</ol>`;
 }
 function setup() {
   return `<h2>Vamos a jugar.</h2><p>Yo te digo qué sigue. Tú mueves las figuras y tiras los dados.</p>
@@ -48,7 +53,7 @@ function actions() {
   const u = mine(), combat = state.game.phase === 2;
   const pictures = { Mover:'coherencia', 'Entrar al campo':'coherencia', 'Salir del combate':'trabados', Quedarse:'trabados', Disparar:'vista', Cargar:'carga', Correr:'coherencia', Pelear:'filas' };
   return `<h2>¿Qué hacen tus ${esc(name(u))}?</h2>${combat ? '<p>Solo pelean los grupos trabados: a 1 pulgada o menos de un enemigo. Pelear es obligatorio.</p>' : ''}
-    ${group().left === state.game.round && state.game.phase === 1 ? '<p class="hint">Este grupo salió del combate. No puede disparar ni cargar, salvo que su Supply sea mayor que el de los enemigos de los que se separó.</p>' : ''}
+    ${group().left === state.game.round && state.game.phase === 1 ? '<p class="hint">Este grupo salió del combate. No puede disparar ni cargar, salvo que su suministro sea mayor que el de los enemigos de los que se separó.</p>' : ''}
     <div class="choices">${ACTIONS[state.game.phase].map(a => `<button data-action="${a}" ${a === 'Disparar' && !u.weapons.some(w => w.phase === 'Assault') ? 'disabled' : ''} class="action-choice">${diagram(pictures[a], '')}<span>${a}</span></button>`).join('')}</div>${ref(`Guion §§2–4; Part ${['8.4–8.5','8.6–8.7','8.8'][state.game.phase]}`)}`;
 }
 function target() {
@@ -56,7 +61,7 @@ function target() {
   return `<h2>¿Contra qué grupo de ${esc(enemy.name)}?</h2><div class="choices">${units.filter(u => u.race === enemy.faction && !u.summoned).map(u => `<button data-target="${u.id}" class="unit-choice ${u.race}">${portrait(u)}<span>${esc(name(u))}</span></button>`).join('')}</div>${ref('Guion §§3–4; Part 8.7–8.8; Data Disc: tipos de figura')}`;
 }
 function weapon() {
-  return `<h2>¿Con qué van a atacar?</h2><div class="choices">${mine().weapons.filter(w => w.phase === PHASES[state.game.phase]).map((w, i) => `<button data-weapon="${i}" ${w.target !== 'All' && !unit(state.target).combatTags.includes(w.target) ? 'disabled' : ''}>${esc(es.terms[w.name] ?? w.name)}<small>${w.rateOfAttack} ataques por figura · pega con ${w.hit.replace('+',' o más')}${w.target === 'Flying' ? ' · Solo contra figuras que vuelan' : ''}</small></button>`).join('')}</div><p>Revisa la carta si tienes una mejora o una habilidad activa.</p>${ref(`Data Disc: ${mine().id}; Guion §§3–4`)}`;
+  return `<h2>¿Con qué van a atacar?</h2><div class="choices">${mine().weapons.filter(w => w.phase === PHASES[state.game.phase]).map((w, i) => `<button data-weapon="${i}" ${w.target !== 'All' && !unit(state.target).combatTags.includes(w.target) ? 'disabled' : ''}>${esc(language === 'en' ? w.name : es.terms[w.name] ?? w.name)}<small>${w.rateOfAttack} ataques por figura · pega con ${w.hit.replace('+',' o más')}${w.target === 'Flying' ? ' · Solo contra figuras que vuelan' : ''}</small></button>`).join('')}</div><p>Revisa la carta si tienes una mejora o una habilidad activa.</p>${ref(`Data Disc: ${mine().id}; Guion §§3–4`)}`;
 }
 function stepContent() {
   const u = mine(), g = group(), a = state.answers, key = actionSteps(state.action)[state.step];
@@ -71,13 +76,13 @@ function stepContent() {
     case 'path': title = 'Deja espacio al enemigo.'; text = 'No puede atravesar enemigos, ni figuras de otros grupos tuyos, ni obstáculos grandes. No puede terminar a 1 pulgada o menos de un enemigo que camina por el suelo.'; pic = 'trabados'; break;
     case 'chain': title = 'Acomoda al resto pegadito.'; text = 'Todos a 3 pulgadas o menos de la que guía, formando una cadenita sin huecos.'; pic = 'coherencia'; break;
     case 'supply': {
-      const cost = supply(u, g.count); title = '¿Te alcanza para entrar?'; text = `Tus ${g.count} ${name(u)} necesitan ${cost} de Supply (lo que puedes traer al campo). Revisa cuánto te permite la misión esta ronda.`;
-      fields = input('supply', 'Supply que te queda antes de entrar', state.game.players[state.game.active].supply, cost, 999);
+      const cost = supply(u, g.count); title = '¿Te alcanza para entrar?'; text = `Tus ${g.count} ${name(u)} necesitan ${cost} de suministro (lo que puedes traer al campo). Revisa cuánto te permite la misión esta ronda.`;
+      fields = input('supply', 'suministro que te queda antes de entrar', state.game.players[state.game.active].supply, cost, 999);
       extra = `<p class="counter">Te quedarán <strong id="supply-left">${Math.max(0, state.game.players[state.game.active].supply - cost)}</strong></p>`; citation = 'Part 8.5.5; Data Disc: ' + u.id; break;
     }
-    case 'edge': title = 'Entra por tu orilla.'; text = 'Ponlos entrando por tu orilla de la mesa: la línea de tu color en la misión.'; extra = `<p class="counter">Te quedan <strong>${state.game.players[state.game.active].supply - supply(u, g.count)}</strong> de Supply después de entrar.</p>`; pic = 'coherencia'; citation = 'Part 8.5.5; carta de misión'; break;
+    case 'edge': title = 'Entra por tu orilla.'; text = 'Ponlos entrando por tu orilla de la mesa: la línea de tu color en la misión.'; extra = `<p class="counter">Te quedan <strong>${state.game.players[state.game.active].supply - supply(u, g.count)}</strong> de suministro después de entrar.</p>`; pic = 'coherencia'; citation = 'Part 8.5.5; carta de misión'; break;
     case 'leave': title = 'Separa a todo el grupo.'; text = 'Muévelo como siempre, pero todas las figuras deben quedar a más de 1 pulgada de los enemigos. La que no pueda, se pierde.'; pic = 'trabados'; fields = check('ready', 'Este grupo está trabado: a 1 pulgada o menos del enemigo.'); citation = 'Part 8.5.4'; break;
-    case 'leave-warning': title = 'Ojo con lo que sigue.'; text = 'Después ya no podrá disparar ni cargar esta ronda, salvo que su Supply sea mayor que el de los enemigos de los que se separó.'; citation = 'Part 8.5.4'; break;
+    case 'leave-warning': title = 'Ojo con lo que sigue.'; text = 'Después ya no podrá disparar ni cargar esta ronda, salvo que su suministro sea mayor que el de los enemigos de los que se separó.'; citation = 'Part 8.5.4'; break;
     case 'hold': title = 'Se quedan aquí.'; text = 'No hace nada. Ponle su fichita.'; break;
     case 'declare': title = 'Di a quién vas a cargar.'; text = 'Di a qué grupo(s) enemigo(s) vas a cargar. No necesitas verlos. Solo pueden cargar los grupos que caminan por el suelo.'; pic = 'carga'; citation = 'Part 8.7.7'; break;
     case 'charge-die': title = `Tira 1 dado y súmale ${speed(u, g.count)}.`; text = 'Esa es la distancia de la carga.'; fields = input('charge', '¿Qué salió en el dado?', a.charge, 1, 6) + button('Tirar por mí', 'data-roll="charge" data-dice="1" data-threshold="1"') + '<output id="roll-result" aria-live="polite"></output>'; pic = 'carga'; citation = 'Part 8.7.7; Part 5, Split Values'; break;
@@ -87,11 +92,11 @@ function stepContent() {
     case 'sight': title = `¿Tus ${name(u)} ven a los ${name(target)}?`; text = `Deben estar a ${w.range} pulgadas o menos. Traza una línea recta de base a base, sin un obstáculo grande en medio.`; fields = check('ready', 'Ya revisé la distancia y quién puede disparar.'); pic = 'vista'; citation = 'Part 8.7; Data Disc: ' + u.id; break;
     case 'dice': title = `Toma ${n.dice} dados.`; text = `${a.fighters ?? g.count} ${name(u)} × ${w.rateOfAttack} ataques = ${n.dice} dados.`; pic = 'dados'; citation = `Guion §§3–4; Part 8.7.5; Data Disc: ${u.id}`;
       extra = `<p class="counter"><strong>${n.dice}</strong> dados en tu mano</p>`;
-      if (w.keywords.length) extra += `<p class="hint">Duda: decidan entre ustedes. Revisa la carta de ${esc(name(u))}: ${esc(w.keywords.map(k => es.terms[k] ?? k).join(', '))}. Estas reglas pueden cambiar los dados o el daño; el contador usa los números de la carta sin modificadores.</p>`;
+      if (w.keywords.length) extra += `<p class="hint">Duda: decidan entre ustedes. Revisa la carta de ${esc(name(u))}: ${esc(w.keywords.map(k => language === 'en' ? k : es.terms[k] ?? k).join(', '))}. Estas reglas pueden cambiar los dados o el daño; el contador usa los números de la carta sin modificadores.</p>`;
       break;
     case 'hits': title = `Cada dado de ${w.hit.replace('+',' o más')} pega.`; text = 'Tíralos. Aparta esos; los demás se van.'; fields = dieField('¿Cuántos salieron buenos?', n.dice, 'hits', parseInt(w.hit)); pic = 'dados'; extra = `<p class="counter">Tiras <strong>${n.dice}</strong> dados</p>`; citation = `Part 8.7.5; Data Disc: ${u.id}`; break;
-    case 'bonus': title = n.bonus ? 'Bonus contra este grupo.' : 'Aquí no hay bonus.'; citation = `Guion §3, paso 3; Part 8.7.5; Data Disc: ${u.id}, ${target.id}`; pic = 'dados';
-      text = n.bonus ? `Tu arma tiene bonus contra este tipo de figura. Tira 1 dado de 1 a 3: con un dado normal, 1–2 = 1, 3–4 = 2, 5–6 = 3. Ese número de balazos no se puede salvar.` : 'El arma no tiene bonus contra este tipo de figura. Sigue con los balazos que pegaron.';
+    case 'bonus': title = n.bonus ? 'Potenciación contra este grupo.' : 'Aquí no hay potenciación.'; citation = `Guion §3, paso 3; Part 8.7.5; Data Disc: ${u.id}, ${target.id}`; pic = 'dados';
+      text = n.bonus ? `Tu arma tiene potenciación contra este tipo de figura. Tira 1 dado de 1 a 3: con un dado normal, 1–2 = 1, 3–4 = 2, 5–6 = 3. Ese número de balazos no se puede salvar.` : 'El arma no tiene potenciación contra este tipo de figura. Sigue con los balazos que pegaron.';
       extra = `<p class="counter">Quedan <strong>${n.hits}</strong> balazos que pegaron</p>`;
       if (n.bonus && n.hits) fields = input('bonus', '¿Qué salió al convertir el dado? (1 a 3)', a.bonus, 1, 3) + button('Tirar por mí', 'data-roll="bonus" data-dice="1" data-threshold="1"') + '<output id="roll-result" aria-live="polite"></output>';
       else if (!n.hits) text = 'Ningún dado pegó. No quedan balazos para salvar.';
@@ -105,29 +110,29 @@ function stepContent() {
       if (target.stats.evade && n.evadeDice) fields = `<label>¿Se cumple alguna de esas condiciones?<select name="evadeAllowed" id="evade-allowed" required><option value="">Revisen en la mesa</option><option value="no">No: aquí no aplica esquivar</option><option value="yes">Sí: una regla lo permite</option></select></label><div id="evade-fields" hidden><p>Toma ${n.evadeDice} dados. Cada ${target.stats.evade.replace('+',' o más')} esquiva uno.</p>${dieField('¿Cuántos esquivó?', n.evadeDice, 'evade', parseInt(target.stats.evade))}</div>`;
       else text = target.stats.evade ? 'No quedan balazos que se puedan esquivar.' : 'Esta carta no tiene esquiva. Aquí no aplica.';
       pic = 'dados'; break;
-    case 'damage': title = `${n.damage} de daño.`; text = `Cada balazo que quedó hace ${w.damage} de daño. Un ${name(target)} aguanta ${n.hp}.`;
+    case 'damage': title = `${n.damage} de daño.`; text = `Cada balazo que quedó hace ${w.damage} de daño. Un ${unitName(target,es,language)} aguanta ${n.hp}.`;
       extra = `<p class="counter"><strong>${n.remaining}</strong> balazos × ${w.damage} = ${n.damage} de daño</p>`;
       text += state.game.phase === 2 ? ' Quita las figuras muertas empezando por las que no están peleando, luego las de apoyo y al final las del frente.' : (n.hp === 1 && w.damage === 1 ? ' Quita una figura por cada balazo.' : ' Aplica el daño y revisa las heridas que ya tenían en la mesa.') + ' Solo se quitan figuras que tus atacantes alcanzan a ver.';
       pic = state.game.phase === 2 ? 'bajas' : 'vista'; citation = `Guion §§3–4; Part 8.7.5, 8.8; Data Disc: ${target.id}`; break;
     case 'engaged': title = '¿Siguen pegados al enemigo?'; text = 'Si ya nadie queda a 1 pulgada del enemigo, el grupo deja de estar trabado.'; pic = 'trabados'; citation = 'Part 8.8'; break;
   }
-  return `<p class="eyebrow">${esc(state.action)} · PASO ${state.step + 1} DE ${actionSteps(state.action).length}</p><h2>${esc(title)}</h2>${pic ? diagram(pic, ({coherencia:'Figura que guía y cadena de bases a 3 pulgadas',trabados:'Grupos a 1 pulgada o menos',vista:'Líneas de vista entre bases',carga:'Distancia de carga y llegada',filas:'Fila de pelea y de apoyo',bajas:'Orden de retirar las figuras',dados:'Dados buenos apartados y conversión de 1 a 3'})[pic]) : ''}<p>${esc(text)}</p>${extra}<form id="step-form" data-step="${key}">${fields}<button class="primary">${state.step === actionSteps(state.action).length - 1 ? 'Listo' : 'Ya está · Siguiente'}</button></form>${ref(citation)}`;
+  return `<div class="step-group">${portrait(u)}<div><strong>Tus ${g.count} ${esc(name(u))}</strong>${target ? `<small>Contra ${esc(name(target))}</small>` : ''}</div></div><p class="eyebrow">${esc(state.action)} · PASO ${state.step + 1} DE ${actionSteps(state.action).length}</p><h2>${esc(title)}</h2>${pic ? diagram(pic, ({coherencia:'Figura que guía y cadena de bases a 3 pulgadas',trabados:'Grupos a 1 pulgada o menos',vista:'Líneas de vista entre bases',carga:'Distancia de carga y llegada',filas:'Fila de pelea y de apoyo',bajas:'Orden de retirar las figuras',dados:'Dados buenos apartados y conversión de 1 a 3'})[pic]) : ''}<p>${esc(text)}</p>${extra}<form id="step-form" data-step="${key}">${fields}<button class="primary">${state.step === actionSteps(state.action).length - 1 ? 'Listo' : 'Ya está · Siguiente'}</button></form>${ref(citation)}`;
 }
 function score() {
   const g = state.game, i = g.step;
   const content = {
-    0: ['¿Quién controla cada marcador?', 'Para cada marcador de la misión, suma el Supply de tus grupos que estén a 3 pulgadas o menos y lo vean. Gana quien sume más.', 'Part 8.9.1; inicio rápido, p. 8'],
+    0: ['¿Quién controla cada marcador?', 'Para cada marcador de la misión, suma el suministro de tus grupos que estén a 3 pulgadas o menos y lo vean. Gana quien sume más.', 'Part 8.9.1; inicio rápido, p. 8'],
     1: ['¿Cuántos puntos llevan?', 'Cada quien suma lo que diga la carta de misión. Anota el total de puntos de cada uno.', 'Part 8.9.2; carta de misión'],
     2: ['¿Se acaba la partida?', 'Se acaba si alguien ya no tiene nada en la mesa ni en reserva, o si fue la última ronda, según la misión.', 'Part 8.9.3; inicio rápido, p. 8'],
     4: ['Dejen lista la mesa.', 'Quita fichitas y marcadores, menos los de daño y los de misión. Voltea las cartas usadas.', 'Part 8.9.4–8.9.5'],
     5: ['¿Quién empieza la siguiente ronda?', 'El que va perdiendo en puntos. Si empatan, tiran un dado.', 'Guion §5; Part 8.9.6; inicio rápido, p. 8'],
   }[i];
   let fields = '', extra = '';
-  if (i === 0) extra = diagram('marcador','Marcador con radio de 3 pulgadas y suma de Supply') + '<p class="hint">Duda: decidan entre ustedes. En empate, el reglamento (8.9.1) dice que nadie lo controla; el inicio rápido p. 8 dice otra cosa.</p>';
-  if (i === 1) fields = g.players.map((p, j) => input(`points${j}`, esc(p.name), p.points, 0, 9999)).join('');
+  if (i === 0) extra = diagram('marcador','Marcador con radio de 3 pulgadas y suma de suministro') + '<p class="hint">Duda: decidan entre ustedes. En empate, el reglamento (8.9.1) dice que nadie lo controla; el inicio rápido p. 8 dice otra cosa.</p>';
+  if (i === 1) fields = g.players.map((p, j) => input(`points${j}`, `<span data-player-name>${esc(p.name)}</span>`, p.points, 0, 9999)).join('');
   if (i === 2) fields = g.round === g.rounds ? '<p>Esta es la última ronda indicada en la misión.</p>' : '<label>¿Alguien se quedó sin nada en mesa ni reserva?<select name="end" required><option value="">Revisen los dos</option><option value="no">No, seguimos jugando</option><option value="yes">Sí, se acaba</option></select></label>';
   if (i === 5) {
-    if (g.players[0].points === g.players[1].points) fields = `<label>¿Quién ganó la tirada?<select name="tie" required><option value="">Tiren y elijan</option>${g.players.map((p,j)=>`<option value="${j}">${esc(p.name)}</option>`).join('')}</select></label>`;
+    if (g.players[0].points === g.players[1].points) fields = `<label>¿Quién ganó la tirada?<select name="tie" required><option value="">Tiren y elijan</option>${g.players.map((p,j)=>`<option data-player-name value="${j}">${esc(p.name)}</option>`).join('')}</select></label>`;
     else extra = `<p class="counter">Empieza <strong>${esc(g.players[g.players[0].points < g.players[1].points ? 0 : 1].name)}</strong></p>`;
   }
   return `<p class="eyebrow">PRIMERO ${esc(g.players[g.first].name)}</p><h2>${content[0]}</h2><p>${content[1]}</p>${extra}<form id="score-form">${fields}<button class="primary">${i === 5 ? 'Siguiente ronda' : 'Ya está · Siguiente'}</button></form>${ref(content[2])}`;
@@ -136,8 +141,8 @@ function body() {
   if (!state) return setup();
   const g = state.game;
   switch (state.screen) {
-    case 'overview': return `<h2>${MOMENTS[g.phase]}.</h2><p>Cada ronda tiene 4 momentos: mover, atacar de lejos o cargar, pelear cuerpo a cuerpo y contar puntos.</p><p>${g.phase === 3 ? 'Lo hace primero quien tiene la ficha de primer jugador.' : 'Se van turnando: tú usas un grupo, luego el otro jugador usa un grupo. Cada grupo hace una sola cosa por momento.'}</p>${diagram(g.phase === 3 ? 'marcador' : ['coherencia','carga','filas'][g.phase], 'Vista desde arriba de las figuras en la mesa')}${button('Vamos paso a paso', 'data-next', true)}${ref('Guion §1; Part 8.2')}`;
-    case 'turn': return `<p class="eyebrow">¿A QUIÉN LE TOCA?</p><h2 class="player-name">${esc(g.players[g.active].name)}</h2><p>${g.players[g.active].faction === 'terran' ? 'Terran · Los azules' : 'Zerg · Los morados'}</p>${diagram(g.phase === 2 ? 'filas' : 'trabados','Los grupos de ambos jugadores vistos desde arriba')}<p>${g.passed[1-g.active] ? 'El otro jugador ya pasó. Puedes terminar tus grupos.' : 'Elige un grupo y te digo qué sigue.'}</p>${button('Elegir mi grupo', 'data-next', true)}`;
+    case 'overview': return `<h2>${moment(g.phase)}.</h2><p>Cada ronda tiene 4 momentos: mover, atacar de lejos o cargar, pelear cuerpo a cuerpo y contar puntos.</p><p>${g.phase === 3 ? 'Lo hace primero quien tiene la ficha de primer jugador.' : 'Se van turnando: tú usas un grupo, luego el otro jugador usa un grupo. Cada grupo hace una sola cosa por momento.'}</p>${diagram(g.phase === 3 ? 'marcador' : ['coherencia','carga','filas'][g.phase], 'Vista desde arriba de las figuras en la mesa')}${button('Vamos paso a paso', 'data-next', true)}${ref('Guion §1; Part 8.2')}`;
+    case 'turn': return `<p class="eyebrow">¿A QUIÉN LE TOCA?</p><h2 class="player-name" data-player-name>${esc(g.players[g.active].name)}</h2><p>${g.players[g.active].faction === 'terran' ? 'Terran · Los azules' : 'Zerg · Los morados'}</p>${diagram(g.phase === 2 ? 'filas' : 'trabados','Los grupos de ambos jugadores vistos desde arriba')}<p>${g.passed[1-g.active] ? 'El otro jugador ya pasó. Puedes terminar tus grupos.' : 'Elige un grupo y te digo qué sigue.'}</p>${button('Elegir mi grupo', 'data-next', true)}`;
     case 'groups': return groups();
     case 'count': return `${portrait(mine())}<h2>¿Cuántas figuras tiene este grupo?</h2><p>Cuenta tus ${esc(name(mine()))} que siguen en la mesa, o las que van a entrar.</p><form id="count-form">${input('count','Figuras de este grupo',group().count,1,Math.max(...mine().supplyByModels.map(x=>x.max)))}<button class="primary">Así está mi grupo</button></form>${ref('Data Disc: ' + mine().id)}`;
     case 'action': return actions();
@@ -156,7 +161,7 @@ function render() {
   app.innerHTML = `${top()}<section class="coach-panel">${body()}<p id="error" role="alert" tabindex="-1"></p></section><nav class="controls" aria-label="Controles del entrenador">${button('Atrás','data-back' + (history.length ? '' : ' disabled'))}${button('Ver carta','data-card')}${button('Paso','data-pass' + (!state || state.game.phase === 3 || state.game.stage !== 'activation' || state.screen === 'pass' ? ' disabled' : ''))}</nav>`;
   document.querySelector('#storage-notice').textContent = warning;
   document.querySelector('#storage-notice').hidden = !warning;
-  app.querySelectorAll('.portrait img').forEach(img => { img.onerror = () => img.remove(); });
+  handlePortraits(app);
   app.querySelectorAll('[data-next]').forEach(b => b.onclick = () => commit(()=>dispatch({type:'next'})));
   app.querySelector('[data-back]').onclick = () => { state = history.pop(); persist(); render(); };
   app.querySelector('[data-pass]').onclick = () => commit(()=>dispatch({type:'pass'}));
@@ -168,12 +173,12 @@ function render() {
   app.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>commit(()=>dispatch({type:'target',id:b.dataset.target})));
   app.querySelectorAll('[data-weapon]').forEach(b=>b.onclick=()=>commit(()=>dispatch({type:'weapon',index:Number(b.dataset.weapon)})));
   app.querySelector('[data-card]').onclick = () => {
-    const chosen = state && state.selected !== null ? mine() : units[0];
+    const chosen = (state && state.selected !== null ? mine() : null) ?? units[0];
     const content = document.querySelector('#card-content');
-    content.innerHTML = `<label>Ver otra carta<select id="card-unit">${units.map(u=>`<option value="${u.id}" ${u.id===chosen?.id ? 'selected' : ''}>${esc(es.units[u.id].name)}</option>`).join('')}</select></label><div id="single-card"></div>`;
-    const show = id => { document.querySelector('#single-card').innerHTML = card(unit(id),es,state?.game.phase ?? 0); document.querySelector('#single-card > details').open = true; };
+    content.innerHTML = `<label>Ver otra carta<select id="card-unit">${units.map(u=>`<option value="${u.id}" ${u.id===chosen?.id ? 'selected' : ''}>${esc(unitName(u,es,language))}</option>`).join('')}</select></label><div id="single-card"></div>`;
+    const show = id => { document.querySelector('#single-card').innerHTML = card(unit(id),es,state?.game.phase ?? 0,cardOptions()); handlePortraits(content); document.querySelector('#single-card > details').open = true; };
     show(chosen?.id ?? units[0].id); document.querySelector('#card-unit').onchange=e=>show(e.target.value);
-    document.querySelector('#card-dialog').showModal();
+    localizeCoach(content,language); document.querySelector('#card-dialog').showModal();
   };
   const submit = (id, fn) => { const form = app.querySelector(id); if(form) form.onsubmit=e=>{e.preventDefault();commit(()=>fn(new FormData(form)));}; };
   submit('#setup-form',d=>{ state=trainer({names:[d.get('terran'),d.get('zerg')],first:Number(d.get('first')),rounds:Number(d.get('rounds'))}); });
@@ -197,19 +202,54 @@ function render() {
     const result=roll(Number(b.dataset.dice),Number(b.dataset.threshold));
     const value=b.dataset.roll==='bonus'?Math.ceil(result.faces[0]/2):b.dataset.roll==='charge'?result.faces[0]:result.good;
     app.querySelector(`input[name="${b.dataset.roll}"]`).value=value;
-    app.querySelector('#roll-result').textContent=`Salió: ${result.faces.join(', ')}. Resultado: ${value}.`;
+    app.querySelector('#roll-result').textContent=language === 'en' ? `Rolled: ${result.faces.join(', ')}. Result: ${value}.` : `Salió: ${result.faces.join(', ')}. Resultado: ${value}.`;
   });
+  localizeCoach(app,language);
+  localizeCoach(document.querySelector('#storage-notice'),language);
   app.focus({preventScroll:true}); window.scrollTo(0,0);
 }
 try {
   const read=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json();};
-  const [data,translations]=await Promise.all([read('data/units.json'),read('data/es.json')]);
+  const [data,translations,terms,termsEs,explanations]=await Promise.all([read('data/units.json'),read('data/es.json'),read('data/glossary.json'),read('data/glossary-es.json'),read('data/ability-tips.json')]);
+  glossary=terms.data; glossaryEs=termsEs; tips=explanations;
+  await Promise.all(['coherencia','trabados','vista','carga','filas','bajas','marcador','dados'].map(async id=>{
+    const response=await fetch(`img/diagramas/${id}.svg`);
+    if(!response.ok) throw Error(id);
+    const svg=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
+    localizeCoach(svg.documentElement,'en');
+    diagramImages[id]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  }));
   es=translations; units=STARTER_IDS.map(id=>data.data.find(u=>u.id===id));
   if(units.some(u=>!u||!es.units[u.id])||data.meta.dataVersion!==es.meta.dataVersion)throw Error('Datos incompatibles');
-  document.querySelector('#legal').textContent=data.meta.legal;
+  try { storage=window.localStorage; } catch { /* Storage may be blocked. */ }
+  language=readLanguage(storage);
+  const header=document.querySelector('.masthead'), footer=document.querySelector('footer');
+  const originalHeader=header.innerHTML, originalFooter=footer.innerHTML;
+  function setLanguage() {
+    document.documentElement.lang=language;
+    document.title=language === 'en' ? 'StarCraft TMG · Coach' : 'StarCraft TMG · Entrenador';
+    header.innerHTML=originalHeader; footer.innerHTML=originalFooter;
+    document.querySelector('#legal').textContent=language === 'en' ? data.meta.legal : 'Herramienta gratuita de aficionados, no oficial. Sin afiliación, respaldo ni patrocinio de Blizzard Entertainment o Archon Studio. StarCraft® es una marca de Blizzard Entertainment, Inc. Textos de cartas y datos © Blizzard Entertainment, Inc. y © Archon Sp. z o.o.; usados como referencia no comercial.';
+    localizeCoach(header,language); localizeCoach(footer,language);
+    document.querySelector('#close-card').textContent=language === 'en' ? 'Back to the step' : 'Volver al paso';
+    document.querySelector('#card-dialog').setAttribute('aria-label',language === 'en' ? 'View card' : 'Ver carta');
+    const toggle=document.querySelector('#language');
+    toggle.textContent=language === 'en' ? 'EN / ES' : 'ES / EN';
+    toggle.setAttribute('aria-label',language === 'en' ? 'Cambiar a español' : 'Switch to English');
+    toggle.onclick=()=>{
+      const drafts=[...app.querySelectorAll('input,select')].map(el=>({key:el.name||el.id,value:el.value,checked:el.checked}));
+      language=language === 'en' ? 'es' : 'en'; saveLanguage(storage,language); setLanguage(); render();
+      for(const saved of drafts) {
+        const el=[...app.querySelectorAll('input,select')].find(el=>(el.name||el.id)===saved.key);
+        if(el) { el.value=saved.value; if('checked' in el) el.checked=saved.checked; }
+      }
+      app.querySelector('#evade-allowed')?.dispatchEvent(new Event('change'));
+    };
+  }
+  setLanguage();
   document.querySelector('#close-card').onclick=()=>document.querySelector('#card-dialog').close();
   try {
-    const saved=JSON.parse(localStorage.getItem(KEY));
+    const saved=JSON.parse(storage?.getItem(KEY) ?? 'null');
     if(saved) {
       const s=saved.state;
       if(s && !validTrainer(s,units))throw Error('Partida inválida');

@@ -1,44 +1,52 @@
 import { PHASES, phaseItems } from './game.mjs';
-import { GUIDE } from './guide.mjs';
-export function card(u, es, phase) {
-const state = { phase };
-const t = value => es.terms[value] ?? value;
-const escape = value => String(value ?? '—').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const citation = text => `<small class="source">${escape(text)}</small>`;
-function weapon(w) {
-  const range = typeof w.range === 'number' ? `${w.range}″` : t(w.range);
-  return `<div class="entry"><h3>${escape(t(w.name))}</h3><p class="kind">${escape(t(w.phase))}</p>
-    <p class="weapon-stats">Alcance (RNG) <b>${escape(range)}</b> · Objetivo (Target) <b>${escape(t(w.target))}</b><br>
-    Ataques (RoA) <b>${escape(w.rateOfAttack)}</b> · Impactar (Hit) <b>${escape(w.hit)}</b> · Daño (DMG) <b>${escape(w.damage)}</b><br>
-    Potenciación (Surge Type): ${escape(w.surgeType.map(t).join(', ') || '—')} · Dados (S Dice): ${escape(w.surgeDice)}</p>
-    ${w.keywords.length ? `<p>${escape(w.keywords.map(t).join(' · '))}</p>` : ''}</div>`;
-}
-function kind(value) {
-  return value.split(' · ').map(part => t(part)).join(' · ');
-}
-function ability(a, text) {
-  return `<div class="entry"><h3>${escape(t(a.name))}</h3><p class="kind">${escape(kind(a.kind))} · ${escape(t(a.phase))}</p><p>${escape(text)}</p></div>`;
-}
-function unitCard(u) {
+import { escape as e, unitName, portrait } from './locale.mjs';
+
+// Card text stays in Data Disc; explanations are a separate, cited reading aid.
+export function card(u, es, phase, { language = 'es', glossary = [], glossaryEs = {}, tips = {} } = {}) {
+  const l = (spanish, english) => language === 'en' ? english : spanish;
+  const t = value => language === 'en' ? value : es.terms[value] ?? value;
   const local = es.units[u.id];
-  const relevant = phaseItems(u, PHASES[state.phase]);
-  const stats = [['Velocidad (Speed)', u.stats.speed], ['Armadura (Armour)', u.stats.armour], ['Evasión (Evade)', u.stats.evade], ['Vida (HP)', u.stats.hitPoints], ['Escudo (Shield)', u.stats.shield], ['Tamaño (Size)', u.stats.size]];
-  const source = `Data Disc · units.json → ${u.id} · ${es.meta.dataVersion}`;
-  return `<details class="unit ${u.race}" data-unit="${u.id}"><summary>${escape(local.name)}<small>${u.summoned ? 'Invocada · ' : ''}${u.unique ? 'Única · ' : ''}${relevant.weapons.length} armas · ${relevant.abilities.length} habilidades en esta fase</small></summary>
-  <div class="unit-body"><p class="tags">${escape([...u.factionTags, ...u.combatTags].map(t).join(' · '))}<br>Peana (Base): ${escape(u.base)}${u.armySlot ? ` · ${escape(t(u.armySlot))}` : ''} · ${escape(t(u.combatRole))}</p>
-  <dl class="stats">${stats.map(([label, value]) => `<div><dt>${label}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>
-  <p class="hint">Supply por miniaturas: ${u.supplyByModels.map(s => `${s.min === s.max ? s.min : `${s.min}–${s.max}`} → ${s.supply}`).join(' · ')}.</p>
-  <h3>En ${escape(GUIDE[state.phase].title.toLowerCase())}</h3>
-  ${relevant.weapons.map(weapon).join('')}${relevant.abilities.map(a => ability(a, local.abilities[a.name])).join('')}
-  ${!relevant.weapons.length && !relevant.abilities.length ? '<p class="hint">Sin armas ni habilidades de carta para esta fase. Consulta las acciones de la guía.</p>' : ''}
-  ${citation(`${source}; Phase Boxes: inicio rápido, p. 4 / Part 5.1.9. Activas: Part 10.2.`)}
-  <details><summary>Ficha completa y mejoras</summary>
-    ${u.compositions.length ? `<p class="hint">Opciones de composición (no cantidades de la caja): ${u.compositions.map(c => `${c.models} miniaturas / ${c.minerals} minerales / ${c.supply} Supply`).join('; ')}.</p>` : '<p class="hint">Unidad invocada; sin opción de reclutamiento en estos datos.</p>'}
-    <h3>Todas las armas</h3>${u.weapons.map(weapon).join('') || '<p class="hint">Sin armas en la ficha.</p>'}
-    <h3>Todas las habilidades</h3>${u.abilities.map(a => ability(a, local.abilities[a.name])).join('')}
-    ${u.upgrades.length ? `<details><summary>Mejoras opcionales · No aplicadas</summary><p class="hint">Se compran al crear el ejército. Los costes siguen el orden de las composiciones de arriba. Una mejora de Especialista (SPECIALIST) se asigna solo a una miniatura designada.</p>${citation('Inicio rápido, p. 4; Part 5.2, 9.1.7')}${u.upgrades.map(up => `<div class="entry"><h3>${escape(t(up.name))}</h3><p class="kind">${escape(t(up.phase))} · ${up.kind ? escape(kind(up.kind)) + ' · ' : ''}${up.cost.join(' / ')} minerales${up.specialist ? ' · Especialista (SPECIALIST)' : ''}</p>${up.replaces ? `<p>Sustituye: ${escape(t(up.replaces))}.</p>` : ''}${up.text ? `<p>${escape(local.upgrades[up.name])}</p>` : ''}${up.weapon ? weapon(up.weapon) : ''}</div>`).join('')}</details>` : ''}
-    ${citation(source)}
-  </details></div></details>`;
-}
-return unitCard(u);
+  const phaseIcon = p => ({Movement:'➜', Assault:'◎', Combat:'⚔', Scoring:'◆', Any:'✦'})[p];
+  const source = text => `<details class="reference"><summary>${l('¿De dónde sale esto?', 'Source')}</summary><p>${e(text)}</p></details>`;
+  const kind = value => value.split(' · ').map(t).join(' · ');
+  function keywords(text) {
+    const entries = glossary.filter(g => ['keyword','status'].includes(g.category) && g.matches.some(m =>
+      new RegExp(`\\b${m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}S?\\b`, 'i').test(text)));
+    const unknown = [...new Set(text.match(/\b[A-Z][A-Z-]+(?: [A-Z][A-Z-]+)*\b/g) ?? [])]
+      .filter(word => !['CP','BM','X','Y'].includes(word) && !entries.some(g => g.matches.some(m => word.includes(m.toUpperCase()))));
+    return entries.map(g => `<div class="keyword"><b>${e(language === 'en' ? g.term : glossaryEs[g.id]?.[0] ?? l('Término de carta','Card term'))}</b><p>${e(language === 'en' ? g.definition : glossaryEs[g.id]?.[1] ?? `Duda: revisar reglamento ${g.rulesRef}.`)}</p>${source(`Data Disc · glossary.json → ${g.id}; ${g.rulesRef}`)}</div>`).join('') +
+      unknown.map(() => `<p class="hint">${l('Duda: revisar reglamento Part 11 y el texto de carta.', 'Unclear: check Core Rules Part 11 and the card text.')}</p>`).join('');
+  }
+  function weapon(w) {
+    const range = typeof w.range === 'number' ? `${w.range}″` : t(w.range);
+    return `<section class="weapon entry"><h3><span aria-hidden="true">${phaseIcon(w.phase)}</span> ${e(t(w.name))}</h3><p class="kind">${e(t(w.phase))} · ${e(t(w.target))}</p>
+      <div class="weapon-values">${[[l('Alcance','Range'),range],[l('Dados por figura','RoA'),w.rateOfAttack],[l('Pega con','Hit'),w.hit],[l('Daño','Damage'),w.damage]].map(([label,value])=>`<span>${label}<b>${e(value)}</b></span>`).join('')}</div>
+      <p>${l('Potenciación contra','Surge Type')}: ${e(w.surgeType.map(t).join(', ') || '—')} · ${l('Dado','S Dice')}: ${e(w.surgeDice)}</p>
+      ${w.keywords.map(k => `<p class="kind">${e(t(k))}</p>${keywords(k)}`).join('')}</section>`;
+  }
+  function ability(a, translated, upgrade = false) {
+    const cost = a.kind?.match(/(?:\d+|X) (?:CP|BM)/)?.[0];
+    const costText = cost ? `${cost}${cost.endsWith('CP') ? l(' · puntos de mando',' · Command Points') : l(' · biomasa',' · Biomass')}` : l('Sin coste de recurso indicado en la carta.', 'No resource cost listed on the card.');
+    const tip = tips[a.name]?.[language] ?? l('Sigue las condiciones y distancias del texto de carta. Duda: revisar reglamento Part 10 antes de aplicar una interacción no explicada.', 'Follow the card conditions and distances. Unclear: check Core Rules Part 10 before applying an unexplained interaction.');
+    return `<section class="ability entry"><h3>${e(t(a.name))}</h3><p class="kind">${phaseIcon(a.phase)} ${e(t(a.phase))}${a.kind ? ` · ${e(kind(a.kind))}` : ''}</p>
+      <p class="card-text">${e(language === 'en' ? a.text : translated)}</p>
+      <div class="plain-language"><h4>${l('En la mesa · cuándo te sirve','On the table · when to use it')}</h4><p>${e(tip)}</p><p><b>${l('Coste','Cost')}:</b> ${e(costText)}</p>${upgrade ? `<p>${l('Mejora opcional: no aplicada al entrenador.', 'Optional upgrade: not applied to the coach.')}</p>` : ''}</div>
+      ${keywords(`${a.text} ${a.kind ?? ''}`)}${source(`Data Disc · units.json → ${u.id} → ${a.name}; Part 10`)}</section>`;
+  }
+  const relevant = phaseItems(u, PHASES[phase]);
+  const stats = [['➜',l('Velocidad','Speed'),u.stats.speed],['⬡',l('Armadura','Armour'),u.stats.armour],['↝',l('Esquiva','Evade'),u.stats.evade],['♥',l('Vida','HP'),u.stats.hitPoints],['↕',l('Tamaño','Size'),u.stats.size]];
+  return `<details class="unit digital-card ${u.race}" data-unit="${u.id}"><summary>${e(unitName(u,es,language))}<small>${l('Carta de tu figura','Your model’s card')}</small></summary>
+    <div class="card-hero">${portrait(u,es,language,true)}<div><p class="eyebrow">${u.race === 'terran' ? 'TERRAN' : 'ZERG'}</p><h2>${e(unitName(u,es,language))}</h2><p>${e([...u.factionTags,...u.combatTags].map(t).join(' · '))}</p></div></div>
+    <div class="unit-body"><dl class="stat-tokens">${stats.map(([icon,label,value])=>`<div><dt><span aria-hidden="true">${icon}</span>${label}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
+      <p class="tags">${l('Base','Base')}: ${e(u.base)} · ${l('Escudo','Shield')}: ${e(u.stats.shield)} · ${e(t(u.combatRole))}${u.unique ? l(' · Única',' · Unique') : ''}${u.summoned ? l(' · Invocada',' · Summoned') : ''}</p>
+      <p>${l('Suministro por figuras','Supply by model count')}: ${u.supplyByModels.map(s=>`${s.min===s.max?s.min:`${s.min}–${s.max}`} → ${s.supply}`).join(' · ')}</p>
+      <h3>${l('En este momento','This Phase')} · ${e(t(PHASES[phase]))}</h3>
+      ${relevant.weapons.map(weapon).join('')}${relevant.abilities.map(a=>ability(a,local.abilities[a.name])).join('')}
+      ${!relevant.weapons.length && !relevant.abilities.length ? `<p>${l('Sin armas ni habilidades de carta para este momento. Sigue las acciones del entrenador.', 'No card weapons or abilities for this Phase. Follow the coach actions.')}</p>` : ''}
+      <details><summary>${l('Ficha completa y mejoras','Full card and upgrades')}</summary>
+      <p>${l('Opciones al crear el ejército','Army building options')}: ${u.compositions.map(c=>`${c.models} ${l('figuras','models')} / ${c.minerals} ${l('minerales','minerals')} / ${c.supply} ${l('suministro','Supply')}`).join('; ') || l('Invocada; no se recluta.','Summoned; not recruited.')}</p>
+      <h3>${l('Todas las armas','All weapons')}</h3>${u.weapons.map(weapon).join('') || `<p>${l('Sin armas.','No weapons.')}</p>`}
+      <h3>${l('Todas las habilidades','All abilities')}</h3>${u.abilities.map(a=>ability(a,local.abilities[a.name])).join('')}
+      ${u.upgrades.length ? `<details><summary>${l('Mejoras opcionales · No aplicadas','Optional upgrades · Not applied')}</summary><p>${l('Se compran al crear el ejército. Los costes siguen el orden de las composiciones de arriba. Una mejora de especialista se asigna a una sola figura.', 'Buy these when building your army. Costs follow the composition order above. A Specialist upgrade goes to one designated model.')}</p>${source('Part 5.2, 9.1.7')}${u.upgrades.map(up=>`<section class="upgrade"><h3>${e(t(up.name))}</h3><p>${up.cost.join(' / ')} ${l('minerales','minerals')}${up.specialist ? l(' · Especialista',' · Specialist') : ''}</p>${up.replaces ? `<p>${l('Sustituye','Replaces')}: ${e(t(up.replaces))}</p>` : ''}${up.text ? ability(up,local.upgrades[up.name],true) : ''}${up.weapon ? weapon(up.weapon) : ''}</section>`).join('')}</details>` : ''}
+      </details>${source(`Data Disc · units.json → ${u.id} · ${es.meta.dataVersion}; Phase Boxes: Part 5.1.9; Part 10.2`)}</div></details>`;
 }

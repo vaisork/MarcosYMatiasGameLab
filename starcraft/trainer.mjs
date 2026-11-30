@@ -7,7 +7,7 @@ export const speed = (unit, count) => Number(String(unit.stats.speed).split('/')
 export const supply = (unit, count) => unit.supplyByModels.find(s => count >= s.min && count <= s.max)?.supply;
 export function integer(value, min, max) {
   const n = Number(value);
-  if (value === '' || !Number.isSafeInteger(n) || n < min || n > max) throw Error(`Escribe un número entero entre ${min} y ${max}.`);
+  if (!['number','string'].includes(typeof value) || String(value).trim() === '' || !Number.isSafeInteger(n) || n < min || n > max) throw Error(`Escribe un número entero entre ${min} y ${max}.`);
   return n;
 }
 export function trainer(options = {}) {
@@ -118,19 +118,34 @@ export function transition(state, event, units) {
 export function validTrainer(s, units) {
   if (!s || !validState(s.game) || !Array.isArray(s.groups) ||
       !['overview','turn','groups','count','action','target','weapon','steps','done','pass','score','ended'].includes(s.screen) ||
-      !Number.isInteger(s.step) || s.step < 0 || !s.answers || typeof s.answers !== 'object') return false;
-  if (!s.groups.every(g => units.some(u => u.id === g.id && u.race === s.game.players[g.owner]?.faction &&
+      !Number.isInteger(s.step) || s.step < 0 || !s.answers || typeof s.answers !== 'object' || Array.isArray(s.answers)) return false;
+  if (!s.groups.every(g => g && [0, 1].includes(g.owner) && units.some(u => u.id === g.id && u.race === s.game.players[g.owner]?.faction &&
       Number.isInteger(g.count) && g.count > 0 && g.count <= Math.max(...u.supplyByModels.map(x => x.max))) &&
-      Number.isInteger(g.key) && typeof g.used === 'boolean')) return false;
+      Number.isInteger(g.key) && g.key >= 0 && typeof g.used === 'boolean')) return false;
   if (new Set(s.groups.map(g => g.key)).size !== s.groups.length) return false;
   const selected = s.groups.find(g => g.key === s.selected);
   const screen = s.screen === 'pass' ? s.returnScreen : s.screen;
+  if (s.screen === 'pass' && s.game.stage !== 'activation') return false;
+  if (!['overview','turn','groups','count','action','target','weapon','steps','done','score','ended'].includes(screen)) return false;
+  if (screen === 'score' && (s.game.stage !== 'scoring' || ![0,1,2,4,5].includes(s.game.step))) return false;
+  if (screen === 'ended' && s.game.stage !== 'ended') return false;
+  if (!['overview','score','ended'].includes(screen) && s.game.stage !== 'activation') return false;
   if (['count','action','target','weapon','steps','done'].includes(screen) && !selected) return false;
+  if (['count','action','target','weapon','steps','done'].includes(screen) && selected.owner !== s.game.active) return false;
+  if (['target','weapon','steps','done'].includes(screen) && !ACTIONS[s.game.phase]?.includes(s.action)) return false;
+  if (['target','weapon'].includes(screen) && !['Disparar','Pelear'].includes(s.action)) return false;
+  if (['count','action','target','weapon','steps'].includes(screen) && selected.used) return false;
+  if (screen === 'done' && !selected.used) return false;
+  if (s.answers.fighters !== undefined && (!Number.isInteger(s.answers.fighters) || s.answers.fighters < 1 || s.answers.fighters > selected?.count)) return false;
+  if (s.answers.evadeAllowed !== undefined && typeof s.answers.evadeAllowed !== 'boolean') return false;
+  if (s.answers.charge !== undefined && (!Number.isInteger(s.answers.charge) || s.answers.charge < 1 || s.answers.charge > 6)) return false;
+  if (screen === 'steps' && s.action === 'Cargar' && s.step === 2 && s.answers.charge === undefined) return false;
   if (screen === 'steps' && (!ACTIONS[s.game.phase]?.includes(s.action) || s.step >= actionSteps(s.action).length)) return false;
   if (['weapon','steps','done'].includes(screen) && ['Disparar','Pelear'].includes(s.action)) {
     const attacker = units.find(u => u.id === selected?.id), defender = units.find(u => u.id === s.target);
     const weapon = attacker?.weapons.filter(w => w.phase === PHASES[s.game.phase])[s.weapon];
-    if (!defender || !weapon || defender.race === attacker.race) return false;
+    if (!defender || !weapon || defender.race === attacker.race ||
+        (weapon.target !== 'All' && !defender.combatTags.includes(weapon.target))) return false;
     try { attackNumbers(attacker, defender, weapon, s.answers.fighters ?? selected.count, s.answers); }
     catch { return false; }
   }
