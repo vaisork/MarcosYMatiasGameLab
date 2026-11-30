@@ -61,7 +61,7 @@ test('traducciones de ventanas conservan nombres, conteo, umbrales y acciones in
 
 test('guardados corruptos: objetos nulos, fase incoherente, figuras de apoyo y dado de carga inválidos',()=>{
  const event=(s,type,values={})=>transition(s,{type,...values},units);
- const start=event(trainer(),'next');
+ const start=event(event(trainer(),'next'),'starter',{value:0});
  for(const corrupt of [null,{}, {...start,groups:[null]}, {...start,answers:[]}, {...start,screen:'pass',returnScreen:'unknown'}, {...start,screen:'score'}, {...start,screen:'ended'}])assert.equal(validTrainer(corrupt,units),false);
  let s=event(start,'group',{id:'marine'});s=event(s,'count',{value:6});s=event(s,'action',{value:'Mover'});
  assert.equal(validTrainer({...s,answers:{fighters:7}},units),false);

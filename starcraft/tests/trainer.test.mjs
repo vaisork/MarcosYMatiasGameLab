@@ -8,9 +8,10 @@ const es = JSON.parse(await readFile(new URL('../data/es.json', import.meta.url)
 const units = data.data;
 const u = id => units.find(x => x.id === id);
 const step = (s, type, values={}) => transition(s,{type,...values},units);
-const start = () => step(trainer({names:['Javier','Marcos']}),'next');
+const choose = s => s.screen === 'choose' ? step(s,'starter',{value:s.game.first}) : s;
+const start = () => choose(step(trainer({names:['Javier','Marcos']}),'next'));
 const pass = s => step(step(s,'pass'),'confirmPass');
-const nextPhase = s => step(pass(pass(s)),'next');
+const nextPhase = s => choose(step(pass(pass(s)),'next'));
 function select(s,id,action) {
   s=step(s,'next'); assert.equal(s.screen,'groups');
   s=step(s,'group',{id}); assert.equal(s.screen,'count');
@@ -27,7 +28,7 @@ test('guion: ventanas por fase, un grupo por turno y fichitas reiniciadas entre 
   s=pass(s);assert.equal(s.game.active,0);assert.equal(s.game.first,1);
   assert.throws(()=>step(s,'group',{key:0}),/fichita/);
   s=pass(s);assert.equal(s.screen,'overview');assert.equal(s.game.phase,1);assert.equal(s.groups[0].used,false);
-  s=step(s,'next');assert.equal(s.game.active,1);
+  s=choose(step(s,'next'));assert.equal(s.game.active,1);
   s=nextPhase(s);assert.equal(s.game.phase,2);assert.equal(s.screen,'turn');
   s=nextPhase(s);assert.equal(s.game.phase,3);assert.equal(s.screen,'score');
 });
@@ -39,7 +40,7 @@ test('Paso: cancelar conserva turno, quien pasó no vuelve, ambos avanzan y el p
   s=pass(s);assert.equal(s.game.active,1);
   s=select(s,'zergling','Quedarse');s=step(s,'next');s=step(s,'next');
   assert.equal(s.game.active,1);assert.equal(s.game.phase,0);
-  s=pass(s);s=step(s,'next');assert.equal(s.game.phase,1);assert.equal(s.game.active,0);
+  s=pass(s);s=choose(step(s,'next'));assert.equal(s.game.phase,1);assert.equal(s.game.active,0);
 });
 
 test('ejemplo del guion: 6 Marines, 12 dados, 3+, armadura 6+, sin esquiva',()=>{
@@ -48,7 +49,7 @@ test('ejemplo del guion: 6 Marines, 12 dados, 3+, armadura 6+, sin esquiva',()=>
   let n=attackNumbers(marine,target,weapon,6);
   assert.equal(n.dice,12);
   n=attackNumbers(marine,target,weapon,6,{hits:8,bonus:2,armour:1,evade:4});
-  assert.equal(n.unsaved,2);assert.equal(n.armourDice,6);assert.equal(n.evadeDice,5);
+  assert.equal(n.unsaved,2);assert.equal(n.armourDice,6);assert.equal(n.evadeDice,7);
   assert.equal(n.canEvade,false);assert.equal(n.remaining,7);assert.equal(n.damage,7);assert.equal(n.hp,1);
   assert.equal(attackNumbers(marine,target,weapon,6,{hits:1,bonus:3}).unsaved,1);
   assert.equal(attackNumbers(marine,target,weapon,6,{hits:0,bonus:3}).damage,0);
@@ -98,7 +99,7 @@ test('cinco ventanas de puntuación, empate explícito, nueva ronda y final seg�
   s=step(s,'score');assert.equal(s.game.step,5);
   assert.deepEqual(step(s,'score'),s);
   s=step(s,'score',{tieWinner:1});assert.equal(s.game.round,2);assert.equal(s.game.first,1);assert.equal(s.screen,'overview');
-  let end=step(trainer({rounds:1}),'next');for(let i=0;i<3;i++)end=nextPhase(end);
+  let end=choose(step(trainer({rounds:1}),'next'));for(let i=0;i<3;i++)end=nextPhase(end);
   end=step(end,'score');end=step(end,'score',{points:[0,1]});end=step(end,'score');assert.equal(end.screen,'ended');
 });
 

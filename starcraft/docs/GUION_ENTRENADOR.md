@@ -16,27 +16,32 @@ Pedido de Javier (29/11): «me estás dando exactamente las mismas instrucciones
 
 ## 1. Cómo va una ronda (8.2)
 
+Antes de empezar: cada quien tira 2 dados y suma; repitan empates. El ganador asigna la ficha de primer jugador a cualquiera de los dos (Parte 8.2.2; inicio rápido §3/3.2).
+
 > Cada ronda tiene 4 momentos: **mover**, **atacar de lejos o cargar**, **pelear cuerpo a cuerpo** y **contar puntos**.
 > En los tres primeros se van turnando: tú mueves **un grupo**, luego Marcos mueve **un grupo**, y así.
-> Cada grupo hace **una sola cosa** por momento. Cuando lo uses, ponle una fichita al lado para acordarte.
-> Si ya no quieres hacer nada más en ese momento, toca **«Paso»**. Marcos termina sus grupos y siguen. El primero que pasa empieza el siguiente momento.
+> Cada grupo hace **una sola cosa** por momento. Al terminar de mover, ponle fichita con el lado de movimiento; al terminar asalto, voltéala; después de pelear, quítala (Parte 7.3.2, 8.6.1, 8.8).
+> Al pasar en movimiento, pon fichita a los grupos en mesa que no usaste; en asalto, voltéalas. En combate solo puedes pasar si no quedan grupos trabados por activar. La app mantiene el cambio de ficha de la regla general 8.2.1 y muestra quién la recibe al contar puntos.
+> Si ya no quieres hacer nada más en ese momento, toca **«Paso»**. Marcos termina sus grupos y siguen. El primero que pasa toma la ficha de primer jugador. Al inicio de cada uno de los tres primeros momentos, quien tiene esa ficha elige quién activa primero (Parte 8.2).
 
 ## 2. Mover (fase de Movimiento, 8.4)
+
+Antes de mover, resuelvan efectos de inicio de ronda, primero quien tiene la ficha; luego revisen el suministro (Parte 8.4). Mover requiere no estar trabado; salir del combate requiere estarlo (Parte 8.5.2/8.5.4).
 
 Pregunta: **«¿Qué hacen tus Marines?»** → [Mover] [Entrar al campo] [Salir del combate] [Quedarse]
 
 **Mover (8.5)**
 1. Escoge **una figura** del grupo: es la que guía.
 2. Muévela **hasta 4 pulgadas** (Velocidad «4/7» del Marine: se usa 4; el 7 solo cuando al grupo le queda **una sola figura** o empezó con una sola, Part 5, «Split Values»). Mide por donde caminaría de verdad.
-3. No puede atravesar enemigos, ni figuras de otros grupos tuyos, ni obstáculos grandes. **No puede terminar a 1 pulgada o menos de un enemigo** que camina por el suelo.
-4. Acomoda al resto del grupo **pegadito**: todos a 3 pulgadas o menos de la que guía, formando una cadenita sin huecos. *(Dibujo: cadena de bases)*
+3. La guía no atraviesa figuras terrestres enemigas ni de otros grupos tuyos, ni terreno de tamaño 2 o más salvo hierba. No acaba encimada, fuera de la mesa ni a 1 pulgada o menos de enemigos terrestres. Cambia de piso solo por puntos de acceso. Si cruza hierba o una figura termina encima, retírala (Parte 8.5.3).
+4. Levanta al resto: no miden camino. Colócalas con **toda la base dentro de 3 pulgadas de la guía**, en cadenita que no cruce terreno ni otros grupos. No acaban encimadas, fuera de la mesa ni a 1 pulgada o menos de enemigos terrestres. La que no tenga lugar legal se pierde; al desplegar, en cambio, deben caber todas o no entran ahí (Parte 8.5.3, 8.3.3; inicio rápido §8/4.4). *(Dibujo: cadena de bases)*
 
 **Entrar al campo (8.5.5)** — para grupos que aún no están en la mesa.
-1. Revisa que te alcance el Supply de esta ronda (la app te dice cuánto te queda).
-2. Ponlos entrando por **tu orilla** de la mesa (la línea de tu color en la misión).
+1. Revisa que te alcance el suministro de esta ronda. Es un tope: si no alcanza, el grupo no entra. Actualiza las figuras vivas desde la lista de grupos o después del ataque; con 0 queda destruido y libera suministro. La última ronda no tiene límite (Parte 8.3.1–8.3.2).
+2. Mide desde **tu orilla** y mueve la guía hasta su velocidad hacia adentro. Coloca al resto con toda su base dentro de 3 pulgadas de la guía, en cadenita. Si no caben todos legalmente, no pueden entrar ahí. No terminen a 1 pulgada o menos de enemigos terrestres ni dentro de la zona de influencia rival (6 pulgadas desde su orilla en el inicio rápido; revisa la carta de despliegue). Parte 8.5.5, 8.3.3 y 4.4.
 
 **Salir del combate (8.5.4)** — solo si el grupo está trabado con un enemigo.
-1. Muévelo como siempre, pero **todas** las figuras deben quedar a más de 1 pulgada de los enemigos. La que no pueda, se pierde.
+1. Mueve primero la guía hasta su velocidad. Si no puede quedar fuera de 1 pulgada de todos los enemigos, no muevas al grupo: quita solo la guía y termina su turno. Si sale, acomoda al resto en coherencia, fuera de 1 pulgada de enemigos; las demás que no quepan se pierden (Parte 8.5.4).
 2. Ojo: después **ya no podrá disparar ni cargar** esta ronda (salvo que su Supply sea mayor que el de los enemigos de los que se separó).
 
 **Quedarse (Hold)**: no hace nada. Ponle su fichita.
@@ -47,38 +52,41 @@ Pregunta: **«¿Qué hacen tus Marines?»** → [Disparar] [Cargar] [Correr] [Qu
 
 **Disparar (8.7)** — ejemplo con datos reales: 6 Marines (Rifle C-14) contra Zerglings que no están peleando con nadie.
 Antes, revisa: los Zerglings están **a 12 pulgadas o menos** y tus Marines **los ven** (línea recta de base a base sin un obstáculo grande en medio). *(Dibujo: línea de vista)*
-1. **Toma 12 dados**: 6 Marines × 2 disparos.
+Solo cuentan tus figuras que ven al menos a un enemigo del grupo dentro del alcance. La app pregunta cuántas son. Si no estás trabado, no dispares a un grupo trabado salvo permiso de PINPOINT o daño de plantilla a otro grupo. Si estás trabado, solo dispara a los enemigos con los que lo estás (Parte 8.7.3; FAQ p. 7).
+1. **Toma 12 dados** si los 6 Marines pueden disparar: 6 × 2 disparos.
 2. **Tíralos.** Cada dado de **3 o más** pega. Aparta esos; los demás se van.
-3. **Bonus contra ligeros:** los Zerglings son «ligeros» (Light) y tu rifle tiene bonus contra ligeros. Tira **1 dado de 1 a 3** (un dado normal: 1–2 = 1, 3–4 = 2, 5–6 = 3). Ese número de balazos **no se puede salvar**.
+3. **Bonus contra ligeros:** los Zerglings son «ligeros» (Light) y tu rifle tiene bonus contra ligeros. Tira **1 dado de 1 a 3** (un dado normal: 1–2 = 1, 3–4 = 2, 5–6 = 3). Ese número de balazos **se salta la armadura**, pero sí puede esquivarse cuando corresponda (Parte 8.7.4).
 4. **Marcos tira armadura** con los demás balazos: cada **6** detiene uno.
-5. **Esquivar:** en este caso **no aplica**. Solo se esquiva si una carta lo permite, si el que recibe ya está peleando cuerpo a cuerpo, o si está en terreno alto y tú más abajo.
-6. **Cada balazo que quedó hace 1 de daño.** Un Zergling aguanta 1: quita un Zergling por cada balazo. Solo se quitan figuras que tus Marines alcanzan a ver.
+5. **Esquivar:** tira todos los balazos que pasaron, incluidos los potenciados, si tienes derecho a esquiva. En este caso **no aplica**. Solo se esquiva si una carta lo permite, si el que recibe ya está peleando cuerpo a cuerpo, o si está en terreno alto y tú más abajo.
+6. **Cada balazo que quedó hace 1 de daño.** Un Zergling aguanta 1: quita un Zergling por cada balazo. Si el blanco no está trabado, solo quita figuras visibles; si mueren todas las visibles, el sobrante se pierde. Con daño nuevo, suma heridas previas y aplica habilidades que reduzcan daño. Por cada HP retira una figura; guarda el resto con un dado si aún hay figuras válidas. Si está trabado, incluso al recibir disparos, ignora la visibilidad y usa el orden de la Parte 8.7.5. No rompas el combate con un enemigo mientras quede otra baja válida.
 
-**Cargar (8.7.7)** — solo grupos que caminan por el suelo.
+Después de una tanda, elige si queda otra arma del grupo antes de dar por terminada la activación. Un perfil va contra un solo blanco; cada figura dispara un arma normal, más SIDEARM si corresponde. Se elige cada blanco después de resolver la tanda anterior. El contador admite perfiles de la carta base; resuelve especialistas y mejoras en mesa con su carta (Parte 8.7.3; inicio rápido §9; FAQ p. 5).
+
+**Cargar (8.7.7)** — solo grupos terrestres contra grupos terrestres. Las voladoras nunca cargan ni reciben cargas.
 1. Di a qué grupo(s) enemigo(s) vas a cargar. No necesitas verlos.
 2. **Tira 1 dado y súmale 4** (la Velocidad del Marine; 7 si le queda una sola figura): esa es la distancia de la carga.
-3. Si la figura que guía puede llegar **a 1 pulgada o menos** de todos los que dijiste, sin quedar pegada a otro enemigo que no dijiste, **la carga funciona**: muévela y acomoda al grupo lo más pegado posible al enemigo.
+3. Mide por el camino real. Toda la base de la guía debe quedar dentro de la distancia de carga, a 1 pulgada o menos de todos los grupos declarados y fuera de 1 pulgada de los demás. Ponla base con base si puede. Coloca al resto en coherencia: primero base con base enemiga, luego dentro de 1 pulgada y al final lo más cerca posible de la guía. La cadenita puede cruzar enemigos trabados; ninguna figura se acerca a 1 pulgada de enemigos no declarados (Parte 8.7.7).
 4. Si no llega, **no se mueve** y su turno termina.
 
-**Correr**: es un movimiento normal como en la fase de mover. **Quedarse**: nada.
+**Correr y cargar** requieren no estar trabado (Parte 8.7.1/8.7.7). **Correr**: es un movimiento normal como en la fase de mover. **Quedarse**: nada.
 
 ## 4. Pelear cuerpo a cuerpo (fase de Combate, 8.8)
 
 > Aquí **solo pelean los grupos que están trabados** (a 1 pulgada o menos de un enemigo). Pelear es obligatorio. Se turnan igual: un grupo tuyo, uno de Marcos.
 
-1. **Acercarse (opcional):** la figura que guía puede moverse hasta 3 pulgadas hacia el enemigo; acomoda al resto lo más pegado posible. Las que ya tocan base con base no se mueven.
+1. **Acercarse (opcional, Parte 8.8.1; FAQ p. 4):** si todas tocan base enemiga, no pueden hacerlo. Las que ya tocan no se mueven. Elige otra guía: hasta 3 pulgadas, acabando más cerca de sus enemigos, sin trabarse con nuevos ni soltarse de otros. Coloca al resto en coherencia: base enemiga primero; si no cabe, base con una compañera a 1 pulgada o menos del enemigo para apoyar.
 2. **Quién pelea:** las figuras a 1 pulgada o menos del enemigo, **más** las que tocan base con base a una de esas (la fila de apoyo). *(Dibujo: fila de pelea y fila de apoyo)*
 3. **Tira los ataques igual que al disparar**, con el arma de cuerpo a cuerpo de la carta. Ejemplo Marine: Golpe (Strike), 1 ataque por figura, pega con **5 o más**.
-4. **Quita las figuras muertas** empezando por las que no están peleando, luego las de apoyo y al final las del frente.
-5. Si ya nadie queda a 1 pulgada del enemigo, el grupo deja de estar trabado.
+4. **Quita bajas (Parte 8.7.5):** primero fuera de 1 pulgada de cualquier enemigo, luego dentro de 1 pulgada sin tocar base enemiga y al final las que tocan base enemiga. No retires la última que mantiene el combate con un enemigo mientras quede otra baja válida.
+5. Si un grupo ya no está a 1 pulgada de **ningún** enemigo, deja de estar trabado. Si no había peleado, ya no se activa este momento: quita su fichita. Actúa desde la siguiente ronda salvo reacción o excepción. Si sigue pegado a otro enemigo, sigue trabado (Parte 8.8.1; inicio rápido §10).
 
 ## 5. Contar puntos y preparar la siguiente ronda (8.9)
 
 Lo hace primero quien tiene la ficha de primer jugador.
-1. **Marcadores:** para cada marcador de la misión, suma el Supply de tus grupos que estén a 3 pulgadas o menos y lo vean. Gana quien sume más. **Empate:** *Duda — el reglamento (8.9.1) dice que nadie lo controla; el inicio rápido p. 8 dice otra cosa. Decidan entre ustedes.*
-2. **Puntos:** cada quien suma lo que diga la carta de misión.
-3. **¿Se acaba?** Si alguien ya no tiene nada en la mesa ni en reserva, o si fue la última ronda (normalmente 5, según la misión).
-4. **Limpieza:** quita fichitas y marcadores, menos los de daño y los de misión. Voltea las cartas usadas.
+1. **Marcadores (Parte 8.9.1):** cuenta solo grupos en mesa y en coherencia, sin volar ni estar enterrados. Una figura debe estar a 3 pulgadas o menos, verlo y estar en su mismo piso. Suma su suministro; gana quien sume más. Un grupo con suministro 0 puede tomarlo si no hay enemigos disputándolo. Pon una ficha de facción: conserva el marcador aunque se vaya, hasta que el rival gane la suma al contar puntos. En empate conserva su dueño anterior o sigue neutral. **Duda real:** el inicio rápido §11, p. 8 dice que en empate nadie controla; el reglamento completo conserva el dueño. Acuerden cuál usan.
+2. **Puntos (Parte 8.9.2, 8.10; inicio rápido §5/6.2; FAQ p. 7):** suma 1 punto por suministro enemigo perdido, incluidas bajas, más las condiciones de la misión elegida que muestra la pantalla para esa ronda. Registra el total acumulado sin duplicar puntos. Al empezar la fase de puntos de la última ronda, las reservas restantes cuentan como destruidas y dan puntos al rival: revisa también las no registradas en la app.
+3. **¿Se acaba? (Parte 8.9.3):** primero comprueba la victoria especial por ventaja de la misión. Si no se cumple y alguien no tiene figuras en mesa ni grupos en reserva, el superviviente suma 10 puntos y termina la partida; se compara la puntuación final. También termina en la última ronda. En empate final, usa el desempate de misión; si no resuelve, queda en empate (Parte 8.10).
+4. **Final de ronda y limpieza (Parte 8.9.4–8.9.5):** resuelve primero efectos de final de ronda, empezando por quien tiene la ficha de primer jugador. Luego quita fichitas temporales. Deja daño, misión, fichas de facción que indican control y todo STAY IN PLAY. Voltea boca arriba cartas tácticas y de facción usadas.
 5. **¿Quién empieza la siguiente ronda?** El que va **perdiendo en puntos**. Si empatan, tiran un dado.
 
 ## 6. Ilustraciones necesarias (propias, sin arte de Blizzard)
@@ -99,3 +107,9 @@ Además, retrato sencillo de cada unidad del starter (Marine, Marauder, Medic, J
 «Necesito una app que me vaya guiando paso a paso por lo que tengo que hacer, que me diga lo que sigue en el juego… muy visual, fácil de entender, puede ser por varias ventanas, que me vaya dando paso por paso dependiendo de en qué paso estoy y me dé las opciones.»
 
 Flujo de ventanas: Inicio (quién es Terran / Zerg, quién empieza) → Ronda N: barra de los 4 momentos arriba → «¿A quién le toca?» (nombre grande y color) → «¿Qué grupo vas a usar?» (retratos de tus unidades sin fichita) → «¿Qué hace?» (botones con dibujo) → pasos de la acción, uno por ventana, con dibujo y dados contados → «Listo» → vuelve a «¿A quién le toca?». Botón «Paso» siempre visible. Botón «Atrás» en cada ventana. Las fichas completas quedan en un botón «Ver carta».
+
+## Precisiones de las unidades del starter
+
+Las voladoras nunca se traban ni pelean en la fase de combate; tampoco controlan marcadores. Sus bases se pueden atravesar y tocar desde el suelo. Al volar, ignoran terreno y figuras, pero acaban al menos a 1 pulgada de voladoras enemigas. Volar sobre hierba no la destruye; terminar encima sí. Al disparar desde o contra voladoras no hay cobertura total ni esquiva por terreno alto; las otras reglas de vista siguen vigentes (Parte 7.1.3–7.1.4, 8.5.3, 8.7.7, 8.8, 8.9.1).
+
+Registra Roachlings solo cuando ya estén invocados en mesa por su carta y revisa sus fichitas. Roachling, Gusano Omega y Dron de defensa puntual pueden elegirse como blancos según arma y fase. Las estructuras Omega y Dron no se ofrecen para activar: sus cartas lo prohíben. Son unidades del starter existente, sin añadir catálogo (Parte 8.2, 8.7.3 y 8.8; cartas Data Disc; FAQ p. 4 sobre el borde del Gusano).
