@@ -59,15 +59,28 @@ function missionCard(m, checked) {
 function groups() {
   const owner = state.game.active, own = units.filter(u => u.race === state.game.players[owner].faction && !u.summoned);
   return `<h2>¿Qué grupo vas a usar?</h2><p>Escoge uno que tengas en la mesa${state.game.phase === 0 ? ' o en reserva' : ''}, sin fichita de este momento.</p>
-    <div class="choices">${state.groups.filter(g => g.owner === owner).map(g => `<button data-group="${g.key}" ${g.used ? 'disabled' : ''} class="unit-choice ${unit(g.id).race}">${portrait(unit(g.id))}<span>${esc(name(unit(g.id)))} · grupo ${g.key + 1}<small>${g.count} figuras${g.used ? ' · Ya tiene fichita' : ''}</small></span></button>`).join('')}</div>
+    <div class="choices">${state.groups.filter(g => g.owner === owner).map(g => `<button data-group="${g.key}" ${g.used || (state.game.phase > 0 && !g.onTable) ? 'disabled' : ''} class="unit-choice ${unit(g.id).race}">${portrait(unit(g.id))}<span>${esc(name(unit(g.id)))} · grupo ${g.key + 1}<small>${g.count} figuras · ${g.onTable ? 'en la mesa' : 'en reserva'}${g.used ? ' · Ya tiene fichita' : ''}</small></span></button>`).join('')}</div>
     <p class="eyebrow">ELEGIR OTRO GRUPO</p><div class="choices">${own.map(u => `<button data-new-group="${u.id}" class="unit-choice ${u.race}">${portrait(u)}<span>${esc(name(u))}<small>${state.groups.some(g => g.id === u.id) ? 'Otro grupo de este tipo' : 'Elegir este grupo'}</small></span></button>`).join('')}</div>${ref('Guion §7; Part 8.2, 8.4, 8.6, 8.8. Elige únicamente grupos reales de tu ejército.')}`;
+}
+// Part 8.3: ninguna unidad empieza en la mesa; todas en reserva y entran en la fase de mover si alcanza el suministro.
+function available() {
+  const onTable = !!group().onTable, phase = state.game.phase;
+  if (!onTable) return phase === 0 ? ['Entrar al campo'] : [];
+  return ACTIONS[phase].filter(a => a !== 'Entrar al campo');
+}
+function reserveHint() {
+  if (group().onTable) return '';
+  return state.game.phase === 0
+    ? '<p class="hint">Este grupo está en reserva: todos empiezan fuera de la mesa. Puedes meterlo ahora si te alcanza el suministro, o no meterlo todavía: toca Atrás y escoge otro grupo, o Paso.</p>'
+    : '<p class="hint">Este grupo sigue en reserva: no puede actuar en este momento. Toca Atrás y escoge un grupo que esté en la mesa.</p>';
 }
 function actions() {
   const u = mine(), combat = state.game.phase === 2;
   const pictures = { Mover:'coherencia', 'Entrar al campo':'coherencia', 'Salir del combate':'trabados', Quedarse:'trabados', Disparar:'vista', Cargar:'carga', Correr:'coherencia', Pelear:'filas' };
   return `<h2>¿Qué hacen tus ${esc(name(u))}?</h2>${combat ? '<p>Solo pelean los grupos trabados: a 1 pulgada o menos de un enemigo. Pelear es obligatorio.</p>' : ''}
     ${group().left === state.game.round && state.game.phase === 1 ? '<p class="hint">Este grupo salió del combate. No puede disparar ni cargar, salvo que su suministro sea mayor que el de los enemigos de los que se separó.</p>' : ''}
-    <div class="choices">${ACTIONS[state.game.phase].map(a => `<button data-action="${a}" ${a === 'Disparar' && !u.weapons.some(w => w.phase === 'Assault') ? 'disabled' : ''} class="action-choice">${diagram(pictures[a], '')}<span>${a}</span></button>`).join('')}</div>${ref(`Guion §§2–4; Part ${['8.4–8.5','8.6–8.7','8.8'][state.game.phase]}`)}`;
+    ${reserveHint()}
+    <div class="choices">${available().map(a => `<button data-action="${a}" ${a === 'Disparar' && !u.weapons.some(w => w.phase === 'Assault') ? 'disabled' : ''} class="action-choice">${diagram(pictures[a], '')}<span>${a}</span></button>`).join('')}</div>${ref(`Guion §§2–4; Part ${['8.4–8.5','8.6–8.7','8.8'][state.game.phase]}`)}`;
 }
 function target() {
   const enemy = state.game.players[1 - state.game.active];
