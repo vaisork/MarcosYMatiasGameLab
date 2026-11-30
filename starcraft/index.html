@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101722">
-  <title>StarCraft TMG · Mesa de partida</title>
+  <title>StarCraft TMG · Entrenador</title>
   <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.mjs"></script>
+  <link rel="stylesheet" href="coach.css">
+  <script type="module" src="coach.mjs"></script>
 </head>
-<body>
+<body class="coach">
   <header class="masthead">
     <div><p class="eyebrow">GAME LAB / 2P STARTER SET</p><h1>StarCraft <span>TMG</span></h1></div>
-    <span class="edition">GUÍA DE MESA<br>Terran × Zerg</span>
+    <span class="edition">MODO ENTRENADOR<br>Terran × Zerg</span>
   </header>
-  <main id="app"><p role="status">Cargando fichas y guía…</p></main>
+  <main id="app" tabindex="-1"><p role="status">Cargando fichas y guía…</p></main>
+  <dialog id="card-dialog" aria-label="Ver carta"><button id="close-card">Volver al paso</button><div id="card-content"></div></dialog>
   <noscript>Activa JavaScript para usar la guía de partida.</noscript>
   <p id="storage-notice" role="status" class="notice" hidden></p>
   <footer>
