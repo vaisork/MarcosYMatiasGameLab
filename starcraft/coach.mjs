@@ -89,9 +89,21 @@ function stepContent() {
     case 'path': title = 'Deja espacio al enemigo.'; text = 'No puede atravesar enemigos, ni figuras de otros grupos tuyos, ni obstáculos grandes. No puede terminar a 1 pulgada o menos de un enemigo que camina por el suelo.'; pic = 'trabados'; break;
     case 'chain': title = 'Acomoda al resto pegadito.'; text = 'Todos a 3 pulgadas o menos de la que guía, formando una cadenita sin huecos.'; pic = 'coherencia'; break;
     case 'supply': {
-      const cost = supply(u, g.count); title = '¿Te alcanza para entrar?'; text = `Tus ${g.count} ${name(u)} necesitan ${cost} de suministro (lo que puedes traer al campo). Revisa cuánto te permite la misión esta ronda.`;
-      fields = input('supply', 'suministro que te queda antes de entrar', state.game.players[state.game.active].supply, cost, 999);
-      extra = `<p class="counter">Te quedarán <strong id="supply-left">${Math.max(0, state.game.players[state.game.active].supply - cost)}</strong></p>`; citation = 'Part 8.5.5; Data Disc: ' + u.id; break;
+      // Supply Pool de la misión (Part 6.2, 8.3.2): empieza en «supply», sube «supplyPerRound» cada ronda; en la última ronda no hay límite.
+      const cost = supply(u, g.count), m = state.mission && missions.find(x => x.id === state.mission.id)?.[state.mission.size];
+      const mine = state.groups.filter(x => x.owner === state.game.active && x.onTable && x.key !== g.key);
+      const onTable = mine.reduce((t, x) => t + (supply(units.find(y => y.id === x.id), x.count) ?? 0), 0);
+      const last = state.game.round >= state.game.rounds;
+      const pool = m ? m.supply + (state.game.round - 1) * m.supplyPerRound : null;
+      const available = pool === null ? state.game.players[state.game.active].supply : last ? 999 : Math.max(0, pool - onTable);
+      title = '¿Te alcanza para entrar?';
+      text = m ? (last ? `Es la última ronda: la misión deja entrar a todos sin límite. Tus ${g.count} ${name(u)} cuestan ${cost}.`
+        : `En esta ronda la misión te deja tener hasta ${pool} de suministro en la mesa (empieza en ${m.supply} y sube ${m.supplyPerRound} cada ronda). Ya tienes ${onTable} en la mesa. Tus ${g.count} ${name(u)} cuestan ${cost}.`)
+        : `Tus ${g.count} ${name(u)} necesitan ${cost} de suministro. Revisa cuánto te permite la misión esta ronda.`;
+      fields = input('supply', 'suministro disponible antes de entrar (cámbialo si en la mesa hay otra cosa)', available, cost, 999);
+      extra = available < cost ? `<p class="counter warn">No te alcanza: te faltan <strong>${cost - available}</strong>. Espera a otra ronda o a que se libere suministro.</p>`
+        : `<p class="counter">Te quedarán <strong id="supply-left">${last ? 'sin límite' : available - cost}</strong></p>`;
+      citation = 'Part 6.2 y 8.3.2 (Supply Pool y suministro disponible); carta de misión vía Data Disc; Part 8.5.5; Data Disc: ' + u.id; break;
     }
     case 'edge': title = 'Entra por tu orilla.'; text = 'Ponlos entrando por tu orilla de la mesa: la línea de tu color en la misión.'; extra = `<p class="counter">Te quedan <strong>${state.game.players[state.game.active].supply - supply(u, g.count)}</strong> de suministro después de entrar.</p>`; pic = 'coherencia'; citation = 'Part 8.5.5; carta de misión'; break;
     case 'leave': title = 'Separa a todo el grupo.'; text = 'Muévelo como siempre, pero todas las figuras deben quedar a más de 1 pulgada de los enemigos. La que no pueda, se pierde.'; pic = 'trabados'; fields = check('ready', 'Este grupo está trabado: a 1 pulgada o menos del enemigo.'); citation = 'Part 8.5.4'; break;

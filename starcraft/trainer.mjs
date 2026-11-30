@@ -54,7 +54,7 @@ export function transition(state, event, units) {
         if (s.step + 1 < actionSteps(s.action).length) s.step++;
         else {
           const group = s.groups.find(x => x.key === s.selected);
-          if (s.action === 'Entrar al campo') g.players[g.active].supply -= supply(unit(), group.count);
+          if (s.action === 'Entrar al campo') { g.players[g.active].supply -= supply(unit(), group.count); group.onTable = true; }
           if (s.action === 'Salir del combate') group.left = g.round;
           group.used = true; s.screen = 'done';
         }
