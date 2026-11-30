@@ -13,7 +13,7 @@ const input = (name, label, value, min, max) => `<label>${label}<input name="${n
 const check = (name, label) => `<label class="check"><input type="checkbox" name="${name}" required> <span>${label}</span></label>`;
 const source = 'Inicio rápido, pp. 4–8; Data Disc 67b4011ab183';
 const KEY = 'starcraft-tmg-entrenador-v1';
-let units, es, glossary, glossaryEs, tips, language = 'es', storage, state = null, history = [], warning = '';
+let units, es, glossary, glossaryEs, tips, missions = [], missionsEs = { misiones: {} }, language = 'es', storage, state = null, history = [], warning = '';
 const moment = i => language === 'en' ? ['Movement','Assault','Combat','Scoring & Cleanup'][i] : MOMENTS[i];
 const cardOptions = () => ({language, glossary, glossaryEs, tips});
 const unit = id => units.find(u => u.id === id);
@@ -33,7 +33,7 @@ function persist() {
 }
 function top() {
   if (!state) return '<p class="eyebrow">UNA MESA · DOS JUGADORES</p>';
-  return `<div class="round"><strong>Ronda ${state.game.round} de ${state.game.rounds}</strong><span data-player-name>${esc(state.game.players[state.game.active].name)}</span></div>
+  return `<div class="round"><strong>Ronda ${state.game.round} de ${state.game.rounds}${state.mission ? ` · ${esc(missionsEs.misiones[state.mission.id]?.nombre ?? state.mission.id)}` : ''}</strong><span data-player-name>${esc(state.game.players[state.game.active].name)}</span></div>
     <ol class="moments" aria-label="Los cuatro momentos">${MOMENTS.map((m, i) => `<li ${i === state.game.phase ? 'aria-current="step"' : ''}><b>${i + 1}</b><span>${moment(i)}</span></li>`).join('')}</ol>`;
 }
 function setup() {
@@ -41,7 +41,20 @@ function setup() {
   <form id="setup-form"><label>¿Quién lleva Terran, los azules?<input name="terran" value="Javier" maxlength="40" required></label>
   <label>¿Quién lleva Zerg, los morados?<input name="zerg" value="Marcos" maxlength="40" required></label>
   <label>¿Quién empieza?<select name="first" required><option value="">Elijan en la mesa</option><option value="0">Quien lleva Terran</option><option value="1">Quien lleva Zerg</option></select></label>
-  ${input('rounds', '¿Cuántas rondas dice la misión?', 5, 1, 5)}<button class="primary">Empezar</button></form>${ref('Guion §7; Part 8.2; inicio rápido, p. 8 (rondas según la misión)')}`;
+  <fieldset class="size"><legend>¿Qué tamaño de partida?</legend>
+    <label><input type="radio" name="size" value="skirmish" checked> Escaramuza · mesa chica, más corta</label>
+    <label><input type="radio" name="size" value="standard"> Estándar · mesa grande</label></fieldset>
+  <fieldset class="missions"><legend>Escoge la tarjeta de misión</legend>${missions.map((m, i) => missionCard(m, i === 0)).join('')}</fieldset>
+  <button class="primary">Empezar</button></form>${ref('Data Disc missions.json 67b4011ab183; Part 8.9 (puntos según la carta de misión)')}`;
+}
+function missionCard(m, checked) {
+  const t = missionsEs.misiones[m.id] ?? {}, k = m.skirmish, d = m.standard;
+  const n = (a, b) => a === b ? a : `${a} / ${b}`;
+  return `<label class="mission-card"><input type="radio" name="mission" value="${esc(m.id)}" ${checked ? 'checked' : ''} required>
+    <span class="mission-name" data-en="${esc(m.name)}">${esc(t.nombre ?? m.name)}</span>
+    <span class="mission-idea">${esc(t.idea ?? '')}</span>
+    <span class="mission-stats"><b>${n(k.gameLength, d.gameLength)}</b> rondas · Supply inicial <b>${n(k.supply, d.supply)}</b> · +<b>${n(k.supplyPerRound, d.supplyPerRound)}</b> por ronda${k.earlyWinLead ? ` · ganas antes con <b>${n(k.earlyWinLead, d.earlyWinLead)}</b> puntos de ventaja` : ''}</span>
+    <details><summary>Cómo se juega esta misión</summary><p><strong>En la mesa:</strong> ${esc(t.mesa ?? m.standard.parameters)}</p><p><strong>Puntos:</strong> ${esc(missionsEs.comun ?? '')} ${esc(t.puntos ?? m.standard.scoring)}</p><p class="small">Números: escaramuza / estándar.</p></details></label>`;
 }
 function groups() {
   const owner = state.game.active, own = units.filter(u => u.race === state.game.players[owner].faction && !u.summoned);
@@ -181,7 +194,7 @@ function render() {
     localizeCoach(content,language); document.querySelector('#card-dialog').showModal();
   };
   const submit = (id, fn) => { const form = app.querySelector(id); if(form) form.onsubmit=e=>{e.preventDefault();commit(()=>fn(new FormData(form)));}; };
-  submit('#setup-form',d=>{ state=trainer({names:[d.get('terran'),d.get('zerg')],first:Number(d.get('first')),rounds:Number(d.get('rounds'))}); });
+  submit('#setup-form',d=>{ const m=missions.find(x=>x.id===d.get('mission'))??missions[0], size=d.get('size')==='standard'?'standard':'skirmish'; state=trainer({names:[d.get('terran'),d.get('zerg')],first:Number(d.get('first')),rounds:m[size].gameLength}); state.mission={id:m.id,size}; });
   submit('#count-form',d=>dispatch({type:'count',value:d.get('count')}));
   submit('#pass-form',()=>dispatch({type:'confirmPass'}));
   submit('#score-form',d=>dispatch({type:'score',points:[d.get('points0'),d.get('points1')],endGame:d.get('end')==='yes',tieWinner:d.get('tie')===null?undefined:Number(d.get('tie'))}));
@@ -211,6 +224,7 @@ function render() {
 try {
   const read=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json();};
   const [data,translations,terms,termsEs,explanations]=await Promise.all([read('data/units.json'),read('data/es.json'),read('data/glossary.json'),read('data/glossary-es.json'),read('data/ability-tips.json')]);
+  [missions,missionsEs]=await Promise.all([read('data/missions.json').then(x=>x.data),read('data/missions-es.json')]);
   glossary=terms.data; glossaryEs=termsEs; tips=explanations;
   await Promise.all(['coherencia','trabados','vista','carga','filas','bajas','marcador','dados'].map(async id=>{
     const response=await fetch(`img/diagramas/${id}.svg`);
