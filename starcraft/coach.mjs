@@ -180,6 +180,7 @@ function render() {
   app.querySelector('[data-pass]').onclick = () => commit(()=>dispatch({type:'pass'}));
   app.querySelector('[data-cancel-pass]')?.addEventListener('click',()=>commit(()=>dispatch({type:'cancelPass'})));
   app.querySelector('[data-reset]')?.addEventListener('click',()=>commit(()=>{state=null;}));
+  const home=document.querySelector('#home'); if(home) home.onclick=()=>{ if(state) commit(()=>{state=null;}); };   // «Atrás» deshace si fue sin querer
   app.querySelectorAll('[data-new-group]').forEach(b=>b.onclick=()=>commit(()=>dispatch({type:'group',id:b.dataset.newGroup})));
   app.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>commit(()=>dispatch({type:'group',key:Number(b.dataset.group)})));
   app.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>commit(()=>dispatch({type:'action',value:b.dataset.action})));

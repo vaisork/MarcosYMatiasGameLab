@@ -16,3 +16,4 @@
 .mission-stats { font-size: .9rem; opacity: .9; }
 .mission-card details summary { cursor: pointer; color: #9cc3ff; }
 .mission-card .small { font-size: .8rem; opacity: .7; }
+.coach #home{margin-left:auto;border:1px solid #617797;border-radius:18px;background:#15243b;color:#fff;min-width:88px;font-size:15px}.coach #home+#language{margin-left:8px}
