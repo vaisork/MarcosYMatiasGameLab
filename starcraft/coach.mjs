@@ -30,6 +30,11 @@ const group = () => state.groups.find(g => g.key === state.selected);
 const mine = () => unit(group()?.id);
 const name = u => (language === 'en' ? {marine:'Marines',marauder:'Marauders',medic:'Medics',zergling:'Zerglings',roach:'Roaches',queen:'Queens'} : {marine:'Soldados',marauder:'Merodeadores',medic:'Médicas',zergling:'Zerglings',roach:'Cucarachas',queen:'Reinas'})[u.id] ?? unitName(u, es, language);
 const portrait = u => unitPortrait(u, es, language);
+const choiceStats = (u, count) => {
+  const labels = language === 'en' ? ['SPD', 'ARM', 'HP', 'SUP'] : ['VEL', 'ARM', 'VIDA', 'SUM'];
+  const values = [u.stats.speed ? speed(u, count) : '—', u.stats.armour ?? '—', u.stats.hitPoints ?? '—', supply(u, count) ?? '—'];
+  return `<span class="field-tokens">${values.map((value, i) => `<span class="field-token" aria-label="${labels[i]} ${esc(value)}"><b>${esc(value)}</b><small>${labels[i]}</small></span>`).join('')}</span>`;
+};
 function commit(fn) {
   const previous = structuredClone(state);
   try { fn(); history.push(previous); if (history.length > 100) history.shift(); persist(); render(); }
@@ -41,13 +46,14 @@ function persist() {
   catch { warning = 'No se pudo guardar. Mantén esta ventana abierta para conservar los pasos.'; }
 }
 function top() {
-  if (!state) return '<p class="eyebrow">UNA MESA · DOS JUGADORES</p>';
+  if (!state) return '';
   return `<div class="round"><strong>Ronda ${state.game.round} de ${state.game.rounds}${state.mission ? ` · ${esc(missionsEs.misiones[state.mission.id]?.nombre ?? state.mission.id)}` : ''}</strong><span data-player-name>${esc(state.game.players[state.game.active].name)}</span></div>
     <ol class="moments" aria-label="Los cuatro momentos">${MOMENTS.map((m, i) => `<li ${i === state.game.phase ? 'aria-current="step"' : ''}><b>${i + 1}</b><span>${moment(i)}</span></li>`).join('')}</ol>`;
 }
 function setup() {
   return `<h2>Vamos a jugar.</h2><p>Yo te digo qué sigue. Tú mueves las figuras.</p>
-  <form id="setup-form"><label>¿Quién lleva Terran, los azules?<input name="terran" value="Javier" maxlength="40" required></label>
+  <form id="setup-form"><fieldset class="missions"><legend>Escoge la tarjeta de misión</legend>${missions.map((m, i) => missionCard(m, i === 0)).join('')}</fieldset>
+  <label>¿Quién lleva Terran, los azules?<input name="terran" value="Javier" maxlength="40" required></label>
   <label>¿Quién lleva Zerg, los morados?<input name="zerg" value="Marcos" maxlength="40" required></label>
   <p>Cada quien tira 2 dados y los suma. Si empatan, repiten. Quien saque más decide quién recibe la ficha de primer jugador.</p><label>¿Quién recibe la ficha para la ronda 1?<select name="first" required><option value="">Elijan en la mesa</option><option value="0">Quien lleva Terran</option><option value="1">Quien lleva Zerg</option></select></label>
   <fieldset class="size"><legend>¿Qué tamaño de partida?</legend>
@@ -56,7 +62,6 @@ function setup() {
   <fieldset class="size"><legend>¿Quién tira los dados?</legend>
     <label><input type="radio" name="dice" value="mesa" checked> Nosotros, con dados de verdad · tú escribes lo que salió</label>
     <label><input type="radio" name="dice" value="app"> La app · aparece el botón «Tirar por mí»</label></fieldset>
-  <fieldset class="missions"><legend>Escoge la tarjeta de misión</legend>${missions.map((m, i) => missionCard(m, i === 0)).join('')}</fieldset>
   <button class="primary">Empezar</button></form>${ref('Data Disc missions.json 67b4011ab183; Parte 8.2.2 y 3.2 (tirada inicial); Parte 8.9 (puntos según la carta de misión)')}`;
 }
 function missionCard(m, checked) {
@@ -71,8 +76,8 @@ function missionCard(m, checked) {
 function groups() {
   const owner = state.game.active, own = units.filter(u => u.race === state.game.players[owner].faction && (!u.summoned || u.id === 'roachling') && (!u.unique || !state.groups.some(g => g.owner === owner && g.id === u.id)));
   return `<h2>¿Qué grupo vas a usar?</h2><p>Escoge uno que tengas en la mesa${state.game.phase === 0 ? ' o en reserva' : ''}, sin fichita de este momento.</p>
-    <div class="choices">${state.groups.filter(g => g.owner === owner).map(g => `<button data-group="${g.key}" ${g.count === 0 || g.used || (state.game.phase > 0 && !g.onTable) ? 'disabled' : ''} class="unit-choice ${unit(g.id).race}">${portrait(unit(g.id))}<span>${esc(name(unit(g.id)))} · grupo ${g.key + 1}<small>${g.count} figuras · ${g.count === 0 ? 'destruido' : g.onTable ? 'en la mesa' : 'en reserva'}${g.used ? ' · Ya tiene fichita' : ''}</small></span></button>`).join('')}</div>
-    <p class="eyebrow">ELEGIR OTRO GRUPO</p><div class="choices">${own.map(u => `<button data-new-group="${u.id}" class="unit-choice ${u.race}">${portrait(u)}<span>${esc(name(u))}<small>${u.summoned ? 'Ya fue invocado: registrar en mesa' : state.groups.some(g => g.id === u.id) ? 'Otro grupo de este tipo' : 'Elegir este grupo'}</small></span></button>`).join('')}</div>${casualtyForms()}${ref('Guion §7; Part 8.2, 8.4, 8.6, 8.8. Elige únicamente grupos reales de tu ejército.')}`;
+    <div class="choices">${state.groups.filter(g => g.owner === owner).map(g => `<button data-group="${g.key}" ${g.count === 0 || g.used || (state.game.phase > 0 && !g.onTable) ? 'disabled' : ''} class="unit-choice ${unit(g.id).race}">${portrait(unit(g.id))}<span class="unit-choice-copy"><b>${esc(name(unit(g.id)))} · grupo ${g.key + 1}</b><small>${g.count} figuras · ${g.count === 0 ? 'destruido' : g.onTable ? 'en la mesa' : 'en reserva'}${g.used ? ' · Ya tiene fichita' : ''}</small>${choiceStats(unit(g.id), g.count)}</span></button>`).join('')}</div>
+    <h3 class="choice-divider">Elegir otro grupo</h3><div class="choices">${own.map(u => { const count = u.compositions[0]?.models ?? 1; return `<button data-new-group="${u.id}" class="unit-choice ${u.race}">${portrait(u)}<span class="unit-choice-copy"><b>${esc(name(u))}</b><small>${u.summoned ? 'Ya fue invocado: registrar en mesa' : state.groups.some(g => g.id === u.id) ? 'Otro grupo de este tipo' : 'Elegir este grupo'}</small>${choiceStats(u, count)}</span></button>`; }).join('')}</div>${casualtyForms()}${ref('Guion §7; Part 8.2, 8.4, 8.6, 8.8. Elige únicamente grupos reales de tu ejército.')}`;
 }
 function casualtyForms(targetId) {
   const groups = state.groups.filter(g => g.onTable && (!targetId || (g.id === targetId && g.owner !== state.game.active)));
@@ -178,7 +183,7 @@ function stepContent() {
       extra += casualtyForms(target.id); pic = state.game.phase === 2 ? 'bajas' : 'vista'; citation = `Guion §§3–4; Parte 8.7.4, 8.7.5 y 8.8; Data Disc: ${target.id}`; break;
     case 'engaged': title = '¿Siguen pegados al enemigo?'; text = 'Revisa los dos grupos. Si uno ya no tiene figuras a 1 pulgada o menos de ningún enemigo, deja de estar trabado. Si todavía no había peleado, ya no puede activarse en este momento: quita su fichita. Actúa normalmente desde la siguiente ronda, salvo una reacción o regla que permita actuar ahora. Si sigue pegado a otro enemigo, sigue trabado.'; pic = 'trabados'; citation = 'Parte 8.8.1 (estado después del combate); inicio rápido §10'; break;
   }
-  return `<div class="step-group">${portrait(u)}<div><strong>Tus ${g.count} ${esc(name(u))}</strong>${target ? `<small>Contra ${esc(name(target))}</small>` : ''}</div></div><p class="eyebrow">${esc(state.action)} · PASO ${state.step + 1} DE ${actionSteps(state.action).length}</p><h2>${esc(title)}</h2>${pic ? diagram(pic, ({coherencia:'Figura que guía y cadena de bases a 3 pulgadas',trabados:'Grupos a 1 pulgada o menos',vista:'Líneas de vista entre bases',carga:'Distancia de carga y llegada',filas:'Fila de pelea y de apoyo',bajas:'Orden de retirar las figuras',dados:'Dados buenos apartados y conversión de 1 a 3'})[pic]) : ''}<p>${esc(text)}</p>${extra}<form id="step-form" data-step="${key}">${fields}<button class="primary" ${blocked ? 'disabled' : ''}>${state.step === actionSteps(state.action).length - 1 ? 'Listo' : 'Ya está · Siguiente'}</button></form>${ref(citation)}`;
+  return `<div class="step-group">${portrait(u)}<div><strong>Tus ${g.count} ${esc(name(u))}</strong>${target ? `<small>Contra ${esc(name(target))}</small>` : ''}</div></div><div class="step-track"><span>${esc(state.action)}</span><ol aria-label="Paso ${state.step + 1} de ${actionSteps(state.action).length}">${actionSteps(state.action).map((_, i) => `<li class="${i < state.step ? 'done' : i === state.step ? 'now' : ''}"></li>`).join('')}</ol></div><h2>${esc(title)}</h2>${pic ? diagram(pic, ({coherencia:'Figura que guía y cadena de bases a 3 pulgadas',trabados:'Grupos a 1 pulgada o menos',vista:'Líneas de vista entre bases',carga:'Distancia de carga y llegada',filas:'Fila de pelea y de apoyo',bajas:'Orden de retirar las figuras',dados:'Dados buenos apartados y conversión de 1 a 3'})[pic]) : ''}<p>${esc(text)}</p>${extra}<form id="step-form" data-step="${key}">${fields}<button class="primary" ${blocked ? 'disabled' : ''}>${state.step === actionSteps(state.action).length - 1 ? 'Listo' : 'Ya está · Siguiente'}</button></form>${ref(citation)}`;
 }
 function score() {
   const g = state.game, i = g.step;
@@ -208,15 +213,15 @@ function score() {
     if (g.players[0].points === g.players[1].points) fields = `<label>¿Quién ganó la tirada?<select name="tie" required><option value="">Tiren y elijan</option>${g.players.map((p,j)=>`<option data-player-name value="${j}">${esc(p.name)}</option>`).join('')}</select></label>`;
     else extra = `<p class="counter">Toma la ficha de primer jugador: <strong>${esc(g.players[g.players[0].points < g.players[1].points ? 0 : 1].name)}</strong>. Esa persona elige quién mueve primero en la siguiente ronda.</p>`;
   }
-  return `<p class="eyebrow">PRIMERO ${esc(g.players[g.first].name)}</p><h2>${content[0]}</h2><p>${content[1]}</p>${artefact}${extra}<form id="score-form">${fields}<button class="primary">${i === 5 ? 'Siguiente ronda' : 'Ya está · Siguiente'}</button></form>${ref(content[2])}`;
+  return `<h2>${content[0]}</h2><p class="first-up">Empieza ${esc(g.players[g.first].name)}</p><p>${content[1]}</p>${artefact}${extra}<form id="score-form">${fields}<button class="primary">${i === 5 ? 'Siguiente ronda' : 'Ya está · Siguiente'}</button></form>${ref(content[2])}`;
 }
 function body() {
   if (!state) return setup();
   const g = state.game;
   switch (state.screen) {
     case 'overview': return `<h2>${moment(g.phase)}.</h2><p>Cada ronda tiene 4 momentos: mover, atacar de lejos o cargar, pelear cuerpo a cuerpo y contar puntos.</p><p>${g.phase === 3 ? 'Lo hace primero quien tiene la ficha de primer jugador.' : 'Se van turnando: tú usas un grupo, luego el otro jugador usa un grupo. Cada grupo hace una sola cosa por momento.'}</p>${g.phase === 0 ? '<p>Antes de mover: resuelvan lo que diga «Al inicio de la ronda» en la misión y las cartas. Empieza quien tiene la ficha de primer jugador. Después revisen el suministro disponible de ambos para esta ronda.</p>' : ''}${diagram(g.phase === 3 ? 'marcador' : ['coherencia','carga','filas'][g.phase], 'Vista desde arriba de las figuras en la mesa')}${button('Vamos paso a paso', 'data-next', true)}${ref('Parte 8.2 y 8.4; inicio rápido §8')}`;
-    case 'choose': return `<h2>¿Quién actúa primero en este momento?</h2><p><span data-player-name>${esc(g.players[g.first].name)}</span> tiene la ficha de primer jugador y elige.</p>${g.players.map((p,i)=>button(esc(p.name), `data-starter="${i}" data-player-name`, true)).join('')}${ref('Parte 8.2 y 8.8')}`;
-    case 'turn': return `<p class="eyebrow">¿A QUIÉN LE TOCA?</p><h2 class="player-name" data-player-name>${esc(g.players[g.active].name)}</h2><p>${g.players[g.active].faction === 'terran' ? 'Terran · Los azules' : 'Zerg · Los morados'}</p>${diagram(g.phase === 2 ? 'filas' : 'trabados','Los grupos de ambos jugadores vistos desde arriba')}<p>${g.passed[1-g.active] ? 'El otro jugador ya pasó. Puedes terminar tus grupos.' : 'Elige un grupo y te digo qué sigue.'}</p>${button('Elegir mi grupo', 'data-next', true)}`;
+    case 'choose': return `<h2>¿Quién actúa primero en este momento?</h2><p><span data-player-name>${esc(g.players[g.first].name)}</span> tiene la ficha de primer jugador y elige.</p><div class="starters">${g.players.map((p,i)=>button(esc(p.name), `data-starter="${i}" data-player-name`, true)).join('')}</div>${ref('Parte 8.2 y 8.8')}`;
+    case 'turn': return `<h2 class="player-name" data-player-name>${esc(g.players[g.active].name)}</h2><p>${g.players[g.active].faction === 'terran' ? 'Terran · Los azules' : 'Zerg · Los morados'}</p>${diagram(g.phase === 2 ? 'filas' : 'trabados','Los grupos de ambos jugadores vistos desde arriba')}<p>${g.passed[1-g.active] ? 'El otro jugador ya pasó. Puedes terminar tus grupos.' : 'Elige un grupo y te digo qué sigue.'}</p>${button('Elegir mi grupo', 'data-next', true)}`;
     case 'groups': return groups();
     case 'count': return `${portrait(mine())}<h2>¿Cuántas figuras tiene este grupo?</h2><p>Cuenta tus ${esc(name(mine()))} que siguen en la mesa, o las que van a entrar.</p>${!group().onTable && mine().compositions?.length ? `<p class="hint">Al entrar, elige una composición de la carta:</p>` : ''}${mine().summoned ? '<p class="hint">Esta unidad invocada no se activa en la fase en que entró. En las fases siguientes va justo después de su unidad madre, si sigue en la mesa.</p>' : ''}<form id="count-form">${mine().summoned ? check('summoned', 'Este grupo ya está en mesa por una habilidad de su carta. He revisado sus fichitas de activación.') : ''}${!group().onTable && mine().compositions?.length ? `<label>Composición<select name="count" required>${mine().compositions.map(c => `<option value="${c.models}" ${c.models === group().count ? 'selected' : ''}>${c.models} figuras · ${c.supply} de suministro</option>`).join('')}</select></label>` : input('count','Figuras de este grupo',group().count,0,Math.max(...mine().supplyByModels.map(x=>x.max)))}<button class="primary">Así está mi grupo</button></form>${ref('Data Disc: ' + mine().id)}`;
     case 'action': return actions();
@@ -224,7 +229,7 @@ function body() {
     case 'weapon': return weapon();
     case 'steps': return stepContent();
     case 'batch': return `<h2>¿Queda otra tanda de este grupo?</h2><p>Resuelve cada arma contra un solo grupo. Cada figura dispara un arma normal; SIDEARM permite su disparo adicional. Solo quedan los perfiles sin usar y las figuras disponibles. Revisa en la carta las armas de especialista o mejoras: sus cambios se resuelven en mesa.</p>${button('Sí · Elegir blanco para otra arma','data-batch="more"',true)}${button('No · Terminar este grupo','data-batch="done"')}${ref('Parte 8.7.3; inicio rápido §9; FAQ p. 5')}`;
-    case 'done': return `<p class="eyebrow">GRUPO LISTO</p><h2>¡Listo!</h2><p>Tus ${esc(name(mine()))} ya hicieron lo suyo. ${['Ponles una fichita de activación con el lado de mover hacia arriba.', 'Voltea su fichita de activación al lado de asalto.', 'Quítales su fichita de activación: ya pelearon.'][g.phase]}</p>${button('¿A quién le toca ahora?', 'data-next', true)}${ref('Parte 7.3.2, 8.6.1 y 8.8')}`;
+    case 'done': return `<h2>¡Listo!</h2><p>Tus ${esc(name(mine()))} ya hicieron lo suyo. ${['Ponles una fichita de activación con el lado de mover hacia arriba.', 'Voltea su fichita de activación al lado de asalto.', 'Quítales su fichita de activación: ya pelearon.'][g.phase]}</p>${button('¿A quién le toca ahora?', 'data-next', true)}${ref('Parte 7.3.2, 8.6.1 y 8.8')}`;
     case 'pass': return `<h2>¿Ya no haces nada más aquí?</h2><p>El otro jugador termina sus grupos y siguen. ${g.phase < 2 ? 'El primero que pasa toma la ficha de primer jugador y decide quién empieza el siguiente momento.' : 'En combate, pasar no cambia la ficha: quien ya la tiene empezará a contar puntos.'}</p><p>${g.phase === 0 ? 'Pon fichita de movimiento a tus grupos en mesa que no usaste.' : g.phase === 1 ? 'Voltea al lado de asalto las fichitas de tus grupos en mesa que no usaste.' : 'Conserva la ficha de primer jugador para contar puntos.'}</p><form id="pass-form">${g.phase === 2 ? check('ready', 'Ya no tengo grupos trabados que falten por pelear. Pelear es obligatorio.') : ''}<button class="primary">Sí, paso</button>${button('Seguir con mis grupos','data-cancel-pass')}</form>${ref('Guion §§1, 4; Parte 8.2.1, 8.4.2, 8.6.2 y 8.8')}`;
     case 'score': return score();
     case 'ended': return `<h2>Terminaron la partida.</h2>${g.players.map(p=>`<p class="counter">${esc(p.name)}: <strong>${p.points}</strong> puntos</p>`).join('')}<p>${g.winner === 0 || g.winner === 1 ? `Gana ${esc(g.players[g.winner].name)}${g.endReason === 'lead' ? ' por la ventaja que pide la misión' : ' por puntos'}.` : 'Si empataron en puntos, revisen el desempate de la carta de misión. Si no tiene o siguen igual, la partida queda en empate.'}</p>${button('Empezar otra partida', 'data-reset')}${ref('Part 8.9; carta de misión')}`;

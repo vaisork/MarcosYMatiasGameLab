@@ -34,11 +34,11 @@ export function card(u, es, phase, { language = 'es', glossary = [], glossaryEs 
       ${keywords(`${a.text} ${a.kind ?? ''}`)}${source(`Data Disc · units.json → ${u.id} → ${a.name}; Part 10`)}</section>`;
   }
   const relevant = phaseItems(u, PHASES[phase]);
-  const stats = [['➜',l('Velocidad','Speed'),u.stats.speed],['⬡',l('Armadura','Armour'),u.stats.armour],['↝',l('Esquiva','Evade'),u.stats.evade],['♥',l('Vida','HP'),u.stats.hitPoints],['↕',l('Tamaño','Size'),u.stats.size]];
+  const stats = [[l('Velocidad','Speed'),u.stats.speed ?? '—'],[l('Armadura','Armour'),u.stats.armour ?? '—'],[l('Vida','HP'),u.stats.hitPoints ?? '—'],[l('Suministro','Supply'),u.compositions?.[0]?.supply ?? u.supplyByModels?.at(-1)?.supply ?? '—']];
   return `<details class="unit digital-card ${u.race}" data-unit="${u.id}"><summary>${e(unitName(u,es,language))}<small>${l('Carta de tu figura','Your model’s card')}</small></summary>
     <div class="card-hero">${portrait(u,es,language,true)}<div><p class="eyebrow">${u.race === 'terran' ? 'TERRAN' : 'ZERG'}</p><h2>${e(unitName(u,es,language))}</h2><p>${e([...u.factionTags,...u.combatTags].map(t).join(' · '))}</p></div></div>
-    <div class="unit-body"><dl class="stat-tokens">${stats.map(([icon,label,value])=>`<div><dt><span aria-hidden="true">${icon}</span>${label}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
-      <p class="tags">${l('Base','Base')}: ${e(u.base)} · ${l('Escudo','Shield')}: ${e(u.stats.shield)} · ${e(t(u.combatRole))}${u.unique ? l(' · Única',' · Unique') : ''}${u.summoned ? l(' · Invocada',' · Summoned') : ''}</p>
+    <div class="unit-body"><dl class="stat-tokens">${stats.map(([label,value])=>`<div><dt>${label}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
+      <p class="tags">${l('Esquiva','Evade')}: ${e(u.stats.evade ?? '—')} · ${l('Tamaño','Size')}: ${e(u.stats.size ?? '—')} · ${l('Base','Base')}: ${e(u.base)} · ${l('Escudo','Shield')}: ${e(u.stats.shield ?? '—')} · ${e(t(u.combatRole))}${u.unique ? l(' · Única',' · Unique') : ''}${u.summoned ? l(' · Invocada',' · Summoned') : ''}</p>
       <p>${l('Suministro por figuras','Supply by model count')}: ${u.supplyByModels.map(s=>`${s.min===s.max?s.min:`${s.min}–${s.max}`} → ${s.supply}`).join(' · ')}</p>
       <h3>${l('En este momento','This Phase')} · ${e(t(PHASES[phase]))}</h3>
       ${relevant.weapons.map(weapon).join('')}${relevant.abilities.map(a=>ability(a,local.abilities[a.name])).join('')}
