@@ -37,8 +37,9 @@ export function trainer(options = {}) {
 export function attackNumbers(unit, target, weapon, count, answers = {}) {
   const dice = integer(count, 1, 99) * weapon.rateOfAttack;
   const hits = integer(answers.hits ?? 0, 0, dice);
-  const bonus = weapon.surgeType.some(tag => target.combatTags.includes(tag)) && weapon.surgeDice === 'D3';
-  const unsaved = bonus ? Math.min(hits, integer(answers.bonus ?? 0, 0, 3)) : 0;
+  // Hallazgo 29 (Part 8.7.4; inicio rápido 5.1.10): el dado de potenciación puede ser D3 o D6.
+  const bonus = weapon.surgeType.some(tag => target.combatTags.includes(tag)) && ['D3', 'D6'].includes(weapon.surgeDice);
+  const unsaved = bonus ? Math.min(hits, integer(answers.bonus ?? 0, 0, weapon.surgeDice === 'D6' ? 6 : 3)) : 0;
   const armourDice = hits - unsaved;
   const armour = integer(answers.armour ?? 0, 0, armourDice);
   const evadeDice = armourDice - armour + unsaved;
