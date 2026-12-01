@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { trainer, transition, actionSteps, attackNumbers, speed, supply, roll, integer, PORTRAIT_IDS } from '../trainer.mjs';
+import { trainer, transition, actionSteps, attackNumbers, speed, supply, roll, surgeValue, integer, validTrainer, PORTRAIT_IDS } from '../trainer.mjs';
 import { card } from '../card.mjs';
 const data = JSON.parse(await readFile(new URL('../data/units.json', import.meta.url)));
 const es = JSON.parse(await readFile(new URL('../data/es.json', import.meta.url)));
@@ -55,6 +55,40 @@ test('ejemplo del guion: 6 Marines, 12 dados, 3+, armadura 6+, sin esquiva',()=>
   assert.equal(attackNumbers(marine,target,weapon,6,{hits:0,bonus:3}).damage,0);
   assert.throws(()=>attackNumbers(marine,target,weapon,6,{hits:13}),/entero/);
   assert.throws(()=>attackNumbers(marine,target,weapon,6,{hits:4,bonus:2,armour:3}),/entero/);
+});
+
+test('PIERCE, CRITICAL HIT y ANTI-EVADE aplican sus valores por blanco',()=>{
+  const marauder=u('marauder'), roach=u('roach');
+  const pierce=attackNumbers(marauder,roach,marauder.weapons[0],1,{hits:3,bonus:1,armour:2});
+  assert.equal(pierce.damagePerHit,2);assert.equal(pierce.damage,2);
+  const kerrigan=u('kerrigan'), zergling=u('zergling');
+  const critical=attackNumbers(kerrigan,zergling,kerrigan.weapons[1],1,{hits:3,armour:1});
+  assert.equal(critical.critical,2);assert.equal(critical.armourDice,1);assert.equal(critical.evadeDice,2);assert.equal(critical.damage,4);
+  const raynor=u('raynor'), revolver=raynor.weapons[1];
+  assert.equal(attackNumbers(raynor,zergling,revolver,1,{hits:1}).evadeTarget,6);
+});
+
+test('potenciación D3+1 admite resultado 4',()=>{
+  const raynor=u('raynor'), weapon=raynor.upgrades.find(x=>x.name==='C-14 Rifle').weapon;
+  const result=attackNumbers(raynor,u('zergling'),weapon,1,{hits:1,bonus:4});
+  assert.equal(result.unsaved,1);
+  assert.throws(()=>attackNumbers(raynor,u('zergling'),weapon,1,{hits:1,bonus:5}),/entero/);
+  assert.deepEqual([1,2,3,4,5,6].map(face=>surgeValue(face,'D6')),[1,2,3,4,5,6]);
+  assert.deepEqual([1,2,3,4,5,6].map(face=>surgeValue(face,'D3+1')),[2,2,3,3,4,4]);
+});
+
+test('unidades únicas y composiciones inválidas no se agregan',()=>{
+  let s=start();
+  s=step(s,'group',{id:'raynor'});
+  assert.throws(()=>step(s,'group',{id:'raynor'}),/única/);
+  s=start();s=step(s,'group',{id:'marine'});
+  assert.throws(()=>step(s,'count',{value:7}),/composición válida/);
+});
+
+test('las bajas destruidas conservan la ficha al cerrar momento y ronda',()=>{
+  let s=start();s.groups=[{key:0,id:'marine',owner:0,count:0,used:true,onTable:false}];
+  s=pass(s);s=pass(s);
+  assert.equal(s.game.phase,1);assert.equal(s.groups[0].used,true);assert.equal(validTrainer(s,units),true);
 });
 
 test('asalto y combate: selección de enemigo, arma y pasos separados; cuenta solo fila y apoyo',()=>{

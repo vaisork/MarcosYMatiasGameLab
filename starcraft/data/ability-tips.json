@@ -72,16 +72,16 @@
     "en": "During Movement, choose an enemy group Within 12 inches and put an Activation Marker next to it: it counts as activated in this Phase. Use it before that enemy group takes its action."
   },
   "Mutating Carapace": {
-    "es": "Al mover, señala un grupo enemigo a 18 pulgadas o menos. Kerrigan podrá tirar esquiva contra todos los ataques de ese grupo y sumar 2 a esas tiradas. Conviene frente al grupo cuyos ataques quieras resistir.",
-    "en": "During Movement, select an enemy group Within 18 inches. Kerrigan may Evade every attack from that group, adding 2 to those rolls. Choose the group whose attacks you want to resist."
+    "es": "Al mover, señala un grupo enemigo a 18 pulgadas o menos. Kerrigan podrá tirar esquiva contra todos los ataques de ese grupo y mejorar en 2 el número objetivo de esas tiradas. Por ejemplo, de 6+ baja a 4+. Conviene frente al grupo cuyos ataques quieras resistir.",
+    "en": "During Movement, select an enemy group Within 18 inches. Kerrigan may Evade every attack from that group, reducing the Target Number by 2. For example, 6+ becomes 4+. Choose the group whose attacks you want to resist."
   },
   "Leaping Strike": {
     "es": "En Asalto, si Kerrigan no está trabada, aplica colocar 6. Levanta la figura y colócala según la explicación del glosario, sin recorrer un camino. Conviene para cambiar de posición; revisa dónde puede terminar.",
     "en": "In Assault, if Kerrigan is Unengaged, resolve Place 6. Pick up the model and set it using the glossary instructions, without following a path. Use it to reposition; check where it may end."
   },
   "Point Defense Laser": {
-    "es": "Reacciona al ataque indicado contra otro grupo amigo a 4 pulgadas o menos. Quita hasta 2 dados de ataque y después retira el dron. Conviene para proteger a ese grupo, sabiendo que perderás el dron.",
-    "en": "On the specified attack against another friendly group Within 4 inches, remove up to 2 Attack Pool dice, then remove the drone. Use it to protect that group knowing you will lose the drone."
+    "es": "Se activa automáticamente cuando un ataque indicado apunta a otro grupo amigo a 4 pulgadas o menos. Quita hasta 2 dados de ataque y después retira el dron. Es una habilidad pasiva; no gasta una reacción.",
+    "en": "It activates automatically when a specified attack targets another friendly group Within 4 inches. Remove up to 2 Attack Pool dice, then remove the drone. This is a Passive Ability; it does not use a Reaction."
   },
   "Gliding": {
     "es": "Si una figura que guía termina encima de esta pieza, aplica desplazamiento como se explica abajo. Recuérdalo al mover figuras cerca del dron.",
@@ -116,8 +116,8 @@
     "en": "When firing the C-14 Rifle Within 8 inches, use a normal D6 for Surge instead of a D3. Check the distance before rolling."
   },
   "Slugthrower": {
-    "es": "Si disparas el Rifle C-14 a 8 pulgadas o menos, el enemigo resta 1 a sus tiradas de esquiva. Conviene cuando ese grupo tiene permiso para esquivar.",
-    "en": "When firing the C-14 Rifle Within 8 inches, the enemy subtracts 1 from its Evade Rolls. Useful against a group allowed to Evade."
+    "es": "Si disparas el Rifle C-14 a 8 pulgadas o menos, el enemigo empeora en 1 el número objetivo de sus tiradas de esquiva. Por ejemplo, de 4+ sube a 5+. Conviene cuando ese grupo tiene permiso para esquivar.",
+    "en": "When firing the C-14 Rifle Within 8 inches, the enemy's Evade Target Number increases by 1. For example, 4+ becomes 5+. Useful against a group allowed to Evade."
   },
   "Kinetic Foam": {
     "es": "Cada figura aguanta 1 punto de daño más. Recuérdalo al repartir heridas y retirar bajas; el contador del entrenador conserva la vida de la carta base.",

@@ -75,6 +75,20 @@ test('#5–6: disparo restringe trabados y cuenta solo tiradores con vista y alc
   assert.match(render(s),/Toma 4 dados/);
   assert.throws(()=>step(s,'answer',{values:{fighters:7}}),/entre 1 y 6/);   // más tiradores que figuras del grupo se rechaza al escribir
 });
+test('#9 y #10: Antiesquiva y arma voluminosa se explican en la pantalla de ataque',()=>{
+  let s=action('Disparar',1);s.dice='app';s.groups[0].id='raynor';s.groups[0].count=1;s.target='zergling';s.weapon=1;s.step=5;s.answers={hits:1};
+  assert.match(render(s),/Cada 6\+ esquiva uno/);assert.match(render(s),/data-threshold="6"/);
+  s=action('Disparar',1);s.groups[0].id='raynor';s.groups[0].count=1;s.target='zergling';s.weapon=0;s.step=0;
+  assert.match(render(s),/arma es voluminosa/);
+});
+test('#7: el entrenador deja anotar D6 y D3+1',()=>{
+  let s=action('Disparar',1);s.dice='app';s.groups[0].id='marine';s.groups[0].count=6;s.target='zergling';s.weapon=0;s.step=3;s.answers={hits:2};
+  let html=render(s);assert.match(html,/name="bonus"[^>]*max="3"/);
+  const raynorUnit=u('raynor'), original=raynorUnit.weapons;
+  raynorUnit.weapons=[structuredClone(raynorUnit.upgrades.find(x=>x.name==='C-14 Rifle').weapon)];
+  s=action('Disparar',1);s.dice='app';s.groups[0].id='raynor';s.groups[0].count=1;s.target='zergling';s.weapon=0;s.step=3;s.answers={hits:2};
+  html=render(s);assert.match(html,/max="4"/);assert.match(html,/data-roll="bonus31"/);raynorUnit.weapons=original;
+});
 const scoring = (index=0) => { const s=start();Object.assign(s.game,{phase:3,stage:'scoring',step:index});s.screen='score';return s; };
 test('#7: control persistente, coherencia, elevación, suministro cero y discrepancia documentada',()=>{
   const html=render(scoring());

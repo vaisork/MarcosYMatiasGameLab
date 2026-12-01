@@ -37,20 +37,30 @@ export function trainer(options = {}) {
 export function attackNumbers(unit, target, weapon, count, answers = {}) {
   const dice = integer(count, 1, 99) * weapon.rateOfAttack;
   const hits = integer(answers.hits ?? 0, 0, dice);
-  // Hallazgo 29 (Part 8.7.4; inicio rápido 5.1.10): el dado de potenciación puede ser D3 o D6.
-  const bonus = weapon.surgeType.some(tag => target.combatTags.includes(tag)) && ['D3', 'D6'].includes(weapon.surgeDice);
-  const unsaved = bonus ? Math.min(hits, integer(answers.bonus ?? 0, 0, weapon.surgeDice === 'D6' ? 6 : 3)) : 0;
+  const bonus = weapon.surgeType.some(tag => target.combatTags.includes(tag)) && ['D3', 'D3+1', 'D6'].includes(weapon.surgeDice);
+  const bonusMax = weapon.surgeDice === 'D6' ? 6 : weapon.surgeDice === 'D3+1' ? 4 : 3;
+  const surge = bonus ? Math.min(hits, integer(answers.bonus ?? 0, 0, bonusMax)) : 0;
+  const critical = Math.min(hits - surge, Number(weapon.keywords.find(k => /^CRITICAL HIT \((\d+)\)$/i.test(k))?.match(/\d+/)?.[0] ?? 0));
+  const unsaved = surge + critical;
   const armourDice = hits - unsaved;
   const armour = integer(answers.armour ?? 0, 0, armourDice);
   const evadeDice = armourDice - armour + unsaved;
   const canEvade = Boolean(answers.evadeAllowed) && target.stats.evade !== null;
   const evade = canEvade ? integer(answers.evade ?? 0, 0, evadeDice) : 0;
   const remaining = evadeDice - evade;
-  return { dice, hits, bonus, unsaved, armourDice, evadeDice, canEvade, remaining, damage: remaining * weapon.damage, hp: target.stats.hitPoints };
+  const antiEvade = Number(weapon.keywords.find(k => /^ANTI-EVADE \((\d+)\)$/i.test(k))?.match(/\d+/)?.[0] ?? 0);
+  const evadeTarget = target.stats.evade === null ? null : Math.min(6, Number.parseInt(target.stats.evade, 10) + antiEvade);
+  const pierce = weapon.keywords.map(k => k.match(/^PIERCE (\w+) \((\d+)\)$/i)).find(m => m && target.combatTags.includes(m[1]));
+  const damagePerHit = pierce ? Number(pierce[2]) : weapon.damage;
+  return { dice, hits, bonus, unsaved, critical, armourDice, evadeDice, canEvade, evadeTarget, remaining, damagePerHit, damage: remaining * damagePerHit, hp: target.stats.hitPoints };
 }
 export function roll(count, threshold, random = Math.random) {
   const faces = Array.from({ length: integer(count, 0, 999) }, () => 1 + Math.floor(random() * 6));
   return { faces, good: faces.filter(face => face >= threshold).length };
+}
+export function surgeValue(face, dice) {
+  integer(face, 1, 6);
+  return dice === 'D6' ? face : Math.ceil(face / 2) + (dice === 'D3+1' ? 1 : 0);
 }
 export function actionSteps(action) {
   if (action === 'Mover' || action === 'Correr') return ['leader', 'move', 'path', 'chain'];
@@ -94,6 +104,7 @@ export function transition(state, event, units, missions = []) {
       if (!group) {
         const u = units.find(x => x.id === event.id && x.race === g.players[g.active].faction);
         if (!u) throw Error('Escoge uno de tus grupos.');
+        if (u.unique && s.groups.some(x => x.owner === g.active && x.id === u.id)) throw Error('Esta unidad única ya está en tu ejército.');
         group = { key: s.groups.length, id: u.id, owner: g.active, count: u.compositions[0]?.models ?? 1, used: false, onTable: !!u.summoned }; // Invocadas: registra una unidad ya presente por su carta.
         s.groups.push(group);
       }
@@ -111,7 +122,9 @@ export function transition(state, event, units, missions = []) {
     }
     case 'count': {
       const group = s.groups.find(x => x.key === s.selected);
-      group.count = integer(event.value, group.onTable ? 0 : 1, Math.max(...unit().supplyByModels.map(x => x.max)));
+      const count = integer(event.value, group.onTable ? 0 : 1, Math.max(...unit().supplyByModels.map(x => x.max)));
+      if (!group.onTable && unit().compositions?.length && !unit().compositions.some(x => x.models === count)) throw Error('Elige una composición válida de la carta.');
+      group.count = count;
       if (!group.count) { group.onTable = false; group.used = true; s.selected = null; s.screen = 'groups'; }
       else s.screen = 'action';
       break;
@@ -152,7 +165,7 @@ export function transition(state, event, units, missions = []) {
       if (g.phase >= 3 || g.stage !== 'activation') break;
       const next = pass(g);
       s.game = next; s.selected = null;
-      if (next.phase !== g.phase) { s.groups.forEach(x => { x.used = false; }); s.screen = 'overview'; }
+      if (next.phase !== g.phase) { s.groups.forEach(x => { if (x.count > 0) x.used = false; }); s.screen = 'overview'; }
       else s.screen = 'turn';
       break;
     }
@@ -176,7 +189,7 @@ export function transition(state, event, units, missions = []) {
       s.game = advance(g, { endGame, tieWinner: event.tieWinner });
       if (s.game.step === 3) s.game = advance(s.game); // Cleanup includes end-of-round card effects.
       if (s.game.stage === 'ended') s.screen = 'ended';
-      else if (s.game.round !== g.round) { s.groups.forEach(x => { x.used = false; }); s.screen = 'overview'; }
+      else if (s.game.round !== g.round) { s.groups.forEach(x => { if (x.count > 0) x.used = false; }); s.screen = 'overview'; }
       break;
     }
   }

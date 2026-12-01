@@ -58,7 +58,7 @@ export function advance(s, { starter, tieWinner, endGame = false } = {}) {
 export function pass(s) {
   if (s.stage !== 'activation') return structuredClone(s);
   const next = structuredClone(s);
-  if (!s.passed.some(Boolean)) next.first = s.active;
+  if (s.phase < 2 && !s.passed.some(Boolean)) next.first = s.active;
   next.passed[s.active] = true;
   if (next.passed.every(Boolean)) {
     next.phase++;
