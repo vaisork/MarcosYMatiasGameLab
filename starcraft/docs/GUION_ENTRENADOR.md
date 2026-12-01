@@ -87,7 +87,7 @@ Lo hace primero quien tiene la ficha de primer jugador.
 2. **Puntos (Parte 8.9.2, 8.10; inicio rápido §5/6.2; FAQ p. 7):** suma 1 punto por suministro enemigo perdido, incluidas bajas, más las condiciones de la misión elegida que muestra la pantalla para esa ronda. Registra el total acumulado sin duplicar puntos. Al empezar la fase de puntos de la última ronda, las reservas restantes cuentan como destruidas y dan puntos al rival: revisa también las no registradas en la app.
 3. **¿Se acaba? (Parte 8.9.3):** primero comprueba la victoria especial por ventaja de la misión. Si no se cumple y alguien no tiene figuras en mesa ni grupos en reserva, el superviviente suma 10 puntos y termina la partida; se compara la puntuación final. También termina en la última ronda. En empate final, usa el desempate de misión; si no resuelve, queda en empate (Parte 8.10).
 4. **Final de ronda y limpieza (Parte 8.9.4–8.9.5):** resuelve primero efectos de final de ronda, empezando por quien tiene la ficha de primer jugador. Luego quita fichitas temporales. Deja daño, misión, fichas de facción que indican control y todo STAY IN PLAY. Voltea boca arriba cartas tácticas y de facción usadas.
-5. **¿Quién empieza la siguiente ronda?** El que va **perdiendo en puntos**. Si empatan, tiran un dado.
+5. **¿Quién empieza la siguiente ronda?** El que va **perdiendo en puntos**. Si empatan, cada uno tira 2 dados y suma; repitan empates (Parte 8.9.6 y 3.2).
 
 ## 6. Ilustraciones necesarias (propias, sin arte de Blizzard)
 

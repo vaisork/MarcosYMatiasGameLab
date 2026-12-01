@@ -37,13 +37,16 @@ function top() {
     <ol class="moments" aria-label="Los cuatro momentos">${MOMENTS.map((m, i) => `<li ${i === state.game.phase ? 'aria-current="step"' : ''}><b>${i + 1}</b><span>${moment(i)}</span></li>`).join('')}</ol>`;
 }
 function setup() {
-  return `<h2>Vamos a jugar.</h2><p>Yo te digo qué sigue. Tú mueves las figuras y tiras los dados.</p>
+  return `<h2>Vamos a jugar.</h2><p>Yo te digo qué sigue. Tú mueves las figuras.</p>
   <form id="setup-form"><label>¿Quién lleva Terran, los azules?<input name="terran" value="Javier" maxlength="40" required></label>
   <label>¿Quién lleva Zerg, los morados?<input name="zerg" value="Marcos" maxlength="40" required></label>
   <p>Cada quien tira 2 dados y los suma. Si empatan, repiten. Quien saque más decide quién recibe la ficha de primer jugador.</p><label>¿Quién recibe la ficha para la ronda 1?<select name="first" required><option value="">Elijan en la mesa</option><option value="0">Quien lleva Terran</option><option value="1">Quien lleva Zerg</option></select></label>
   <fieldset class="size"><legend>¿Qué tamaño de partida?</legend>
     <label><input type="radio" name="size" value="skirmish" checked> Escaramuza · mesa chica, más corta</label>
     <label><input type="radio" name="size" value="standard"> Estándar · mesa grande</label></fieldset>
+  <fieldset class="size"><legend>¿Quién tira los dados?</legend>
+    <label><input type="radio" name="dice" value="mesa" checked> Nosotros, con dados de verdad · tú escribes lo que salió</label>
+    <label><input type="radio" name="dice" value="app"> La app · aparece el botón «Tirar por mí»</label></fieldset>
   <fieldset class="missions"><legend>Escoge la tarjeta de misión</legend>${missions.map((m, i) => missionCard(m, i === 0)).join('')}</fieldset>
   <button class="primary">Empezar</button></form>${ref('Data Disc missions.json 67b4011ab183; Parte 8.2.2 y 3.2 (tirada inicial); Parte 8.9 (puntos según la carta de misión)')}`;
 }
@@ -53,7 +56,7 @@ function missionCard(m, checked) {
   return `<label class="mission-card"><input type="radio" name="mission" value="${esc(m.id)}" ${checked ? 'checked' : ''} required>
     <span class="mission-name" data-en="${esc(m.name)}">${esc(t.nombre ?? m.name)}</span>
     <span class="mission-idea">${esc(t.idea ?? '')}</span>
-    <span class="mission-stats"><b>${n(k.gameLength, d.gameLength)}</b> rondas · Supply inicial <b>${n(k.supply, d.supply)}</b> · +<b>${n(k.supplyPerRound, d.supplyPerRound)}</b> por ronda${k.earlyWinLead ? ` · ganas antes con <b>${n(k.earlyWinLead, d.earlyWinLead)}</b> puntos de ventaja` : ''}</span>
+    <span class="mission-stats"><b>${n(k.gameLength, d.gameLength)}</b> rondas · suministro inicial <b>${n(k.supply, d.supply)}</b> · +<b>${n(k.supplyPerRound, d.supplyPerRound)}</b> por ronda${k.earlyWinLead ? ` · ganas antes con <b>${n(k.earlyWinLead, d.earlyWinLead)}</b> puntos de ventaja` : ''}</span>
     <details><summary>Cómo se juega esta misión</summary><p><strong>En la mesa:</strong> ${esc(t.mesa ?? m.standard.parameters)}</p><p><strong>Puntos:</strong> ${esc(missionsEs.comun ?? '')} ${esc(t.puntos ?? m.standard.scoring)}</p><p class="small">Números: escaramuza / estándar.</p></details></label>`;
 }
 function groups() {
@@ -110,7 +113,8 @@ function stepContent() {
   const maxFighters = state.action === 'Disparar' ? batchWeapons(state,units).find(x=>x.index===state.weapon)?.max ?? g.count : g.count;
   const n = target ? attackNumbers(u, target, w, a.fighters ?? maxFighters, a) : null;
   let title, text = '', pic = '', fields = '', citation = 'Parte 8.5', extra = '', blocked = false;
-  const dieField = (label, max, field, threshold) => `${input(field, label, a[field], 0, max)}${button('Tirar por mí', `data-roll="${field}" data-dice="${max}" data-threshold="${threshold}"`)}<output id="roll-result" aria-live="polite"></output>`;
+  const rollBtn = (field, dice, threshold) => state.dice === 'app' ? `${button('Tirar por mí', `data-roll="${field}" data-dice="${dice}" data-threshold="${threshold}"`)}<output id="roll-result" aria-live="polite"></output>` : '';
+  const dieField = (label, max, field, threshold) => input(field, label, a[field], 0, max) + rollBtn(field, max, threshold);
   switch (key) {
     case 'leader': title = 'Escoge una figura que guíe.'; text = 'Escoge una figura del grupo: es la que guía.'; pic = 'coherencia'; break;
     case 'move': title = `Muévela hasta ${speed(u, g.count)} pulgadas.`; text = 'Mide por donde caminaría de verdad. Tiene que cambiar de lugar: si no la mueves nada, cuenta como «Quedarse».'; pic = 'coherencia'; citation += '; Part 5, Split Values; FAQ p. 3 (mover 0″); Data Disc: ' + u.id; break;
@@ -135,7 +139,7 @@ function stepContent() {
     case 'leave-warning': title = 'Ojo con lo que sigue.'; text = 'Después ya no podrá disparar ni cargar esta ronda, salvo que su suministro sea mayor que el de los enemigos de los que se separó.'; citation = 'Part 8.5.4'; break;
     case 'hold': title = 'Se quedan aquí.'; text = 'No hace nada. Ponle su fichita.'; break;
     case 'declare': title = 'Di a quién vas a cargar.'; text = 'Di a qué grupos enemigos terrestres vas a cargar. No necesitas verlos. Ni las figuras que vuelan pueden cargar, ni puedes cargar contra ellas.'; pic = 'carga'; citation = 'Part 8.7.7'; break;
-    case 'charge-die': title = `Tira 1 dado y súmale ${speed(u, g.count)}.`; text = 'Esa es la distancia de la carga.'; fields = input('charge', '¿Qué salió en el dado?', a.charge, 1, 6) + button('Tirar por mí', 'data-roll="charge" data-dice="1" data-threshold="1"') + '<output id="roll-result" aria-live="polite"></output>'; pic = 'carga'; citation = 'Part 8.7.7; Part 5, Split Values'; break;
+    case 'charge-die': title = `Tira 1 dado y súmale ${speed(u, g.count)}.`; text = 'Esa es la distancia de la carga.'; fields = input('charge', '¿Qué salió en el dado?', a.charge, 1, 6) + rollBtn('charge', 1, 1); pic = 'carga'; citation = 'Part 8.7.7; Part 5, Split Values'; break;
     case 'charge-result': title = `Puedes cargar hasta ${speed(u, g.count) + a.charge} pulgadas.`; text = 'Mide por el camino real, rodeando obstáculos. Toda la base de la guía debe quedar dentro de la distancia de carga y a 1 pulgada o menos de todos los grupos declarados, sin acercarse a 1 pulgada de otro enemigo. Si puede, ponla tocando base enemiga; si no, lo más cerca posible. Coloca al resto en coherencia: primero todas las que quepan tocando base enemiga, después a 1 pulgada o menos del enemigo y luego lo más cerca posible de la guía. La cadenita puede cruzar los enemigos con los que te trabaste. Ninguna figura termina a 1 pulgada de enemigos no declarados. Si la guía no llega legalmente, nadie se mueve y termina su turno.'; pic = 'carga'; citation = 'Part 8.7.7'; fields = '<label>¿La figura que guía puede llegar?<select name="chargeResult" required><option value="">Compruébalo en la mesa</option><option value="yes">Sí, ya moví el grupo</option><option value="no">No llega; no lo muevo</option></select></label>'; break;
     case 'close': title = 'Acercarse es opcional.'; text = 'Si todas ya tocan base enemiga, no pueden acercarse más. Las que ya la tocan se quedan quietas. Elige otra como guía y muévela hasta 3 pulgadas, acabando más cerca de los enemigos con los que ya estaba trabada. No puede trabarse con nuevos grupos ni soltarse de otros. Acomoda al resto en coherencia: primero tocando base enemiga; si no caben, tocando base de una compañera que esté a 1 pulgada o menos del enemigo para hacer fila de apoyo.'; pic = 'trabados'; fields = check('ready', 'Este grupo está trabado: a 1 pulgada o menos del enemigo.'); citation = 'Parte 8.8.1; FAQ p. 4 (Close Ranks)'; break;
     case 'fighters': title = '¿Cuántas figuras pueden pelear?'; text = 'Las figuras a 1 pulgada o menos del enemigo, más las que tocan base con base a una de esas: la fila de apoyo. Si estás trabado con dos grupos enemigos, cada figura solo le pega al que tiene a 1 pulgada (o al que tiene pegado el compañero que apoya), y antes de tirar dices a cuál le va el dado de potenciación (Parte 8.8.1).'; fields = input('fighters', 'Cuenta solo las que pueden pelear', a.fighters ?? g.count, 1, g.count); pic = 'filas'; citation = 'Part 8.8'; break;
@@ -146,9 +150,9 @@ function stepContent() {
       break;
     case 'hits': title = `Cada dado de ${w.hit.replace('+',' o más')} pega.`; text = 'Tíralos. Aparta esos; los demás se van. Recuerda: un 6 siempre pega y un 1 siempre falla; ningún ajuste deja la tirada en menos de 2 o más de 6 (inicio rápido 3.4 y 3.6).'; fields = dieField('¿Cuántos salieron buenos?', n.dice, 'hits', parseInt(w.hit)); pic = 'dados'; extra = `<p class="counter">Tiras <strong>${n.dice}</strong> dados</p>`; citation = `Parte 8.7.4; Data Disc: ${u.id}`; break;
     case 'bonus': title = n.bonus ? 'Potenciación contra este grupo.' : 'Aquí no hay potenciación.'; citation = `Guion §3, paso 3; Parte 8.7.4; Data Disc: ${u.id}, ${target.id}`; pic = 'dados';
-      text = n.bonus ? `Tu arma tiene potenciación contra este tipo de figura. Tira 1 dado de 1 a 3: con un dado normal, 1–2 = 1, 3–4 = 2, 5–6 = 3. Ese número de balazos se salta la armadura, pero sí puede esquivarse si una regla lo permite.` : 'El arma no tiene potenciación contra este tipo de figura. Sigue con los balazos que pegaron.';
+      text = n.bonus ? `Tu arma tiene potenciación contra este tipo de figura. ${w.surgeDice === 'D6' ? 'Tira 1 dado normal (1 a 6).' : 'Tira 1 dado de 1 a 3: con un dado normal, 1–2 = 1, 3–4 = 2, 5–6 = 3.'} Ese número de balazos se salta la armadura, pero sí puede esquivarse si una regla lo permite.` : 'El arma no tiene potenciación contra este tipo de figura. Sigue con los balazos que pegaron.';
       extra = `<p class="counter">Quedan <strong>${n.hits}</strong> balazos que pegaron</p>`;
-      if (n.bonus && n.hits) fields = input('bonus', '¿Qué salió al convertir el dado? (1 a 3)', a.bonus, 1, 3) + button('Tirar por mí', 'data-roll="bonus" data-dice="1" data-threshold="1"') + '<output id="roll-result" aria-live="polite"></output>';
+      if (n.bonus && n.hits) fields = (w.surgeDice === 'D6' ? input('bonus', '¿Qué salió en el dado? (1 a 6)', a.bonus, 1, 6) : input('bonus', '¿Qué salió al convertir el dado? (1 a 3)', a.bonus, 1, 3)) + rollBtn(w.surgeDice === 'D6' ? 'bonus6' : 'bonus', 1, 1);
       else if (!n.hits) text = 'Ningún dado pegó. No quedan balazos para salvar.';
       break;
     case 'armour': title = `${state.game.players[1 - state.game.active].name} tira armadura.`; text = target.stats.armour ? `Cada dado de ${target.stats.armour.replace('+',' o más')} detiene uno.` : 'Esta carta no tiene armadura: no detiene balazos aquí.'; citation = `Guion §3; Parte 8.7.4; Data Disc: ${target.id}`;
@@ -249,7 +253,7 @@ function render() {
     localizeCoach(content,language); document.querySelector('#card-dialog').showModal();
   };
   const submit = (id, fn) => { const form = app.querySelector(id); if(form) form.onsubmit=e=>{e.preventDefault();commit(()=>fn(new FormData(form)));}; };
-  submit('#setup-form',d=>{ const m=missions.find(x=>x.id===d.get('mission'))??missions[0], size=d.get('size')==='standard'?'standard':'skirmish'; state=trainer({names:[d.get('terran'),d.get('zerg')],first:Number(d.get('first')),rounds:m[size].gameLength}); state.mission={id:m.id,size}; });
+  submit('#setup-form',d=>{ const m=missions.find(x=>x.id===d.get('mission'))??missions[0], size=d.get('size')==='standard'?'standard':'skirmish'; state=trainer({names:[d.get('terran'),d.get('zerg')],first:Number(d.get('first')),rounds:m[size].gameLength}); state.mission={id:m.id,size}; state.dice=d.get('dice')==='app'?'app':'mesa'; });
   submit('#count-form',d=>dispatch({type:'count',value:d.get('count')}));
   submit('#pass-form',()=>dispatch({type:'confirmPass'}));
   submit('#score-form',d=>dispatch({type:'score',points:[d.get('points0'),d.get('points1')],endGame:d.get('eliminated')==='both',eliminated:['0','1'].includes(d.get('eliminated'))?Number(d.get('eliminated')):undefined,tieWinner:d.get('tie')===null?undefined:Number(d.get('tie'))}));
@@ -268,8 +272,8 @@ function render() {
   if(supplyInput) supplyInput.oninput=()=>{if(app.querySelector('#supply-left')) app.querySelector('#supply-left').textContent=Number(supplyInput.value)-supply(mine(),group().count);};
   app.querySelectorAll('[data-roll]').forEach(b=>b.onclick=()=>{
     const result=roll(Number(b.dataset.dice),Number(b.dataset.threshold));
-    const value=b.dataset.roll==='bonus'?Math.ceil(result.faces[0]/2):b.dataset.roll==='charge'?result.faces[0]:result.good;
-    app.querySelector(`input[name="${b.dataset.roll}"]`).value=value;
+    const value=b.dataset.roll==='bonus'?Math.ceil(result.faces[0]/2):['charge','bonus6'].includes(b.dataset.roll)?result.faces[0]:result.good;
+    app.querySelector(`input[name="${b.dataset.roll==='bonus6'?'bonus':b.dataset.roll}"]`).value=value;
     app.querySelector('#roll-result').textContent=language === 'en' ? `Rolled: ${result.faces.join(', ')}. Result: ${value}.` : `Salió: ${result.faces.join(', ')}. Resultado: ${value}.`;
   });
   localizeCoach(app,language);

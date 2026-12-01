@@ -7,6 +7,7 @@
 .missions, .size { border: 0; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
 .missions legend, .size legend { font-weight: 700; margin-bottom: 8px; }
 .size label { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; background: #1b2540; }
+.size input[type=radio] { width: 26px; min-width: 26px; height: 26px; min-height: 26px; margin: 0; flex: none; }
 .mission-card { position: relative; display: grid; gap: 6px; padding: 16px 16px 14px 48px; border-radius: 20px;
   background: linear-gradient(145deg, #1d2a4a, #2a1d45); border: 2px solid #33406a; box-shadow: 0 6px 18px #0006; }
 .mission-card input { position: absolute; left: 16px; top: 20px; width: 20px; height: 20px; accent-color: #f2c14e; }
