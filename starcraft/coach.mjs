@@ -6,8 +6,17 @@ import { trainer, transition, MOMENTS, ACTIONS, actionSteps, attackNumbers, spee
 const app = document.querySelector('#app');
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ref = text => `<details class="reference"><summary>¿De dónde sale esto?</summary><p>${esc(text)}</p></details>`;
-const diagramImages = {};
-const diagram = (name, alt) => `<img class="diagram" src="${language === 'en' ? diagramImages[name] : `img/diagramas/${name}.svg`}" alt="${esc(alt)}">`;
+const diagramCaptions = {
+  coherencia: ['Guía y cadena dentro de 3 pulgadas', 'Leader and chain within 3 inches'],
+  trabados: ['Grupos trabados: a 1 pulgada o menos', 'Engaged groups: within 1 inch'],
+  vista: ['La roca bloquea la vista; el obstáculo bajo no', 'The rock blocks line of sight; the low obstacle does not'],
+  carga: ['Distancia de carga y llegada junto al enemigo', 'Charge distance and engagement range'],
+  filas: ['Fila que pelea y fila de apoyo', 'Fighting row and support row'],
+  bajas: ['Retira primero las que no están peleando', 'Remove models that are not fighting first'],
+  marcador: ['Radio del marcador: 3 pulgadas', 'Objective range: 3 inches'],
+  dados: ['Aparta los dados que pegan', 'Set aside successful dice'],
+};
+const diagram = (name, alt) => `<figure class="diagram-figure"><img class="diagram" src="img/diagramas/${name}.webp" onerror="this.onerror=null;this.src='img/diagramas/${name}.svg'" alt="${esc(alt || diagramCaptions[name][language === 'en' ? 1 : 0])}"><figcaption>${diagramCaptions[name][language === 'en' ? 1 : 0]}</figcaption></figure>`;
 const button = (text, data, primary = false) => `<button type="button" ${data} class="${primary ? 'primary' : ''}">${text}</button>`;
 const input = (name, label, value, min, max) => `<label>${label}<input name="${name}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${value ?? ''}" required></label>`;
 const check = (name, label) => `<label class="check"><input type="checkbox" name="${name}" required> <span>${label}</span></label>`;
@@ -285,13 +294,6 @@ try {
   const [data,translations,terms,termsEs,explanations]=await Promise.all([read('data/units.json'),read('data/es.json'),read('data/glossary.json'),read('data/glossary-es.json'),read('data/ability-tips.json')]);
   [missions,missionsEs]=await Promise.all([read('data/missions.json').then(x=>x.data),read('data/missions-es.json')]);
   glossary=terms.data; glossaryEs=termsEs; tips=explanations;
-  await Promise.all(['coherencia','trabados','vista','carga','filas','bajas','marcador','dados'].map(async id=>{
-    const response=await fetch(`img/diagramas/${id}.svg`);
-    if(!response.ok) throw Error(id);
-    const svg=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
-    localizeCoach(svg.documentElement,'en');
-    diagramImages[id]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
-  }));
   es=translations; units=STARTER_IDS.map(id=>data.data.find(u=>u.id===id));
   if(units.some(u=>!u||!es.units[u.id])||data.meta.dataVersion!==es.meta.dataVersion)throw Error('Datos incompatibles');
   try { storage=window.localStorage; } catch { /* Storage may be blocked. */ }

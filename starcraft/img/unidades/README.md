@@ -1,7 +1,6 @@
-# Retratos pendientes de Antigravity
+# Retratos originales
 
-Archivos esperados: `marine.webp`, `marauder.webp`, `medic.webp`, `raynor.webp`,
-`zergling.webp`, `roach.webp`, `queen.webp`, `kerrigan.webp`.
-Se recomienda imagen cuadrada; la interfaz la recorta en un círculo de 60 px.
-Si falta el archivo, conserva la inicial en un círculo azul (#3b82f6) o morado
-(#8b5cf6). No crear archivos vacíos ni incorporar arte de Blizzard.
+Los ocho retratos propios del entrenador se guardan como WebP de 384 × 384 px.
+Sus PNG originales quedan en `/home/jdiaz/proyectos/entregas/equipo/starcraft/retratos-v2/`.
+La interfaz recorta el retrato en un círculo; si falta, conserva la inicial de la unidad.
+No incorporar arte de Blizzard.
