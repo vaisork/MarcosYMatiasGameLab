@@ -41,6 +41,14 @@ test('elección del primer activador, alternancia y pasar no son avanzar fase', 
   assert.ok(validState(s));
 });
 
+test('pasar en Combate conserva la ficha de primer jugador',()=>{
+  const s=advance(start(),{starter:1});
+  s.phase=2;s.first=0;s.active=1;s.passed=[false,false];
+  const next=pass(s);
+  assert.equal(next.first,0);
+  assert.equal(next.active,0);
+});
+
 test('ronda completa: movimiento, asalto, combate, seis pasos de puntuación e iniciativa', () => {
   let s = start();
   for (let phase = 0; phase < 3; phase++) {

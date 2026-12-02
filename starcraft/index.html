@@ -3,17 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101722">
-  <title>StarCraft TMG · Mesa de partida</title>
+  <meta name="theme-color" content="#070d18">
+  <title>StarCraft TMG · Entrenador</title>
+  <link rel="manifest" href="starcraft.webmanifest">
+  <link rel="apple-touch-icon" href="img/icono-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.mjs"></script>
+  <link rel="stylesheet" href="card.css">
+  <link rel="stylesheet" href="coach.css">
+  <script type="module" src="coach.mjs"></script>
 </head>
-<body>
+<body class="coach">
   <header class="masthead">
-    <div><p class="eyebrow">GAME LAB / 2P STARTER SET</p><h1>StarCraft <span>TMG</span></h1></div>
-    <span class="edition">GUÍA DE MESA<br>Terran × Zerg</span>
+    <div><h1>StarCraft <span>TMG</span></h1></div>
+    <button id="home" type="button" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Inicio</span></button><button id="language" type="button">ES / EN</button><span class="edition">MODO ENTRENADOR<br>Terran × Zerg</span>
   </header>
-  <main id="app"><p role="status">Cargando fichas y guía…</p></main>
+  <main id="app" tabindex="-1"><p role="status">Cargando fichas y guía…</p></main>
+  <dialog id="card-dialog" aria-label="Ver carta"><button id="close-card">Volver al paso</button><div id="card-content" tabindex="0"></div></dialog>
   <noscript>Activa JavaScript para usar la guía de partida.</noscript>
   <p id="storage-notice" role="status" class="notice" hidden></p>
   <footer>
