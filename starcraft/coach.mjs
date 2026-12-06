@@ -2,6 +2,7 @@ import { readLanguage, saveLanguage, unitName, portrait as unitPortrait, handleP
 import { localizeCoach, english } from './coach-en.mjs';
 import { STARTER_IDS, PHASES } from './game.mjs';
 import { card } from './card.mjs';
+import { DEPLOYMENTS, mapSvg, pendingMarkers } from './deployments.mjs';
 import { trainer, transition, MOMENTS, ACTIONS, actionSteps, attackNumbers, speed, supply, deploymentSupply, earlyWinner, batchWeapons, roll, surgeValue, validTrainer } from './trainer.mjs';
 const app = document.querySelector('#app');
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -59,10 +60,29 @@ function setup() {
   <fieldset class="size"><legend>¿Qué tamaño de partida?</legend>
     <label><input type="radio" name="size" value="skirmish" checked> Escaramuza · mesa chica, más corta</label>
     <label><input type="radio" name="size" value="standard"> Estándar · mesa grande</label></fieldset>
+  <label>¿Qué carta de despliegue sacaron?<select name="deployment" id="deployment" required>${Object.entries(DEPLOYMENTS).map(([id, d]) => `<option value="${id}" data-scale="${d.scale}" data-en="${esc(d.name)}">${esc(d.nombre)} · ${esc(d.name)}</option>`).join('')}</select></label>
+  <div id="deployment-preview"></div>
   <fieldset class="size"><legend>¿Quién tira los dados?</legend>
     <label><input type="radio" name="dice" value="mesa" checked> Nosotros, con dados de verdad · tú escribes lo que salió</label>
     <label><input type="radio" name="dice" value="app"> La app · aparece el botón «Tirar por mí»</label></fieldset>
   <button class="primary">Empezar</button></form>${ref('Data Disc missions.json 67b4011ab183; Parte 8.2.2 y 3.2 (tirada inicial); Parte 8.9 (puntos según la carta de misión)')}`;
+}
+function mesa() {
+  const d = DEPLOYMENTS[state.deployment], pend = pendingMarkers(state.deployment), m = state.mission;
+  const mt = missionsEs.misiones[m.id] ?? {};
+  return `<h2>Arma la mesa.</h2><p class="hint">${esc(d.nombre)} · mesa de ${d.w}″×${d.h}″</p>${mapSvg(state.deployment)}
+  <p class="map-legend"><span class="sw rojo"></span>Jugador rojo <span class="sw azul"></span>Jugador azul <span class="sw neutro"></span>Marcador 5 neutral</p>
+  <p>${esc(d.texto)}</p>
+  <ol class="table-steps">
+    <li>Tiren dados (2 cada quien). Quien gane escoge ser <b>rojo</b> o <b>azul</b>: esa es su orilla de entrada y sus marcadores (1 y 3 rojos, 2 y 4 azules, 5 neutral).</li>
+    <li>Pongan la mesa de ${d.w}″×${d.h}″. Cada cuadro del dibujo mide 6″.</li>
+    <li>Las zonas de color son la orilla por donde entra cada quien. Nadie puede entrar a 6″ o menos de la orilla del rival.</li>
+    <li>Pongan el terreno: uno de los mapas del final del reglamento (tira ${d.scale === 'standard' ? '1 dado' : 'D3'}) o alternen pieza por pieza empezando el rojo.</li>
+    <li>Al final pongan los marcadores${pend.length ? `. <b>${pend.join(', ')}</b>: mídelos con las medidas impresas en tu carta de despliegue` : ' donde marca el dibujo'}. Si cae sobre terreno que no se puede pisar, mueve el terreno, no el marcador.</li>
+    <li>Misión «${esc(mt.nombre ?? m.id)}»: ${esc(mt.mesa ?? '')}</li>
+  </ol>
+  ${d.aprox || [...d.rojo, ...d.azul].some(r => r[4] === 'aprox') ? '<p class="small">Las líneas punteadas son aproximadas: confirma esa medida en tu carta.</p>' : ''}
+  ${button('Ya está la mesa · Empezar ronda 1', 'data-table-ready', true)}${ref('Parte 5.6, 7.3.2, 9.2 (pasos 1 y 4) y 9.3; Data Disc deployments.json 67b4011ab183')}`;
 }
 function missionCard(m, checked) {
   const t = missionsEs.misiones[m.id] ?? {}, k = m.skirmish, d = m.standard;
@@ -217,6 +237,7 @@ function score() {
 }
 function body() {
   if (!state) return setup();
+  if (state.deployment && !state.tableReady) return mesa();
   const g = state.game;
   switch (state.screen) {
     case 'overview': return `<h2>${moment(g.phase)}.</h2><p>Cada ronda tiene 4 momentos: mover, atacar de lejos o cargar, pelear cuerpo a cuerpo y contar puntos.</p><p>${g.phase === 3 ? 'Lo hace primero quien tiene la ficha de primer jugador.' : 'Se van turnando: tú usas un grupo, luego el otro jugador usa un grupo. Cada grupo hace una sola cosa por momento.'}</p>${g.phase === 0 ? '<p>Antes de mover: resuelvan lo que diga «Al inicio de la ronda» en la misión y las cartas. Empieza quien tiene la ficha de primer jugador. Después revisen el suministro disponible de ambos para esta ronda.</p>' : ''}${diagram(g.phase === 3 ? 'marcador' : ['coherencia','carga','filas'][g.phase], 'Vista desde arriba de las figuras en la mesa')}${button('Vamos paso a paso', 'data-next', true)}${ref('Parte 8.2 y 8.4; inicio rápido §8')}`;
@@ -266,7 +287,11 @@ function render() {
     localizeCoach(content,language); document.querySelector('#card-dialog').showModal();
   };
   const submit = (id, fn) => { const form = app.querySelector(id); if(form) form.onsubmit=e=>{e.preventDefault();commit(()=>fn(new FormData(form)));}; };
-  submit('#setup-form',d=>{ const m=missions.find(x=>x.id===d.get('mission'))??missions[0], size=d.get('size')==='standard'?'standard':'skirmish'; state=trainer({names:[d.get('terran'),d.get('zerg')],first:Number(d.get('first')),rounds:m[size].gameLength}); state.mission={id:m.id,size}; state.dice=d.get('dice')==='app'?'app':'mesa'; });
+  submit('#setup-form',d=>{ const m=missions.find(x=>x.id===d.get('mission'))??missions[0], size=d.get('size')==='standard'?'standard':'skirmish'; state=trainer({names:[d.get('terran'),d.get('zerg')],first:Number(d.get('first')),rounds:m[size].gameLength}); state.mission={id:m.id,size}; state.dice=d.get('dice')==='app'?'app':'mesa'; if(DEPLOYMENTS[d.get('deployment')]?.scale===size){ state.deployment=d.get('deployment'); state.tableReady=false; } });
+  app.querySelector('[data-table-ready]')?.addEventListener('click',()=>commit(()=>{state.tableReady=true;}));
+  const dep=app.querySelector('#deployment');
+  if(dep){ const form=app.querySelector('#setup-form'), show=()=>{ app.querySelector('#deployment-preview').innerHTML=mapSvg(dep.value); }, filter=()=>{ const size=form.querySelector('[name=size]:checked').value; [...dep.options].forEach(o=>o.hidden=o.disabled=o.dataset.scale!==size); if(dep.selectedOptions[0]?.disabled) dep.value=[...dep.options].find(o=>!o.disabled).value; show(); };
+    dep.onchange=show; form.querySelectorAll('[name=size]').forEach(r=>r.onchange=filter); filter(); }
   submit('#count-form',d=>dispatch({type:'count',value:d.get('count')}));
   submit('#pass-form',()=>dispatch({type:'confirmPass'}));
   submit('#score-form',d=>dispatch({type:'score',points:[d.get('points0'),d.get('points1')],endGame:d.get('eliminated')==='both',eliminated:['0','1'].includes(d.get('eliminated'))?Number(d.get('eliminated')):undefined,tieWinner:d.get('tie')===null?undefined:Number(d.get('tie'))}));
