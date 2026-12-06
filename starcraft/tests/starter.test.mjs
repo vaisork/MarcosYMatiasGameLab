@@ -38,7 +38,7 @@ test('español cubre todos los IDs, habilidades, mejoras, armas, etiquetas y té
   assert.deepEqual(Object.keys(es.units), STARTER_IDS);
   const translated = value => {
     assert.ok(typeof es.terms[value] === 'string' && es.terms[value].trim(), value);
-    assert.ok(es.terms[value] === value || es.terms[value].includes(`(${value})`), `Original ausente: ${value}`);
+    assert.ok(!es.terms[value].includes(`(${value})`), `Inglés entre paréntesis: ${value}`);
   };
   for (const u of units) {
     translated(u.name);

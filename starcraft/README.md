@@ -1,54 +1,76 @@
-# StarCraft TMG — etapa 1
+# StarCraft TMG — entrenador de mesa
 
-Guía local en español para dos personas en una pantalla. HTML, CSS y módulos JS,
-sin instalación, compilación, servicios externos ni dependencias. Incluye 11 fichas
-del 2P Starter Set, referencias de mejoras, cuatro fases, activaciones alternadas,
-iniciativa, contador de ronda, Supply disponible y VP manuales.
+Guía paso a paso para dos personas con figuras y dados reales. `index.html` abre el
+entrenador; `mesa.html` conserva la vista de referencia de la etapa 1. Ambas usan
+español por defecto y el botón ES/EN. Sin instalación, compilación ni dependencias.
 
-## Abrir y probar
+## Abrir y comprobar
 
 Desde la raíz del repositorio:
 
 ```sh
-python3 -m http.server 8791 --bind 127.0.0.1
-# Abrir http://127.0.0.1:8791/starcraft/
+python3 -m http.server 8836 --bind 127.0.0.1
+# Chrome: http://127.0.0.1:8836/starcraft/
 node --test starcraft/tests/*.test.mjs
 git diff --check
 ```
 
-Servir por HTTP permite cargar los JSON y módulos. No abrir `index.html` mediante
-`file://`. El navegador guarda una partida bajo `starcraft-tmg-etapa1-v1`.
-Errores de acceso, cuota o contenido inválido de localStorage se comunican sin
-impedir una nueva partida. No hay sincronización entre teléfonos en esta etapa.
+Usar HTTP, no `file://`. Con el Chrome visible `codex-browser` disponible, y el
+servidor anterior abierto, las comprobaciones reproducibles son:
+
+```sh
+python3 starcraft/qa/browser-smoke.py
+python3 starcraft/qa/translation-audit.py
+```
+
+Las pruebas del navegador usan una sesión propia `starcraft-entrenador`, datos
+sintéticos en el origen local 8836 y capturas en
+`/home/jdiaz/proyectos/entregas/equipo/starcraft/entrenador/`. Sustituyen solo las
+partidas sintéticas de ese origen de prueba. No lanzan ni cierran Chrome.
 
 ## Uso
 
-1. Asigna nombres y lados. Indica las rondas de la misión y registra quién recibe
-   el marcador inicial tras el Roll-Off (Part 8.2.2).
-2. Resuelve efectos de inicio y ajusta Supply según tu misión. Quien tiene
-   iniciativa elige quién activa primero en cada fase (Part 8.2).
-3. «Siguiente paso» confirma una activación completa realizada en mesa y cambia
-   de jugador. «Pasar» renuncia al resto de activaciones; el primer pase recibe el
-   marcador de iniciativa. Dos pases llevan a la siguiente fase (Part 8.2.1).
-4. En Combate, confirma que no quedan unidades trabadas elegibles antes de pasar.
-   La app no conoce las posiciones ni las bajas (Part 8.8).
-5. Sigue los seis pasos de Puntuación, salvo final de partida en la comprobación.
-   Actualiza VP manualmente. El empate de iniciativa exige registrar el ganador
-   de la tirada; no se elige aleatoriamente (Part 8.9).
-6. Abre fichas de ambos lados para ver armas, habilidades y condiciones según la
-   fase. Las invocadas no están automáticamente en mesa. Las mejoras no están
-   aplicadas: se consultan dentro de «Ficha completa y mejoras».
+1. Indica quién lleva cada facción, quién empieza y cuántas rondas dice la misión.
+2. Sigue los cuatro momentos. Elige un grupo, cuenta sus figuras y elige su acción.
+3. Resuelve una ventana por paso. La app multiplica los dados y te pide los éxitos
+   reales; solo genera tiradas al tocar «Tirar por mí».
+4. «Listo» pone la fichita del grupo en la app; colócala también junto a las figuras.
+   El siguiente botón cambia de jugador. «Paso» renuncia al resto del momento y
+   exige confirmación; en Combate confirma además que no quedan grupos por pelear.
+5. «Atrás» deshace la última ventana, incluidos sus contadores. «Ver carta» permite
+   consultar cualquier ficha y regresar al mismo paso. El contenido de la carta se
+   desplaza dentro de un panel separado del botón de regreso.
+6. Registra puntos según la misión. Los empates y discrepancias de fuentes aparecen
+   como dudas, con citas, sin elegir una regla por los jugadores.
 
-## Decisiones y límites
+El idioma se guarda como `starcraft-tmg-language`; el entrenador usa
+`starcraft-tmg-entrenador-v1` y la mesa anterior `starcraft-tmg-etapa1-v1`.
+Recargar conserva el paso actual, pero el historial de «Atrás» pertenece a la
+visita actual. Un guardado dañado se rechaza sin impedir empezar otra partida.
+Si el navegador bloquea almacenamiento, se puede jugar y cambiar idioma durante
+la visita; no hay sincronización entre dispositivos.
 
-- `game.mjs`: transiciones puras y persistencia validada; `guide.mjs`: resúmenes con citas;
-  `app.mjs`: interfaz. `data/units.json` permanece íntegro; traducción en `data/es.json`.
-- Se conservan datos nulos: no se inventa velocidad, evasión o armas para estructuras.
-- Los contadores no calculan ejército, Supply de bajas ni puntos de misión. El
-  Supply disponible se muestra ilimitado en la última ronda (Part 8.3.1).
-- Las habilidades `Any` siguen requiriendo sus desencadenantes y, si son activas,
-  la activación de la unidad. No se habilitan activas en Puntuación (Part 10.2).
-- Las discrepancias de las fuentes están documentadas en [data/README.md](data/README.md),
-  incluida la diferencia de empate/control entre el inicio rápido y Part 8.9.1.
-- Etapas de partida compartida y árbitros quedan fuera. El portal y otros juegos
-  no se modifican. Revisión e integración corresponden a Claudi.
+## Datos, contenido y límites
+
+- `docs/GUION_ENTRENADOR.md` gobierna tono, ventanas y reglas del entrenador.
+  `trainer.mjs` compone el motor existente `game.mjs`; `coach.mjs` presenta los pasos.
+- `card.mjs` presenta las cartas compartidas: retrato, fichas de atributos, armas,
+  texto de carta, explicación práctica, coste real CP/BM y glosario citado.
+  Los originales ingleses se leen de Data Disc; español es traducción no oficial.
+- `data/units.json` y `data/glossary.json` conservan las fuentes íntegras.
+  `data/es.json`, `data/glossary-es.json` y `data/ability-tips.json` son capas de lectura.
+  No se infiere el significado de palabras clave ausentes del glosario.
+- `locale.mjs` protege el almacenamiento de idioma; `coach-en.mjs` traduce solo la
+  presentación, conservando claves de acciones, valores y nombres de jugadores.
+  `guide-en.mjs` traduce la referencia anterior de mesa.
+- Ocho diagramas propios en `img/diagramas/`, sin arte de Blizzard. La versión
+  inglesa de sus rótulos se genera en memoria desde los mismos SVG. Ocho retratos
+  de Antigravity en `img/unidades/`; si falta un archivo, aparece una inicial.
+- El contador usa las armas de base: RoA, Hit, Surge D3, Armour, Evade, HP y Damage.
+  Ejemplo: 6 Soldados → 12 dados → 3+ → Zerglings con armadura 6+; sin permiso de
+  esquiva, no la aplica. Ocho impactos, potenciación 2 y una salvación dejan 7 de daño.
+- Posiciones, visibilidad, figuras elegibles, bajas, suministro de misión y recursos
+  se comprueban en la mesa. Habilidades, mejoras y modificadores se explican, pero
+  no se aplican automáticamente al contador; las armas con palabras clave lo avisan.
+- Las discrepancias se conservan en `data/README.md`. Integración, publicación y
+  despliegue corresponden a Claudi; esta entrega no incluye push ni PR.

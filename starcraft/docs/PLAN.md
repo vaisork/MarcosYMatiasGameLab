@@ -69,3 +69,10 @@ Regla de copia: **solo** copiamos datos donde hay permiso explícito (Data Disc)
 ## 8. Entrega local de etapa 1 (Codi, 29/11/2026)
 
 Implementación y uso en [`../README.md`](../README.md). Contadores manuales, una pantalla, sin servicio ni publicación. Discrepancias y citas dudosas en [`../data/README.md`](../data/README.md). Informe de revisión: `/home/jdiaz/proyectos/entregas/equipo/starcraft/etapa1-codex.md`. El sandbox impide escribir el índice Git: los cambios quedan sin commit para Claudi. Etapas 2–4 no implementadas.
+
+## Más unidades y Protoss (decisión de Javier, 30/11/2026)
+
+«Aunque en este momento no tengamos los otros Terran, Zerg y los Protoss, en algún momento sí… No lo agregues todavía.»
+- Hoy la app solo muestra el 2P Starter Set (`STARTER_IDS` en `game.mjs`).
+- Todo lo nuevo se escribe **por datos**: unidades, cartas y textos salen de los JSON de Data Disc (59 unidades de las tres razas, oleadas 1–4) y de `es.json`, nunca escritos a mano por unidad. Así, sumar unidades será agregar sus IDs a una lista de colección y su traducción.
+- Pendiente para cuando lleguen: lista «Mi colección» (qué cajas tiene la familia), Protoss como tercera facción (Shield, Psionic Energy y sus reglas propias), retratos propios por unidad.

@@ -5,243 +5,243 @@
     "source": "units.json; traducción de referencia no oficial, 2026-11-29"
   },
   "terms": {
-    "Movement": "Movimiento (Movement)",
-    "Assault": "Asalto (Assault)",
-    "Combat": "Combate (Combat)",
-    "Scoring": "Puntuación y limpieza (Scoring)",
-    "Any": "Cualquier fase (Any)",
-    "Biological": "Biológica (Biological)",
-    "Light": "Ligera (Light)",
-    "Ground": "Terrestre (Ground)",
-    "Flying": "Voladora (Flying)",
-    "Armoured": "Blindada (Armoured)",
-    "Mechanical": "Mecánica (Mechanical)",
-    "Psionic": "Psiónica (Psionic)",
-    "All": "Todos (All)",
-    "Engagement": "Alcance de trabazón (Engagement)",
+    "Movement": "Movimiento",
+    "Assault": "Asalto",
+    "Combat": "Combate",
+    "Scoring": "Puntuación y limpieza",
+    "Any": "Cualquier fase",
+    "Biological": "Biológica",
+    "Light": "Ligera",
+    "Ground": "Terrestre",
+    "Flying": "Voladora",
+    "Armoured": "Blindada",
+    "Mechanical": "Mecánica",
+    "Psionic": "Psiónica",
+    "All": "Todos",
+    "Engagement": "Alcance de trabazón",
     "Terran": "Terran",
     "Zerg": "Zerg",
-    "Raynor's Raiders": "Asaltantes de Raynor (Raynor's Raiders)",
-    "Kerrigan's Swarm": "Enjambre de Kerrigan (Kerrigan's Swarm)",
-    "Core": "Básica (Core)",
-    "Support": "Apoyo (Support)",
-    "Hero": "Héroe (Hero)",
-    "Damage Dealer": "Atacante (Damage Dealer)",
-    "Tank": "Tanque (Tank)",
-    "Lifesaver": "Auxilio (Lifesaver)",
-    "Tactician": "Estratega (Tactician)",
-    "Active": "Activa (Active)",
-    "Passive": "Pasiva (Passive)",
-    "Reaction": "Reacción (Reaction)",
-    "Repeatable": "Repetible (Repeatable)",
-    "Stimpack": "Estimulante (Stimpack)",
-    "Concussive Shells": "Proyectiles de conmoción (Concussive Shells)",
-    "Life Support": "Soporte vital (Life Support)",
-    "Restoration": "Restauración (Restoration)",
-    "Medpack": "Botiquín (Medpack)",
-    "Optical Flare": "Destello óptico (Optical Flare)",
-    "Commander": "Comandante (Commander)",
-    "Freedom Fighters": "Luchadores por la libertad (Freedom Fighters)",
-    "Orders": "Órdenes (Orders)",
-    "Point Defense Laser": "Láser de defensa puntual (Point Defense Laser)",
-    "Gliding": "Planeo (Gliding)",
-    "Structure": "Estructura (Structure)",
-    "Squadron": "Escuadrón (Squadron)",
-    "Metabolic Boost": "Impulso metabólico (Metabolic Boost)",
-    "Devastating Charge": "Carga devastadora (Devastating Charge)",
-    "Burrow": "Enterrarse (Burrow)",
-    "Regeneration": "Regeneración (Regeneration)",
-    "Spawn Creep Tumor": "Crear tumor de biomateria (Spawn Creep Tumor)",
-    "Transfusion": "Transfusión (Transfusion)",
-    "Psionic Link": "Vínculo psiónico (Psionic Link)",
-    "Crushing Grip": "Agarre aplastante (Crushing Grip)",
-    "Mutating Carapace": "Caparazón mutante (Mutating Carapace)",
-    "Leaping Strike": "Golpe con salto (Leaping Strike)",
-    "Detection": "Detección (Detection)",
-    "Source of Creep": "Fuente de biomateria (Source of Creep)",
-    "Omega Network": "Red omega (Omega Network)",
-    "Underdeveloped Claws": "Garras subdesarrolladas (Underdeveloped Claws)",
-    "C-14 Rifle": "Rifle C-14 (C-14 Rifle)",
-    "Strike": "Golpe (Strike)",
+    "Raynor's Raiders": "Asaltantes de Raynor",
+    "Kerrigan's Swarm": "Enjambre de Kerrigan",
+    "Core": "Básica",
+    "Support": "Apoyo",
+    "Hero": "Héroe",
+    "Damage Dealer": "Atacante",
+    "Tank": "Tanque",
+    "Lifesaver": "Auxilio",
+    "Tactician": "Estratega",
+    "Active": "Activa",
+    "Passive": "Pasiva",
+    "Reaction": "Reacción",
+    "Repeatable": "Repetible",
+    "Stimpack": "Estimulante",
+    "Concussive Shells": "Proyectiles de conmoción",
+    "Life Support": "Soporte vital",
+    "Restoration": "Restauración",
+    "Medpack": "Botiquín",
+    "Optical Flare": "Destello óptico",
+    "Commander": "Comandante",
+    "Freedom Fighters": "Luchadores por la libertad",
+    "Orders": "Órdenes",
+    "Point Defense Laser": "Láser de defensa puntual",
+    "Gliding": "Planeo",
+    "Structure": "Estructura",
+    "Squadron": "Escuadrón",
+    "Metabolic Boost": "Impulso metabólico",
+    "Devastating Charge": "Carga devastadora",
+    "Burrow": "Enterrarse",
+    "Regeneration": "Regeneración",
+    "Spawn Creep Tumor": "Crear tumor de biomateria",
+    "Transfusion": "Transfusión",
+    "Psionic Link": "Vínculo psiónico",
+    "Crushing Grip": "Agarre aplastante",
+    "Mutating Carapace": "Caparazón mutante",
+    "Leaping Strike": "Golpe con salto",
+    "Detection": "Detección",
+    "Source of Creep": "Fuente de biomateria",
+    "Omega Network": "Red omega",
+    "Underdeveloped Claws": "Garras subdesarrolladas",
+    "C-14 Rifle": "Rifle C-14",
+    "Strike": "Golpe",
     "Quad K12": "Quad K12",
-    "Commando Rifle": "Rifle de comando (Commando Rifle)",
-    "“Justice” Revolver": "Revólver «Justicia» (“Justice” Revolver)",
-    "Bayonet": "Bayoneta (Bayonet)",
-    "Claws": "Garras (Claws)",
-    "Acid Saliva": "Saliva ácida (Acid Saliva)",
-    "Talons": "Zarpas (Talons)",
-    "Acid Spines": "Espinas ácidas (Acid Spines)",
-    "Energy Blast": "Descarga de energía (Energy Blast)",
-    "Blades": "Cuchillas (Blades)",
+    "Commando Rifle": "Rifle de comando",
+    "“Justice” Revolver": "Revólver «Justicia»",
+    "Bayonet": "Bayoneta",
+    "Claws": "Garras",
+    "Acid Saliva": "Saliva ácida",
+    "Talons": "Zarpas",
+    "Acid Spines": "Espinas ácidas",
+    "Energy Blast": "Descarga de energía",
+    "Blades": "Cuchillas",
     "AGG-12": "AGG-12",
-    "Combat Shield": "Escudo de combate (Combat Shield)",
-    "Grenades - Frag": "Granadas de fragmentación (Grenades - Frag)",
-    "Rocket Launcher": "Lanzacohetes (Rocket Launcher)",
-    "Slugthrower": "Lanzaproyectiles (Slugthrower)",
-    "Kinetic Foam": "Espuma cinética (Kinetic Foam)",
-    "Laser Targeting Systems": "Sistemas de puntería láser (Laser Targeting Systems)",
-    "Veteran of Tarsonis": "Veterano de Tarsonis (Veteran of Tarsonis)",
-    "A-13 Flash Grenade Launcher": "Lanzagranadas cegadoras A-13 (A-13 Flash Grenade Launcher)",
-    "Advanced Medic Facilities": "Instalaciones médicas avanzadas (Advanced Medic Facilities)",
-    "Stabilizer Medpacks": "Botiquines estabilizadores (Stabilizer Medpacks)",
-    "Burrow Ambush": "Emboscada subterránea (Burrow Ambush)",
-    "Shredding Claws": "Garras desgarradoras (Shredding Claws)",
-    "Adrenal Glands": "Glándulas suprarrenales (Adrenal Glands)",
-    "Tunneling Claws": "Garras excavadoras (Tunneling Claws)",
-    "Glial Reconstitution": "Reconstitución glial (Glial Reconstitution)",
-    "Hydriodic Bile": "Bilis yodhídrica (Hydriodic Bile)",
-    "Creep Speed": "Velocidad en biomateria (Creep Speed)",
-    "Domineering Presence": "Presencia dominante (Domineering Presence)",
-    "PIERCE Armoured (2)": "Perforación contra blindadas (2) (PIERCE Armoured (2))",
-    "PIERCE Armoured (3)": "Perforación contra blindadas (3) (PIERCE Armoured (3))",
-    "BULKY": "Voluminosa (BULKY)",
-    "ANTI-EVADE (2)": "Antievasión (2) (ANTI-EVADE (2))",
-    "SIDEARM": "Arma secundaria (SIDEARM)",
-    "PINPOINT": "Puntería precisa (PINPOINT)",
-    "CRITICAL HIT (2)": "Impacto crítico (2) (CRITICAL HIT (2))",
-    "LONG RANGE (18″)": "Largo alcance (18″) (LONG RANGE (18″))",
-    "SPECIALIST": "Especialista (SPECIALIST)",
-    "INDIRECT FIRE": "Fuego indirecto (INDIRECT FIRE)",
-    "BURST FIRE 8″ (3)": "Fuego en ráfaga 8″ (3) (BURST FIRE 8″ (3))",
-    "Marine": "Soldado (Marine)",
-    "Marauder": "Merodeador (Marauder)",
-    "Medic": "Médica (Medic)",
+    "Combat Shield": "Escudo de combate",
+    "Grenades - Frag": "Granadas de fragmentación",
+    "Rocket Launcher": "Lanzacohetes",
+    "Slugthrower": "Lanzaproyectiles",
+    "Kinetic Foam": "Espuma cinética",
+    "Laser Targeting Systems": "Sistemas de puntería láser",
+    "Veteran of Tarsonis": "Veterano de Tarsonis",
+    "A-13 Flash Grenade Launcher": "Lanzagranadas cegadoras A-13",
+    "Advanced Medic Facilities": "Instalaciones médicas avanzadas",
+    "Stabilizer Medpacks": "Botiquines estabilizadores",
+    "Burrow Ambush": "Emboscada subterránea",
+    "Shredding Claws": "Garras desgarradoras",
+    "Adrenal Glands": "Glándulas suprarrenales",
+    "Tunneling Claws": "Garras excavadoras",
+    "Glial Reconstitution": "Reconstitución glial",
+    "Hydriodic Bile": "Bilis yodhídrica",
+    "Creep Speed": "Velocidad en biomateria",
+    "Domineering Presence": "Presencia dominante",
+    "PIERCE Armoured (2)": "Perforación contra blindadas (2)",
+    "PIERCE Armoured (3)": "Perforación contra blindadas (3)",
+    "BULKY": "Voluminosa",
+    "ANTI-EVADE (2)": "Antievasión (2)",
+    "SIDEARM": "Arma secundaria",
+    "PINPOINT": "Puntería precisa",
+    "CRITICAL HIT (2)": "Impacto crítico (2)",
+    "LONG RANGE (18″)": "Largo alcance (18″)",
+    "SPECIALIST": "Especialista",
+    "INDIRECT FIRE": "Fuego indirecto",
+    "BURST FIRE 8″ (3)": "Fuego en ráfaga 8″ (3)",
+    "Marine": "Soldado",
+    "Marauder": "Merodeador",
+    "Medic": "Médica",
     "Jim Raynor": "Jim Raynor",
-    "Point Defense Drone": "Dron de defensa puntual (Point Defense Drone)",
+    "Point Defense Drone": "Dron de defensa puntual",
     "Zergling": "Zergling",
-    "Roach": "Cucaracha (Roach)",
-    "Queen": "Reina (Queen)",
+    "Roach": "Cucaracha",
+    "Queen": "Reina",
     "Kerrigan": "Kerrigan",
-    "Omega Worm": "Gusano omega (Omega Worm)",
-    "Roachling": "Cría de cucaracha (Roachling)"
+    "Omega Worm": "Gusano omega",
+    "Roachling": "Cría de cucaracha"
   },
   "units": {
     "marine": {
-      "name": "Soldado (Marine)",
+      "name": "Soldado",
       "abilities": {
-        "Stimpack": "Esta unidad sufre daño no letal (NON-LETHAL DAMAGE) (2). Obtiene una mejora (BUFF) de Velocidad (Speed) (3). Además, su Rifle C-14 (C-14 Rifle) y todas sus armas de combate cuerpo a cuerpo obtienen Precisión (PRECISION) (3)."
+        "Stimpack": "Esta unidad sufre daño no letal (2). Obtiene una mejora de Velocidad (3). Además, su Rifle C-14 y todas sus armas de combate cuerpo a cuerpo obtienen Precisión (3)."
       },
       "upgrades": {
         "AGG-12": null,
         "Bayonet": null,
-        "Combat Shield": "Esta unidad siempre puede realizar una tirada de Evasión (Evade) contra cualquier ataque cuerpo a cuerpo dirigido contra ella y contra cualquier daño de una habilidad especial enemiga.",
-        "Grenades - Frag": "Cuando esta unidad realiza un ataque a distancia con el Rifle C-14 (C-14 Rifle) contra un objetivo a 8″ o menos, sustituye los dados de Potenciación (S Dice) de esa arma por D6.",
+        "Combat Shield": "Esta unidad siempre puede realizar una tirada de Evasión contra cualquier ataque cuerpo a cuerpo dirigido contra ella y contra cualquier daño de una habilidad especial enemiga.",
+        "Grenades - Frag": "Cuando esta unidad realiza un ataque a distancia con el Rifle C-14 contra un objetivo a 8″ o menos, sustituye los dados de Potenciación de esa arma por D6.",
         "Rocket Launcher": null,
-        "Slugthrower": "Cuando esta unidad realiza un ataque a distancia con el Rifle C-14 (C-14 Rifle) contra un objetivo a 8″ o menos, esa arma obtiene Antievasión (ANTI-EVADE) (1)."
+        "Slugthrower": "Cuando esta unidad realiza un ataque a distancia con el Rifle C-14 contra un objetivo a 8″ o menos, esa arma obtiene Antievasión (1)."
       }
     },
     "marauder": {
-      "name": "Merodeador (Marauder)",
+      "name": "Merodeador",
       "abilities": {
-        "Stimpack": "Esta unidad sufre daño no letal (NON-LETHAL DAMAGE) (2). Obtiene una mejora (BUFF) de Velocidad (Speed) (3). Además, su Quad K12 y todas sus armas de combate cuerpo a cuerpo obtienen Precisión (PRECISION) (2).",
-        "Concussive Shells": "Cuando un enemigo declara una Carga (Charge) contra una unidad amiga a 8″ o menos, ese enemigo obtiene una penalización (DEBUFF) de Velocidad (Speed) (2)."
+        "Stimpack": "Esta unidad sufre daño no letal (2). Obtiene una mejora de Velocidad (3). Además, su Quad K12 y todas sus armas de combate cuerpo a cuerpo obtienen Precisión (2).",
+        "Concussive Shells": "Cuando un enemigo declara una Carga contra una unidad amiga a 8″ o menos, ese enemigo obtiene una penalización de Velocidad (2)."
       },
       "upgrades": {
-        "Kinetic Foam": "Aumenta en 1 los Puntos de vida (Hit Points) de esta unidad.",
-        "Laser Targeting Systems": "El Quad K12 de esta unidad obtiene Largo alcance (LONG RANGE) (16″).",
-        "Veteran of Tarsonis": "Mientras esta unidad esté a 3″ o menos de un marcador de misión, su atributo de Armadura (Armour) aumenta en 1."
+        "Kinetic Foam": "Aumenta en 1 los Puntos de vida de esta unidad.",
+        "Laser Targeting Systems": "El Quad K12 de esta unidad obtiene Largo alcance (16″).",
+        "Veteran of Tarsonis": "Mientras esta unidad esté a 3″ o menos de un marcador de misión, su atributo de Armadura aumenta en 1."
       }
     },
     "medic": {
-      "name": "Médica (Medic)",
+      "name": "Médica",
       "abilities": {
-        "Life Support": "Úsala cuando otra unidad amiga Biológica (Biological) sufra daño a 4″ o menos. Reduce el daño total antes de asignarlo en 1 por cada miniatura de esta unidad que esté a 4″ o menos de la unidad dañada.",
-        "Restoration": "Úsala cuando una unidad amiga a 4″ o menos reciba una penalización (DEBUFF). Retira todas sus penalizaciones (DEBUFFS).",
-        "Medpack": "Elige otra unidad amiga Biológica (Biological) a 4″ o menos. Resuelve Curar (HEAL) (X) sobre ella; X es el número de miniaturas de esta unidad a 4″ o menos del objetivo.",
-        "Optical Flare": "Elige una unidad enemiga a 12″ o menos. Hasta el final de la ronda, aplica una penalización (DEBUFF) de Alcance (Range) (4) a sus armas a distancia. Esa unidad no puede beneficiarse de Largo alcance (LONG RANGE)."
+        "Life Support": "Úsala cuando otra unidad amiga Biológica sufra daño a 4″ o menos. Reduce el daño total antes de asignarlo en 1 por cada miniatura de esta unidad que esté a 4″ o menos de la unidad dañada.",
+        "Restoration": "Úsala cuando una unidad amiga a 4″ o menos reciba una penalización. Retira todas sus penalizaciones.",
+        "Medpack": "Elige otra unidad amiga Biológica a 4″ o menos. Resuelve Curar sobre ella; X es el número de miniaturas de esta unidad a 4″ o menos del objetivo.",
+        "Optical Flare": "Elige una unidad enemiga a 12″ o menos. Hasta el final de la ronda, aplica una penalización de Alcance (4) a sus armas a distancia. Esa unidad no puede beneficiarse de Largo alcance."
       },
       "upgrades": {
-        "A-13 Flash Grenade Launcher": "Aumenta el Alcance (Range) de la habilidad Destello óptico (Optical Flare) a 16″.",
-        "Advanced Medic Facilities": "El valor de Suministro (Supply) de esta unidad cuenta como 0 al calcular la reserva de suministro (Supply Pool).",
-        "Stabilizer Medpacks": "Cuando esta unidad resuelve Soporte vital (Life Support) o Botiquín (Medpack), trátala como si tuviera 1 miniatura adicional dentro del alcance al calcular los efectos."
+        "A-13 Flash Grenade Launcher": "Aumenta el Alcance de la habilidad Destello óptico a 16″.",
+        "Advanced Medic Facilities": "El valor de Suministro de esta unidad cuenta como 0 al calcular la reserva de suministro.",
+        "Stabilizer Medpacks": "Cuando esta unidad resuelve Soporte vital o Botiquín, trátala como si tuviera 1 miniatura adicional dentro del alcance al calcular los efectos."
       }
     },
     "raynor": {
       "name": "Jim Raynor",
       "abilities": {
-        "Commander": "Trata el atributo de Suministro (Supply) de esta unidad como aumentado en 1 para controlar y disputar marcadores de misión, cumplir objetivos y resolver comprobaciones de Retirada (Disengage).",
-        "Freedom Fighters": "El valor de Suministro (Supply) de todas las unidades amigas a 8″ o menos no puede reducirse por debajo de 1 para disputar marcadores de misión y cumplir objetivos.",
-        "Orders": "Elige otra unidad amiga Biológica (Biological) a 8″ o menos, gasta puntos de mando (CP) y aplica una opción: 1 CP: su primera arma utilizada obtiene Impacto crítico (CRITICAL HIT) (2). 1 CP: ignora la penalización de Retirada (Disengage) durante el resto de la ronda. 2 CP: retira su marcador de activación."
+        "Commander": "Trata el atributo de Suministro de esta unidad como aumentado en 1 para controlar y disputar marcadores de misión, cumplir objetivos y resolver comprobaciones de Retirada.",
+        "Freedom Fighters": "El valor de Suministro de todas las unidades amigas a 8″ o menos no puede reducirse por debajo de 1 para disputar marcadores de misión y cumplir objetivos.",
+        "Orders": "Elige otra unidad amiga Biológica a 8″ o menos, gasta puntos de mando y aplica una opción: 1 CP: su primera arma utilizada obtiene Impacto crítico (2). 1 CP: ignora la penalización de Retirada durante el resto de la ronda. 2 CP: retira su marcador de activación."
       },
       "upgrades": {
         "C-14 Rifle": null
       }
     },
     "pdd": {
-      "name": "Dron de defensa puntual (Point Defense Drone)",
+      "name": "Dron de defensa puntual",
       "abilities": {
-        "Point Defense Laser": "Cuando otra unidad amiga a 4″ o menos sea objetivo de un ataque a distancia sin la palabra clave Instantáneo (INSTANT), retira hasta 2 dados de la reserva de ataque (Attack Pool). Después retira esta unidad del campo de batalla.",
-        "Gliding": "Esta miniatura tiene Desplazamiento (DISPLACEMENT).",
-        "Structure": "Esta unidad no puede activarse en ninguna fase ni realizar acciones. Su Suministro actual (Current Supply) se trata como 0 y nunca puede controlar ni disputar marcadores de misión, ignorando la excepción habitual de suministro cero. No puede ser objetivo de una habilidad, salvo que se indique lo contrario."
+        "Point Defense Laser": "Cuando otra unidad amiga a 4″ o menos sea objetivo de un ataque a distancia sin la palabra clave Instantáneo, retira hasta 2 dados de la reserva de ataque. Después retira esta unidad del campo de batalla.",
+        "Gliding": "Esta miniatura tiene Desplazamiento.",
+        "Structure": "Esta unidad no puede activarse en ninguna fase ni realizar acciones. Su Suministro actual se trata como 0 y nunca puede controlar ni disputar marcadores de misión, ignorando la excepción habitual de suministro cero. No puede ser objetivo de una habilidad, salvo que se indique lo contrario."
       },
       "upgrades": {}
     },
     "zergling": {
       "name": "Zergling",
       "abilities": {
-        "Squadron": "La Coherencia horizontal (Horizontal Coherency) de esta unidad es de 4″.",
-        "Metabolic Boost": "Al determinar la distancia de Carga (Charge) de esta unidad, tira 2D6 en lugar de D6 y suma el resultado mayor a su Velocidad (Speed).",
-        "Devastating Charge": "Inmediatamente después de completar una Carga (Charge) exitosa, resuelve el efecto de Impacto (IMPACT) (1) 5+."
+        "Squadron": "La Coherencia horizontal de esta unidad es de 4″.",
+        "Metabolic Boost": "Al determinar la distancia de Carga de esta unidad, tira 2D6 en lugar de D6 y suma el resultado mayor a su Velocidad.",
+        "Devastating Charge": "Inmediatamente después de completar una Carga exitosa, resuelve el efecto de Impacto (1) 5+."
       },
       "upgrades": {
-        "Burrow Ambush": "Cuando esta unidad sea elegida para desplegarse desde Reservas (Reserves), puede resolver Colocar (PLACE) (18) desde el borde de entrada (Entry Edge) de su jugador. Ninguna miniatura puede colocarse a 10″ o menos de una miniatura enemiga. La activación termina.",
+        "Burrow Ambush": "Cuando esta unidad sea elegida para desplegarse desde Reservas, puede resolver Colocar (18) desde el borde de entrada de su jugador. Ninguna miniatura puede colocarse a 10″ o menos de una miniatura enemiga. La activación termina.",
         "Shredding Claws": null,
-        "Adrenal Glands": "Las Garras (Claws) y Garras desgarradoras (Shredding Claws) de esta unidad obtienen Precisión (PRECISION) (2)."
+        "Adrenal Glands": "Las Garras y Garras desgarradoras de esta unidad obtienen Precisión (2)."
       }
     },
     "roach": {
-      "name": "Cucaracha (Roach)",
+      "name": "Cucaracha",
       "abilities": {
-        "Burrow": "Si esta unidad no está trabada (Unengaged), obtiene o pierde el estado Enterrada (Burrowed).",
-        "Regeneration": "Cuando esta unidad se activa, si está Enterrada (Burrowed), resuelve Curar (HEAL) (2).",
-        "Devastating Charge": "Inmediatamente después de completar una Carga (Charge) exitosa, resuelve el efecto de Impacto (IMPACT) (2) 4+."
+        "Burrow": "Si esta unidad no está trabada, obtiene o pierde el estado Enterrada.",
+        "Regeneration": "Cuando esta unidad se activa, si está Enterrada, resuelve Curar (2).",
+        "Devastating Charge": "Inmediatamente después de completar una Carga exitosa, resuelve el efecto de Impacto (2) 4+."
       },
       "upgrades": {
-        "Tunneling Claws": "Mientras esté Enterrada (Burrowed), esta unidad puede realizar Movimiento (Move) y Carrera (Run) sin perder ese estado. También puede atravesar peanas de otras unidades.",
-        "Glial Reconstitution": "Esta unidad obtiene una mejora (BUFF) de Velocidad (SPEED) (1), o de (2) si está Sobre biomateria (ON CREEP). La carta indica un coste de 1 CP.",
-        "Burrow Ambush": "Cuando esta unidad sea elegida para desplegarse desde Reservas (Reserves), puede resolver Colocar (PLACE) (18) desde el borde de entrada (Entry Edge) de su jugador. Ninguna miniatura puede colocarse a 10″ o menos de una miniatura enemiga. La activación termina.",
-        "Hydriodic Bile": "La Saliva ácida (Acid Saliva) de esta unidad obtiene tipo de Potenciación (Surge Type): Ligera (Light), y dados de Potenciación (S Dice): D3+1."
+        "Tunneling Claws": "Mientras esté Enterrada, esta unidad puede realizar Movimiento y Carrera sin perder ese estado. También puede atravesar peanas de otras unidades.",
+        "Glial Reconstitution": "Esta unidad obtiene una mejora de Velocidad (1), o de (2) si está Sobre biomateria. La carta indica un coste de 1 CP.",
+        "Burrow Ambush": "Cuando esta unidad sea elegida para desplegarse desde Reservas, puede resolver Colocar (18) desde el borde de entrada de su jugador. Ninguna miniatura puede colocarse a 10″ o menos de una miniatura enemiga. La activación termina.",
+        "Hydriodic Bile": "La Saliva ácida de esta unidad obtiene tipo de Potenciación: Ligera, y dados de Potenciación: D3+1."
       }
     },
     "queen": {
-      "name": "Reina (Queen)",
+      "name": "Reina",
       "abilities": {
-        "Spawn Creep Tumor": "Coloca una ficha de tumor de biomateria (Creep Tumor) en contacto de peana con peana con esta unidad.",
-        "Transfusion": "Úsala cuando otra unidad amiga Biológica (Biological), incluida una Estructura (Structure), sufra daño a 4″ o menos. Reduce el daño total antes de asignarlo en 2.",
-        "Restoration": "Úsala cuando una unidad amiga a 4″ o menos reciba una penalización (DEBUFF). Retira todas sus penalizaciones (DEBUFFS).",
-        "Psionic Link": "Una vez por ronda, si hay al menos 7 miniaturas amigas a 6″ o menos, esta unidad puede resolver su habilidad especial reduciendo en 1 su coste de biomasa (BM).",
-        "Devastating Charge": "Inmediatamente después de completar una Carga (Charge) exitosa, resuelve el efecto de Impacto (IMPACT) (4) 3+."
+        "Spawn Creep Tumor": "Coloca una ficha de tumor de biomateria en contacto de peana con peana con esta unidad.",
+        "Transfusion": "Úsala cuando otra unidad amiga Biológica, incluida una Estructura, sufra daño a 4″ o menos. Reduce el daño total antes de asignarlo en 2.",
+        "Restoration": "Úsala cuando una unidad amiga a 4″ o menos reciba una penalización. Retira todas sus penalizaciones.",
+        "Psionic Link": "Una vez por ronda, si hay al menos 7 miniaturas amigas a 6″ o menos, esta unidad puede resolver su habilidad especial reduciendo en 1 su coste de biomasa.",
+        "Devastating Charge": "Inmediatamente después de completar una Carga exitosa, resuelve el efecto de Impacto (4) 3+."
       },
       "upgrades": {
-        "Creep Speed": "Mientras esté Sobre biomateria (ON CREEP), la Velocidad (Speed) de esta unidad aumenta en 2.",
-        "Domineering Presence": "Elige otra unidad amiga a 6″ o menos; no requiere Línea de visión (Line of Sight). Su Suministro (Supply) aumenta en 1 para controlar y disputar marcadores de misión y cumplir objetivos."
+        "Creep Speed": "Mientras esté Sobre biomateria, la Velocidad de esta unidad aumenta en 2.",
+        "Domineering Presence": "Elige otra unidad amiga a 6″ o menos; no requiere Línea de visión. Su Suministro aumenta en 1 para controlar y disputar marcadores de misión y cumplir objetivos."
       }
     },
     "kerrigan": {
       "name": "Kerrigan",
       "abilities": {
-        "Commander": "Trata el atributo de Suministro (Supply) de esta unidad como aumentado en 1 para controlar y disputar marcadores de misión, cumplir objetivos y resolver comprobaciones de Retirada (Disengage).",
+        "Commander": "Trata el atributo de Suministro de esta unidad como aumentado en 1 para controlar y disputar marcadores de misión, cumplir objetivos y resolver comprobaciones de Retirada.",
         "Crushing Grip": "Elige una unidad enemiga a 12″ o menos. Esa unidad cuenta como activada en esta fase: coloca un marcador de activación junto a ella.",
-        "Mutating Carapace": "Elige una unidad enemiga a 18″ o menos. Esta unidad puede realizar tiradas de Evasión (Evade) contra todos los ataques de la unidad elegida, con un modificador de +2 a esas tiradas.",
-        "Leaping Strike": "Si no está trabada (Unengaged), resuelve el efecto Colocar (PLACE) (6).",
-        "Devastating Charge": "Inmediatamente después de completar una Carga (Charge) exitosa, resuelve el efecto de Impacto (IMPACT) (4) 4+."
+        "Mutating Carapace": "Elige una unidad enemiga a 18″ o menos. Esta unidad puede realizar tiradas de Evasión contra todos los ataques de la unidad elegida, con un modificador de +2 a esas tiradas.",
+        "Leaping Strike": "Si no está trabada, resuelve el efecto Colocar (6).",
+        "Devastating Charge": "Inmediatamente después de completar una Carga exitosa, resuelve el efecto de Impacto (4) 4+."
       },
       "upgrades": {}
     },
     "omegaworm": {
-      "name": "Gusano omega (Omega Worm)",
+      "name": "Gusano omega",
       "abilities": {
-        "Detection": "Mientras estén a 6″ o menos de esta unidad, las unidades enemigas pierden el estado Oculta (HIDDEN).",
-        "Source of Creep": "Una unidad Zerg Terrestre (Ground), amiga o enemiga, a 6″ o menos de esta unidad cuenta como Sobre biomateria (ON CREEP).",
-        "Structure": "Esta unidad no puede activarse en ninguna fase ni realizar acciones. Su Suministro actual (Current Supply) se trata como 0 y nunca puede controlar ni disputar marcadores de misión, ignorando la excepción habitual de suministro cero. No puede ser objetivo de una habilidad, salvo que se indique lo contrario.",
-        "Omega Network": "La peana del Gusano omega (Omega Worm) cuenta como borde de entrada (Entry Edge). Cada ronda pueden desplegarse por él unidades amigas con coste combinado de Suministro (Supply) de 2 o menos. Si una miniatura líder amiga termina una acción de Movimiento (Move), Retirada (Disengage) o Carrera (Run) en contacto de peana con peana con el Gusano omega, su jugador puede retirar esa unidad del campo de batalla y devolverla a Reservas (Reserves)."
+        "Detection": "Mientras estén a 6″ o menos de esta unidad, las unidades enemigas pierden el estado Oculta.",
+        "Source of Creep": "Una unidad Zerg Terrestre, amiga o enemiga, a 6″ o menos de esta unidad cuenta como Sobre biomateria.",
+        "Structure": "Esta unidad no puede activarse en ninguna fase ni realizar acciones. Su Suministro actual se trata como 0 y nunca puede controlar ni disputar marcadores de misión, ignorando la excepción habitual de suministro cero. No puede ser objetivo de una habilidad, salvo que se indique lo contrario.",
+        "Omega Network": "La peana del Gusano omega cuenta como borde de entrada. Cada ronda pueden desplegarse por él unidades amigas con coste combinado de Suministro de 2 o menos. Si una miniatura líder amiga termina una acción de Movimiento, Retirada o Carrera en contacto de peana con peana con el Gusano omega, su jugador puede retirar esa unidad del campo de batalla y devolverla a Reservas."
       },
       "upgrades": {}
     },
     "roachling": {
-      "name": "Cría de cucaracha (Roachling)",
+      "name": "Cría de cucaracha",
       "abilities": {
-        "Underdeveloped Claws": "Esta unidad no puede obtener el estado Enterrada (Burrowed)."
+        "Underdeveloped Claws": "Esta unidad no puede obtener el estado Enterrada."
       },
       "upgrades": {}
     }

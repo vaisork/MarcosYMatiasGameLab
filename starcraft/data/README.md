@@ -12,15 +12,15 @@ encargo mediante `STARTER_IDS` en `../game.mjs`.
 - [Documentación y permiso de uso no comercial](https://github.com/zariaskobold/sctmg-data-disc/blob/main/API.md).
 - Fuente local: `/home/jdiaz/proyectos/entregas/equipo/starcraft/fuentes/datadisc/units.json`.
 
-El aviso `meta.legal` se muestra íntegro en el pie de la app:
+El aviso `meta.legal` se muestra íntegro en inglés y traducido en español en el pie:
 
 > Unofficial, free fan tool. Not affiliated with, endorsed by, or sponsored by Blizzard Entertainment or Archon Studio. StarCraft® is a trademark or registered trademark of Blizzard Entertainment, Inc. in the U.S. and/or other countries. Card text and game data © Blizzard Entertainment, Inc. and © Archon Sp. z o.o., used for non-commercial reference.
 
 ## Traducción y selección
 
-`es.json` conserva separadamente la traducción no oficial, con términos originales
-entre paréntesis. Los números, fases, costes, valores nulos y perfiles proceden del
-JSON original. Los nombres propios y códigos idénticos no se duplican entre paréntesis.
+`es.json` conserva separadamente la traducción no oficial, solo en español. El
+botón ES/EN muestra los nombres y textos originales desde `units.json`. Los
+números, fases, costes, valores nulos y perfiles proceden del JSON original.
 
 | Lado | IDs de los perfiles |
 |---|---|
@@ -49,7 +49,7 @@ TMG Command u otros proyectos sin licencia.
 
 ### Diferencias detectadas y pendientes
 
-1. **Pendiente: confirmar la discrepancia del empate en Part 8.9.1.** Inicio rápido p. 8 dice que nadie controla en empate. Reglamento p. 69 especifica *Sticky Control*: el empate no transfiere el control anterior. La app sigue este último y hace visible la discrepancia.
+1. **Pendiente: confirmar la discrepancia del empate en Part 8.9.1.** Inicio rápido p. 8 dice que nadie controla en empate. Reglamento p. 69 especifica *Sticky Control*: el empate no transfiere el control anterior. La app muestra «Duda: decidan entre ustedes», con ambas citas. El guion recibido describe la discrepancia en orden inverso; no se resuelve automáticamente.
 2. Inicio rápido p. 6 menciona escalada al inicio de Movimiento sin distinguir ronda 1. Part 8.3.1, p. 55, distingue suministro inicial en ronda 1, escalada en posteriores e ilimitado en la final. La app usa esa distinción; el contador sigue siendo manual.
 3. Las referencias de Mover en inicio rápido p. 6 apuntan a 8.5.3; el reglamento separa Mover (8.5.2) y vuelo (8.5.3). Las citas de la app incluyen ambas secciones.
 4. `Glial Reconstitution` del Roach conserva **1 CP**, tal como Data Disc advierte que aparece impreso. No se corrige por intuición a BM. **Pendiente: confirmar en la carta oficial de Roach (Part 5.2).**
@@ -57,3 +57,18 @@ TMG Command u otros proyectos sin licencia.
 Las reglas de invocación están en cartas de facción/tácticas, fuera de estas fichas:
 no se inventan condiciones de entrada. La guía no decide elegibilidad física,
 compras, bajas, recursos gastados ni puntuación de una misión específica.
+
+## Retoma del entrenador · 30/11/2026
+
+- `glossary.json`: copia íntegra de la fuente local entregada en
+  `/home/jdiaz/proyectos/entregas/equipo/starcraft/fuentes/datadisc/glossary.json`.
+- SHA-256: `0e2133f4b6e281daf6a45a843990ac27ea17ad230054d221405d181b8362b2e8`.
+- `glossary-es.json` traduce las entradas necesarias, por ID, sin añadir reglas.
+  Las explicaciones inglesas se leen directamente de la definición de Data Disc.
+- `ability-tips.json` explica aplicación en mesa y utilidad, separada del texto
+  de carta. Costes y condiciones siguen `units.json`; se conserva CP cuando
+  aparece en una carta Zerg y se señala la duda.
+- Término desconocido: «Duda: revisar reglamento Part 11»; interacción no descrita:
+  consultar Part 10. Ninguna de estas explicaciones modifica dados automáticamente.
+- Los retratos propios de Antigravity estaban incorporados en `96957b74`; la
+  interfaz reutiliza esos ocho archivos y sus iniciales de reserva.

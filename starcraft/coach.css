@@ -1,0 +1,94 @@
+.coach{font-size:18px;background:#0a101c;color:#f0f5ff}.coach .masthead{max-width:880px;padding:22px 20px 12px}.coach h1{font-size:25px}.coach .edition{font-size:10px}.coach #app{max-width:800px;margin:auto;padding:0 18px 100px;outline:0;--faction:#3b82f6}.coach #app.zerg{--faction:#8b5cf6}.round{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#c3cde0;margin:10px 0}.moments{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:0;margin:14px 0 20px;gap:6px}.moments li{border-top:3px solid #38455c;padding-top:9px;display:flex;gap:6px;color:#a8b6cf;font-size:11px;line-height:1.3}.moments li b{font-size:16px}.moments li[aria-current]{border-color:#74a7ff;color:#fff}.coach-panel{border:1px solid #33415b;background:#131d2e;border-radius:18px;padding:24px}.coach h2{font-size:clamp(27px,5.6vw,38px);line-height:1.15;margin:12px 0 18px;letter-spacing:-.6px}.coach p{line-height:1.55}.coach .eyebrow{font-size:11px;letter-spacing:1.5px;color:#b1c4e4}.coach button,.coach input,.coach select,.coach summary{min-height:56px}.coach button{border-radius:12px;padding:14px 18px;font-size:17px;line-height:1.3;white-space:normal}.coach button:disabled{opacity:.45}.coach button.primary{background:#b8d4ff;color:#081324;border-color:#b8d4ff;font-weight:750}.coach .zerg button.primary{background:#d2bcff;border-color:#d2bcff}.coach button:focus-visible,.coach summary:focus-visible,.coach input:focus-visible,.coach select:focus-visible{outline:3px solid #fcd34d;outline-offset:3px}.coach form{display:grid;gap:18px}.coach label{display:grid;gap:8px;color:#e2eafd;font-size:16px}.coach input,.coach select{font-size:18px;width:100%;background:#0b1424;border:1px solid #62738e;border-radius:10px;color:#fff;padding:12px}.coach .check{display:flex;align-items:center;gap:12px}.coach .check input{width:24px;min-width:24px;min-height:24px}.coach .diagram{width:100%;height:auto;display:block;max-height:260px;object-fit:contain;margin:16px 0;border-radius:12px;background:#0a1322}.coach .counter{background:#0a1425;padding:14px;border-radius:12px;color:#d9e6ff;font-size:18px}.counter strong{font-size:30px}.coach .choices{display:grid;gap:12px}.coach button small{display:block;margin-top:6px;font-size:13px;color:#b9c9e1}.coach .unit-choice{display:flex;align-items:center;text-align:left;gap:14px;border:1px solid #3b82f6;background:#15253d}.coach .unit-choice.zerg{border-color:#8b5cf6;background:#251e3b}.portrait{display:inline-grid;position:relative;place-items:center;border-radius:50%;height:60px;width:60px;min-width:60px;background:#1c4788;border:2px solid #3b82f6;font-size:28px;font-weight:700;overflow:hidden}.portrait.zerg{background:#51328a;border-color:#8b5cf6}.portrait img{position:absolute;width:100%;height:100%;object-fit:cover}.coach .action-choice{display:flex;align-items:center;gap:14px;text-align:left}.coach .action-choice .diagram{width:80px;height:54px;margin:0}.coach .reference{margin-top:22px;border-top:1px solid #35425a;font-size:14px;color:#b6c8e4}.coach .reference summary{padding:18px 0;cursor:pointer;font-size:14px}.coach .reference p{font-size:14px}.coach .controls{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;padding:12px max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom));background:#0a101cf2;border-top:1px solid #35435c;max-width:800px;margin:auto}.coach .controls button{padding:12px 8px;min-height:56px}.coach .player-name{font-size:48px;overflow-wrap:anywhere;color:#c8dcff}.coach .zerg .player-name{color:#dcc9ff}.coach .hint{padding:12px;background:#242638;color:#f3e7cc;font-size:16px}.coach #error:empty{display:none}.coach #error{color:#ffb8af}.coach footer{max-width:800px;padding:0 20px 100px;font-size:12px}.coach dialog{border:1px solid #62738e;border-radius:16px;background:#101b2c;color:#eef4ff;width:min(92vw,720px);max-height:88dvh;padding:20px}.coach dialog::backdrop{background:#030810c9}.coach #close-card{position:sticky;top:0;width:100%;background:#b8d4ff;color:#091222;z-index:1;margin-bottom:18px}.coach #card-content .unit{margin-top:16px}.coach output{color:#b7e6d1;font-size:15px}.coach #evade-fields[hidden]{display:none}.coach #evade-fields{display:grid;gap:16px}@media(max-width:450px){.coach-panel{padding:20px}.coach .masthead{padding:18px 18px 8px}.coach .masthead .edition{display:none}.coach #app{padding-left:12px;padding-right:12px}.coach .moments{gap:5px}.coach .moments li{font-size:10px;gap:4px}.coach .diagram{max-height:210px}.coach h2{font-size:29px}}@media(min-width:700px){.coach .choices{grid-template-columns:1fr 1fr}.coach .moments li{font-size:14px}.coach-panel{padding:32px}.coach .diagram{max-height:280px}.coach .controls{border-radius:16px 16px 0 0}.coach .player-name{font-size:64px}}
+/* Rounded faction cards and a separate scroll area keep the return button clear. */
+.coach{background:radial-gradient(ellipse at 12% 5%,#17336066,transparent 45%),radial-gradient(ellipse at 90% 25%,#49246d44,transparent 45%),#080f1d;background-attachment:fixed}.coach .masthead{align-items:center;gap:12px}.coach .masthead .eyebrow{font-size:9px}.coach #language{margin-left:auto;border:1px solid #617797;border-radius:18px;background:#15243b;color:#fff;min-width:95px;font-size:15px}.coach .coach-panel{background:linear-gradient(145deg,#192c46,#101c31 70%);border:1px solid color-mix(in srgb,var(--faction) 65%,#38435b);border-radius:28px;box-shadow:0 20px 60px #0004,inset 0 1px #ffffff0a}.coach #app.zerg .coach-panel{background:linear-gradient(145deg,#302343,#151d34 70%)}.coach button{border-radius:18px}.coach input,.coach select{border-radius:16px}.coach .moments li{--moment:#34d399;border:1px solid color-mix(in srgb,var(--moment) 30%,#263043);border-top:3px solid var(--moment);background:color-mix(in srgb,var(--moment) 6%,#101c2d);border-radius:16px;padding:10px 6px;display:block;color:#c9d5e8}.coach .moments li:nth-child(2){--moment:#fb923c}.coach .moments li:nth-child(3){--moment:#f472b6}.coach .moments li:nth-child(4){--moment:#facc15}.coach .moments b{display:block;margin-bottom:5px;color:var(--moment)}.coach .moments li[aria-current]{background:color-mix(in srgb,var(--moment) 17%,#101c2d);border-color:var(--moment);color:#fff}.coach .step-group{display:flex;align-items:center;gap:14px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #ffffff1a}.step-group strong{font-size:17px;display:block}.step-group small{display:block;font-size:13px;color:#c1cfe5;margin-top:5px}.coach .step-group .portrait{width:72px;height:72px;min-width:72px}.coach .unit-choice{border-radius:22px;background:linear-gradient(110deg,#19365a,#13243b);padding:14px}.coach .unit-choice.zerg{background:linear-gradient(110deg,#352451,#211d36)}.coach .unit-choice .portrait{height:76px;width:76px;min-width:76px}.coach .counter{border-radius:18px;background:linear-gradient(100deg,#081326,#152a49);border:1px solid #56729355}.coach .hint{border-radius:16px}.coach .diagram{border-radius:18px}.coach dialog[open]{display:flex;flex-direction:column;overflow:hidden;max-height:90dvh;padding:14px;width:min(96vw,760px);border-radius:26px;box-shadow:0 24px 80px #0009}.coach #close-card{position:static;flex:none;margin:0 0 12px;border-radius:16px;min-height:56px}.coach #card-content{overflow:auto;min-height:0;overscroll-behavior:contain;padding:0 3px 20px;scrollbar-gutter:stable}.coach #card-content .unit{margin-bottom:0}.coach .digital-card h2{font-size:34px}.coach .digital-card .card-hero{min-height:320px}.coach .digital-card .unit-body{padding:16px}.coach .digital-card .entry{padding:14px}.coach .digital-card .portrait-large{width:100%;height:100%;border:0;border-radius:0}.coach .digital-card .reference{margin-top:8px;border:0}.coach .digital-card .reference summary{font-size:13px}.coach .digital-card .stat-tokens dt{font-size:10px}.coach .digital-card .weapon-values b{font-size:22px}.coach .digital-card .plain-language{padding:14px}
+@media(min-width:700px){.coach .moments li{display:flex;align-items:center;gap:12px;padding:14px}.coach .moments b{margin:0;font-size:24px}.coach .digital-card .card-hero{min-height:420px}.coach .digital-card .unit-body{padding:28px}}
+
+/* Tarjetas de misión (Javier 30/11: «empezar escogiendo misiones en una tarjeta de misión») */
+.missions, .size { border: 0; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
+.missions legend, .size legend { font-weight: 700; margin-bottom: 8px; }
+.size label { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 16px; background: #1b2540; }
+.size input[type=radio] { width: 26px; min-width: 26px; height: 26px; min-height: 26px; margin: 0; flex: none; }
+.mission-card { position: relative; display: grid; gap: 6px; padding: 16px 16px 14px 48px; border-radius: 20px;
+  background: linear-gradient(145deg, #1d2a4a, #2a1d45); border: 2px solid #33406a; box-shadow: 0 6px 18px #0006; }
+.mission-card input { position: absolute; left: 16px; top: 20px; width: 20px; height: 20px; accent-color: #f2c14e; }
+.mission-card:has(input:checked) { border-color: #f2c14e; box-shadow: 0 0 0 3px #f2c14e44, 0 6px 18px #0006; }
+.mission-name { font-size: 1.25rem; font-weight: 800; color: #f2c14e; }
+.mission-idea { font-size: 1rem; }
+.mission-stats { font-size: .9rem; opacity: .9; }
+.mission-card details summary { cursor: pointer; color: #9cc3ff; }
+.mission-card .small { font-size: .8rem; opacity: .7; }
+.coach #home{margin-left:auto;border:1px solid #617797;border-radius:18px;background:#15243b;color:#fff;min-width:88px;font-size:15px}.coach #home+#language{margin-left:8px}
+.coach .diagram-figure{margin:16px 0}.coach .diagram-figure .diagram{margin:0}.coach .diagram-figure figcaption{font-size:13px;color:#c3cde0;text-align:center;margin-top:6px}.coach .action-choice .diagram-figure{margin:0;flex:0 0 80px}.coach .action-choice .diagram-figure .diagram{width:80px;height:54px;margin:0}.coach .action-choice .diagram-figure figcaption{display:none}
+
+/* Carta de campo (01/12/2026, impeccable): mesa de noche, celular en la mano; tema oscuro por la escena, no por categoría. */
+.coach{--ground:#070d18;--ink:#eef3fb;--ink-2:#bccbe0;--line:#2a3a55;--terran:#4f8fe0;--terran-hi:#9cc2ff;--zerg:#9a6ae6;--zerg-hi:#d2b8ff;--amber:#f0b44c;
+  font-family:'Barlow',system-ui,sans-serif;background:radial-gradient(120% 60% at 0% 0%,#14305a55,transparent 60%),radial-gradient(90% 50% at 100% 30%,#3b1f6a40,transparent 60%),var(--ground);color:var(--ink)}
+.coach ::selection{background:var(--amber);color:#1a1205}
+.coach h1,.coach h2,.coach h3,.coach .player-name,.coach .mission-name{font-family:'Barlow Condensed','Barlow',sans-serif;letter-spacing:-.01em}
+.coach h1{font-size:28px;font-weight:800}.coach h1 span{color:var(--ink-2);font-weight:600}
+.coach .masthead{padding:16px 16px 6px}
+.coach #home,.coach #language{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:14px;background:#0f1a2c;border:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:600}
+.coach #home svg{flex:none}
+.coach .coach-panel{border-radius:20px;border:1.5px solid color-mix(in srgb,var(--faction) 70%,#1d2840);background:linear-gradient(180deg,color-mix(in srgb,var(--faction) 16%,#0f1828) 0,#0d1524 220px);box-shadow:0 18px 40px -12px #000a;padding:20px}
+.coach #app.zerg .coach-panel{background:linear-gradient(180deg,color-mix(in srgb,var(--faction) 18%,#150f24) 0,#110d1d 220px)}
+.coach h2{font-size:34px;font-weight:700;line-height:1.05;margin:6px 0 14px;text-wrap:balance}
+.coach p{color:var(--ink);font-size:18px;line-height:1.5}
+.coach .round{font-size:15px;color:var(--ink-2)}.coach .round strong{color:var(--ink)}
+.coach .moments li{border-radius:14px;font-family:'Barlow Condensed','Barlow',sans-serif;font-size:13px;font-weight:600}
+.coach .moments b{font-size:20px}
+/* Elegir grupo: cada botón es una carta con arte grande y fichas redondas. */
+.coach .choices{gap:12px}
+.coach .unit-choice{display:grid;grid-template-columns:96px 1fr;align-items:stretch;gap:14px;padding:0;overflow:hidden;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--terran) 75%,transparent);background:linear-gradient(100deg,#132a4a,#0f1a2c 70%);text-align:left;min-height:118px}
+.coach .unit-choice.zerg{border-color:color-mix(in srgb,var(--zerg) 75%,transparent);background:linear-gradient(100deg,#2a1a47,#151024 70%)}
+.coach .unit-choice:not(:disabled):active{transform:scale(.985)}
+.coach .unit-choice:disabled{opacity:.42;filter:saturate(.3)}
+.coach .unit-choice .portrait{width:96px;height:100%;min-width:96px;border-radius:0;border:0;box-shadow:inset -18px 0 24px -12px #0009}
+.coach .unit-choice .portrait img{object-position:center 22%}
+.coach .unit-choice-copy{display:grid;align-content:center;gap:4px;padding:12px 12px 12px 0}
+.coach .unit-choice-copy b{font-family:'Barlow Condensed','Barlow',sans-serif;font-size:24px;font-weight:700;line-height:1.05;color:#fff}
+.coach .unit-choice-copy small{font-size:14px;color:var(--ink-2);margin:0}
+.coach .field-tokens{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.coach .field-token{display:grid;justify-items:center;gap:2px;min-width:40px}
+.coach .field-token b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font:700 16px/1 'Barlow',sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:radial-gradient(circle at 35% 30%,#2f5d9a,#132640);border:1.5px solid var(--terran-hi);box-shadow:0 3px 8px -2px #0008}
+.coach .zerg .field-token b{background:radial-gradient(circle at 35% 30%,#5a3a96,#22163c);border-color:var(--zerg-hi)}
+.coach .field-token small{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--ink-2)}
+.coach .choice-divider{font-size:20px;font-weight:700;color:var(--ink-2);margin:22px 0 10px}
+/* Encabezado de paso: carta del grupo y avance en segmentos. */
+.coach .step-group{gap:14px;padding:0 0 14px;margin-bottom:12px;border-bottom:1px solid #ffffff14}
+.coach .step-group .portrait{width:64px;height:64px;min-width:64px;border-radius:14px;border:1.5px solid var(--faction)}
+.coach .step-group strong{font-family:'Barlow Condensed','Barlow',sans-serif;font-size:22px;font-weight:700}
+.coach .step-track{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.coach .step-track span{font-family:'Barlow Condensed','Barlow',sans-serif;font-size:17px;font-weight:700;color:color-mix(in srgb,var(--faction) 55%,#fff)}
+.coach .step-track ol{display:flex;gap:5px;flex:1;list-style:none;margin:0;padding:0}
+.coach .step-track li{flex:1;height:6px;border-radius:3px;background:#ffffff1f}
+.coach .step-track li.done{background:color-mix(in srgb,var(--faction) 55%,#0000)}
+.coach .step-track li.now{background:var(--amber)}
+/* Ilustraciones como protagonistas. */
+.coach .diagram-figure{margin:14px -6px 16px}
+.coach .diagram-figure .diagram{width:100%;max-height:none;aspect-ratio:16/10;object-fit:cover;border-radius:14px;box-shadow:0 10px 26px -10px #000c}
+.coach .diagram-figure figcaption{font-size:14px;color:var(--ink-2);text-align:left;margin-top:8px}
+/* Avisos: panel ámbar completo, sin raya lateral. */
+.coach .hint{border-left:0;border-radius:14px;background:#2b2210;color:#f8e8c6;padding:14px 16px;font-size:16px;box-shadow:inset 0 0 0 1px #f0b44c33}
+.coach .counter{border-radius:14px;background:#0a1322;border:1px solid var(--line)}
+.coach .counter strong{font-family:'Barlow Condensed','Barlow',sans-serif;font-size:34px;color:var(--amber)}
+.coach .first-up{display:inline-block;padding:6px 12px;border-radius:999px;background:#ffffff12;font-weight:700;font-size:15px;margin-bottom:12px}
+/* Botones. */
+.coach button{border-radius:14px;font-weight:600}
+.coach button.primary{background:var(--terran-hi);border-color:var(--terran-hi);color:#071326;font-family:'Barlow Condensed','Barlow',sans-serif;font-size:21px;font-weight:700;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--terran) 80%,#0000)}
+.coach #app.zerg button.primary{background:var(--zerg-hi);border-color:var(--zerg-hi);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--zerg) 80%,#0000)}
+.coach .choices>button:not(.unit-choice),.coach form>button:not(.primary){gap:10px}
+.coach .controls{background:#070d18f5;border-top:1px solid var(--line)}
+.coach .controls button{font-size:16px}
+.coach input,.coach select{background:#0a1322;border:1px solid #3a4c6a;border-radius:14px}
+.coach .size label{background:#0f1a2c;border:1px solid var(--line);border-radius:14px;font-size:16px}
+.coach .size input[type=radio],.coach .mission-card input[type=radio]{accent-color:var(--amber)}
+.coach .mission-card{border-radius:16px}
+.coach .mission-name{font-size:24px;font-weight:700;color:var(--amber)}
+.coach .player-name{font-size:56px;font-weight:800;line-height:1}
+.coach .digital-card,.coach .digital-card *{font-family:inherit}
+.coach .digital-card h2,.coach .digital-card h3,.coach .digital-card>summary{font-family:'Barlow Condensed','Barlow',sans-serif}
+.coach .starters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+.coach .starters button.primary{min-height:72px;font-size:26px;background:var(--terran-hi);border-color:var(--terran-hi);color:#071326}
+.coach .starters button.primary+button.primary{background:var(--zerg-hi);border-color:var(--zerg-hi);color:#1a0b33}
+@media(max-width:520px){.coach .masthead .edition{display:none}}
+.coach .coach-panel>.portrait{width:76px;height:76px;min-width:76px;border-radius:16px;border:1.5px solid var(--faction);margin-bottom:6px}
