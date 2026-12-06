@@ -92,3 +92,10 @@
 .coach .starters button.primary+button.primary{background:var(--zerg-hi);border-color:var(--zerg-hi);color:#1a0b33}
 @media(max-width:520px){.coach .masthead .edition{display:none}}
 .coach .coach-panel>.portrait{width:76px;height:76px;min-width:76px;border-radius:16px;border:1.5px solid var(--faction);margin-bottom:6px}
+
+/* Mapa de la carta de despliegue */
+.deploy-map { display: block; width: 100%; height: auto; margin: 12px 0; border-radius: 14px; background: #0b0f1a; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: .85rem; }
+.map-legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 4px; }
+.map-legend .rojo { background: #e5484d; } .map-legend .azul { background: #3b82f6; } .map-legend .neutro { background: #d4d4d8; border-radius: 50%; }
+.table-steps { padding-left: 1.2em; display: grid; gap: 8px; }
