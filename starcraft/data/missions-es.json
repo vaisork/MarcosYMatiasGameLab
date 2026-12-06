@@ -1,0 +1,27 @@
+{
+  "fuente": "Data Disc missions.json 67b4011ab183; explicaciones en palabras sencillas de Claudi (30/11/2026). Texto exacto en inglés con el botón EN.",
+  "comun": "Cada ronda ganas tantos puntos como Supply enemigo destruiste en esa ronda.",
+  "misiones": {
+    "supplydrop": { "nombre": "Lanzamiento de suministros", "idea": "Los marcadores se encienden uno por ronda: corre a tomarlos.",
+      "mesa": "Todos los marcadores empiezan apagados. Al inicio de cada ronda se enciende uno al azar (en estándar, del 1 al 4 en las rondas 1–4 y el 5 en la ronda 5; en escaramuza, el 1, 2 o 5 en las rondas 2–4).",
+      "puntos": "Si controlas un marcador encendido, ganas tantos puntos como el número de la ronda en que se encendió, y el marcador se quita." },
+    "hold": { "nombre": "Mantener la posición", "idea": "Quédate con los marcadores, sobre todo con los del lado del rival.",
+      "mesa": "Todos los marcadores empiezan encendidos.",
+      "puntos": "Desde la ronda 2: 1 punto por cada marcador que controles neutral o de tu color; 2 puntos por cada uno del color del rival." },
+    "frontlines": { "nombre": "Línea del frente", "idea": "Quitarle marcadores al rival vale extra.",
+      "mesa": "Todos los marcadores empiezan encendidos.",
+      "puntos": "Desde la ronda 2: 1 punto por cada marcador que controles, y 2 puntos más por cada marcador que le quitaste al rival en esta ronda." },
+    "gather": { "nombre": "Recolectar recursos", "idea": "Párate junto a los marcadores y recolecta en vez de atacar.",
+      "mesa": "Todos los marcadores empiezan encendidos. En la fase de atacar, un grupo que no esté peleando y esté a 3 pulgadas o menos de un marcador que controlas (neutral o del rival) puede «recolectar» en lugar de su acción: gana 1 punto.",
+      "puntos": "Desde la ronda 2: 2 puntos por cada marcador del color del rival que controles." },
+    "divide": { "nombre": "Divide y vencerás", "idea": "La mesa se parte en 4 cuartos: gana más cuartos que el rival.",
+      "mesa": "Todos los marcadores empiezan encendidos. La mesa se divide en cuatro cuartos como muestra la carta de despliegue. Se juegan 4 rondas.",
+      "puntos": "Desde la ronda 1: suma el Supply de tus grupos que estén completamente dentro de cada cuarto (un grupo que controla un marcador vale 1 más). Ganas 1 punto por cada cuarto donde tengas más que el rival, y 2 puntos si controlas el marcador 5." },
+    "artefact": { "nombre": "Caza del artefacto", "idea": "Agarra los marcadores, cárgalos y llévalos a tu zona.",
+      "mesa": "Todos los marcadores empiezan encendidos. Desde la ronda 2, en la fase de puntos, un grupo a 3 pulgadas o menos de un marcador que controlas (neutral o del rival) puede «reclamarlo»: pon el marcador sobre su carta. Cada grupo carga solo uno. Lo suelta si pierde Supply, si lo traban enemigos con más Supply, si muere o sale de la mesa; entonces el rival lo pone a 2 pulgadas o menos.",
+      "puntos": "Al final de la ronda 5: por cada grupo tuyo que cargue un marcador y esté completamente dentro de tu zona, 4 puntos (3 en escaramuza); por cada marcador de tu color que el rival no esté cargando, 2 puntos (1 en escaramuza). En esta misión no se gana antes de tiempo por ventaja." },
+    "fireinsky": { "nombre": "Fuego en el cielo", "idea": "Sabotea los marcadores para que valgan más.",
+      "mesa": "Todos los marcadores empiezan encendidos. Pon un dado junto a cada marcador en 1: es su nivel de sabotaje. En la fase de atacar, un grupo que no esté peleando y esté a 3 pulgadas o menos de un marcador que controlas puede sabotear en lugar de su acción: sube o baja su nivel 1 (mínimo 1, máximo 3).",
+      "puntos": "Desde la ronda 2: por cada marcador neutral o del rival que controles, ganas puntos iguales a su nivel de sabotaje (1, 2 o 3)." }
+  }
+}
