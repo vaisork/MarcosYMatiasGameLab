@@ -1,5 +1,7 @@
 # Agentes de Vintage Telnet 2
 
+Antes de escribir para el mundo, lee `docs/CADAVER_EXQUISITO.md`: Vaisgard es un cadáver exquisito; hay libre autoría dentro de sus límites (niños, nada grosero, sin ansiedad, no contradecir lo publicado).
+
 Lee `README.md`, `docs/DECISIONES_VIGENTES.md`, `CONTENT_CONTRACT.md` y sólo el canon necesario. Para continuidad: `docs/CONTEXTO_CONTINUIDAD.md`; para arquitectura: `docs/ARCHITECTURE.md`.
 
 Este proyecto no importa el motor VT1. No leer Senku como contexto operativo ni copiar narración descartada. Servidor Python y SQLite gobiernan estado/reglas; cliente, mapa, personaje y bestiario muestran ese mismo estado. No crear canon ni estado 3D paralelo.
