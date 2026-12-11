@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_nudo_redes.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "efa99758d8a3bc46e0ceb23b77ed89d03393a9318ed442683a9e1f19cf3c2d43",
+  "bytes": 133266,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-1524509c-134d-4da9-9972-ba32cf223bbb.png",
+  "source_sha256": "724429199f45e2bd76d655ef8faab99164f9191af83aac28fdaec5d8f3b85dad",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room background, no characters or text.",
+  "prompt": "Top-down working deck with drying silver nets, baskets, soft ropes and clear walkway.",
+  "webp_quality": 42
+}

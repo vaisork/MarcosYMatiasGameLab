@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_faro_cestas_cima.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "1d898a6adeca65d7b75fd576523ee1603851a47655932275ac834dcc7e46d902",
+  "bytes": 169930,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-0dd06ef9-cdfe-4c64-9474-33ec04b0e3f7.png",
+  "source_sha256": "9c7b60d938f429c7c0d2038dbc830bf553db38b32914f8c50c34a56424ccdefd",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene, no people or readable text.",
+  "prompt": "Top-down summit platform of woven-basket lighthouse with ropes and island-sea vista.",
+  "webp_quality": 42
+}

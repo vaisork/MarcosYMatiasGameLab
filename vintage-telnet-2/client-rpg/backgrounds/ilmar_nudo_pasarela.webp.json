@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_nudo_pasarela.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "1b69b165fbfb62538f9f8877ec5e79007afc99ab7c75957cb1712e5b6f27b00a",
+  "bytes": 183624,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-a5ddbf23-f130-4496-8107-6345f2ddc447.png",
+  "source_sha256": "e291efee8e18c01c2504b9eaa4f579431475d636a5fde4261653de1e0493c7e3",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene, no characters or legible text.",
+  "prompt": "Connected neighborhood of timber houseboat decks with zig-zag walkable plank path, ropes and mooring posts.",
+  "webp_quality": 42
+}

@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_ruta_remolino.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "4638c2bbf89ef7247fcf034c58752df8bb10d4c0c7e722d5ba9cd003ca1acf57",
+  "bytes": 132148,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-bfd3c4f4-7dd5-4224-b52a-c9613aa568e6.png",
+  "source_sha256": "b6be47582e0a1c02a713e9a2ad143d3af4742b48e8790308c8be191bab672ab9",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: room background without people, pink, or readable text.",
+  "prompt": "Top-down open-water gentle circular current and safe route.",
+  "webp_quality": 42
+}

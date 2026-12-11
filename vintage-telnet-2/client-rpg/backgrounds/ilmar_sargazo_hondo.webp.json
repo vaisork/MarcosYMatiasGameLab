@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_sargazo_hondo.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "668423a4f64b51ed17091a8d4b97aca9a0ed7e97e4a36e8cee164c024a60128d",
+  "bytes": 117328,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-75679878-6b8f-4ea8-b369-9c14f939f446.png",
+  "source_sha256": "4986c68d74186bd09553472b6810f8e54d0ff3f231b1416c00bf5008563695b9",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art underwater room scene with no people or legible text.",
+  "prompt": "Top-down corridor of tall seaweed around small wooden boat, clear blue-green water and wide rowing route.",
+  "webp_quality": 42
+}

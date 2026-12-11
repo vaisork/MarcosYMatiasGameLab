@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_sargazo_salida.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "99083c0f76928ac0cbdbd03e61323ee9b093ec402360cfe2fbbca8ce09dacba3",
+  "bytes": 129318,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-e1bf59b1-1ff5-4407-b95f-242b3ac90256.png",
+  "source_sha256": "00568d4b59a44dc920bddc4208d3432b05650baf708105ba7eb868ebcac709dd",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art underwater room scene with no people or legible text.",
+  "prompt": "Top-down kelp forest opening to clear turquoise sea, blue ribbon and broad passage.",
+  "webp_quality": 42
+}

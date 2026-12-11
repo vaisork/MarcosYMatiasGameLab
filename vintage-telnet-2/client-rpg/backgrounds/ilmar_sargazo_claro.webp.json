@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_sargazo_claro.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "9589c814722777137ee2bb3d7b13c4e77eb86a263a075d1b003af481190c5694",
+  "bytes": 138924,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-461a628b-c75b-471d-9ed4-f4f2f602995c.png",
+  "source_sha256": "8f80418e539b6dfb68e41e98feb607a64f44ae9c5ffbdcc766bb2facafb0fd8e",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art underwater room scene with no people or legible text.",
+  "prompt": "Top-down kelp clearing, small wooden boat, oars aboard, blue ribbon and sunlit shallows.",
+  "webp_quality": 42
+}

@@ -837,8 +837,10 @@ def resolve_round(state, creature, rng, respond=True):
  raw=(weapon['damage'] if weapon else 0)+stat_bonus+.25*cg(state)+gear_bonus(state,'dano')+(weapon.get('fusion',0)*2 if weapon else 0)
  prepared=preparation(combat)
  enemy_accuracy=prepared.get('accuracy',60) if prepared else profile['accuracy']
+ if action!='remar' and combat.pop('acercado',False):accuracy=min(90,accuracy+10)
  reduction=0; guard=0; barrier=0; events=[]; signature=action in (CLASSES[cls].get('signature_id'),'capacidad')
  costs={'atacar':4,'esquivar':6,'bloquear':5,'resistir':3,'huir':8,'capacidad':5,'usar':2,
+        'remar':3,
         'guardia_comprometida':4,'paso_ruptura':5,
         'impulso_arcano':4,'velo_contencion':5,'destello_frio':4,
         'borrar_foco':5,'golpe_apertura':5,'distraccion':4,
@@ -852,6 +854,13 @@ def resolve_round(state, creature, rng, respond=True):
    item['quantity']-=1
    if not item['quantity']:state['inventory'].remove(item)
   events.append({'kind':'action','text':text or 'No encuentras ese objeto en la mochila.'})
+ if action=='remar':
+  if target=='acercar':
+   combat['acercado']=True
+   events.append({'kind':'action','text':'Remas para acercarte. El rival queda a mejor alcance para tu siguiente acción.'})
+  else:
+   enemy_accuracy-=40
+   events.append({'kind':'action','text':'Remas para apartarte. La siguiente respuesta del rival pierde precisión.'})
  if action=='huir':
   chance=clamp(50+.45*(a['agilidad']-10)+.15*(a['percepcion']-10)+min(30,.6*max(0,profile['level']-state['level']))+15*combat.get('failed_flee',0)-penalty,20,95)
   if combat.pop('destello_frio',False):chance=100
@@ -1478,3 +1487,20 @@ for creature_id, profile, preparations in (
  }
  PEACEFUL_WITHDRAWALS[creature_id]=f"Retrocedes con respeto ante {creature_id.replace('_',' ').capitalize()}. La presencia ancestral permanece en su santuario."
 
+
+# Ilmar uses the existing comparable-creature curve from level 29 onward.
+ILMAR_PROFILES = {
+ 'anguila_sargazo': (64, 52, 8, .05), 'cangrejo_charca_gigante': (78, 55, 9, .15),
+ 'gaviota_ladrona': (52, 50, 7, 0), 'medusa_luz': (48, 45, 6, 0),
+ 'raya_arena': (66, 52, 8, .05), 'pez_espada_joven': (74, 58, 10, .05),
+ 'langosta_roca': (82, 56, 10, .15), 'morena_muelle': (86, 60, 11, .05),
+ 'pulpo_muelles': (105, 58, 12, .10),
+ 'rasco': (72, 54, 9, 0), 'cortacabo_mara': (68, 54, 9, 0), 'cortacabo_bolo': (76, 56, 9, .05),
+}
+for _ilmar_id, (_hp, _accuracy, _damage, _reduction) in ILMAR_PROFILES.items():
+ PROFILES[_ilmar_id] = {'hp':_hp,'accuracy':_accuracy,'damage':_damage,'reduction':_reduction,
+                        'evasion':5,'level':29,'category':'comparable','family':_ilmar_id}
+ THREAT_OBSERVATIONS[_ilmar_id] = 'Observa el agua y los movimientos de tu rival antes de elegir una respuesta.'
+ PEACEFUL_WITHDRAWALS[_ilmar_id] = 'Te apartas con calma. El habitante de la bahía conserva su espacio.'
+ CREATURE_PROSE[_ilmar_id] = {'hit':['{n} te alcanza con un movimiento breve.','{n} responde y luego recupera su distancia.'],
+                              'miss':['{n} se mueve y tu golpe pasa junto a él.','El agua cambia el rumbo del movimiento; no te alcanza.']}

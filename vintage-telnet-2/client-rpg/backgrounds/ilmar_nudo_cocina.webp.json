@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_nudo_cocina.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "cce2f2e11d2b03badf0a7c23fab1dd32d537a384114efd50077b91fef9479889",
+  "bytes": 142718,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-20e3e0f2-59a1-42d8-96f0-e00a0970cb54.png",
+  "source_sha256": "4f07f86853218d8b77fa17fbd75a689871732b26593d00c45ddbe349ac78e26d",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene, no characters or legible text.",
+  "prompt": "Open houseboat galley with shelves, steaming pot, bowls and clear timber route.",
+  "webp_quality": 42
+}

@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_bajos_arena.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "c5c3f157f943af38e160169d9b810c8c090e1ece155ae9a89dcf460b0b326dfc",
+  "bytes": 126682,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-efa462d7-abbf-40d9-ba03-89923ab499bb.png",
+  "source_sha256": "b1d56522af99b04618cd15eba3ebc5d151eccbb184cbd29d45d5eef59c5c0d4a",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene, no characters or legible text.",
+  "prompt": "Top-down shallow water over golden sand, silver fish trails and open sandy shallows.",
+  "webp_quality": 42
+}

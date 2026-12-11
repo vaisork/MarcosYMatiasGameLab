@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_cascos_cubierta.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "6c584e4c7b1287752c36f95a106888ecbe70f785f957f78f36f85833aa8c6dd7",
+  "bytes": 162092,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-4465d786-2f5c-436a-ac7f-e58551d500f3.png",
+  "source_sha256": "d038706f36969918a04153b92b24df495f6c7758b9233d355ee1e9e2216a86fd",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room background with no people or readable text.",
+  "prompt": "Top-down sloping sunlit deck of a beached wooden boat with weathered boards and tiny crabs.",
+  "webp_quality": 42
+}

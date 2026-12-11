@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_ruta_niebla.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "b13508c3d8b66ce4fe5daad7da65c4385aa14999944282316308b3a69f0ee8a3",
+  "bytes": 86498,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-13139229-3de5-4c56-bc06-43cedd535f2b.png",
+  "source_sha256": "83729df94fe7281d9dce83ba49e18bdc17b5ecc3687201878618d6b05c2cb511",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: room background without people, pink, or readable text.",
+  "prompt": "Top-down calm sea corridor with low mist and visible buoys.",
+  "webp_quality": 42
+}

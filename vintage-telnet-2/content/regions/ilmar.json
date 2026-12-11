@@ -1,0 +1,1832 @@
+{
+  "version": 1,
+  "regions": {
+    "ilmar": {
+      "id": "ilmar",
+      "name": "Bahía de las Barcas Largas",
+      "identity": "Mar abierto al sur de Narevia: canales, pueblos flotantes, bajos y una media luna de islas.",
+      "settlement": "ilmar_nudo_plaza",
+      "species": [
+        "marevyn",
+        "humano",
+        "felaryn",
+        "dravak",
+        "vesperi"
+      ],
+      "weather": {
+        "lluvia": "La lluvia dibuja anillos pequeños en el agua y moja las cuerdas.",
+        "viento": "El viento llena las velas y empuja nubes claras sobre la bahía."
+      },
+      "source": "Ampliación canónica Mar de Ilmar, zona 1 (2026-12-10)",
+      "home": {
+        "name": "Rincón del Nudo",
+        "introduction": "Una cubierta seca entre barcas-casa, con una manta doblada y una lámpara protegida.",
+        "description": "Tu rincón está unido a la plaza por una pasarela corta.",
+        "day": "La luz pasa entre velas de colores.",
+        "night": "Una lámpara pequeña hace compañía mientras el agua se mece.",
+        "rain": "La cubierta protege el lecho y deja oír la lluvia en los toldos.",
+        "clear": "Las velas se ven completas desde la plaza.",
+        "return": "Regresas a tu rincón seco entre las barcas del Nudo.",
+        "examine": {
+          "ventana": "Desde aquí puedes contar las velas y escuchar el agua."
+        }
+      },
+      "search": {
+        "finds": [
+          {
+            "item": "vidrio_verde_pulido",
+            "weight": 4,
+            "text": "Encuentras un trocito de vidrio verde redondeado por las olas."
+          },
+          {
+            "item": "sardinas_nudo",
+            "weight": 8,
+            "text": "Una cesta pequeña olvidada conserva sardinas frescas."
+          },
+          {
+            "item": "cinta_azul_ilmar",
+            "weight": 3,
+            "text": "Una cinta azul limpia quedó enganchada entre dos tablas."
+          }
+        ],
+        "traces": [
+          "Una línea de espuma marca hasta dónde llegó la marea."
+        ],
+        "empty": "Miras entre las tablas y las algas, pero ya no queda nada que guardar."
+      }
+    }
+  },
+  "rooms": {
+    "ilmar_canal_salida": {
+      "id": "ilmar_canal_salida",
+      "name": "Canal de salida",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El canal de Narevia se abre como una mano y el agua cambia de verde a azul profundo. Un poste alto, cubierto de cintas de todos los colores, marca hasta dónde llegan los canales conocidos. Huele a sal limpia, las barcas pequeñas cabecean en fila y, al fondo, una línea brillante anuncia que allí empieza el mar de verdad.",
+      "day": "Las barcas de reparto cruzan despacio y los remos dejan círculos que se deshacen en el agua azul.",
+      "night": "Los faroles de las barcas dibujan un caminito de luces temblorosas hasta el poste de las cintas.",
+      "return": "Reconoces el poste de las cintas y el momento exacto en que el agua verde se vuelve azul.",
+      "rain": "La lluvia pica el agua y las cintas del poste cuelgan pesadas, goteando colores.",
+      "brief": "El canal se ensancha y el agua pasa de verde a azul.",
+      "examine": {
+        "poste": "Cada cinta es una promesa de volver: la gente las ata al salir, y algunas están tan descoloridas que parecen del color del cielo.",
+        "cintas": "Hay rojas, amarillas, a rayas y hasta una con un cascabel diminuto que suena cuando sopla el viento.",
+        "agua": "Mira por la borda: el verde del canal y el azul del mar se mezclan en una raya larga, como pintura que no se decide."
+      },
+      "exits": {
+        "este": "ilmar_rompeolas",
+        "norte": "lethra_muelle_vecinal"
+      },
+      "look": {
+        "este": "Hacia el este, enormes bloques de piedra frenan las olas: el rompeolas.",
+        "norte": "Al norte quedan los muelles conocidos de Narevia, con sus lámparas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_rompeolas": {
+      "id": "ilmar_rompeolas",
+      "name": "Rompeolas",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Bloques enormes de piedra gris, apilados como juguetes de gigante, sostienen el empuje de las olas. Del lado de afuera, el mar abierto se estira hasta donde alcanza la vista; del lado de adentro, el agua descansa quieta. La espuma salta entre las rendijas y, atada a una piedra lisa, una cinta azul se agita sin parar.",
+      "day": "Las gaviotas caminan por los bloques calientes y miran el mar con cara de capitanas.",
+      "night": "Las olas rompen en la oscuridad con un trueno suave que se siente en los pies.",
+      "return": "Vuelves a los bloques salpicados de espuma y a la cinta azul que aletea sola.",
+      "rain": "La lluvia y las olas se mezclan en una niebla fina que huele a sal y a piedra mojada.",
+      "brief": "Bloques enormes frenan las olas; empieza el mar abierto.",
+      "examine": {
+        "cinta azul": {
+          "text": "Una cinta azul está atada a una piedra lisa. El nudo está flojo y la punta mira al sur."
+        },
+        "bloques": "Cada bloque es más grande que una casa y está cubierto de diminutas conchas pegadas, como si lo hubieran salpicado de confeti.",
+        "espuma": "La espuma sube por las grietas y estalla en burbujas que hacen cosquillas si estiras la mano."
+      },
+      "exits": {
+        "oeste": "ilmar_canal_salida",
+        "este": "ilmar_faro_cestas_pie"
+      },
+      "look": {
+        "oeste": "Al oeste el agua se calma y el poste de las cintas marca el canal.",
+        "este": "Hacia el este se levanta una torre oscura de cestas apiladas: el Faro."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_cinta_rompeolas",
+          "label": "Recoger la cinta azul",
+          "text": "Desatas la cinta con cuidado y la guardas en el bolsillo. Su azul es muy particular, y vale la pena compararla con otras cuerdas de la bahía.",
+          "requires_examined": [
+            "cinta azul"
+          ],
+          "forbids_flags": [
+            "ilmar_pistas_cinta"
+          ],
+          "set_flags": [
+            "ilmar_cinta_rompeolas"
+          ],
+          "give_items": {
+            "cinta_azul_ilmar": 1
+          }
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "ilmar_faro_cestas_pie": {
+      "id": "ilmar_faro_cestas_pie",
+      "name": "Pie del Faro de las Cestas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Una torre redonda, hecha de cestas de mimbre apiladas y selladas con brea, sube hacia las nubes. Huele a resina caliente y a pescado ahumado, y las cestas crujen con el viento como si la torre respirara. Una escalera de cuerda trepa por un costado; de arriba cae el aroma del aceite que alimenta el fuego.",
+      "day": "Los pescadores dejan sus cestas vacías junto a la torre y se llevan las llenas, charlando a gritos.",
+      "night": "Arriba arde el fuego del faro y su luz anaranjada baja por la torre en mechones temblorosos.",
+      "return": "Reconoces las cestas negras de brea y el olor a resina caliente de la torre del faro.",
+      "rain": "La brea brilla mojada y el agua escurre por las cestas sin mojar la escalera de cuerda.",
+      "brief": "La torre de cestas y brea del faro.",
+      "examine": {
+        "cestas": "Están tejidas tan apretadas que ni una gota entra. Cada una lleva una marca distinta: la de la familia que la trenzó.",
+        "brea": "Negra, pegajosa y tibia por el sol. Huele a bosque quemado y se queda en los dedos un buen rato.",
+        "escalera": "Una escalera de cuerda gruesa con peldaños de madera gastados. Sube sin quejarse, aunque se balancea."
+      },
+      "exits": {
+        "oeste": "ilmar_rompeolas",
+        "este": "ilmar_faro_cestas_cima"
+      },
+      "look": {
+        "oeste": "Al oeste quedan los bloques del rompeolas y el mar abierto.",
+        "este": "Arriba, por la escalera de cuerda, está la cima del faro con su fuego."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_leer_cronica_2",
+          "label": "Leer Lo que Quellor escribió del mar",
+          "text": "La guardiana te acerca la placa. Los surcos se llenan de sombra y luego vuelven a verse al moverla hacia la luz.",
+          "set_flags": [
+            "leido_cronica_ilmar_2"
+          ],
+          "forbids_flags": [
+            "leido_cronica_ilmar_2"
+          ],
+          "journal": "Lo que Quellor escribió del mar\n\nLos archiveros del clan Quellor no escriben con tinta. Escriben con surcos en placas de pizarra, porque la tinta se borra y la piedra recuerda. Esta placa llegó al faro en una red, envuelta en algas, y la guardiana la cuida desde entonces.\n\n«Nosotros, Quellor, guardamos las aguas y los archivos. Desde lo alto vemos lo que nadie ve desde abajo: que todas las aguas del mundo bajan. Los manantiales tibios de las Cumbres bajan a los ríos. Los ríos bajan a los canales de los pueblos del agua. Los canales bajan a un lugar que no tiene orilla del otro lado. A ese lugar le decimos Ilmar, el agua larga.\n\nEn Ilmar vive alguien más viejo que nuestro clan. No lo hemos visto entero. Lo hemos visto respirar: una vez cada muchos inviernos, el mar entero baja y sube, y las barcas se inclinan hacia un mismo punto. Nuestro Dragón de las Aguas Antiguas lo llama \"el que duerme en el ojo\". Cuando el Dragón descansa, dice que escucha su corazón a través de la piedra.\n\nEscribimos esto para los pueblos de abajo, por si algún día salen al agua larga. No le teman al que duerme. Témanle a despertarlo con prisa. Si las barcas amanecen desatadas mirando al mismo lado, es que está soñando. Si el mar se va lejos de la orilla y no vuelve, es que está por abrir los ojos.»"
+        },
+        {
+          "id": "ilmar_marca_quellor_1",
+          "label": "Leer la pequeña marca al pie de la placa",
+          "text": "Al pie de la placa, más pequeño, alguien talló una escama. Es la misma marca que viste en el Archivo de las Cinco Edades.",
+          "requires_flags": [
+            "leido_cronica_ilmar_2",
+            "leido_cronica_cumbres_1"
+          ],
+          "forbids_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "set_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "journal": "Al pie de la placa, una escama coincide con la marca del Archivo de las Cinco Edades."
+        },
+        {
+          "id": "ilmar_marca_quellor_2",
+          "label": "Leer la pequeña marca al pie de la placa",
+          "text": "Al pie de la placa, más pequeño, alguien talló una escama. Es la misma marca que viste en el Archivo de las Cinco Edades.",
+          "requires_flags": [
+            "leido_cronica_ilmar_2",
+            "leido_cronica_cumbres_2"
+          ],
+          "forbids_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "set_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "journal": "Al pie de la placa, una escama coincide con la marca del Archivo de las Cinco Edades."
+        },
+        {
+          "id": "ilmar_marca_quellor_3",
+          "label": "Leer la pequeña marca al pie de la placa",
+          "text": "Al pie de la placa, más pequeño, alguien talló una escama. Es la misma marca que viste en el Archivo de las Cinco Edades.",
+          "requires_flags": [
+            "leido_cronica_ilmar_2",
+            "leido_cronica_cumbres_3"
+          ],
+          "forbids_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "set_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "journal": "Al pie de la placa, una escama coincide con la marca del Archivo de las Cinco Edades."
+        },
+        {
+          "id": "ilmar_marca_quellor_4",
+          "label": "Leer la pequeña marca al pie de la placa",
+          "text": "Al pie de la placa, más pequeño, alguien talló una escama. Es la misma marca que viste en el Archivo de las Cinco Edades.",
+          "requires_flags": [
+            "leido_cronica_ilmar_2",
+            "leido_cronica_cumbres_4"
+          ],
+          "forbids_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "set_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "journal": "Al pie de la placa, una escama coincide con la marca del Archivo de las Cinco Edades."
+        },
+        {
+          "id": "ilmar_marca_quellor_5",
+          "label": "Leer la pequeña marca al pie de la placa",
+          "text": "Al pie de la placa, más pequeño, alguien talló una escama. Es la misma marca que viste en el Archivo de las Cinco Edades.",
+          "requires_flags": [
+            "leido_cronica_ilmar_2",
+            "leido_cronica_cumbres_5"
+          ],
+          "forbids_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "set_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "journal": "Al pie de la placa, una escama coincide con la marca del Archivo de las Cinco Edades."
+        },
+        {
+          "id": "ilmar_marca_quellor_6",
+          "label": "Leer la pequeña marca al pie de la placa",
+          "text": "Al pie de la placa, más pequeño, alguien talló una escama. Es la misma marca que viste en el Archivo de las Cinco Edades.",
+          "requires_flags": [
+            "leido_cronica_ilmar_2",
+            "leido_cronica_cumbres_6"
+          ],
+          "forbids_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "set_flags": [
+            "ilmar_marca_quellor_vista"
+          ],
+          "journal": "Al pie de la placa, una escama coincide con la marca del Archivo de las Cinco Edades."
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "ilmar_faro_cestas_cima": {
+      "id": "ilmar_faro_cestas_cima",
+      "name": "Cima del Faro de las Cestas",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Arriba, el viento revuelve el pelo y el mundo se hace enorme. Un gran cuenco de piedra guarda el fuego de aceite, y desde aquí se ve la curva de islas como una luna a medio crecer. Sarel acomoda leña y mecha con paciencia de abuela. El mar se ve tan ancho que el cielo parece apoyarse en él.",
+      "day": "Las islas se ven nítidas y pequeñitas, como migas verdes sobre un mantel azul.",
+      "night": "El fuego del faro crepita en el cuenco y el cielo se llena de puntitos, más grande que el mar.",
+      "return": "Vuelves a la cima, con el viento fresco en la cara y la media luna de islas a lo lejos.",
+      "rain": "El fuego se agacha detrás de su cubierta de cuero y la lluvia suena en el techito como tambores pequeños.",
+      "brief": "La cima del faro, con vista a la curva de islas.",
+      "examine": {
+        "cielo": {
+          "text": "Una estrella cruza el cielo en línea recta, sin parpadear, y se apaga",
+          "requires_time": [
+            "noche"
+          ]
+        },
+        "fuego": "El aceite de pescado arde con llama dorada y ancha. Sarel lo vigila como quien cuida a una mascota grande y caliente.",
+        "islas": "Intentas contarlas y siempre pierdes la cuenta. Forman una curva suave, como la sonrisa de alguien dormido."
+      },
+      "exits": {
+        "oeste": "ilmar_faro_cestas_pie",
+        "este": "ilmar_astillero"
+      },
+      "look": {
+        "oeste": "Abajo, por la escalera, queda el pie del faro con sus cestas de brea.",
+        "este": "Al este se ven los cascos a medio construir del astillero."
+      },
+      "arrivals": {},
+      "npcs": [
+        "ilmar_sarel"
+      ],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_astillero": {
+      "id": "ilmar_astillero",
+      "name": "Astillero de las barcas largas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Cascos de barcas largas descansan sobre soportes de madera, con las costillas al aire como ballenas de juguete. El suelo está tapizado de virutas rizadas y huele a pino fresco. Se oye el tac-tac de los martillos y el zumbido de una sierra. Tiro corre de un lado a otro con un metro de cuerda al hombro.",
+      "day": "Los martillos marcan un ritmo alegre y las virutas vuelan como serpentinas doradas.",
+      "night": "Una lámpara cuelga de una quilla y los cascos sin terminar proyectan sombras largas, como costillas gigantes.",
+      "return": "Vuelves al astillero: virutas bajo los pies, olor a pino y martillos que no descansan.",
+      "rain": "Una gran lona cubre los cascos y la lluvia tamborilea encima; las virutas se acurrucan en montoncitos.",
+      "brief": "Cascos de barcas largas a medio construir.",
+      "examine": {
+        "cascos": "Las tablas curvas encajan sin un solo hueco. Dicen que cada casco empieza como un sueño y termina como una barca.",
+        "virutas": "Rizadas, suaves y olorosas. Algunos niños se las ponen de pelo y juegan a ser capitanes con barba.",
+        "cuerda": "Una cuerda larga con nudos cada tanto, que Tiro usa para medir quillas y para presumir cuánto sabe."
+      },
+      "exits": {
+        "oeste": "ilmar_faro_cestas_cima",
+        "este": "ilmar_nudo_pasarela"
+      },
+      "look": {
+        "oeste": "Al oeste sube la torre del faro, con el fuego asomando arriba.",
+        "este": "Al este empiezan las pasarelas del Nudo de Ama, con barcas atadas entre sí."
+      },
+      "arrivals": {},
+      "npcs": [
+        "ilmar_tiro"
+      ],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_nudo_pasarela": {
+      "id": "ilmar_nudo_pasarela",
+      "name": "Pasarela de entrada",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Aquí empiezan las casas flotantes. Barcas anchas con techito se unen unas a otras con pasarelas de tablas que suben, bajan y se mecen. La gente salta de cubierta en cubierta con toda naturalidad, saludando de paso. Hay ropa tendida, macetas con hierbas y gatos que duermen en las barandas como si nada se moviera.",
+      "day": "Los vecinos cruzan con cestas y recados, y los niños juegan a no pisar las tablas que crujen.",
+      "night": "Faroles de papel cuelgan de las barandas y la pasarela entera se balancea al ritmo del mar dormido.",
+      "return": "Vuelves a las pasarelas que se mecen, con ropa tendida y gatos dormidos en las barandas.",
+      "rain": "La lluvia resbala por los toldos y los vecinos cruzan de prisa, con las cestas sobre la cabeza.",
+      "brief": "Pasarelas que se mecen entre barcas-casa.",
+      "examine": {
+        "pasarelas": "Cada tabla se mueve un poquito diferente. Si caminas despacio, la pasarela y tú acaban bailando el mismo compás.",
+        "macetas": "Menta, cilantro y una flor azul en macetas de barro pintadas. Todas se balancean igual que las barcas, y ninguna se cae.",
+        "gatos": "Duermen en las barandas con las patas colgando. Ninguno se ha caído nunca; los gatos del Nudo nacen con equilibrio."
+      },
+      "exits": {
+        "oeste": "ilmar_astillero",
+        "este": "ilmar_nudo_plaza"
+      },
+      "look": {
+        "oeste": "Atrás queda el astillero, con sus cascos y el olor a pino.",
+        "este": "Adelante, las barcas se juntan en una plaza ancha de cubiertas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_nudo_plaza": {
+      "id": "ilmar_nudo_plaza",
+      "name": "Plaza de cubiertas",
+      "region": "ilmar",
+      "kind": "settlement",
+      "description": "Varias cubiertas anchas, atadas lado con lado, forman una plaza que se mece muy despacio. En el centro, un tablón de avisos lleno de recados cruje junto a una pila de remos. Se huele a pan caliente y sal. Ama observa desde su silla, con una manta sobre las rodillas, y nada en la plaza se le escapa.",
+      "day": "La plaza bulle: se intercambian noticias, se ata y se desata, y alguien siempre canta mientras trabaja.",
+      "night": "Faroles de colores cuelgan de los mástiles y las familias comparten sopa sentadas sobre cuerdas enrolladas.",
+      "return": "Vuelves a la plaza que se mece, con el tablón de avisos y la silla de Ama.",
+      "rain": "Toldos de lona se extienden sobre toda la plaza y las gotas forman un redoble largo y tranquilo.",
+      "brief": "La plaza de cubiertas del Nudo, con el tablón de avisos.",
+      "examine": {
+        "tablon": "Papeles clavados de todos tamaños: «Se busca remo perdido», «Cambio sardinas por sombrero», «Alguien tiene mi gato, es naranja».",
+        "remos": "Hay remos largos, cortos y uno minúsculo que, según dicen, es para remar en sueños.",
+        "silla": "La silla de Ama es de madera vieja y suave, con los brazos pulidos por muchos años de apoyar las manos."
+      },
+      "exits": {
+        "oeste": "ilmar_nudo_pasarela",
+        "este": "ilmar_nudo_cocina"
+      },
+      "look": {
+        "oeste": "Al oeste, las pasarelas se mecen hacia la tierra firme del astillero.",
+        "este": "Al este sale un olor a sopa y algas: la cocina de cubierta."
+      },
+      "arrivals": {},
+      "npcs": [
+        "ilmar_ama"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_misterio_ama",
+          "label": "Escuchar a Ama sobre las barcas",
+          "text": "Ama mira el agua antes de responder: «Cada mañana amanecen tres barcas desatadas, todas mirando al sur.»",
+          "requires_flags": [
+            "ilmar_pistas_cinta"
+          ],
+          "forbids_flags": [
+            "ilmar_ama_consultada"
+          ],
+          "set_flags": [
+            "ilmar_ama_consultada"
+          ],
+          "journal": "Ama observa que cada mañana aparecen tres barcas desatadas, todas mirando al sur."
+        }
+      ],
+      "wildlife_pool": [],
+      "safe": true,
+      "recovery_service": true,
+      "recovery_npc": "ilmar_ama"
+    },
+    "ilmar_nudo_cocina": {
+      "id": "ilmar_nudo_cocina",
+      "name": "Cocina de cubierta",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Una olla enorme borbotea sobre un fogón de piedra, llenando el aire de vapor con olor a algas, ajo y pescado ahumado. Del techo cuelgan manojos de hierbas y sartas de pescaditos secos. Hay un cuenco apartado en la mesa para quien llegue con hambre. La prima de Nima, risueña, prueba la sopa con una cuchara de madera.",
+      "day": "Se oye el golpeteo de cucharas y el chisporroteo de algo que se dora; todos hablan con la boca llena.",
+      "night": "El fogón brilla rojizo y la olla sigue borboteando, perezosa, para los que regresan tarde.",
+      "return": "Vuelves a la cocina tibia, con su vapor, su sopa y su cuenco guardado.",
+      "rain": "La lluvia silba en la chimenea y el vapor de la sopa se enrosca con el aire fresco que entra.",
+      "brief": "Una cocina de cubierta que huele a sopa de algas.",
+      "examine": {
+        "olla": "Grande como una barca pequeña y siempre caliente. La sopa cambia cada día, pero siempre sabe a casa.",
+        "hierbas": "Cuelgan atadas en ramitos: menta de mar, eneldo y unas hojas rizadas que huelen a limón con salitre.",
+        "cuenco": "Un cuenco de barro azul con una cuchara dentro. La prima de Nima lo guarda para quien llegue de lejos."
+      },
+      "exits": {
+        "oeste": "ilmar_nudo_plaza",
+        "sur": "ilmar_nudo_velas"
+      },
+      "look": {
+        "oeste": "De vuelta al oeste queda la plaza de cubiertas, con su tablón de avisos.",
+        "sur": "Al sur ondean paños de colores: el taller de velas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_nudo_velas": {
+      "id": "ilmar_nudo_velas",
+      "name": "Taller de velas",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Telas de muchos colores se extienden al viento, azules, amarillas, con rayas y lunares, y se revisan una por una contra la luz. Se oye el zumbido de las agujas y la voz de quien cuenta puntadas. Hay carretes de hilo grueso por todas partes. Cada vela es un remiendo de retazos que se vuelve fuerte al coserse junto.",
+      "day": "La luz atraviesa las velas extendidas y tiñe el suelo de manchas azules, naranjas y verdes.",
+      "night": "Una lámpara baja ilumina a las costureras, que siguen bordando puntadas pequeñas entre bostezos.",
+      "return": "Vuelves al taller de las velas, con sus retazos de colores y el zumbido de las agujas.",
+      "rain": "Las velas se recogen y cuelgan del techo como nubes de colores; todos cosen con calma, a salvo.",
+      "brief": "Un taller de velas cosidas con retazos de colores.",
+      "examine": {
+        "velas": "Si miras bien, cada una tiene parches distintos, y cada parche es un pedacito de ropa de alguna familia.",
+        "agujas": "Largas, curvas y muy afiladas, clavadas en un cojín con forma de erizo para que no se pierdan.",
+        "hilo": "Hilo grueso en madejas de todos los colores. Una niña intenta enredarse en él y las costureras fingen no ver."
+      },
+      "exits": {
+        "norte": "ilmar_nudo_cocina",
+        "oeste": "ilmar_nudo_redes"
+      },
+      "look": {
+        "norte": "Al norte sale el olor a sopa de la cocina de cubierta.",
+        "oeste": "Al oeste cuelgan redes frescas que gotean: la casa de redes."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_nudo_redes": {
+      "id": "ilmar_nudo_redes",
+      "name": "Casa de redes",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Redes cuelgan del techo como cortinas de hilo, todavía húmedas y brillando de gotas. Huele a mar fresco y a cuerda mojada. Sobre una mesa larga hay agujas de hueso, ovillos y un cubo de sardinas que alguien está contando. Bren, con las manos curtidas, remienda una malla mientras silba una canción de otros caminos.",
+      "day": "Bren y sus ayudantes tejen sin mirar las manos, y las redes crecen como telarañas de plata.",
+      "night": "Una lámpara de aceite alumbra las mallas, y se oye el chapoteo lento del agua bajo la casa.",
+      "return": "Vuelves a la casa de redes, con sus cortinas de malla, el olor a mar y los silbidos de Bren.",
+      "rain": "La lluvia golpea el techo y las redes sueltan gotitas que repiquetean en los cubos.",
+      "brief": "Una casa de redes frescas y remiendos.",
+      "examine": {
+        "redes": "Cada malla tiene un tamaño de ojo distinto: unas atrapan peces grandes y otras dejan escapar a los pequeñitos.",
+        "agujas": "Largas y lisas, talladas en hueso. Bren dice que mientras más viejas, mejor pasan por la malla.",
+        "sardinas": "Un cubo lleno de sardinas plateadas, todavía brincando. Alguien las cuenta en voz alta y se equivoca a propósito."
+      },
+      "exits": {
+        "este": "ilmar_nudo_velas",
+        "oeste": "ilmar_nudo_mercado"
+      },
+      "look": {
+        "este": "Al este se ven los paños de colores del taller de velas.",
+        "oeste": "Al oeste suenan voces y regateos: el mercado de trueque."
+      },
+      "arrivals": {},
+      "npcs": [
+        "ilmar_bren"
+      ],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_nudo_mercado": {
+      "id": "ilmar_nudo_mercado",
+      "name": "Mercado de trueque",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Puestos de lona y cajones se amontonan en una cubierta larga. Aquí se cambian cestas por anzuelos, paños por sal y conchas por cuentos. Entre familias nadie usa monedas; a los viajeros les aceptan sellos. Hay gritos alegres, olor a fruta seca y mil cosas colgando, entre ellas un rollo de cuerda sospechosamente grande.",
+      "day": "Los vendedores pregonan a voz en cuello y los trueques se cierran con un apretón de manos.",
+      "night": "Los puestos se cubren con lonas y una sola lámpara vigila los cajones entre los ronquidos de un vendedor.",
+      "return": "Vuelves al mercado de trueque, con su griterío y sus puestos de mil colores.",
+      "rain": "Las lonas se extienden como techos de colores y los vendedores siguen regateando bajo el goteo.",
+      "brief": "Un mercado de trueque en una cubierta larga.",
+      "examine": {
+        "puestos": "Cada puesto huele distinto: uno a especias, otro a cuero, otro a fruta seca. Todos tienen un letrero escrito a mano.",
+        "anzuelos": "Anzuelos curvos de hueso, pulidos como dientes de leche. Los viejos dicen que atrapan lo que mereces pescar.",
+        "sellos": "Pequeños discos de madera con una barca grabada. Los viajeros los usan donde las familias solo truecan."
+      },
+      "exits": {
+        "este": "ilmar_nudo_redes",
+        "oeste": "ilmar_nudo_escuela"
+      },
+      "look": {
+        "este": "Al este cuelgan redes y suenan silbidos: la casa de redes.",
+        "oeste": "Al oeste se oyen risas y cuerdas: la escuela de nudos."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "cortacabo_bolo",
+          "level": 31,
+          "text": "Bolo lleva un rollo de cuerda demasiado grande para su mochila. Puedes hablar, apartarte o responder al reto.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_nudo_escuela": {
+      "id": "ilmar_nudo_escuela",
+      "name": "Escuela de nudos",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Cuerdas de colores cuelgan del techo y cada niño tiene la suya, enredada en mil formas. Lu, Ota y Fen practican nudos sentados en el suelo, con la lengua afuera de concentración. En un pizarrón de madera, Pim ha escrito una rima: «Quieta y corta, la cuerda se asusta; larga y suelta, con el mar se ajusta.» Al fondo hay una barquita de juguete atada a un barril.",
+      "day": "Los niños anudan, desanudan y se ríen cuando la cuerda se les enreda en los dedos.",
+      "night": "Una lámpara baja ilumina un último nudo sin terminar, y alguien duerme con la cuerda como almohada.",
+      "return": "Vuelves a la escuela, con sus cuerdas de colores y la rima de Pim en el pizarrón.",
+      "rain": "La lluvia suena en el techo y los niños practican nudos con las cuerdas, a salvo del agua.",
+      "brief": "La escuela de nudos, con cuerdas de colores y niños riendo.",
+      "examine": {
+        "pizarron": "Pim escribió con tiza: «¿Qué nudo usas para atar una barca que se moverá con la marea?» Debajo, la rima: «Quieta y corta, la cuerda se asusta; larga y suelta, con el mar se ajusta.» Responde con uno de los tres nudos.",
+        "cuerdas": "Cuerdas blandas de colores para que los dedos pequeños aprendan sin lastimarse. Una siempre termina en un lazo sorprendente.",
+        "barquita": "Una barca de juguete atada a un barril lleno de agua. Los niños la usan para probar si el nudo aguanta."
+      },
+      "exits": {
+        "este": "ilmar_nudo_mercado",
+        "oeste": "ilmar_nudo_cuidados"
+      },
+      "look": {
+        "este": "Al este se oye el barullo del mercado de trueque.",
+        "oeste": "Al oeste huele a hierbas y paños limpios: el cuarto de cuidados."
+      },
+      "arrivals": {},
+      "npcs": [
+        "ilmar_pim"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_acertijo_nudo_error",
+          "label": "Responder: nudo de ancla quieta",
+          "text": "Lu, Ota y Fen se ríen con cariño y Fen exclama: «¡Eso amarraría una piedra, no una barca!». Pim lo explica otra vez: un nudo de ancla quieta no deja que la barca suba y baje con el mar. Prueba de nuevo."
+        },
+        {
+          "id": "ilmar_acertijo_nudo_marea",
+          "label": "Responder: nudo de marea",
+          "text": "¡Ese nudo acompaña el movimiento de la barca! Lu aplaude, Fen da una voltereta y Pim te enseña a trenzarlo mientras los niños lo prueban con una barquita de madera.",
+          "forbids_flags": [
+            "ilmar_nudo_de_marea"
+          ],
+          "set_flags": [
+            "ilmar_nudo_de_marea"
+          ],
+          "journal": "Aprendiste el nudo de marea en la Escuela de nudos."
+        },
+        {
+          "id": "ilmar_acertijo_nudo_error_2",
+          "label": "Responder: nudo de lazo corto",
+          "text": "Ota levanta una cuerda minúscula y todos se ríen: «¡Con ese lazo la barca se quedaría colgando!». Pim sonríe y lo explica otra vez: el nudo de marea necesita cuerda larga y suelta para acompañar al mar. Prueba de nuevo."
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "ilmar_nudo_cuidados": {
+      "id": "ilmar_nudo_cuidados",
+      "name": "Cuarto de cuidados",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Un cuarto pequeño y tibio donde todo parece hablar bajito. Hay bancos secos con cojines de lana, vendas dobladas en cestas y frascos de hierbas que huelen a manzanilla y miel. Una manta de retazos cuelga de la pared. Cualquier raspón, tropiezo o mareo se cura aquí con una sopa tibia y una palmadita en la cabeza.",
+      "day": "Entra una luz suave por la ventana y una anciana mezcla hierbas en un cuenco, tarareando.",
+      "night": "Una vela pequeña vigila el cuarto y los bancos se vuelven camas para quien llegó cansado.",
+      "return": "Vuelves al cuarto de cuidados, con su olor a manzanilla, a miel y a mantas tibias.",
+      "rain": "La lluvia susurra en el techo y el cuarto se siente todavía más tibio y seguro.",
+      "brief": "Un cuarto tibio de hierbas, vendas y bancos secos.",
+      "examine": {
+        "hierbas": "Frascos de barro etiquetados con dibujos: una flor para el dolor de cabeza, una hoja para las rodillas raspadas.",
+        "vendas": "Tiras de tela limpia, enrolladas como caracoles. La anciana asegura que sanan más rápido si las atas con un lazo bonito.",
+        "manta": "Una manta de retazos de todas las familias del Nudo. Quien la usa se siente un poco de cada casa."
+      },
+      "exits": {
+        "este": "ilmar_nudo_escuela",
+        "oeste": "ilmar_nudo_mastil"
+      },
+      "look": {
+        "este": "Al este se escucha a los niños de la escuela de nudos.",
+        "oeste": "Al oeste sube un mástil altísimo con una plataforma en la punta."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_nudo_mastil": {
+      "id": "ilmar_nudo_mastil",
+      "name": "Mirador del mástil",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El mástil más alto del Nudo se levanta como un árbol sin hojas, con escalones de cuerda y una plataforma redonda en la cima. Desde aquí se ven velas, islas y todo el mar en círculo. El viento silba entre las cuerdas. Oleana dibuja sobre un tablero, midiendo distancias con un lápiz corto y el ojo entrecerrado.",
+      "day": "Se distinguen las rutas de barcas como hilos blancos sobre el agua, y las gaviotas pasan por debajo.",
+      "night": "El cielo se ve inmenso y lleno de puntitos, y Oleana dibuja a la luz de una lamparita.",
+      "return": "Vuelves al mástil, con el viento fresco y todo el mar a tus pies.",
+      "rain": "La plataforma tiene un toldo pequeño; Oleana protege su mapa y mira la lluvia pintar el horizonte.",
+      "brief": "El mirador del mástil más alto del Nudo.",
+      "examine": {
+        "mapa": "Un mapa lleno de costas dibujadas, tachones y líneas de puntos. Algunas rutas todavía son solo preguntas.",
+        "mastil": "Subes con las manos y los pies en cuerdas anudadas. Arriba, el mástil se balancea como una espiga en el viento.",
+        "lapiz": "Un lápiz tan corto que apenas se sostiene. Oleana dice que dibuja mejor cuanto más pequeño es."
+      },
+      "exits": {
+        "este": "ilmar_nudo_cuidados",
+        "oeste": "ilmar_nudo_bodega"
+      },
+      "look": {
+        "este": "Abajo, al este, el cuarto de cuidados guarda hierbas y mantas.",
+        "oeste": "Al oeste baja una escalera oscura que huele a cuerda mojada: la bodega."
+      },
+      "arrivals": {},
+      "npcs": [
+        "ilmar_oleana"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_misterio_oleana",
+          "label": "Mostrar a Oleana las direcciones",
+          "text": "Oleana alinea las cintas en su mapa. Todas las barcas apuntan al mismo punto: el centro de la media luna.",
+          "requires_flags": [
+            "ilmar_marea_observada"
+          ],
+          "forbids_flags": [
+            "ilmar_mapa_marcado"
+          ],
+          "set_flags": [
+            "ilmar_mapa_marcado"
+          ],
+          "journal": "Oleana marca en su mapa el punto común, en el centro de la media luna."
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "ilmar_nudo_bodega": {
+      "id": "ilmar_nudo_bodega",
+      "name": "Bodega del Nudo",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Bajas por una escalera angosta y todo se vuelve fresco y oscuro. Las cajas hacen toc-toc cada vez que la barca se mece, y las cuerdas mojadas cuelgan de ganchos como serpientes dormidas. Huele a cuerda húmeda, a madera vieja y a manzanas guardadas. Entre los barriles se escucha el agua chapotear contra el casco.",
+      "day": "Un rayito de luz cae por una rendija y ilumina motas de polvo que bailan sobre las cajas.",
+      "night": "Una lamparita pequeña vence la oscuridad y las sombras de los barriles parecen animales dormidos.",
+      "return": "Vuelves a la bodega fresca, con sus cajas que hacen toc-toc y su olor a cuerda mojada.",
+      "rain": "El agua golpea el casco con un ritmo pausado, y la bodega se siente aún más secreta y resguardada.",
+      "brief": "Una bodega oscura que huele a cuerda mojada.",
+      "examine": {
+        "cajas": "Se mueven con la barca y cada tanto una dice toc-toc, como pidiendo que la dejen salir.",
+        "barriles": "Barriles de agua dulce, de aceite y de sardinas en salmuera. Los de arriba tienen marcas de familia.",
+        "cuerdas": "Madejas enormes y húmedas, colgadas en ganchos. Algunas son tan viejas que se enroscan solas al tocarlas."
+      },
+      "exits": {
+        "este": "ilmar_nudo_mastil",
+        "oeste": "ilmar_bajos_arena"
+      },
+      "look": {
+        "este": "Arriba, al este, sube la escalera hacia el mirador del mástil.",
+        "oeste": "Al oeste, una escotilla da a los bajos de arena y al aire libre."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_bajos_arena": {
+      "id": "ilmar_bajos_arena",
+      "name": "Bajos de arena",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El mar aquí es tan bajito que apenas llega a las rodillas. El fondo de arena forma lomos suaves y ondulados, y la luz atraviesa el agua tan clara que se cuentan las conchas. Pececillos plateados dibujan líneas alrededor de los pies y hacen cosquillas al pasar. Todo el rato se oye un chapoteo manso, como un susurro largo.",
+      "day": "El sol calienta el agua poco profunda y la arena brilla debajo como una alfombra dorada.",
+      "night": "La luna se refleja en el agua tranquila y los pececillos dejan estelas plateadas al moverse.",
+      "return": "Vuelves a los bajos: agua a las rodillas, arena suave y pececillos en los dedos de los pies.",
+      "rain": "Las gotas hacen anillos que se encuentran y desaparecen; el agua bajita parece una gran mesa de lluvia.",
+      "brief": "Agua bajita y arena en lomos suaves.",
+      "examine": {
+        "arena": "Suave y fría. Si la remueves con el pie, aparecen conchitas y pequeñas pistas de quien pasó antes.",
+        "pececillos": "Diminutos y plateados. Se agrupan alrededor de tus tobillos y se alejan de golpe si respiras muy fuerte.",
+        "conchas": "Blancas, rosadas y de rayas. Casi todas están vacías y suenan a mar si las pegas a la oreja."
+      },
+      "exits": {
+        "este": "ilmar_nudo_bodega",
+        "sur": "ilmar_bajos_charcas"
+      },
+      "look": {
+        "este": "Al este queda la bodega del Nudo, con su escotilla oscura.",
+        "sur": "Al sur, la arena se hunde en pocitas llenas de vida: las charcas de la marea."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "raya_arena",
+          "level": 31,
+          "text": "Una línea suave en el fondo muestra su camino.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_bajos_charcas": {
+      "id": "ilmar_bajos_charcas",
+      "name": "Charcas de la marea",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Cuando el mar se retira deja pocitas redondas entre las rocas, cada una un mundo pequeño. Estrellas de mar anaranjadas se pegan al fondo, cangrejitos corretean de lado y las anémonas abren sus flores. Cada poza refleja una nube diferente. Huele a algas frescas, y se oye el tic-tic de algo con pinzas que explora por ahí.",
+      "day": "El sol calienta las pozas y los cangrejitos salen a tomar el sol sobre las piedras.",
+      "night": "Las pozas guardan estrellas de verdad en su reflejo, y los cangrejos se esconden en sus grietas.",
+      "return": "Vuelves a las charcas, con sus estrellas de mar, sus cangrejitos y sus nubes reflejadas.",
+      "rain": "La lluvia llena las pozas hasta el borde y los cangrejitos se asoman a ver quién es el que hace ruido.",
+      "brief": "Pocitas de marea con estrellas de mar y cangrejitos.",
+      "examine": {
+        "estrellas": "Anaranjadas y quietas, pegadas al fondo como si alguien las hubiera puesto allí a propósito.",
+        "pozas": "Cada charca es un pequeño mundo con su propio clima: tibia, fría, con algas rojas o llena de caracolitos.",
+        "cangrejos": "Pequeños y valientes. Levantan las pinzas con aire de campeones y luego se esconden bajo una piedra."
+      },
+      "exits": {
+        "norte": "ilmar_bajos_arena",
+        "este": "ilmar_bajos_poste"
+      },
+      "look": {
+        "norte": "Al norte la arena se extiende bajita hacia la escotilla del Nudo.",
+        "este": "Al este se levanta un poste alto con marcas talladas: el poste de las mareas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "cangrejo_charca_gigante",
+          "level": 30,
+          "text": "La pinza avisa antes de que se acerque.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_bajos_poste": {
+      "id": "ilmar_bajos_poste",
+      "name": "Poste de las mareas",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Un poste de madera oscura, alto como dos personas, se levanta de la arena. Está lleno de rayas talladas a distintas alturas, unas viejas y borrosas, otras nuevas y limpias. Cada raya cuenta hasta dónde subió el agua algún día. Las algas se enredan en su base y el sol seca la madera hasta hacerla suave, como un hueso pulido.",
+      "day": "El sol marca sombras largas del poste sobre la arena, como las manecillas de un reloj enorme.",
+      "night": "La luna alumbra las rayas talladas y parece que cada una guardara un secreto para quien sepa leerla.",
+      "return": "Vuelves al poste de las mareas, con sus rayas viejas y nuevas talladas a distintas alturas.",
+      "rain": "El agua oscurece la madera y las rayas se hunden más, como cicatrices bien marcadas.",
+      "brief": "Un poste con marcas de mareas altas y bajas.",
+      "examine": {
+        "rayas": "Las más viejas están arriba, casi borradas. Las nuevas bajan, y bajan, y algunas parecen muy cerca de la arena.",
+        "poste": "Madera dura y gris, con la firma de Avel tallada en la base: una barquita.",
+        "algas": "Verdes y resbalosas, enredadas en el pie del poste. Se mecen como si respiraran con el mar."
+      },
+      "exits": {
+        "oeste": "ilmar_bajos_charcas",
+        "este": "ilmar_sargazo_borde"
+      },
+      "look": {
+        "oeste": "Al oeste brillan las charcas de la marea con sus estrellas de mar.",
+        "este": "Al este el agua se vuelve verde oscura: empieza el bosque de sargazo."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_misterio_poste",
+          "label": "Comparar las marcas del poste",
+          "text": "Las marcas nuevas están más bajas que nunca. La marea se va, aunque el calendario dice que debería volver.",
+          "requires_flags": [
+            "ilmar_ama_consultada"
+          ],
+          "forbids_flags": [
+            "ilmar_marea_observada"
+          ],
+          "set_flags": [
+            "ilmar_marea_observada"
+          ],
+          "journal": "Las marcas nuevas del poste están más bajas que nunca."
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "ilmar_sargazo_borde": {
+      "id": "ilmar_sargazo_borde",
+      "name": "Borde del bosque de sargazo",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El sargazo empieza como una cortina verde dorada que ondula bajo el agua. Las hojas redondas flotan en la superficie y cada bolita llena de aire hace pop si la aprietas. Entre las ramas hay cintas azules enganchadas, que parecen querer hablar. Huele a algas frescas y a verano, y el agua se vuelve espesa y cálida.",
+      "day": "La luz se cuela entre las hojas y pinta todo de verde dorado, como dentro de una botella de limonada.",
+      "night": "Las algas se mueven en la oscuridad y el agua suena como si alguien susurrara cuentos.",
+      "return": "Vuelves al borde del sargazo, con sus hojas verdes y sus bolitas que hacen pop.",
+      "rain": "Las gotas rebotan en las hojas flotantes y el sargazo parece una alfombra que aplaude.",
+      "brief": "El borde del bosque de sargazo, verde y ondulante.",
+      "examine": {
+        "cinta azul": "Una cinta azul cuelga de las hojas. Su extremo apunta hacia el agua abierta.",
+        "sargazo": "Largas ramas verdes y doradas, llenas de bolitas de aire. Se enredan en los remos como si quisieran jugar.",
+        "bolitas": "Pequeñas esferas llenas de aire. Si las aprietas, hacen pop, y los pececitos se esconden de la sorpresa."
+      },
+      "exits": {
+        "oeste": "ilmar_bajos_poste",
+        "este": "ilmar_sargazo_claro"
+      },
+      "look": {
+        "oeste": "Al oeste queda el poste de las mareas, sobre la arena clara.",
+        "este": "Al este se abre un claro entre las ramas del sargazo."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_cinta_sargazo",
+          "label": "Guardar la cinta azul del sargazo",
+          "text": "La comparas con la primera. El mismo azul y el mismo trenzado vuelven a mirar al sur.",
+          "requires_examined": [
+            "cinta azul"
+          ],
+          "forbids_flags": [
+            "ilmar_cinta_sargazo"
+          ],
+          "set_flags": [
+            "ilmar_cinta_sargazo"
+          ],
+          "give_items": {
+            "cinta_azul_ilmar": 1
+          }
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "ilmar_sargazo_claro": {
+      "id": "ilmar_sargazo_claro",
+      "name": "Claro en el sargazo",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El sargazo se abre en un círculo de agua quieta y azul claro. En medio, una barca quedó atrapada entre las ramas: sus remos siguen a bordo y su vela está plegada con cuidado. Una cuerda azul vibra suavemente con cada cambio de corriente. Alrededor, luces tenues van y vienen, como luciérnagas bajo el agua.",
+      "day": "El sol cae a plomo en el claro y la barca atrapada parece una escultura dentro de un espejo.",
+      "night": "Las pequeñas luces de las medusas encienden el claro y la barca se ve como flotando entre estrellas.",
+      "return": "Vuelves al claro del sargazo, con su barca atrapada y su cuerda azul que vibra.",
+      "rain": "La lluvia no entra al claro: las hojas lo cubren y solo suena un tamborileo lejano.",
+      "brief": "Un claro tranquilo con una barca atrapada.",
+      "examine": {
+        "barca": "Una barca larga, de madera clara, con los remos bien puestos. Parece que su dueño se bajó un momento y ya vuelve.",
+        "cuerda azul": "Está tensa y vibra suavemente con cada cambio de corriente, como la cuerda de un instrumento.",
+        "luces": "Pequeños destellos azules que flotan sin prisa. Si te acercas, se apagan y se encienden más lejos."
+      },
+      "exits": {
+        "oeste": "ilmar_sargazo_borde",
+        "este": "ilmar_sargazo_hondo"
+      },
+      "look": {
+        "oeste": "Al oeste las ramas del sargazo son más delgadas y claras.",
+        "este": "Al este el sargazo crece alto y espeso, y el paso se estrecha."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "medusa_luz",
+          "level": 30,
+          "text": "Su brillo marca dónde está sin acercarse.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_sargazo_hondo": {
+      "id": "ilmar_sargazo_hondo",
+      "name": "Sargazo hondo",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Aquí el sargazo crece tan alto que forma paredes verdes a ambos lados de la barca. Hay que cruzar remando, despacio, con las hojas rozando el casco con un susurro suave. El agua es más oscura y fresca. Entre las ramas aparecen sombras que se mueven, y se oye un chapoteo curioso que viene de abajo.",
+      "day": "Los rayos de sol bajan en columnas de luz verde, y las hojas del sargazo se mecen como cortinas.",
+      "night": "Todo es verde oscuro y sombras alargadas; solo se oye el roce de las hojas y el chapoteo de los remos.",
+      "return": "Vuelves al sargazo hondo: paredes verdes, agua fresca y el susurro de las hojas contra el casco.",
+      "rain": "La lluvia se escucha lejana, filtrada por las hojas, como un aplauso en otra habitación.",
+      "brief": "Un sargazo alto y espeso que se cruza remando.",
+      "examine": {
+        "hojas": "Largas y resbalosas, rozan la barca con un sonido de seda. Algunas se enredan en el remo y hay que sacudirlas.",
+        "sombras": "Formas largas y finas que se deslizan entre las ramas. Se mueven con calma y se apartan si les dejas paso.",
+        "remos": "Los remos entran al agua con un plop. Si los mueves sin prisa, las hojas se apartan solas."
+      },
+      "exits": {
+        "oeste": "ilmar_sargazo_claro",
+        "este": "ilmar_sargazo_nido"
+      },
+      "look": {
+        "oeste": "Al oeste el sargazo se abre en un claro de agua quieta.",
+        "este": "Al este el sargazo se enreda en raíces gruesas: el nido de las anguilas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "anguila_sargazo",
+          "level": 30,
+          "text": "Mantener libre el paso permite que la anguila se aparte.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "wildlife_pool": [],
+      "combat_context": {
+        "in_boat": true,
+        "boarding": true
+      }
+    },
+    "ilmar_sargazo_nido": {
+      "id": "ilmar_sargazo_nido",
+      "name": "Nido de las anguilas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Entre las raíces gruesas del sargazo se enreda un gran nido de anguilas, tejido con hojas y burbujas. Los cuerpos largos y brillantes asoman un instante, ondulan y vuelven a esconderse. El agua parpadea con destellos plateados. Huele a algas dulces y se escucha un burbujeo constante, como si el nido charlara en voz baja.",
+      "day": "Los destellos plateados de las anguilas cruzan el agua como cuchillitos de luz que no cortan.",
+      "night": "El nido brilla un poco, con puntitos de luz que se encienden y se apagan al ritmo de un corazón.",
+      "return": "Vuelves al nido de las anguilas, con sus destellos y su burbujeo que parece charla.",
+      "rain": "La lluvia pica sobre las raíces y las anguilas se hunden un poco más, buscando silencio.",
+      "brief": "Un nido de anguilas brillantes entre las raíces.",
+      "examine": {
+        "nido": "Raíces enredadas con hojas y burbujas. Es cálido y huele a alga dulce; las anguilas lo cuidan con celo.",
+        "anguilas": "Largas y brillantes como cintas de plata viva. Se asoman, te miran y se esconden con un chapoteo.",
+        "burbujas": "Suben en hilos hasta la superficie y estallan con un tintineo diminuto, como cascabeles de agua."
+      },
+      "exits": {
+        "oeste": "ilmar_sargazo_hondo",
+        "este": "ilmar_sargazo_salida"
+      },
+      "look": {
+        "oeste": "Al oeste el sargazo se vuelve alto y espeso, con sombras que se mueven.",
+        "este": "Al este el sargazo se aclara y deja ver agua despejada."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_sargazo_salida": {
+      "id": "ilmar_sargazo_salida",
+      "name": "Salida del sargazo",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Las ramas del sargazo se abren como una cortina y de pronto hay cielo, agua limpia y mucho viento. Respiras hondo después del bosque verde. Una cinta azul quedó enredada en una rama flotante y se agita como una banderita. A lo lejos asoma un islote cubierto de pájaros que gritan y revolotean.",
+      "day": "El sol brilla tras las ramas oscuras y el agua abierta parece una sábana recién tendida.",
+      "night": "El cielo abierto vuelve a mostrar las estrellas, y el sargazo queda atrás como una pared de sombras.",
+      "return": "Vuelves a la salida del sargazo, con su aire fresco, su cielo abierto y su cinta azul bailando.",
+      "rain": "La lluvia cae libre sobre el agua abierta y las ramas flotantes cabecean como saludando.",
+      "brief": "El sargazo se abre hacia aguas despejadas.",
+      "examine": {
+        "rama": "Una rama larga que flota con el extremo hacia el sur. Hay pequeños caracoles pegados a las hojas.",
+        "cinta": "Una cinta azul, trenzada con cuidado. Se agita sin parar, como si quisiera irse a algún lado.",
+        "islote": "A lo lejos, una mota de roca blanca de tanto pájaro. Desde aquí se oyen sus gritos como una fiesta."
+      },
+      "exits": {
+        "oeste": "ilmar_sargazo_nido",
+        "este": "ilmar_islote_gaviotas"
+      },
+      "look": {
+        "oeste": "Al oeste el sargazo se vuelve a cerrar con el nido de las anguilas.",
+        "este": "Al este se ve un islote de rocas blancas cubierto de gaviotas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_islote_gaviotas": {
+      "id": "ilmar_islote_gaviotas",
+      "name": "Islote de las Gaviotas",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Un islote de arena blanca y rocas lisas, tan lleno de gaviotas que el aire vibra de gritos. Caminan con las patas ligeras, vigilan cada brillo y se pelean por las migas con muchísima dignidad. Hay plumas por todo el suelo y la arena guarda trocitos redondeados de colores. Huele a sal, a pájaro y a viento.",
+      "day": "Las gaviotas se turnan para planear en círculos y se lanzan sobre cualquier cosa que reluzca.",
+      "night": "Las gaviotas duermen en fila, con la cabeza bajo el ala; solo se oye el mar y algún ronquido emplumado.",
+      "return": "Vuelves al islote, con sus gritos, sus plumas y la arena clara llena de pasitos.",
+      "rain": "Las gaviotas se acurrucan bajo las rocas y miran la lluvia con cara de profundo disgusto.",
+      "brief": "Un islote de arena blanca lleno de gaviotas.",
+      "examine": {
+        "vidrio verde": "Vidrio verde en la arena que no corta: el mar lo redondeó durante más años de los que nadie cuenta",
+        "gaviotas": "Vigilan cada destello y roban sin dudarlo. Una te mira fijo, como calculando si tu bolsa vale la pena.",
+        "plumas": "Blancas, grises y alguna con puntitos. Cualquiera sirve de pluma para escribir, pero ninguna quiere dejarse atrapar."
+      },
+      "exits": {
+        "oeste": "ilmar_sargazo_salida",
+        "sur": "ilmar_islote_cima"
+      },
+      "look": {
+        "oeste": "Al oeste el sargazo se abre hacia el agua despejada.",
+        "sur": "Al sur sube una cuesta de rocas llena de nidos: la cima del islote."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "gaviota_ladrona",
+          "level": 30,
+          "text": "Mira las alas antes de que baje por algo brillante.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "ilmar_guardar_vidrio",
+          "label": "Guardar el vidrio verde pulido",
+          "text": "Guardas el vidrio verde pulido. Oleana podrá añadirlo a su colección cuando regreses al Nudo.",
+          "requires_examined": [
+            "vidrio verde"
+          ],
+          "forbids_flags": [
+            "ilmar_vidrio_guardado"
+          ],
+          "set_flags": [
+            "ilmar_vidrio_guardado"
+          ],
+          "give_items": {
+            "vidrio_verde_pulido": 1
+          }
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "ilmar_islote_cima": {
+      "id": "ilmar_islote_cima",
+      "name": "Cima del islote",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "La cima del islote es un tapete de nidos, plumas suaves y huevos moteados. El viento sopla fuerte y huele a mar abierto. Desde aquí se alcanza a ver la Bahía de los cascos: sombras redondas de barcas antiguas sobre la arena, como ballenas dormidas. Un camino de piedras lleva hacia una abertura oscura entre las rocas.",
+      "day": "Los pichones piden comida a gritos y los papás gaviota pasan con el pico lleno de peces.",
+      "night": "El viento arrulla los nidos y las plumas se mueven como si todo el islote respirara.",
+      "return": "Vuelves a la cima del islote: nidos, viento y la bahía de los cascos a lo lejos.",
+      "rain": "Los nidos están hundidos entre las rocas y la lluvia resbala sin mojar a los huevos.",
+      "brief": "La cima del islote, con nidos y vista a la Bahía de los cascos.",
+      "examine": {
+        "nidos": "Hechos de ramitas, algas y alguna cuerda de colores. Los huevos son moteados; mejor mirarlos sin tocarlos.",
+        "bahia": "A lo lejos, grandes formas redondas dormitan en la arena. Parecen barcas tan viejas que se volvieron paisaje.",
+        "plumas": "Suaves, ligeras, blancas con puntas negras. Se pegan a la ropa y a veces ni se notan hasta llegar a casa."
+      },
+      "exits": {
+        "norte": "ilmar_islote_gaviotas",
+        "oeste": "ilmar_cueva_entrada"
+      },
+      "look": {
+        "norte": "Al norte baja la cuesta hacia la playa de arena blanca del islote.",
+        "oeste": "Al oeste, entre las rocas, se abre una entrada oscura que solo aparece con la marea baja."
+      },
+      "exit_requirements": {
+        "oeste": {
+          "requires_time": ["amanecer", "atardecer"],
+          "text": "La cueva sólo se abre por la mañana o al atardecer."
+        }
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_cueva_entrada": {
+      "id": "ilmar_cueva_entrada",
+      "name": "Cueva de la marea baja",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Cuando el mar baja, aparece entre las rocas una boca oscura y húmeda: la cueva. Solo se puede entrar por la mañana o al atardecer. Las paredes brillan mojadas y pequeñas conchas se pegan a ellas como botones. Sientes un aire fresco que viene de adentro, con olor a piedra y agua. Un goteo suave hace eco lejos.",
+      "day": "La luz entra por la boca de la cueva y dibuja ondas doradas en el techo mojado.",
+      "night": "La entrada es una mancha negra; solo se oye el goteo y el mar que sube despacito afuera.",
+      "return": "Vuelves a la entrada de la cueva, con su aire fresco, su goteo y sus conchitas brillantes.",
+      "rain": "La lluvia cae como cortina afuera y adentro todo huele a piedra mojada y a refugio.",
+      "brief": "La boca de la cueva que aparece con la marea baja.",
+      "examine": {
+        "conchas": "Pequeñísimas y pegadas a la roca. Si pasas el dedo con cuidado, sientes cada espiral como un caracolito en miniatura.",
+        "roca": "Húmeda y fresca, con pequeñas estrellas de sal que brillan cuando la luz les pega.",
+        "goteo": "Cada gota cae en un charquito y cuenta su propia historia. Si escuchas con calma, hasta se oye un ritmo."
+      },
+      "exits": {
+        "este": "ilmar_islote_cima",
+        "oeste": "ilmar_cueva_galeria"
+      },
+      "look": {
+        "este": "Al este la luz del día entra por la boca y sube hacia la cima del islote.",
+        "oeste": "Al oeste el pasillo se vuelve más brillante: la galería de conchas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_cueva_galeria": {
+      "id": "ilmar_cueva_galeria",
+      "name": "Galería de conchas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Las paredes están cubiertas de conchas de todas las formas: espirales diminutas, abanicos que caben en dos manos, cuernitos rosados y caracolas rayadas. Cuando la luz les pega, brillan como un cielo de nácar. El aire huele a mar encerrado. Cada paso hace un eco juguetón, y de las conchas más grandes sale un susurro de olas.",
+      "day": "La luz que entra desde afuera enciende las conchas con destellos rosados, verdes y dorados.",
+      "night": "La galería es una sombra suave; las conchas más grandes susurran el sonido del mar, como contando secretos.",
+      "return": "Vuelves a la galería de conchas, con su nácar brillante y su eco juguetón.",
+      "rain": "Se oye la lluvia afuera, lejana y suave, y las conchas parecen responderle con su susurro.",
+      "brief": "Una galería de paredes cubiertas de conchas.",
+      "examine": {
+        "conchas": "Hay espirales, abanicos y cuernos. Cada una es distinta, y alguien las acomodó con cariño, por tamaños y colores.",
+        "nacar": "Una capa suave y brillante que cambia de color cuando mueves la cabeza: rosa, verde, azul, y otra vez rosa.",
+        "caracolas": "Las más grandes guardan el sonido del mar. Si acercas la oreja, escuchas olas que ya pasaron hace mucho."
+      },
+      "exits": {
+        "este": "ilmar_cueva_entrada",
+        "oeste": "ilmar_cueva_lago"
+      },
+      "look": {
+        "este": "Al este queda la boca de la cueva, con luz y aire fresco.",
+        "oeste": "Al oeste el eco se vuelve más grande: un lago quieto bajo la roca."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "cortacabo_mara",
+          "level": 31,
+          "text": "Mara da un paso atrás para no golpear a nadie con su cuchillo de trabajo. Puedes hablar, apartarte o responder al reto.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_cueva_lago": {
+      "id": "ilmar_cueva_lago",
+      "name": "Lago interior",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Un lago pequeño y quieto ocupa casi toda la cueva. El agua es tan clara y oscura a la vez que parece un espejo negro. Las gotas del techo caen y hacen eco, y regresan como si alguien respondiera desde la otra orilla. Un sendero de piedras lisas rodea el agua. El aire es fresco y huele a piedra y a silencio.",
+      "day": "Un hilo de luz baja desde una grieta alta y toca el lago, tiñendo el agua de un azul profundo.",
+      "night": "La oscuridad es tibia y quieta; cada gota que cae en el lago es una nota que tarda en apagarse.",
+      "return": "Vuelves al lago interior, con su agua negra, su silencio y su eco que responde.",
+      "rain": "Afuera llueve y adentro cada gota del techo cae un poco más rápido; el lago suena como un tambor suave.",
+      "brief": "Un lago quieto bajo la roca, con eco.",
+      "examine": {
+        "lago": "El agua está tan quieta que ves reflejado el techo de la cueva. Al soplar, la imagen tiembla y se vuelve a armar.",
+        "eco": "Dices tu nombre y el lago te lo devuelve más suave, como si lo acariciara antes de devolvértelo.",
+        "piedras": "Lisas y frescas, perfectas para sentarte a escuchar. Alguien dejó una concha pequeña en cada una."
+      },
+      "exits": {
+        "este": "ilmar_cueva_galeria",
+        "oeste": "ilmar_cueva_fondo"
+      },
+      "look": {
+        "este": "Al este quedan las paredes de conchas y el camino de salida.",
+        "oeste": "Al oeste, tras un recodo húmedo, el sendero lleva al fondo de la cueva."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_cueva_fondo": {
+      "id": "ilmar_cueva_fondo",
+      "name": "Fondo de la cueva",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "El sendero termina en una cámara redonda y seca, con el techo bajo y el suelo cubierto de arena fina. En el centro, sobre una roca plana, descansa un cofre de conchas pegadas una a una, con cariño. Dentro espera el diario de Avel, el primero de su familia en navegar fuera de los canales. Se oye muy cerca el rumor del mar.",
+      "day": "Una pequeña claraboya natural deja caer un hilo de luz justo sobre las conchas del cofre.",
+      "night": "La cámara está oscura y tibia, y las conchas del cofre brillan apenas, como brasas de nácar.",
+      "return": "Vuelves al fondo de la cueva, con su arena fina, su cofre de conchas y su silencio de lugar guardado.",
+      "rain": "La tormenta se oye como un rumor lejano, y la cámara seca guarda su calma intacta.",
+      "brief": "El fondo de la cueva, con el cofre de conchas.",
+      "examine": {
+        "cofre": "Hecho de conchas pegadas con brea, una por una, por manos pacientes. Cierra con una cuerdita anudada en lazo de marea.",
+        "roca": "Una piedra plana, pulida por años de manos y mareas, como una mesita puesta justo para este cofre.",
+        "arena": "Fina y seca, como harina. Hay huellas pequeñas de cangrejos que visitaron el cofre y se fueron sin tocar nada."
+      },
+      "exits": {
+        "este": "ilmar_cueva_lago",
+        "oeste": "ilmar_cascos_playa"
+      },
+      "look": {
+        "este": "Al este queda el lago interior, con su agua negra y su eco.",
+        "oeste": "Al oeste una grieta luminosa sale a una playa enorme, llena de barcas antiguas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_leer_cronica_1",
+          "label": "Leer el Diario de la primera barca larga",
+          "text": "Abres el cofre de conchas con cuidado. Las páginas huelen a sal, y la letra de Avel sigue clara.",
+          "set_flags": [
+            "leido_cronica_ilmar_1"
+          ],
+          "forbids_flags": [
+            "leido_cronica_ilmar_1"
+          ],
+          "journal": "Diario de la primera barca larga\n\nEscribo esto en la tercera noche, con la mano todavía salada. Me llamo Avel, de la casa de las redes de Narevia, y soy el primero de mi familia que sale de los canales.\n\nMi abuela decía que el agua de Narevia era agua quieta, agua de vecinos: sabe dónde está cada barca y a qué hora vuelve cada quien. El agua de afuera es otra cosa. No conoce a nadie. Por eso tardamos tantos años en construir una barca que se atreviera.\n\nLa hicimos entre siete familias. Cada una puso algo: madera de la orilla, cuerda torcida en invierno, brea de los juncos, una vela cosida con paños viejos de todas las casas. Por eso la vela tiene parches de siete colores. Cuando el viento la llena parece un remiendo feliz.\n\nEl primer día no pasó nada. El mar estaba liso como un plato y nos reímos de nuestro miedo. El segundo día aprendimos que el mar respira. Sube y baja dos veces al día, como un pecho dormido, y donde por la mañana había arena, por la tarde había agua hasta el pecho. Marcamos un poste con la altura del agua. Los que vengan después lo encontrarán en los bajos, con nuestras rayas.\n\nLa tercera noche vimos las islas. Son muchas, en una curva como una luna a medio crecer. Ninguna tiene humo. Ninguna tiene casas. Pero en una se oían gaviotas, y donde hay gaviotas hay peces, y donde hay peces se puede vivir.\n\nMañana atamos la barca a la roca grande y bajamos a ver. Dejo este diario en la cueva, en el cofre de conchas, por si el mar se nos lleva. Si lo encuentras, viajero, ata siempre la barca con nudo de marea. El nudo de marea deja que la barca suba y baje con el mar sin romperse. Es lo que el mar nos enseñó primero: no se le pelea. Se le acompaña.\n\nAvel, de las redes.\n\n(nota al margen, otra letra) Volvimos. Éramos siete barcas al año siguiente. Hoy somos un nudo."
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "ilmar_cascos_playa": {
+      "id": "ilmar_cascos_playa",
+      "name": "Playa de los cascos",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Una playa ancha, de arena gris, con barcas antiguas y enormes varadas por todas partes. Sus maderas redondeadas parecen lomos de ballena dormidos, cubiertos de percebes y algas secas. Hay quillas tan altas como casas. Cuando sopla el viento, los cascos crujen y suspiran, como si aún soñaran con navegar. Huele a madera vieja y a mar.",
+      "day": "El sol calienta las maderas viejas y las barcas se ven doradas y silenciosas, como animales descansando.",
+      "night": "Las sombras de los cascos se alargan sobre la arena y el viento les saca un largo suspiro de madera.",
+      "return": "Vuelves a la playa de los cascos, con sus barcas gigantes dormidas sobre la arena.",
+      "rain": "La lluvia resbala por los cascos y huele a madera mojada; las barcas parecen estirarse para beber.",
+      "brief": "Una playa con barcas antiguas varadas.",
+      "examine": {
+        "cascos": "Tan grandes que una persona cabe entera dentro de una costilla de madera. Cada uno tiene un nombre casi borrado en la proa.",
+        "percebes": "Pequeños conos grises pegados a la madera, en racimos. Se cierran al sol y se abren para beber la marea.",
+        "arena": "Arena gris, gruesa y fresca. Se hunde un poco bajo los pies, como una cama vieja."
+      },
+      "exits": {
+        "este": "ilmar_cueva_fondo",
+        "oeste": "ilmar_cascos_proa"
+      },
+      "look": {
+        "este": "Al este, por una grieta de roca, se vuelve a la cueva y su cofre.",
+        "oeste": "Al oeste, una proa enorme se inclina sobre la arena."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_cascos_proa": {
+      "id": "ilmar_cascos_proa",
+      "name": "Proa caída",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Una proa gigante cayó de lado y ahora mira al cielo, como una figura que saluda a las nubes. Su madera está tallada con olas y soles pequeños, ya desdibujados. Alrededor hay marcas de cuerda en la arena y huellas de gaviotas. Colgada de una tabla vieja se agita una cinta azul, sin nudo, como si alguien la hubiera dejado a propósito.",
+      "day": "El sol ilumina las tallas de la proa y las olas de madera parecen moverse un poquito.",
+      "night": "La proa se recorta contra el cielo estrellado, como una silueta vigilante.",
+      "return": "Vuelves a la proa caída, con sus olas talladas y la cinta azul que se agita sola.",
+      "rain": "El agua corre por las tallas y las olas de madera parecen, por un momento, olas de verdad.",
+      "brief": "Una proa gigante caída, con tallas y una cinta azul.",
+      "examine": {
+        "cinta azul": "Una cinta azul está prendida a una tabla vieja. No hay ningún nudo roto cerca.",
+        "proa": "Tallas de olas, soles y peces pequeños. En lo más alto, un ojo grande y tranquilo mira siempre al mar.",
+        "marcas": "Hay rayas en la arena, como si alguien hubiera arrastrado una cuerda larga. Terminan justo en la cinta."
+      },
+      "exits": {
+        "este": "ilmar_cascos_playa",
+        "oeste": "ilmar_cascos_bodega"
+      },
+      "look": {
+        "este": "Al este la playa se extiende con sus barcas dormidas.",
+        "oeste": "Al oeste una escalera corta baja a las entrañas oscuras de un casco antiguo."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_cinta_cascos",
+          "label": "Comparar la cinta azul del casco",
+          "text": "La cinta es igual a las otras. Juntas las tres marcas y ya puedes contárselo a Ama.",
+          "requires_examined": [
+            "cinta azul"
+          ],
+          "requires_flags": [
+            "ilmar_cinta_rompeolas",
+            "ilmar_cinta_sargazo"
+          ],
+          "forbids_flags": [
+            "ilmar_pistas_cinta"
+          ],
+          "set_flags": [
+            "ilmar_cinta_cascos",
+            "ilmar_pistas_cinta"
+          ],
+          "give_items": {
+            "cinta_azul_ilmar": 1
+          }
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "ilmar_cascos_bodega": {
+      "id": "ilmar_cascos_bodega",
+      "name": "Bodega del casco antiguo",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Bajas por una escalera corta al vientre de un casco antiguo. Los cajones vacíos todavía guardan olor a sal y a especias, y la madera está tibia, como si alguien acabara de salir. Un rayo de luz entra por una rendija y revela telarañas, escamas viejas y huellas de pinzas grandes. Se oye un golpeteo pausado que viene del rincón más oscuro.",
+      "day": "Por la rendija cae una línea de luz que atraviesa la bodega y hace brillar el polvo.",
+      "night": "La bodega es una cueva de madera; el golpeteo lento de unas pinzas suena como un reloj paciente.",
+      "return": "Vuelves a la bodega del casco, con su olor a sal y el golpeteo que no se sabe de dónde viene.",
+      "rain": "La lluvia suena en el casco como en el interior de un tambor gigante y la bodega se siente aún más abrigada.",
+      "brief": "La bodega oscura de un casco antiguo.",
+      "examine": {
+        "cajones": "Vacíos y secos. En el fondo de uno hay una concha anaranjada y unas pocas semillas que nadie recogió.",
+        "escalera": "Corta, de madera gastada. Cada peldaño tiene un hueco justo para un pie, como si siguiera la medida de otros viajeros.",
+        "rendija": "Una raja fina por donde se cuela el día. A través de ella se ve un pedacito de arena y una gaviota curiosa."
+      },
+      "exits": {
+        "este": "ilmar_cascos_proa",
+        "sur": "ilmar_cascos_cubierta"
+      },
+      "look": {
+        "este": "Al este, la escalera sube a la proa caída y al aire libre.",
+        "sur": "Al sur otra escalera sube a la cubierta inclinada del casco."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "langosta_roca",
+          "level": 32,
+          "text": "Las pinzas golpean despacio antes de que se mueva.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_cascos_cubierta": {
+      "id": "ilmar_cascos_cubierta",
+      "name": "Cubierta inclinada",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "La cubierta de este casco se inclina hacia la arena, y caminar por ella es como subir una colina de madera. Las tablas crujen despacio, como si recordaran cada ola. Barandas torcidas, cuerdas secas y un timón enorme tallado como cabeza de pez te rodean. Desde aquí se oye el mar y se huele el aire de los muelles cercanos.",
+      "day": "El sol calienta las tablas y la cubierta se llena de pasitos de cangrejo curioso.",
+      "night": "Las tablas crujen suave, como cuando alguien camina de puntitas en una casa dormida.",
+      "return": "Vuelves a la cubierta inclinada, con su crujir de tablas y su timón de pez.",
+      "rain": "La cubierta resbala y brilla; las gotas bajan por la pendiente y se juntan en un riachuelo.",
+      "brief": "Una cubierta inclinada que cruje bajo los pies.",
+      "examine": {
+        "timon": "Un timón gigante, tallado con cabeza de pez de ojos grandes. La rueda todavía gira, aunque con un gemido.",
+        "tablas": "Gastadas y suaves, marcadas con miles de pasos. Si pones la oreja, parecen contar historias de viajes largos.",
+        "barandas": "Torcidas por el tiempo, con nudos y cuerdas secas atadas por manos que ya no están."
+      },
+      "exits": {
+        "norte": "ilmar_cascos_bodega",
+        "este": "ilmar_cascos_muelle_pulpo"
+      },
+      "look": {
+        "norte": "Al norte baja la escalera hacia la bodega oscura del casco.",
+        "este": "Al este un muelle roto se asoma al agua, con pilotes oscuros."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_cascos_muelle_pulpo": {
+      "id": "ilmar_cascos_muelle_pulpo",
+      "name": "Muelle roto",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Un muelle de tablas rotas se asoma al agua, sostenido por pilotes cubiertos de percebes y algas. Debajo, entre las sombras, se mueven brazos largos y suaves que juegan a esconderse. El Pulpo de los Muelles vive aquí, y deja círculos limpios de ventosas sobre la madera. Huele a mar profundo y a madera mojada, y las burbujas suben en hilos.",
+      "day": "El agua verde deja ver sombras largas bajo el muelle y burbujas que suben y se deshacen.",
+      "night": "El muelle cruje en la oscuridad y de vez en cuando un brazo suave sube a ver quién pasa.",
+      "return": "Vuelves al muelle roto, con sus pilotes, sus burbujas y sus círculos de ventosas en la madera.",
+      "rain": "La lluvia pica el agua bajo el muelle y las sombras largas se mueven con más curiosidad.",
+      "brief": "Un muelle roto, guarida del Pulpo de los Muelles.",
+      "examine": {
+        "pilotes": "Gruesos troncos hundidos en el fondo, cubiertos de percebes. Entre dos de ellos, un hueco oscuro parece una puerta.",
+        "ventosas": "Círculos perfectos en la madera, como sellos húmedos. Alguien los dejó al pasar, y todavía están frescos.",
+        "burbujas": "Salen en hilos desde el fondo, como respiraciones. Alguien allá abajo está muy tranquilo."
+      },
+      "exits": {
+        "oeste": "ilmar_cascos_cubierta",
+        "este": "ilmar_cascos_torre"
+      },
+      "look": {
+        "oeste": "Al oeste queda la cubierta inclinada del casco antiguo.",
+        "este": "Al este se levanta una torre vieja con paneles de nácar."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "morena_muelle",
+          "level": 32,
+          "text": "Las burbujas señalan su escondite bajo el muelle.",
+          "persistent_trace": false
+        },
+        {
+          "creature": "pulpo_muelles",
+          "level": 33,
+          "text": "Las ventosas dejan círculos limpios sobre la madera.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_cascos_torre": {
+      "id": "ilmar_cascos_torre",
+      "name": "Torre de señales vieja",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Una torre vieja de piedra y madera se levanta sobre la playa. En lo alto, paneles de nácar opaco servían para mandar destellos de luz entre las barcas. Las escaleras de caracol suben en espiral y el viento silba en las ventanas. Oleana viene aquí a revisar, con su lápiz corto, hacia dónde apuntan las barcas desatadas.",
+      "day": "Los paneles de nácar atrapan el sol y lanzan destellos blancos, como una conversación de luz.",
+      "night": "La torre es una silueta con ventanas negras; el viento silba una melodía larga y suave.",
+      "return": "Vuelves a la torre de señales, con sus paneles de nácar y el viento silbando en las ventanas.",
+      "rain": "El viento se cuela por las rendijas y la lluvia golpea los paneles con un repiqueteo sedoso.",
+      "brief": "Una torre vieja de señales, con paneles de nácar.",
+      "examine": {
+        "paneles": "Opacos y rayados, pero aún devuelven la luz. Cada uno tiene su rayita distinta para saber cuál es.",
+        "escalera": "En espiral, angosta y llena de recovecos. En cada vuelta alguien dibujó una gaviota con carbón.",
+        "ventanas": "Desde aquí el viento silba una canción larga y hueca, y se ven las barcas apuntando todas al mismo lado."
+      },
+      "exits": {
+        "oeste": "ilmar_cascos_muelle_pulpo",
+        "este": "ilmar_ruta_boyas"
+      },
+      "look": {
+        "oeste": "Al oeste queda el muelle roto, con su pulpo escondido.",
+        "este": "Al este, boyas de colores marcan un camino sobre el agua."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "rasco",
+          "level": 31,
+          "text": "Rasco aparece con una cuerda en la mano y pregunta si encontraste una barca suelta. Puedes hablar, apartarte o responder al reto.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "ilmar_misterio_cierre",
+          "label": "Revisar las señales con Oleana",
+          "text": "La corriente del Ojo de la Marea está jalando. No es un ladrón: es el mar. Ama confía en ti y Oleana te entrega una carta náutica de la bahía.",
+          "requires_flags": [
+            "ilmar_mapa_marcado"
+          ],
+          "forbids_flags": [
+            "ilmar_misterio_completado"
+          ],
+          "set_flags": [
+            "ilmar_misterio_completado"
+          ],
+          "give_items": {
+            "carta_nautica_oleana": 1
+          },
+          "journal": "Cierre: la corriente del Ojo de la Marea atrae las barcas. Ama confía en ti y Oleana comparte su carta náutica."
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "ilmar_ruta_boyas": {
+      "id": "ilmar_ruta_boyas",
+      "name": "Ruta de las boyas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Boyas de colores flotan en fila sobre un agua azul y tranquila: una roja, una amarilla, una verde, una a rayas. Cada una suena distinto cuando se golpea con el remo: ding, tong, plum, trin. Entre ellas el agua corre mansa, y se ve claramente el camino seguro. Huele a viento fresco y a pintura vieja.",
+      "day": "Las boyas brillan como caramelos grandes y el agua se mece alrededor sin apuro.",
+      "night": "Cada boya lleva una lamparita y el camino se ve como un collar de luces flotando.",
+      "return": "Vuelves a la ruta de las boyas, con sus colores y sus sonidos de ding, tong y plum.",
+      "rain": "La lluvia hace que las boyas suenen más graves, como un coro de campanas mojadas.",
+      "brief": "Una fila de boyas de colores que guían la ruta.",
+      "examine": {
+        "boyas": "Redondas y panzonas, pintadas a mano. Cada una tiene un nombre escrito debajo: Pepa, Lucero, Gordito y Chispa.",
+        "remo": "Si golpeas una boya con el remo, canta una nota. Con paciencia, se puede tocar una canción entera.",
+        "agua": "Corrientes mansas corren entre las boyas, como caminos invisibles que solo conocen los pececitos."
+      },
+      "exits": {
+        "oeste": "ilmar_cascos_torre",
+        "este": "ilmar_ruta_remolino"
+      },
+      "look": {
+        "oeste": "Al oeste queda la torre vieja de señales, con sus destellos.",
+        "este": "Al este el agua empieza a girar en un remolino pequeño."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_ruta_remolino": {
+      "id": "ilmar_ruta_remolino",
+      "name": "Remolino pequeño",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El agua aquí gira en una vuelta pequeña y juguetona, como si el mar se estirara y bostezara. La barca se inclina un poquito y hay que remar al ritmo de la corriente para guardar el rumbo. Burbujas dan vueltas con espuma blanca y se oye un glu-glu suave. Algo plateado asoma de pronto y vuelve a esconderse.",
+      "day": "El remolino brilla bajo el sol, con anillos de luz que giran sin parar.",
+      "night": "La espuma gira en la oscuridad como un pequeño torbellino de luna.",
+      "return": "Vuelves al remolino pequeño, con su glu-glu y su corriente juguetona.",
+      "rain": "La lluvia cae en el remolino y cada gota baila una vuelta antes de unirse al giro.",
+      "brief": "Un remolino pequeño que hay que remar con ritmo.",
+      "examine": {
+        "remolino": "Gira despacio, como una cuchara en un plato de sopa. Si lo miras mucho, casi te dan ganas de dar vueltas.",
+        "espuma": "Blanca y ligera, forma figuritas que cambian: un conejo, un barco, una nube. Todas se deshacen en un instante.",
+        "corriente": "Se siente en el remo como una mano invisible. Si remas con la corriente, la barca casi vuela."
+      },
+      "exits": {
+        "oeste": "ilmar_ruta_boyas",
+        "este": "ilmar_ruta_banco"
+      },
+      "look": {
+        "oeste": "Al oeste siguen las boyas de colores, tranquilas.",
+        "este": "Al este el agua se llena de destellos plateados: un banco de peces."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "pez_espada_joven",
+          "level": 31,
+          "text": "El brillo de su lomo avisa por dónde pasará.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "wildlife_pool": [],
+      "combat_context": {
+        "in_boat": true,
+        "boarding": true
+      }
+    },
+    "ilmar_ruta_banco": {
+      "id": "ilmar_ruta_banco",
+      "name": "Banco de peces plateados",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "De pronto el mar se llena de destellos: un banco enorme de peces plateados pasa como una nube brillante que baila bajo el agua. Se mueven todos juntos, giran a la vez y desaparecen y vuelven con un aleteo. El sol les saca chispas en el lomo. Es un buen lugar para probar suerte con el sedal y esperar con calma.",
+      "day": "Los peces plateados centellean bajo el sol, y el banco entero parece un solo animal enorme.",
+      "night": "Bajo la luna, el banco es un río de plata que se mueve silencioso entre las olas.",
+      "return": "Vuelves al banco de peces plateados, con sus destellos y su baile de espejos.",
+      "rain": "La lluvia agita el agua y los peces suben a ver las gotas, como si fueran fiesta.",
+      "brief": "Un banco de peces plateados que brilla como una nube.",
+      "examine": {
+        "peces": "Plateados y veloces. Giran todos a la vez, como si hubieran ensayado el baile durante años.",
+        "sedal": "Un hilo fino y paciente. Aquí no basta con lanzar: hay que quedarse quieto y respirar al ritmo del mar.",
+        "destellos": "Pequeños relámpagos plateados que suben y bajan. Si parpadeas, te los pierdes."
+      },
+      "exits": {
+        "oeste": "ilmar_ruta_remolino",
+        "este": "ilmar_ruta_niebla"
+      },
+      "look": {
+        "oeste": "Al oeste gira el remolino pequeño, con su glu-glu.",
+        "este": "Al este flota una niebla baja que suaviza las voces."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_ruta_niebla": {
+      "id": "ilmar_ruta_niebla",
+      "name": "Niebla baja",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "La niebla flota bajita, pegada al agua, como una manta de algodón que se mueve despacio. Las boyas cercanas aparecen y se esfuman, y las voces suenan suaves y lejanas, pero no asustan. Las gotitas de niebla se pegan a las pestañas y huelen a mar tranquilo. Todo se vuelve silencio mullido, y la barca se desliza como en un sueño.",
+      "day": "La luz se difumina en un blanco dorado y todo parece pintado con acuarela.",
+      "night": "La niebla se vuelve gris plateada y los sonidos del mar se oyen como a través de una almohada.",
+      "return": "Vuelves a la niebla baja, con su silencio mullido y sus boyas que aparecen y se esfuman.",
+      "rain": "La lluvia cae sin ruido dentro de la niebla, como si el mar se hubiera puesto a susurrar.",
+      "brief": "Una niebla baja y mullida sobre el agua.",
+      "examine": {
+        "niebla": "Fresca y húmeda. Si estiras la mano, la ves desaparecer hasta los dedos y volver cuando la sacas.",
+        "boyas": "Se ven solo cuando estás cerca: aparecen, suenan un ding bajito y se esconden otra vez en el blanco.",
+        "voces": "Se oyen sonidos suaves que parecen venir de lejos: risas, remos, alguien tarareando. No se ve a nadie."
+      },
+      "exits": {
+        "oeste": "ilmar_ruta_banco",
+        "este": "ilmar_ruta_borde"
+      },
+      "look": {
+        "oeste": "Al oeste quedan los destellos plateados del banco de peces.",
+        "este": "Al este la niebla se abre despacio hacia el borde del Archipiélago."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "ilmar_ruta_borde": {
+      "id": "ilmar_ruta_borde",
+      "name": "Borde del Archipiélago",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "La niebla se levanta por fin y deja ver, muy a lo lejos, las islas del Archipiélago como manchas verdes sobre el horizonte. El agua aquí es de un azul oscuro y profundo, y una corriente suave empuja la barca de vuelta, con amabilidad pero con firmeza. Es como si el mar dijera: todavía no, pero pronto. Huele a lluvia lejana y a aventura.",
+      "day": "El horizonte se ve limpio y las islas parecen islas dibujadas, esperando a que llegues.",
+      "night": "Las islas son sombras bajo las estrellas y el mar respira largo, como invitando a esperar la mañana.",
+      "return": "Vuelves al borde del Archipiélago, donde la corriente te devuelve con suavidad.",
+      "rain": "La lluvia cubre el horizonte con una cortina gris y las islas se esconden, como en una pantalla.",
+      "brief": "El borde del Archipiélago, donde la corriente devuelve a quien se acerca.",
+      "examine": {
+        "islas": "Verdes, lejanas y misteriosas. Algunas parecen tener montañas, otras solo playas, y todas esperan.",
+        "corriente": "Una mano grande y suave que te lleva de vuelta. No empuja fuerte: insiste con paciencia y buen humor.",
+        "horizonte": "Una raya azul donde el mar y el cielo se juntan. A veces, si miras bien, se ve pasar una vela diminuta."
+      },
+      "exits": {
+        "oeste": "ilmar_ruta_niebla"
+      },
+      "look": {
+        "oeste": "Al oeste la niebla baja cubre el camino de regreso."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_intentar_borde",
+          "label": "Intentar seguir hacia el Archipiélago",
+          "text": "la marea todavía no deja pasar"
+        }
+      ],
+      "wildlife_pool": [],
+      "blocked_exits": {
+        "este": {
+          "text": "la marea todavía no deja pasar",
+          "opens_in": "ilmar_zona_2"
+        }
+      }
+    }
+  },
+  "npcs": {
+    "ilmar_ama": {
+      "name": "Ama",
+      "home_room": "ilmar_nudo_plaza",
+      "role": "patrona marevyn del Nudo",
+      "description": "Ama es una abuela marevyn de manos grandes y ojos pacientes. Mira las cuerdas antes de hablar y cada barca que pasa le cuenta algo.",
+      "topics": {
+        "nudo": {
+          "label": "Preguntar por el Nudo",
+          "text": "«Las casas flotan juntas porque cada familia cuida también la cuerda de la vecina.» Ama sonríe y acomoda su manta. «Si una se suelta, nos movemos todos un poquito. Así se aprende a ser vecino.»"
+        },
+        "misterio": {
+          "label": "Preguntar por las barcas desatadas",
+          "text": "Ama mira el agua largo rato. «Cada mañana amanecen tres barcas desatadas, todas mirando al sur.» Frunce la frente sin enojo. «Ninguna se pierde ni se rompe. Solo se van un poquito, como si alguien las llamara bajito.»"
+        },
+        "bienvenida": {
+          "label": "Saludar a Ama",
+          "text": "«Pasa, pasa, que la pasarela aguanta. Aquí nadie se queda con hambre ni con frío.» Ama señala la sopa que humea. «Y si alguien necesita una mano, el tablón de avisos lo sabe antes que yo.»"
+        }
+      },
+      "id": "ilmar_ama",
+      "portrait": "/client/art/residents/ilmar_ama-anime-v1.webp"
+    },
+    "ilmar_tiro": {
+      "name": "Tiro",
+      "home_room": "ilmar_astillero",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "role": "aprendiz del astillero",
+      "description": "Tiro lleva serrín en el pelo, un metro de cuerda al hombro y una sonrisa lista para zarpar.",
+      "topics": {
+        "leviatan": {
+          "label": "Preguntar qué quiere ver",
+          "text": "«Quiero ver al Leviatán algún día. Si es tan grande como cuentan, necesitará una barca muy larga.» Tiro estira los brazos para mostrar el tamaño. «Por eso yo practico: cada tabla que pego es una tabla más cerca.»"
+        },
+        "astillero": {
+          "label": "Preguntar por las barcas largas",
+          "text": "«Una barca larga se hace con paciencia y con risa: si la tabla se enfada, el casco se tuerce.» Tiro da una palmada al casco. «Esta será mía algún día. Ya le tengo nombre, pero no lo digo hasta que flote.»"
+        }
+      },
+      "id": "ilmar_tiro",
+      "portrait": "/client/art/residents/ilmar_tiro-anime-v1.webp"
+    },
+    "ilmar_oleana": {
+      "name": "Oleana",
+      "home_room": "ilmar_nudo_mastil",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "role": "cartógrafa de la bahía",
+      "description": "Oleana dibuja costas con un lápiz muy corto y guarda sus tesoros de mar en una bolsita acolchada.",
+      "topics": {
+        "mapa": {
+          "label": "Preguntar por el mapa",
+          "text": "«Mi mapa muestra cinco zonas, aunque algunas rutas todavía son sólo líneas de puntos.» Oleana golpea el papel con el lápiz. «Cada punto es una pregunta. Cuando alguien vuelve de allá, borro un punto y dibujo una línea.»"
+        },
+        "vidrio": {
+          "label": "Preguntar por el vidrio verde",
+          "text": "«El mar pule el vidrio durante muchísimo tiempo. Colecciono los trozos que ya no cortan.» Oleana saca uno y lo pone a la luz. «Mira qué verde. Me gusta pensar que cada uno tiene una historia que nadie sabe, y que el mar la fue limando.»"
+        }
+      },
+      "id": "ilmar_oleana",
+      "portrait": "/client/art/residents/ilmar_oleana-anime-v1.webp"
+    },
+    "ilmar_bren": {
+      "name": "Bren",
+      "home_room": "ilmar_nudo_redes",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "role": "pescador humano de Valdren",
+      "description": "Bren remienda redes con manos pacientes y cuenta historias de caminos secos mientras silba una canción de Valdren.",
+      "topics": {
+        "pesca": {
+          "label": "Preguntar por la pesca",
+          "text": "«Las sardinas siguen las redes, pero los peces plateados sólo paran cuando la corriente se queda tranquila.» Bren guiña un ojo. «Hay que saber esperar. En tierra me costó años aprenderlo; en el mar, me lo enseñó la primera tarde.»"
+        },
+        "valdren": {
+          "label": "Preguntar por Valdren",
+          "text": "«Soy de Valdren, de camino y de polvo. Vine a pescar un fin de semana y me quedé a vivir.» Bren ríe. «Aquí no hay calles, pero hay gente que te guarda un lugar en la mesa. Eso vale más que un camino.»"
+        }
+      },
+      "id": "ilmar_bren",
+      "portrait": "/client/art/residents/ilmar_bren-anime-v1.webp"
+    },
+    "ilmar_sarel": {
+      "name": "Sarel",
+      "home_room": "ilmar_faro_cestas_cima",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "role": "guardiana del faro",
+      "description": "Sarel cuida la llama del faro con paciencia y conoce el cielo sobre la bahía como la palma de su mano.",
+      "topics": {
+        "estrella": {
+          "label": "Preguntar por las estrellas",
+          "text": "«Esa la vemos de vez en cuando. Nunca vuelve por el mismo lado.» Sarel mira el cielo con los ojos entrecerrados y sigue acomodando la mecha. «Por eso uno siempre debe mirar arriba cuando le toca la guardia.»"
+        },
+        "fuego": {
+          "label": "Preguntar por el fuego del faro",
+          "text": "«Mi trabajo es que el fuego no se duerma. Las barcas lo ven desde lejos y saben que aquí hay alguien esperando.» Sarel sonríe. «Es como encender una lámpara para un amigo que va a llegar tarde.»"
+        }
+      },
+      "id": "ilmar_sarel",
+      "portrait": "/client/art/residents/ilmar_sarel-anime-v1.webp"
+    },
+    "ilmar_pim": {
+      "name": "Pim",
+      "home_room": "ilmar_nudo_escuela",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "role": "maestra de nudos",
+      "description": "Pim enseña con cuerdas de colores y mucha paciencia; Lu, Ota y Fen convierten cada lección en un juego.",
+      "topics": {
+        "nudos": {
+          "label": "Preguntar por los nudos",
+          "text": "«Un nudo bueno acompaña el movimiento de la barca. Uno demasiado apretado se enfada con la marea.» Pim levanta una cuerda y la mece. «Por eso los nudos tienen rima: se recuerdan con el oído, no con los dedos.»"
+        },
+        "acertijo": {
+          "label": "Pedir el acertijo de nudos",
+          "text": "Pim cruza los brazos y los niños se callan. «A ver, viajero: ¿qué nudo usas para atar una barca que se moverá con la marea? Escucha la rima: quieta y corta, la cuerda se asusta; larga y suelta, con el mar se ajusta.» Lu aplaude: «¡Hay tres respuestas, pero solo una funciona!»"
+        },
+        "ninos": {
+          "label": "Hablar con Lu, Ota y Fen",
+          "text": "Lu enseña un nudo que se deshace solo. Ota presume que ya ató a su hermano a una silla. Fen, muy serio, dice: «Yo solo ato cosas que no se enojan». Pim suspira y los tres se ríen otra vez."
+        }
+      },
+      "id": "ilmar_pim",
+      "portrait": "/client/art/residents/ilmar_pim-anime-v1.webp"
+    }
+  },
+  "stories": {
+    "ilmar_barcas_desatadas": {
+      "id": "ilmar_barcas_desatadas",
+      "title": "Las barcas desatadas",
+      "region": "ilmar",
+      "steps": [
+        "ilmar_pistas_cinta",
+        "ilmar_ama_consultada",
+        "ilmar_marea_observada",
+        "ilmar_mapa_marcado",
+        "ilmar_misterio_completado"
+      ],
+      "summary": "Descubre por qué varias barcas amanecen mirando al sur."
+    }
+  }
+}

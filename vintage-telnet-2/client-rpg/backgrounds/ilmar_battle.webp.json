@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_battle.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "0b26f75b940dbcb42f967b8b3c5645ecc137d360ab76940cd9c4537674d3a5a8",
+  "bytes": 134148,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-23546239-ae38-4407-8157-a01adaa54986.png",
+  "source_sha256": "3aa0a8e869213df2cb74707dcadd6b91cd6228bcebc2e086ee0f5996e0cfdc49",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: battle composition has open center, no characters or text.",
+  "prompt": "Open calm blue-green water framed by houseboats and natural rope piers, large empty center for combatants; bright 16-bit top-down three-quarter art.",
+  "webp_quality": 42
+}

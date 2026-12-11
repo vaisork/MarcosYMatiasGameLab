@@ -1875,7 +1875,16 @@ const bestiaryThumbnails=Object.freeze({
   "/client/art/bestiary/remolino_termico-anime-v1.webp": "/client/art/bestiary/remolino_termico-anime-v1-thumb.webp",
   "/client/art/bestiary/surgencia_primordial-anime-v1.webp": "/client/art/bestiary/surgencia_primordial-anime-v1-thumb.webp",
   "/client/art/bestiary/vaelok_forjador-anime-v1.webp": "/client/art/bestiary/vaelok_forjador-anime-v1-thumb.webp",
-  "/client/art/bestiary/zephyros_ventisca-anime-v1.webp": "/client/art/bestiary/zephyros_ventisca-anime-v1-thumb.webp"
+  "/client/art/bestiary/zephyros_ventisca-anime-v1.webp": "/client/art/bestiary/zephyros_ventisca-anime-v1-thumb.webp",
+  "/client/art/bestiary/anguila_sargazo-anime-v1.webp": "/client/art/bestiary/anguila_sargazo-anime-v1-thumb.webp",
+  "/client/art/bestiary/cangrejo_charca_gigante-anime-v1.webp": "/client/art/bestiary/cangrejo_charca_gigante-anime-v1-thumb.webp",
+  "/client/art/bestiary/gaviota_ladrona-anime-v1.webp": "/client/art/bestiary/gaviota_ladrona-anime-v1-thumb.webp",
+  "/client/art/bestiary/langosta_roca-anime-v1.webp": "/client/art/bestiary/langosta_roca-anime-v1-thumb.webp",
+  "/client/art/bestiary/medusa_luz-anime-v1.webp": "/client/art/bestiary/medusa_luz-anime-v1-thumb.webp",
+  "/client/art/bestiary/morena_muelle-anime-v1.webp": "/client/art/bestiary/morena_muelle-anime-v1-thumb.webp",
+  "/client/art/bestiary/pez_espada_joven-anime-v1.webp": "/client/art/bestiary/pez_espada_joven-anime-v1-thumb.webp",
+  "/client/art/bestiary/pulpo_muelles-anime-v1.webp": "/client/art/bestiary/pulpo_muelles-anime-v1-thumb.webp",
+  "/client/art/bestiary/raya_arena-anime-v1.webp": "/client/art/bestiary/raya_arena-anime-v1-thumb.webp"
 });
 export function bestiaryThumbnail(creature){
  const source=creature?.illustration;

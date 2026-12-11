@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_faro_cestas_pie.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "3fbd7be5708492867f9ad0349455888776edcb513bd769e21214981d0f6ffbd0",
+  "bytes": 190594,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-39321f9b-bc3d-4b2b-829b-51950e1e43b5.png",
+  "source_sha256": "4d5a19415317cdc78e66eb222c68f30829942150310a07af9042232a92d869b4",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene; no actors or legible text.",
+  "prompt": "Top-down three-quarter foot of tall woven-basket lighthouse, natural pitch, wood platform, clear approach and fish-oil lantern.",
+  "webp_quality": 42
+}

@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_cascos_torre.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "fefc91bc60d2d17cd9a3a9c38de3c74c31ddb1412c574d156eef049e81daaa41",
+  "bytes": 133000,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-fb4432c3-74fe-4c25-835d-c426a14baa9f.png",
+  "source_sha256": "ad68e889562ec2d70ace90a655fc3078a4b16315a66cd4adf65f8064cc8a8fb2",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene, no people or readable text.",
+  "prompt": "Top-down old wooden lookout tower with shell panels, stair and deck route.",
+  "webp_quality": 42
+}

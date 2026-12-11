@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_astillero.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "1e2addd848227b282e1726413ec108960b1e391f08bc6c51e2e6fbfa8fda580b",
+  "bytes": 132992,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-57ade015-e4d6-452f-a632-814ada864009.png",
+  "source_sha256": "d86c5bbf47676163127a8a47921e45bb047219888dc0398d8b3b63eac7dc6548",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene, no characters or legible text.",
+  "prompt": "Traditional timber boatyard above water with unfinished wooden hulls, curled shavings and clear walkway.",
+  "webp_quality": 42
+}

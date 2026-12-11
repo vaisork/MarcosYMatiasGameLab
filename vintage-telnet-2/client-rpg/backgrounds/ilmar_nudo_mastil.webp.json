@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_nudo_mastil.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "b4882fe1d89f952aa56223a2c998c1d91daea4adc0dc88fc040077c956d715d0",
+  "bytes": 168292,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-ee2f04d8-c8ab-4ab8-91a6-319d506d85ed.png",
+  "source_sha256": "290f59edd51e8f335160b96e79390bcbb4f1463d2e1fd2c422f362ca9bde6dcc",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene, no people or readable text.",
+  "prompt": "Top-down mast platform with rigging, clear deck route and sea view.",
+  "webp_quality": 42
+}

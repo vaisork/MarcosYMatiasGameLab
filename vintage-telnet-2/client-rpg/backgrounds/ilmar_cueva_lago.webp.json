@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_cueva_lago.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "eb5d2592530738b98d6e847c662ff0a73d28b4ced1468362a9cff7b627bbdbfe",
+  "bytes": 130638,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-ac7c8377-d533-4822-ab89-d91493fa257c.png",
+  "source_sha256": "c6765154fdf3895fe9a27077dd74714d55099190e6dd69289dece4972677008c",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room background without readable text or modern materials.",
+  "prompt": "Top-down quiet cave lake, turquoise pool, ripple circles and dry rounded stone platform.",
+  "webp_quality": 42
+}

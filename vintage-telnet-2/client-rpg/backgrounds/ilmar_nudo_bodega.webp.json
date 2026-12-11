@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_nudo_bodega.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "bdaafa07cad0114e4b24191346d7386455984007190caeb326011fe305d31fa4",
+  "bytes": 115206,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-c2c41ac4-a6df-4a27-b971-87ba9ffa6218.png",
+  "source_sha256": "e088ffb8a0affcd50b80a11f109217b8299f306431d107043f09de46a57d7adf",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room background with no people or readable text.",
+  "prompt": "Top-down three-quarter houseboat storage hold with empty crates, rope coils, baskets and clear planks.",
+  "webp_quality": 42
+}

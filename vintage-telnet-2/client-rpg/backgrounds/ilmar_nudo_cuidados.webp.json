@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_nudo_cuidados.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "f302ee4200e88992f98b4b50f114f45d009f71cc46f5f3b702342d3ef95ba52c",
+  "bytes": 120584,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-466b8799-977c-4316-aade-7155af38ca36.png",
+  "source_sha256": "ca8fd68f2f27f26c5bd22c2332363d987de2cbdc7d28f963ca677962f8b32da3",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room background, no characters or text.",
+  "prompt": "Top-down care room with dry benches, clean linens, herbs and open water view.",
+  "webp_quality": 42
+}
