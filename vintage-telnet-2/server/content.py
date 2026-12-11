@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-TABLES = ('regions','rooms','npcs','creatures','stories','items','quests','quest_templates','secrets','recipes')
+TABLES = ('regions','rooms','npcs','creatures','stories','items','quests','quest_templates','secrets','recipes','forge_recipes')
 
 class Content:
     def __init__(self, root):
@@ -104,6 +104,11 @@ class Content:
                 raise ValueError(f'Invalid crafting recipe {recipe_id}')
             if any(item not in self.items or self.items[item].get('kind')!='material' or type(quantity) is not int or quantity<1 for item,quantity in recipe['materials'].items()):
                 raise ValueError(f'Invalid crafting materials for {recipe_id}')
+        for recipe_id,recipe in self.forge_recipes.items():
+            if recipe.get('output') not in self.items or self.items[recipe['output']].get('kind') not in ('weapon','armor','accessory','quest') or not 2<=len(recipe.get('materials',{}))<=3 or type(recipe.get('seals')) is not int or recipe['seals']<0:
+                raise ValueError(f'Invalid forge recipe {recipe_id}')
+            if any(item not in self.items or self.items[item].get('kind')!='material' or type(quantity) is not int or quantity<1 for item,quantity in recipe.get('materials',{}).items()):
+                raise ValueError(f'Invalid forge materials for {recipe_id}')
         for room_id,station in self.crafting_stations.items():
             npc_id=station.get('npc')
             if station.get('id')!=room_id or room_id not in self.rooms or npc_id not in self.npcs or npc_id not in self.rooms[room_id].get('npcs',[]):

@@ -22,6 +22,12 @@ Región: `id`, `name`, `identity`, `settlement`, `species`, `weather` (variantes
 
 Cada registro `fishing.<sala>` tiene `id` igual al id de sala y una lista `fish` de especies (`item` y `rarity`). La pesca v1 está limitada a las seis salas homologadas en `docs/VT2_PESCA.md`, usa el inventario y precio de venta existentes, tiene un intento personal cada 120 segundos, 3 de fatiga y agota el cardumen durante 900 segundos tras una captura. No pesca durante combate ni con fatiga desde 70; no genera daño ni encuentros.
 
+### Forja del Primer Aliento
+
+`forge_recipes` define equipo nuevo de `weapon`, `armor`, `accessory` y objetos de misión, con `output`, `materials` y `seals`. El servidor solo permite `forjar <pieza>` en `cumbres_forja_primer_aliento` con su NPC presente; valida recursos, los consume en la misma transacción y entrega una instancia al personaje que ejecutó la acción. Las piezas con `class_id` solo se pueden equipar con esa clase. Un objeto con `chronicle` se puede examinar desde el inventario; las piezas de la galería también se pueden leer allí. La campana es un prototipo sin efecto de inmersión.
+
+Balance de salida: Juramentado 10→16, Arcano 7→14, Sombra 8→15 y Artífice 9→16 de daño base frente a sus armas de inicio. Las armas del Bastión ya alcanzan 11–14; por eso la mejora queda cerca de las recompensas actuales. Las armaduras dan 10–12 % por torso, bajo el máximo existente de 35 % por pieza y el tope global de 50 %. Los amuletos aportan entre 1 y 2 puntos de precisión/esquiva o 8–12 de vida. Se conserva el escalado de Cumbres: vida +3 % y daño +2 % por nivel sobre el perfil base; precisión +1 cada dos niveles, hasta 85.
+
 ### Plantillas de recados diarios
 
 `quest_templates` define encargos que se mezclan con los tres recados diarios existentes: `deliver`, `observe_creature`, `escort_numen` y `bring_material`. Cada plantilla declara región, sala y NPC que la ofrece, sala de destino y sus referencias específicas (`target_npc`, `creature` o `item`), además de título, instrucción y recompensas base. El validador exige IDs existentes, presencia de los NPC/criaturas en sus salas y materiales de tipo `material`. La entrega de material consume una unidad. Las recompensas base de experiencia y sellos se multiplican por el nivel del personaje al completar el encargo; las reglas y racha de los recados diarios existentes se conservan.

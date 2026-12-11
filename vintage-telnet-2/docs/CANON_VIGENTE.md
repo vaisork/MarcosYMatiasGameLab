@@ -17,6 +17,12 @@ Especie y clase son independientes. Humanos ordinarios; Felaryn humanoides felin
 
 No hacer que toda habitación tenga mucha actividad. La lluvia o la noche cambian usos locales, no sólo el color de una frase. La geografía, las salidas, el horario y las decisiones del servidor son hechos que la narración debe respetar.
 
+## Ampliación autorizada: Forja del Primer Aliento (2026-12-10)
+
+Javier autorizó responder en Cumbres qué hacer con los materiales de dragón. La ruta nueva junto a la Residencia Pyrrok lleva a la antesala, el yunque, una galería de piezas y un mirador. Maestra Sarka Pyrrok enseña recetas para armas y armaduras de las cuatro clases, tres amuletos de clan y una Campana de Aliento. Las crónicas pertenecen a los objetos y se leen al examinarlos. La campana es un prototipo sin capacidad de respirar bajo el agua ni habilitar inmersiones.
+
+Los valores de equipo son de Jugabilidad. No alteran el escalado de Cumbres ni añaden capacidades acuáticas.
+
 ## Historias locales integradas y sus límites
 
 Estos motivos son ampliaciones narrativas autorizadas, no citas literales del PDF. Consultar los contratos JSON antes de continuar una rama.

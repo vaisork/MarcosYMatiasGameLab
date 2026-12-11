@@ -1,4 +1,5 @@
 {
+  "background": "backgrounds/cumbres_residencia_pyrrok.webp",
   "room": "cumbres_residencia_pyrrok",
   "tile": 16,
   "size": [
@@ -6,42 +7,6 @@
     15
   ],
   "tileset": "edran",
-  "exits": [
-    {
-      "direction": "este",
-      "rect": [
-        19,
-        6,
-        1,
-        2
-      ]
-    },
-    {
-      "direction": "sur",
-      "rect": [
-        9,
-        14,
-        2,
-        1
-      ]
-    }
-  ],
-  "spawn": {
-    "default": [
-      10,
-      7
-    ],
-    "este": [
-      18,
-      7
-    ],
-    "sur": [
-      10,
-      13
-    ]
-  },
-  "npcs": [],
-  "creatures": [],
   "layers": {
     "ground": [
       "ssssssssssssssssssss",
@@ -67,8 +32,8 @@
       "1..................1",
       "1..................1",
       "1..................1",
-      "1...................",
-      "1...................",
+      "....................",
+      "....................",
       "1..................1",
       "1..................1",
       "1..................1",
@@ -78,6 +43,54 @@
       "111111111..111111111"
     ]
   },
-  "battle_background": "backgrounds/hoshai_battle.webp",
-  "background": "backgrounds/cumbres_residencia_pyrrok.webp"
+  "spawn": {
+    "default": [
+      10,
+      7
+    ],
+    "este": [
+      18,
+      7
+    ],
+    "sur": [
+      10,
+      13
+    ],
+    "oeste": [
+      1,
+      7
+    ]
+  },
+  "exits": [
+    {
+      "direction": "este",
+      "rect": [
+        19,
+        6,
+        1,
+        2
+      ]
+    },
+    {
+      "direction": "sur",
+      "rect": [
+        9,
+        14,
+        2,
+        1
+      ]
+    },
+    {
+      "direction": "oeste",
+      "rect": [
+        0,
+        6,
+        1,
+        2
+      ]
+    }
+  ],
+  "npcs": [],
+  "creatures": [],
+  "battle_background": "backgrounds/hoshai_battle.webp"
 }

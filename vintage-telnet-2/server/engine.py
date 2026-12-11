@@ -906,6 +906,31 @@ class Engine:
                     if not together:
                         choice.update(disabled=True,reason='Necesitas que otro jugador esté contigo en esta sala para hacerlo.')
                 actions.append(choice)
+        forge_present=bool(room.get('forge_service') and any(n['id']==room['forge_service'] for n in self.people(room,state,world,self.ambient(room,world))))
+        if forge_present and room.get('id') == 'cumbres_forja_primer_aliento':
+            actions.append({'id':'recetas','label':'Listar recetas de la Forja'})
+            for recipe_id,recipe in self.content.forge_recipes.items():
+                if self.content.items[recipe['output']].get('class_id') not in (None,character['class_id']):continue
+                missing=[]
+                for material,quantity in recipe.get('materials',{}).items():
+                    owned=sum(i.get('quantity',1) for i in state['inventory'] if i.get('catalog_id',i['id'])==material)
+                    if owned<quantity:missing.append(f"{quantity} {self.content.items[material]['name']} (faltan {quantity-owned})")
+                seals=recipe['seals'];short=seals-state.get('seals',0)
+                reasons=[]
+                if short>0:reasons.append(f"faltan {short} sellos")
+                if missing:reasons.append('necesitas '+', '.join(missing))
+                output=self.content.items[recipe['output']]
+                requirements=', '.join(f"{qty} {self.content.items[mid]['name']}" for mid,qty in recipe.get('materials',{}).items())
+                actions.append({'id':'forjar','target':recipe_id,'label':f"Forjar {output['name']} · {seals} sellos",
+                                'disabled':bool(reasons),'reason':'; '.join(reasons) if reasons else
+                                f"Necesitas {seals} sellos, {requirements}. La pieza irá a tu inventario."})
+        for item in state['inventory']:
+            if item.get('chronicle'):
+                actions.append({'id':'examinar_objeto','target':item['id'],'label':f"Examinar {item['name']}"})
+        if room.get('id') == 'cumbres_galeria_primer_aliento':
+            owned={item.get('catalog_id',item['id']) for item in state['inventory']}
+            actions.extend({'id':'examinar_objeto','target':'catalog:'+item_id,'label':'Examinar '+item['name']}
+                           for item_id,item in self.content.items.items() if item.get('chronicle') and item_id not in owned)
         for signal in room.get('signals',[]):
             cid=signal['creature']
             if cid in self.content.creatures and self.allowed(signal,state,world) and signal_present(dict(signal,persistent_trace=False),room,world,self.clock()):
@@ -972,7 +997,10 @@ class Engine:
                 base_name=re.sub(r'\s*\+\d+$','',item['name'])
                 confirmation=f"¿Fusionar dos ejemplares para obtener {base_name} +{next_lvl}? Coste: {cost} sellos y {qty} {mat_name}. Uno de los dos objetos se consumirá."
                 actions.append({'id':'fusionar','target':item['id'],'label':f"Fusionar {item['name']} · {cost} sellos · +{next_lvl}",'confirmation':confirmation,'disabled':disabled,'reason':reason})
-            if item.get('kind') in ('weapon','armor','block','accessory'):actions.append({'id':'equipar','target':item['id'],'label':'Equipar '+item['name'],'disabled':item.get('condition','intact')!='intact' or not item.get('activated',True),'reason':'La pieza necesita reparación.' if item.get('condition','intact')!='intact' else 'La pieza requiere validación de Forja.' if not item.get('activated',True) else ''})
+            if item.get('kind') in ('weapon','armor','block','accessory'):
+                wrong_class=item.get('class_id') and item['class_id']!=character['class_id']
+                reason='La pieza fue forjada para otra clase.' if wrong_class else 'La pieza necesita reparación.' if item.get('condition','intact')!='intact' else 'La pieza requiere validación de Forja.' if not item.get('activated',True) else ''
+                actions.append({'id':'equipar','target':item['id'],'label':'Equipar '+item['name'],'disabled':bool(wrong_class) or item.get('condition','intact')!='intact' or not item.get('activated',True),'reason':reason})
             if item.get('kind')=='consumable':actions.append({'id':'usar','target':item['id'],'label':'Usar '+item['name']})
             if item.get('kind') in ('armor','accessory','consumable') and room.get('buys_gear') and item['id'] not in state['equipment'].values() and isinstance(item.get('sell_price'),int) and any(n['id']==room.get('buyer') for n in self.people(room,state,world,self.ambient(room,world))):actions.append({'id':'vender','target':item['id'],'label':f"Vender {item['name']} · {item['sell_price']} sellos"})
             if item.get('kind')=='material' and room.get('buyer') and ('buy_items' not in room or item.get('catalog_id',item['id']) in room['buy_items']) and isinstance(item.get('sell_price'),int) and 0<item['sell_price']<=60 and any(n['id']==room['buyer'] for n in self.people(room,state,world,self.ambient(room,world))):actions.append({'id':'vender','target':item['id'],'label':f"Vender {item['name']} · {item['sell_price']} sellos"})
@@ -1188,9 +1216,16 @@ class Engine:
                 if base_name!=item.get('name',target):aliases.add(normalize(id+' '+base_name))
                 cat=item.get('catalog_id') or str(item.get('id',target)).split(':')[0]
                 aliases.add(normalize(id+' '+cat))
+            elif id=='examinar_objeto':
+                item=(self.content.items.get(target[8:]) if target.startswith('catalog:') else next((i for i in state['inventory'] if i['id']==target),{})) or {}
+                aliases.update((normalize('examinar '+item.get('name',target)),normalize('x '+item.get('name',target))))
             elif id=='fabricar':
                 recipe=self.content.recipes.get(target,{})
                 aliases.update((normalize('fabricar '+recipe.get('name',target)),normalize('fabricar '+target)))
+            elif id=='forjar':
+                recipe=self.content.forge_recipes.get(target,{})
+                item=self.content.items.get(recipe.get('output'),{})
+                aliases.update((normalize('forjar '+item.get('name',target)),normalize('forjar '+target)))
             elif id in ('combatir','evaluar','acercarse','retirarse','examinar_criatura','calmar'):
                 creature=self.creature_prose(room,target)
                 aliases.add(normalize(id+' '+creature.get('name',target)))
@@ -1366,6 +1401,16 @@ class Engine:
             else:text='Inventario: '+('; '.join(f"{item['name']} ({item.get('quantity',1)})" for item in state['inventory']) or 'vacío')+'.'
             state['events']=[event('info',text)];return
         if action=='recetas':
+            if room.get('id')=='cumbres_forja_primer_aliento' and room.get('forge_service') and any(n['id']==room['forge_service'] for n in self.people(room,state,world,self.ambient(room,world))):
+                rows=[]
+                for recipe in self.content.forge_recipes.values():
+                    pieces=[]
+                    for material,quantity in recipe['materials'].items():
+                        owned=sum(i.get('quantity',1) for i in state['inventory'] if i.get('catalog_id',i['id'])==material)
+                        pieces.append(f"{quantity} {self.content.items[material]['name']}"+(f" (faltan {quantity-owned})" if owned<quantity else ''))
+                    short=max(0,recipe['seals']-state.get('seals',0))
+                    rows.append(f"{self.content.items[recipe['output']]['name']} — {'; '.join(pieces)}; {recipe['seals']} sellos"+(f" (faltan {short})" if short else ''))
+                state['events']=[event('info','Recetas de la Forja:\n'+'\n'.join(rows))];return
             station=self.content.crafting_stations.get(room['id'],{}).get('npc')
             present={npc['id'] for npc in self.people(room,state,world,self.ambient(room,world))}
             if not station or station not in present:raise RuleError('Aquí no hay un taller disponible.',409)
@@ -1374,6 +1419,39 @@ class Engine:
                 materials=', '.join(f"{quantity} {self.content.items[item]['name']}" for item,quantity in recipe['materials'].items())
                 rows.append(f"fabricar {recipe['name']} — {materials} y {recipe['seals']} sellos")
             state['events']=[event('info','Recetas disponibles:\n'+'\n'.join(rows))];return
+        if action=='forjar':
+            if room.get('id')!='cumbres_forja_primer_aliento' or not (room.get('forge_service') and any(n['id']==room['forge_service'] for n in self.people(room,state,world,self.ambient(room,world)))):
+                raise RuleError('La Maestra Sarka debe estar presente en la Forja del Primer Aliento.',409)
+            recipe=self.content.forge_recipes.get(target)
+            if not recipe:raise RuleError('No existe esa receta de la Forja.',404)
+            item=self.content.items[recipe['output']]
+            if item.get('class_id') not in (None,character['class_id']):raise RuleError('Esa pieza se forja para otra clase.',409)
+            missing=[]
+            for material,quantity in recipe.get('materials',{}).items():
+                owned=sum(i.get('quantity',1) for i in state['inventory'] if i.get('catalog_id',i['id'])==material)
+                if owned<quantity:missing.append(f"{quantity-owned} {self.content.items[material]['name']}")
+            if missing:raise RuleError('Te faltan '+', '.join(missing)+'.',409)
+            if state.get('seals',0)<recipe['seals']:raise RuleError(f"Te faltan {recipe['seals']-state.get('seals',0)} sellos.",409)
+            for material,quantity in recipe.get('materials',{}).items():
+                remaining=quantity
+                for stack in list(state['inventory']):
+                    if stack.get('catalog_id',stack['id'])!=material:continue
+                    take=min(remaining,stack.get('quantity',1));stack['quantity']=stack.get('quantity',1)-take;remaining-=take
+                    if stack['quantity']<=0:state['inventory'].remove(stack)
+                    if not remaining:break
+            state['seals']-=recipe['seals']
+            crafted=dict(item,id=recipe['output']+':'+uuid.uuid4().hex,catalog_id=recipe['output'],quantity=1,condition='intact')
+            state['inventory'].append(crafted)
+            if 'forjado_primer_aliento' not in state.setdefault('flags',[]):state['flags'].append('forjado_primer_aliento')
+            state['ledger'].append({'kind':'forge','item':recipe['output'],'amount':-recipe['seals'],'at':self.clock()})
+            state['events']=[event('reward',f"La Maestra Sarka forja {item['name']} para ti. Pagas {recipe['seals']} sellos y guardas la pieza en tu inventario.")]
+            return
+        elif action=='examinar_objeto':
+            item=(self.content.items.get(target[8:]) if target.startswith('catalog:') and room.get('id')=='cumbres_galeria_primer_aliento'
+                  else next((i for i in state['inventory'] if i['id']==target),None))
+            if not item or not item.get('chronicle'):raise RuleError('No encuentras esa pieza en tu inventario.',404)
+            state['events']=[event('world',item['chronicle'])]
+            return
         if action=='pescar':
             fish=self.content.fishing.get(room['id'],{}).get('fish')
             if state.get('combat') or not fish:raise RuleError('Aquí no puedes pescar.',409)
@@ -1668,6 +1746,7 @@ class Engine:
             item=next(i for i in state['inventory'] if i['id']==target)
             if item.get('condition','intact')!='intact':raise RuleError('La pieza necesita reparación antes de equiparse.',409)
             if not item.get('activated',True):raise RuleError('La pieza requiere validación de Forja.',409)
+            if item.get('class_id') and item['class_id']!=character['class_id']:raise RuleError('Esa pieza fue forjada para otra clase.',409)
             category=item.get('slot',item['kind']) if item['kind'] in ('armor','accessory') else item['kind']
             if item['kind']=='armor' and not 0<=item.get('armor_reduction',0)<=.35:raise RuleError('La armadura supera los límites mecánicos.',409)
             if category not in ('weapon','block','armor',*m.ARMOR_SLOTS,*m.ACCESSORY_SLOTS):raise RuleError('La pieza no tiene un lugar donde llevarse.',409)

@@ -1037,6 +1037,22 @@
     "cumbres_trono_caldera": [
       16,
       -24
+    ],
+    "cumbres_antesala_primer_aliento": [
+      14,
+      -10
+    ],
+    "cumbres_forja_primer_aliento": [
+      13,
+      -10
+    ],
+    "cumbres_galeria_primer_aliento": [
+      13,
+      -11
+    ],
+    "cumbres_mirador_primer_aliento": [
+      14,
+      -11
     ]
   },
   "homes": {
@@ -13913,6 +13929,70 @@
         [
           68,
           -20
+        ]
+      ]
+    },
+    {
+      "from": "cumbres_residencia_pyrrok",
+      "to": "cumbres_antesala_primer_aliento",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          60,
+          -40
+        ],
+        [
+          56,
+          -40
+        ]
+      ]
+    },
+    {
+      "from": "cumbres_antesala_primer_aliento",
+      "to": "cumbres_forja_primer_aliento",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          56,
+          -40
+        ],
+        [
+          52,
+          -40
+        ]
+      ]
+    },
+    {
+      "from": "cumbres_forja_primer_aliento",
+      "to": "cumbres_galeria_primer_aliento",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          52,
+          -40
+        ],
+        [
+          52,
+          -44
+        ]
+      ]
+    },
+    {
+      "from": "cumbres_galeria_primer_aliento",
+      "to": "cumbres_mirador_primer_aliento",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          52,
+          -44
+        ],
+        [
+          56,
+          -44
         ]
       ]
     }
