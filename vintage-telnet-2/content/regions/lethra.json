@@ -1695,9 +1695,12 @@
       },
       "exits": {
         "norte": "lethra_mercado_hojas",
-        "este": "lethra_patio_ventanas"
+        "este": "lethra_patio_ventanas",
+        "sur": "ilmar_canal_salida"
       },
-      "arrivals": {},
+      "arrivals": {
+        "ilmar_canal_salida": "Regresas desde el agua abierta al muelle vecinal de Narevia."
+      },
       "npcs": [],
       "signals": [],
       "actions": [
@@ -1738,7 +1741,10 @@
           ],
           "text": "Recuerdas el asa remendada por la que la vecina reconoce su cesta en el muelle."
         }
-      ]
+      ],
+      "look": {
+        "sur": "El canal se ensancha y cambia de verde a azul."
+      }
     },
     "lethra_patio_ventanas": {
       "id": "lethra_patio_ventanas",

@@ -1053,6 +1053,166 @@
     "cumbres_mirador_primer_aliento": [
       14,
       -11
+    ],
+    "ilmar_canal_salida": [
+      18,
+      36
+    ],
+    "ilmar_rompeolas": [
+      19,
+      36
+    ],
+    "ilmar_faro_cestas_pie": [
+      20,
+      36
+    ],
+    "ilmar_faro_cestas_cima": [
+      21,
+      36
+    ],
+    "ilmar_astillero": [
+      22,
+      36
+    ],
+    "ilmar_nudo_pasarela": [
+      23,
+      36
+    ],
+    "ilmar_nudo_plaza": [
+      24,
+      36
+    ],
+    "ilmar_nudo_cocina": [
+      25,
+      36
+    ],
+    "ilmar_nudo_velas": [
+      25,
+      37
+    ],
+    "ilmar_nudo_redes": [
+      24,
+      37
+    ],
+    "ilmar_nudo_mercado": [
+      23,
+      37
+    ],
+    "ilmar_nudo_escuela": [
+      22,
+      37
+    ],
+    "ilmar_nudo_cuidados": [
+      21,
+      37
+    ],
+    "ilmar_nudo_mastil": [
+      20,
+      37
+    ],
+    "ilmar_nudo_bodega": [
+      19,
+      37
+    ],
+    "ilmar_bajos_arena": [
+      18,
+      37
+    ],
+    "ilmar_bajos_charcas": [
+      18,
+      38
+    ],
+    "ilmar_bajos_poste": [
+      19,
+      38
+    ],
+    "ilmar_sargazo_borde": [
+      20,
+      38
+    ],
+    "ilmar_sargazo_claro": [
+      21,
+      38
+    ],
+    "ilmar_sargazo_hondo": [
+      22,
+      38
+    ],
+    "ilmar_sargazo_nido": [
+      23,
+      38
+    ],
+    "ilmar_sargazo_salida": [
+      24,
+      38
+    ],
+    "ilmar_islote_gaviotas": [
+      25,
+      38
+    ],
+    "ilmar_islote_cima": [
+      25,
+      39
+    ],
+    "ilmar_cueva_entrada": [
+      24,
+      39
+    ],
+    "ilmar_cueva_galeria": [
+      23,
+      39
+    ],
+    "ilmar_cueva_lago": [
+      22,
+      39
+    ],
+    "ilmar_cueva_fondo": [
+      21,
+      39
+    ],
+    "ilmar_cascos_playa": [
+      20,
+      39
+    ],
+    "ilmar_cascos_proa": [
+      19,
+      39
+    ],
+    "ilmar_cascos_bodega": [
+      18,
+      39
+    ],
+    "ilmar_cascos_cubierta": [
+      18,
+      40
+    ],
+    "ilmar_cascos_muelle_pulpo": [
+      19,
+      40
+    ],
+    "ilmar_cascos_torre": [
+      20,
+      40
+    ],
+    "ilmar_ruta_boyas": [
+      21,
+      40
+    ],
+    "ilmar_ruta_remolino": [
+      22,
+      40
+    ],
+    "ilmar_ruta_banco": [
+      23,
+      40
+    ],
+    "ilmar_ruta_niebla": [
+      24,
+      40
+    ],
+    "ilmar_ruta_borde": [
+      25,
+      40
     ]
   },
   "homes": {
@@ -1083,6 +1243,10 @@
     "cumbres": [
       17,
       -6
+    ],
+    "ilmar": [
+      30,
+      48
     ]
   },
   "bends": [
@@ -13993,6 +14157,580 @@
         [
           56,
           -44
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_canal_salida",
+      "to": "ilmar_rompeolas",
+      "points": [
+        [
+          72,
+          144
+        ],
+        [
+          76,
+          144
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_canal_salida",
+      "to": "lethra_muelle_vecinal",
+      "points": [
+        [
+          72,
+          144
+        ],
+        [
+          72,
+          140
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_rompeolas",
+      "to": "ilmar_faro_cestas_pie",
+      "points": [
+        [
+          76,
+          144
+        ],
+        [
+          80,
+          144
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_faro_cestas_pie",
+      "to": "ilmar_faro_cestas_cima",
+      "points": [
+        [
+          80,
+          144
+        ],
+        [
+          84,
+          144
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_faro_cestas_cima",
+      "to": "ilmar_astillero",
+      "points": [
+        [
+          84,
+          144
+        ],
+        [
+          88,
+          144
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_astillero",
+      "to": "ilmar_nudo_pasarela",
+      "points": [
+        [
+          88,
+          144
+        ],
+        [
+          92,
+          144
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_nudo_pasarela",
+      "to": "ilmar_nudo_plaza",
+      "points": [
+        [
+          92,
+          144
+        ],
+        [
+          96,
+          144
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_nudo_plaza",
+      "to": "ilmar_nudo_cocina",
+      "points": [
+        [
+          96,
+          144
+        ],
+        [
+          100,
+          144
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_nudo_cocina",
+      "to": "ilmar_nudo_velas",
+      "points": [
+        [
+          100,
+          144
+        ],
+        [
+          100,
+          148
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_nudo_velas",
+      "to": "ilmar_nudo_redes",
+      "points": [
+        [
+          100,
+          148
+        ],
+        [
+          96,
+          148
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_nudo_redes",
+      "to": "ilmar_nudo_mercado",
+      "points": [
+        [
+          96,
+          148
+        ],
+        [
+          92,
+          148
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_nudo_mercado",
+      "to": "ilmar_nudo_escuela",
+      "points": [
+        [
+          92,
+          148
+        ],
+        [
+          88,
+          148
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_nudo_escuela",
+      "to": "ilmar_nudo_cuidados",
+      "points": [
+        [
+          88,
+          148
+        ],
+        [
+          84,
+          148
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_nudo_cuidados",
+      "to": "ilmar_nudo_mastil",
+      "points": [
+        [
+          84,
+          148
+        ],
+        [
+          80,
+          148
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_nudo_mastil",
+      "to": "ilmar_nudo_bodega",
+      "points": [
+        [
+          80,
+          148
+        ],
+        [
+          76,
+          148
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_nudo_bodega",
+      "to": "ilmar_bajos_arena",
+      "points": [
+        [
+          76,
+          148
+        ],
+        [
+          72,
+          148
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_bajos_arena",
+      "to": "ilmar_bajos_charcas",
+      "points": [
+        [
+          72,
+          148
+        ],
+        [
+          72,
+          152
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_bajos_charcas",
+      "to": "ilmar_bajos_poste",
+      "points": [
+        [
+          72,
+          152
+        ],
+        [
+          76,
+          152
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_bajos_poste",
+      "to": "ilmar_sargazo_borde",
+      "points": [
+        [
+          76,
+          152
+        ],
+        [
+          80,
+          152
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_sargazo_borde",
+      "to": "ilmar_sargazo_claro",
+      "points": [
+        [
+          80,
+          152
+        ],
+        [
+          84,
+          152
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_sargazo_claro",
+      "to": "ilmar_sargazo_hondo",
+      "points": [
+        [
+          84,
+          152
+        ],
+        [
+          88,
+          152
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_sargazo_hondo",
+      "to": "ilmar_sargazo_nido",
+      "points": [
+        [
+          88,
+          152
+        ],
+        [
+          92,
+          152
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_sargazo_nido",
+      "to": "ilmar_sargazo_salida",
+      "points": [
+        [
+          92,
+          152
+        ],
+        [
+          96,
+          152
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_sargazo_salida",
+      "to": "ilmar_islote_gaviotas",
+      "points": [
+        [
+          96,
+          152
+        ],
+        [
+          100,
+          152
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_islote_gaviotas",
+      "to": "ilmar_islote_cima",
+      "points": [
+        [
+          100,
+          152
+        ],
+        [
+          100,
+          156
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_islote_cima",
+      "to": "ilmar_cueva_entrada",
+      "points": [
+        [
+          100,
+          156
+        ],
+        [
+          96,
+          156
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_cueva_entrada",
+      "to": "ilmar_cueva_galeria",
+      "points": [
+        [
+          96,
+          156
+        ],
+        [
+          92,
+          156
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_cueva_galeria",
+      "to": "ilmar_cueva_lago",
+      "points": [
+        [
+          92,
+          156
+        ],
+        [
+          88,
+          156
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_cueva_lago",
+      "to": "ilmar_cueva_fondo",
+      "points": [
+        [
+          88,
+          156
+        ],
+        [
+          84,
+          156
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_cueva_fondo",
+      "to": "ilmar_cascos_playa",
+      "points": [
+        [
+          84,
+          156
+        ],
+        [
+          80,
+          156
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_cascos_playa",
+      "to": "ilmar_cascos_proa",
+      "points": [
+        [
+          80,
+          156
+        ],
+        [
+          76,
+          156
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_cascos_proa",
+      "to": "ilmar_cascos_bodega",
+      "points": [
+        [
+          76,
+          156
+        ],
+        [
+          72,
+          156
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_cascos_bodega",
+      "to": "ilmar_cascos_cubierta",
+      "points": [
+        [
+          72,
+          156
+        ],
+        [
+          72,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_cascos_cubierta",
+      "to": "ilmar_cascos_muelle_pulpo",
+      "points": [
+        [
+          72,
+          160
+        ],
+        [
+          76,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_cascos_muelle_pulpo",
+      "to": "ilmar_cascos_torre",
+      "points": [
+        [
+          76,
+          160
+        ],
+        [
+          80,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_cascos_torre",
+      "to": "ilmar_ruta_boyas",
+      "points": [
+        [
+          80,
+          160
+        ],
+        [
+          84,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ruta_boyas",
+      "to": "ilmar_ruta_remolino",
+      "points": [
+        [
+          84,
+          160
+        ],
+        [
+          88,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ruta_remolino",
+      "to": "ilmar_ruta_banco",
+      "points": [
+        [
+          88,
+          160
+        ],
+        [
+          92,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ruta_banco",
+      "to": "ilmar_ruta_niebla",
+      "points": [
+        [
+          92,
+          160
+        ],
+        [
+          96,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ruta_niebla",
+      "to": "ilmar_ruta_borde",
+      "points": [
+        [
+          96,
+          160
+        ],
+        [
+          100,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "home:ilmar",
+      "to": "ilmar_nudo_plaza",
+      "points": [
+        [
+          120,
+          192
+        ],
+        [
+          96,
+          144
         ]
       ]
     }

@@ -55,9 +55,13 @@ ACHIEVEMENTS = [
     ("tratados_quellor", "Guardián de los Tratados", "Lee los cuatro Tratados de Quellor y cuéntalos a la Matriarca", "tratados_quellor", 1),
     ("segunda_entrada_cumbres", "El Río que Respira", "Cruza el paso subterráneo de la cantera de Veyra hasta el Santuario del Resuello", "segunda_entrada_cumbres", 1),
     ("forjado_primer_aliento", "Forjado en el Primer Aliento", "Forja una pieza con materiales de dragón", "forjado_primer_aliento", 1),
+    ("ilmar_mas_alla", "Más allá de los canales", "Llega al Rompeolas", "ilmar_mas_alla", 1),
+    ("ilmar_nudo_marea", "Atado con nudo de marea", "Aprende el nudo de marea en la Escuela de nudos", "ilmar_nudo_marea", 1),
+    ("ilmar_mar_respira", "El mar respira", "Cierra el misterio de las barcas desatadas", "ilmar_mar_respira", 1),
+    ("ilmar_brazos_mas", "Brazos de más", "Vence al Pulpo de los Muelles", "ilmar_brazos_mas", 1),
 ]
 
-assert len(ACHIEVEMENTS) == 53
+assert len(ACHIEVEMENTS) == 57
 
 
 def metrics(state, content, world):
@@ -102,6 +106,10 @@ def metrics(state, content, world):
         "tratados_quellor": int("hilo_tratados_quellor_concluido" in state.get("flags", [])),
         "segunda_entrada_cumbres": int("paso_cantera_cumbres_cruzado" in state.get("flags", []) or ("cumbres_santuario_resuello" in visited and "cantera_cauce_termico" in visited)),
         "forjado_primer_aliento": int("forjado_primer_aliento" in state.get("flags", [])),
+        "ilmar_mas_alla": int("ilmar_rompeolas" in visited),
+        "ilmar_nudo_marea": int("ilmar_nudo_de_marea" in state.get("flags", [])),
+        "ilmar_mar_respira": int("ilmar_misterio_completado" in state.get("flags", [])),
+        "ilmar_brazos_mas": int(any(flag.endswith(":pulpo_muelles") for flag in victories)),
     }
 
 

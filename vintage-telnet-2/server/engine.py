@@ -607,6 +607,10 @@ class Engine:
         else:
             if creature.get('defeat_text'):state['events'].append(event('world',creature['defeat_text']))
             state['events'].append(event('reward',f"Vences a {creature['name']}. Ganas {gain} XP; este enfrentamiento no entrega sellos."))
+        stolen=combat.get('stolen_item')
+        if stolen:
+            self.add_item(state,stolen.get('catalog_id',stolen['id'].split(':')[0]))
+            state['events'].append(event('discovery',f"La Gaviota ladrona suelta {stolen['name']} y lo guardas de nuevo."))
         active_numen=m.get_active_numen(state)
         if active_numen:
             state['events'].append(event('info',m.pick_numen_reaction(active_numen,'combate_fin',now=self.clock(),rng=self.rng)))
@@ -867,6 +871,13 @@ class Engine:
                 actions.append({'id':'apoyo_numen','label':f"Apoyo de {active_numen['name']} ({numen_mod.get('power_name','Apoyo')})",'description':numen_mod.get('power_desc','Apoyo de tu compañero Númen.'),'disabled':bool(numen_cd),'reason':f"Recarga: {numen_cd} rondas" if numen_cd else numen_mod.get('power_desc','')})
             if combat['creature']=='mordelinde' and room.get('combat_context',{}).get('escape_can_be_opened'):
                 actions.insert(0,{'id':'abrir_salida','label':'Dejar libre la salida del Mordelinde'})
+            if room.get('combat_context',{}).get('in_boat'):
+                actions.extend([
+                    {'id':'remar','target':'esquivar','label':'Remar para esquivar','reason':'Cambias de posición para evitar la siguiente respuesta del rival.'},
+                    {'id':'remar','target':'acercar','label':'Remar para acercar al rival','reason':'Te colocas más cerca y mejoras la precisión de tu siguiente ataque.'},
+                    {'id':'cortar_amarras','label':'Cortar amarras','disabled':not combat.get('boarding'),
+                     'reason':'Termina el abordaje y el rival vuelve al agua; no recibes botín.' if combat.get('boarding') else 'Solo sirve cuando el rival ha abordado.'},
+                ])
             if combat.get('intervention'):
                 for available in actions:
                     available['disabled']=True;available['reason']='Tu decisión está preparada para esta ronda.'
@@ -883,7 +894,8 @@ class Engine:
         for direction,destination in room.get('exits',{}).items():
             gate=room.get('exit_requirements',{}).get(direction,{})
             _,origin=self.region_for(character['species'])
-            gate_open=destination==origin['settlement'] or destination in state['visited'] or state.get('tester_enabled') is True or self.allowed(gate,state,world)
+            time_open=not gate.get('requires_time') or self.allowed(gate,state,world)
+            gate_open=time_open and (destination==origin['settlement'] or destination in state['visited'] or state.get('tester_enabled') is True or self.allowed(gate,state,world))
             actions.append({'id':'mover','target':direction,'label':f"{direction.capitalize()} · {self.content.rooms[destination]['name'] if destination in state['visited'] else 'Salida por explorar'}",'disabled':not gate_open,'reason':gate.get('text','Solicita permiso antes de entrar.') if not gate_open else ''})
         _,region=self.region_for(character['species'])
         if state['location']==region['settlement']:actions.append({'id':'mover','target':'hogar','label':'Regresar a tu hogar'})
@@ -1200,6 +1212,7 @@ class Engine:
                 aliases.add(normalize('examinar '+target))
                 aliases.add(normalize('x '+target))
             elif id=='mirar_direccion':aliases.update(normalize(v) for v in ('mirar '+target,'mirar al '+target,'mirar hacia el '+target))
+            elif id=='remar':aliases.add(normalize('remar '+target))
             elif id=='hablar':
                 npc=self.content.npcs.get(target,{})
                 for prefix in ('hablar','hablar con','conversar con'):
@@ -1600,6 +1613,14 @@ class Engine:
         candidate=next((a for a in candidates if a['id']==action and (a.get('target')==target or (target is None and action in ('cuidar_numen','alimentar_numen'))) and (a.get('topic') is None or a.get('topic')==intent.get('topic'))),None)
         if not candidate or candidate.get('disabled'):raise RuleError((candidate or {}).get('reason') or 'Esa acción no está disponible en tu situación actual.',409)
         state['events']=[]
+        if state['combat'] and action=='cortar_amarras':
+            combat=state['combat']
+            if not room.get('combat_context',{}).get('in_boat') or not combat.get('boarding'):
+                raise RuleError('Solo puedes cortar amarras durante un abordaje en barca.',409)
+            world.setdefault('encounters',{}).pop(f"{state['location']}:{combat['creature']}",None)
+            state['combat']=None
+            state['events']=[event('action','Cortas las amarras del abordaje. El rival vuelve al agua y el combate termina sin botín.')]
+            return
         if state['combat']:
             combat=state['combat']
             if combat.get('intervention'):raise RuleError('Ya has decidido tu intervención para esta ronda.',409)
@@ -1725,12 +1746,22 @@ class Engine:
             preps=m.preparations_for(profile,start_hp)
             prep_action=preps[0] if preps else profile.get('prepared_action')
             state['combat']={'creature':target,'profile':profile,'hp':start_hp,'round':0,'next_round':self.clock()+4,'prepared':bool(prep_action),'prepared_action':prep_action,'cooldown':0,
+                             **({'boarding':True} if room.get('combat_context',{}).get('in_boat') else {}),
                              **({'illustration':creature['illustration']} if creature.get('combatant_kind')=='human' and creature.get('illustration') else {})}
+            if target=='gaviota_ladrona':
+                common=next((i for i in state['inventory'] if i.get('kind') in ('material','consumable') and i.get('id') not in ('bocado_numen',)),None)
+                if common:
+                    stolen=dict(common)
+                    if common.get('quantity',1)>1:common['quantity']-=1
+                    else:state['inventory'].remove(common)
+                    state['combat']['stolen_item']=stolen
             if creature.get('combatant_kind')=='human':self.record_rival(state,room,target,creature)
             world.setdefault('creature_states',{}).setdefault(ckey,{})['hp']=start_hp
             self.observe(state,room,world)
             if target in state['bestiary']:state['bestiary'][target]['status']='encontrado'
             state['events']=[event('danger',creature.get('combat_intro',creature.get('warning',f"{creature['name']} responde a tu acercamiento. Puedes intervenir antes de que actúe.")))]
+            if state['combat'].get('stolen_item'):
+                state['events'].append(event('danger','La Gaviota ladrona toma un objeto común de tu mochila. Si la vences, lo dejará caer.'))
             prepared=m.preparation(state['combat'])
             if prepared and prepared.get('tell'):state['events'].append(event('danger',prepared['tell']))
             if falls:state['events'].append(event('info',f"{creature['name']} aún arrastra las marcas de tus intentos anteriores: pelea con {10*falls}% menos de vida y de fuerza. Observa su preparación y responde a tiempo."))

@@ -1259,6 +1259,250 @@
       "presagio": "Las columnas de vapor del lago laten al mismo ritmo, como un corazón gigante. El aire huele a lluvia caliente y todas las montañas parecen mirar hacia el Trono.",
       "warning": "El Archidragón Ignis-Aethel abre los ojos y en ellos se refleja el cielo entero. No tiene prisa ni rabia: espera tu decisión. Todavía puedes retirarte con respeto.",
       "illustration": "/client/art/bestiary/archidragon_ignis_aethel-anime-v1.webp"
+    },
+    "anguila_sargazo": {
+      "id": "anguila_sargazo",
+      "name": "Anguila del sargazo",
+      "region": "ilmar",
+      "description": "Se desliza entre las hojas y busca una abertura para volver a su refugio.",
+      "presagio": "Mantener libre el paso permite que la anguila se aparte.",
+      "warning": "Mantener libre el paso permite que la anguila se aparte.",
+      "habitat": "Anguila del sargazo vive entre aguas, arena, algas o pilotes de la bahía y deja espacio para pasar.",
+      "combat_intro": "Anguila del sargazo se mueve frente a ti. Puedes observar su ritmo y elegir cómo responder.",
+      "defeat_text": "Anguila del sargazo se aparta y vuelve a su rincón de la bahía.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 1 (2026-12-10)",
+      "material": "material_anguila_sargazo",
+      "illustration": "/client/art/bestiary/anguila_sargazo-anime-v1.webp",
+      "loot": [
+        {
+          "item": "material_anguila_sargazo",
+          "chance": 0.55
+        }
+      ]
+    },
+    "cangrejo_charca_gigante": {
+      "id": "cangrejo_charca_gigante",
+      "name": "Cangrejo de charca gigante",
+      "region": "ilmar",
+      "description": "Levanta una pinza y da un paso de lado; protege su charca sin salir de ella.",
+      "presagio": "La pinza avisa antes de que se acerque.",
+      "warning": "La pinza avisa antes de que se acerque.",
+      "habitat": "Cangrejo de charca gigante vive entre aguas, arena, algas o pilotes de la bahía y deja espacio para pasar.",
+      "combat_intro": "Cangrejo de charca gigante se mueve frente a ti. Puedes observar su ritmo y elegir cómo responder.",
+      "defeat_text": "Cangrejo de charca gigante se aparta y vuelve a su rincón de la bahía.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 1 (2026-12-10)",
+      "material": "material_cangrejo_charca_gigante",
+      "illustration": "/client/art/bestiary/cangrejo_charca_gigante-anime-v1.webp",
+      "loot": [
+        {
+          "item": "material_cangrejo_charca_gigante",
+          "chance": 0.55
+        }
+      ]
+    },
+    "gaviota_ladrona": {
+      "id": "gaviota_ladrona",
+      "name": "Gaviota ladrona",
+      "region": "ilmar",
+      "description": "Baja en círculos y toma un objeto común de la mochila; lo suelta cuando termina el encuentro.",
+      "presagio": "Mira las alas antes de que baje por algo brillante.",
+      "warning": "Mira las alas antes de que baje por algo brillante.",
+      "habitat": "Gaviota ladrona vive entre aguas, arena, algas o pilotes de la bahía y deja espacio para pasar.",
+      "combat_intro": "Gaviota ladrona se mueve frente a ti. Puedes observar su ritmo y elegir cómo responder.",
+      "defeat_text": "Gaviota ladrona se aparta y vuelve a su rincón de la bahía.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 1 (2026-12-10)",
+      "material": "material_gaviota_ladrona",
+      "illustration": "/client/art/bestiary/gaviota_ladrona-anime-v1.webp",
+      "loot": [
+        {
+          "item": "material_gaviota_ladrona",
+          "chance": 0.55
+        }
+      ]
+    },
+    "medusa_luz": {
+      "id": "medusa_luz",
+      "name": "Medusa de luz",
+      "region": "ilmar",
+      "description": "Flota como una lámpara pequeña; su luz es suave y deja una luz de medusa útil más adelante.",
+      "presagio": "Su brillo marca dónde está sin acercarse.",
+      "warning": "Su brillo marca dónde está sin acercarse.",
+      "habitat": "Medusa de luz vive entre aguas, arena, algas o pilotes de la bahía y deja espacio para pasar.",
+      "combat_intro": "Medusa de luz se mueve frente a ti. Puedes observar su ritmo y elegir cómo responder.",
+      "defeat_text": "Medusa de luz se aparta y vuelve a su rincón de la bahía.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 1 (2026-12-10)",
+      "material": "luz_medusa",
+      "illustration": "/client/art/bestiary/medusa_luz-anime-v1.webp",
+      "loot": [
+        {
+          "item": "luz_medusa",
+          "chance": 0.55
+        }
+      ]
+    },
+    "raya_arena": {
+      "id": "raya_arena",
+      "name": "Raya de arena",
+      "region": "ilmar",
+      "description": "Mueve la arena con las aletas y se aleja si encuentra espacio.",
+      "presagio": "Una línea suave en el fondo muestra su camino.",
+      "warning": "Una línea suave en el fondo muestra su camino.",
+      "habitat": "Raya de arena vive entre aguas, arena, algas o pilotes de la bahía y deja espacio para pasar.",
+      "combat_intro": "Raya de arena se mueve frente a ti. Puedes observar su ritmo y elegir cómo responder.",
+      "defeat_text": "Raya de arena se aparta y vuelve a su rincón de la bahía.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 1 (2026-12-10)",
+      "material": "material_raya_arena",
+      "illustration": "/client/art/bestiary/raya_arena-anime-v1.webp",
+      "loot": [
+        {
+          "item": "material_raya_arena",
+          "chance": 0.55
+        }
+      ]
+    },
+    "pez_espada_joven": {
+      "id": "pez_espada_joven",
+      "name": "Pez espada joven",
+      "region": "ilmar",
+      "description": "Nada en vueltas amplias y cambia de rumbo al ver el remo.",
+      "presagio": "El brillo de su lomo avisa por dónde pasará.",
+      "warning": "El brillo de su lomo avisa por dónde pasará.",
+      "habitat": "Pez espada joven vive entre aguas, arena, algas o pilotes de la bahía y deja espacio para pasar.",
+      "combat_intro": "Pez espada joven se mueve frente a ti. Puedes observar su ritmo y elegir cómo responder.",
+      "defeat_text": "Pez espada joven se aparta y vuelve a su rincón de la bahía.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 1 (2026-12-10)",
+      "material": "material_pez_espada_joven",
+      "illustration": "/client/art/bestiary/pez_espada_joven-anime-v1.webp",
+      "loot": [
+        {
+          "item": "material_pez_espada_joven",
+          "chance": 0.55
+        }
+      ]
+    },
+    "langosta_roca": {
+      "id": "langosta_roca",
+      "name": "Langosta de roca",
+      "region": "ilmar",
+      "description": "Sale de una grieta y hace sonar las pinzas contra la piedra.",
+      "presagio": "Las pinzas golpean despacio antes de que se mueva.",
+      "warning": "Las pinzas golpean despacio antes de que se mueva.",
+      "habitat": "Langosta de roca vive entre aguas, arena, algas o pilotes de la bahía y deja espacio para pasar.",
+      "combat_intro": "Langosta de roca se mueve frente a ti. Puedes observar su ritmo y elegir cómo responder.",
+      "defeat_text": "Langosta de roca se aparta y vuelve a su rincón de la bahía.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 1 (2026-12-10)",
+      "material": "material_langosta_roca",
+      "illustration": "/client/art/bestiary/langosta_roca-anime-v1.webp",
+      "loot": [
+        {
+          "item": "material_langosta_roca",
+          "chance": 0.55
+        }
+      ]
+    },
+    "morena_muelle": {
+      "id": "morena_muelle",
+      "name": "Morena del muelle",
+      "region": "ilmar",
+      "description": "Asoma el hocico entre los pilotes y vuelve a su hueco cuando pasa una ola.",
+      "presagio": "Las burbujas señalan su escondite bajo el muelle.",
+      "warning": "Las burbujas señalan su escondite bajo el muelle.",
+      "habitat": "Morena del muelle vive entre aguas, arena, algas o pilotes de la bahía y deja espacio para pasar.",
+      "combat_intro": "Morena del muelle se mueve frente a ti. Puedes observar su ritmo y elegir cómo responder.",
+      "defeat_text": "Morena del muelle se aparta y vuelve a su rincón de la bahía.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 1 (2026-12-10)",
+      "material": "material_morena_muelle",
+      "illustration": "/client/art/bestiary/morena_muelle-anime-v1.webp",
+      "loot": [
+        {
+          "item": "material_morena_muelle",
+          "chance": 0.55
+        }
+      ]
+    },
+    "pulpo_muelles": {
+      "id": "pulpo_muelles",
+      "name": "Pulpo de los Muelles",
+      "region": "ilmar",
+      "description": "Sus brazos se enredan entre pilotes; parece jugar a cambiar de escondite.",
+      "presagio": "Las ventosas dejan círculos limpios sobre la madera.",
+      "warning": "Las ventosas dejan círculos limpios sobre la madera.",
+      "habitat": "Pulpo de los Muelles vive entre aguas, arena, algas o pilotes de la bahía y deja espacio para pasar.",
+      "combat_intro": "Pulpo de los Muelles se mueve frente a ti. Puedes observar su ritmo y elegir cómo responder.",
+      "defeat_text": "Pulpo de los Muelles se aparta y vuelve a su rincón de la bahía.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 1 (2026-12-10)",
+      "material": "material_pulpo_muelles",
+      "illustration": "/client/art/bestiary/pulpo_muelles-anime-v1.webp",
+      "loot": [
+        {
+          "item": "material_pulpo_muelles",
+          "chance": 0.55
+        }
+      ]
+    },
+    "rasco": {
+      "id": "rasco",
+      "name": "Rasco",
+      "region": "ilmar",
+      "description": "Rasco aparece con una cuerda en la mano y pregunta si encontraste una barca suelta.",
+      "presagio": "Una cuerda cortada queda sobre una tabla, junto a huellas que se alejan.",
+      "warning": "Rasco aparece con una cuerda en la mano y pregunta si encontraste una barca suelta. Puedes hablar, apartarte o responder al reto.",
+      "habitat": "Se mueve entre barcas y pasarelas de la bahía.",
+      "combatant_kind": "human",
+      "combat_intro": "Rasco aparece con una cuerda en la mano y pregunta si encontraste una barca suelta. El reto empieza sin golpes sorpresa.",
+      "defeat_text": "Rasco enrolla su cuerda y suspira. «Está bien, está bien: yo solo preguntaba por una barca. Las que se desatan no son mías, lo juro por mi gorro.» Se hace a un lado y te deja pasar.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/rasco-anime-v1.webp",
+      "source": "Rivales originales de Ilmar.",
+      "loot": [
+        {
+          "item": "cordel_cortacabos",
+          "chance": 0.6
+        }
+      ]
+    },
+    "cortacabo_mara": {
+      "id": "cortacabo_mara",
+      "name": "Mara de los Cortacabos",
+      "region": "ilmar",
+      "description": "Mara da un paso atrás para no golpear a nadie con su cuchillo de trabajo.",
+      "presagio": "Una cuerda cortada queda sobre una tabla, junto a huellas que se alejan.",
+      "warning": "Mara da un paso atrás para no golpear a nadie con su cuchillo de trabajo. Puedes hablar, apartarte o responder al reto.",
+      "habitat": "Se mueve entre barcas y pasarelas de la bahía.",
+      "combatant_kind": "human",
+      "combat_intro": "Mara da un paso atrás para no golpear a nadie con su cuchillo de trabajo. El reto empieza sin golpes sorpresa.",
+      "defeat_text": "Mara guarda el cuchillo de trabajo y se frota la nariz. «Se me enredó la cuerda y se me enredó la cabeza. Ve, ve; yo me quedo a desenredar las dos.» Te abre paso con una media sonrisa.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/cortacabo_mara-anime-v1.webp",
+      "source": "Rivales originales de Ilmar.",
+      "species": "marevyn",
+      "loot": [
+        {
+          "item": "cordel_cortacabos",
+          "chance": 0.6
+        }
+      ]
+    },
+    "cortacabo_bolo": {
+      "id": "cortacabo_bolo",
+      "name": "Bolo de los Cortacabos",
+      "region": "ilmar",
+      "description": "Bolo lleva un rollo de cuerda demasiado grande para su mochila.",
+      "presagio": "Una cuerda cortada queda sobre una tabla, junto a huellas que se alejan.",
+      "warning": "Bolo lleva un rollo de cuerda demasiado grande para su mochila. Puedes hablar, apartarte o responder al reto.",
+      "habitat": "Se mueve entre barcas y pasarelas de la bahía.",
+      "combatant_kind": "human",
+      "combat_intro": "Bolo lleva un rollo de cuerda demasiado grande para su mochila. El reto empieza sin golpes sorpresa.",
+      "defeat_text": "Bolo se sienta sobre su rollo de cuerda, resoplando. «Pesa más de lo que parece. Y tú, más listo de lo que parecías.» Se rasca la cabeza y te deja libre el camino.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/cortacabo_bolo-anime-v1.webp",
+      "source": "Rivales originales de Ilmar.",
+      "loot": [
+        {
+          "item": "cordel_cortacabos",
+          "chance": 0.6
+        }
+      ]
     }
   },
   "items": {
@@ -2702,6 +2946,118 @@
       "kind": "quest",
       "description": "Campana pequeña de basalto hueco, con una boquilla ancha y una tira de cuero. La Maestra dice que es un prototipo y que todavía no permite bucear.",
       "chronicle": "La Campana de Aliento empezó como una pregunta de un viajero: cómo podría escuchar bajo el agua sin confundir el ruido con una voz. Sarka no tenía una respuesta. Pidió ayuda a los archivistas Quellor, que trajeron dibujos de cámaras vacías y conductos por donde el vapor subía desde la roca.\n\nEl objeto se hizo de basalto hueco, pero todavía no guarda aire ni protege a quien se sumerge. La boquilla solo deja pasar el sonido de manera distinta cuando se prueba en seco. Sarka la marcó como prototipo para que nadie la confunda con equipo terminado ni intente usarla donde no puede respirar.\n\nEn la galería, una nota acompaña la campana: «Primero entender qué necesita una persona; luego construir algo que de verdad la ayude». Cuando el mundo de las aguas largas esté listo, otras manos tendrán que probarla, corregirla y decidir qué hace. Por ahora es una pieza forjada y una promesa de trabajo futuro.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado."
+    },
+    "luz_medusa": {
+      "id": "luz_medusa",
+      "name": "Luz de medusa",
+      "kind": "material",
+      "description": "Una lucecita marina suave que puede servir para explorar lugares oscuros.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "cinta_azul_ilmar": {
+      "id": "cinta_azul_ilmar",
+      "name": "Cinta azul de Ilmar",
+      "kind": "quest",
+      "description": "Una cinta de amarre encontrada junto a la ruta de las barcas.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "vidrio_verde_pulido": {
+      "id": "vidrio_verde_pulido",
+      "name": "Vidrio verde pulido",
+      "kind": "material",
+      "description": "Un trozo de vidrio sin filos, redondeado durante mucho tiempo por el mar.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "carta_nautica_oleana": {
+      "id": "carta_nautica_oleana",
+      "name": "Carta náutica de Oleana",
+      "kind": "quest",
+      "description": "Un mapa con la bahía, la media luna de islas y el centro marcado con lápiz.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "sardinas_nudo": {
+      "id": "sardinas_nudo",
+      "name": "Sardinas del Nudo",
+      "kind": "material",
+      "description": "Sardinas pequeñas que nadan cerca de las redes del pueblo flotante.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "pulpito_charca": {
+      "id": "pulpito_charca",
+      "name": "Pulpito de charca",
+      "kind": "material",
+      "description": "Un pulpito pequeño de charca, parte de la pesca de los bajos.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "material_anguila_sargazo": {
+      "id": "material_anguila_sargazo",
+      "name": "Recuerdo de anguila del sargazo",
+      "kind": "material",
+      "description": "Un material común recogido con cuidado en la bahía.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "material_cangrejo_charca_gigante": {
+      "id": "material_cangrejo_charca_gigante",
+      "name": "Recuerdo de cangrejo de charca gigante",
+      "kind": "material",
+      "description": "Un material común recogido con cuidado en la bahía.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "material_gaviota_ladrona": {
+      "id": "material_gaviota_ladrona",
+      "name": "Recuerdo de gaviota ladrona",
+      "kind": "material",
+      "description": "Un material común recogido con cuidado en la bahía.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "material_raya_arena": {
+      "id": "material_raya_arena",
+      "name": "Recuerdo de raya de arena",
+      "kind": "material",
+      "description": "Un material común recogido con cuidado en la bahía.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "material_pez_espada_joven": {
+      "id": "material_pez_espada_joven",
+      "name": "Recuerdo de pez espada joven",
+      "kind": "material",
+      "description": "Un material común recogido con cuidado en la bahía.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "material_langosta_roca": {
+      "id": "material_langosta_roca",
+      "name": "Recuerdo de langosta de roca",
+      "kind": "material",
+      "description": "Un material común recogido con cuidado en la bahía.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "material_morena_muelle": {
+      "id": "material_morena_muelle",
+      "name": "Recuerdo de morena del muelle",
+      "kind": "material",
+      "description": "Un material común recogido con cuidado en la bahía.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "material_pulpo_muelles": {
+      "id": "material_pulpo_muelles",
+      "name": "Recuerdo de pulpo de los muelles",
+      "kind": "material",
+      "description": "Un material común recogido con cuidado en la bahía.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "banco_plateado": {
+      "id": "banco_plateado",
+      "name": "Banco plateado",
+      "kind": "material",
+      "description": "Un pez de escamas plateadas que sólo aparece en aguas tranquilas.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "cordel_cortacabos": {
+      "id": "cordel_cortacabos",
+      "name": "Cordel de los Cortacabos",
+      "kind": "material",
+      "description": "Un tramo de cuerda recuperado después de que los saqueadores se marchan.",
+      "source": "Mar de Ilmar, zona 1 (2026-12-10)"
     }
   },
   "quests": {
@@ -3397,6 +3753,32 @@
         {
           "item": "velo_arroyo",
           "rarity": "poco_comun"
+        }
+      ]
+    },
+    "ilmar_nudo_redes": {
+      "id": "ilmar_nudo_redes",
+      "fish": [
+        {
+          "item": "sardinas_nudo",
+          "rarity": "comun"
+        },
+        {
+          "item": "pulpito_charca",
+          "rarity": "poco_comun"
+        }
+      ]
+    },
+    "ilmar_ruta_banco": {
+      "id": "ilmar_ruta_banco",
+      "fish": [
+        {
+          "item": "banco_plateado",
+          "rarity": "raro"
+        },
+        {
+          "item": "sardinas_nudo",
+          "rarity": "comun"
         }
       ]
     }
