@@ -1,0 +1,14 @@
+{
+  "asset_id": "cumbres_antesala_primer_aliento",
+  "generation_tool": "native image_gen",
+  "sha256": "eb290ad088873173dbdc47f70d0f34ce89a3580acd0c7865d3b1d691f348b450",
+  "bytes": 194716,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "antesala-bg.png",
+  "normalization": "Proportional center crop, resize and WebP compression (quality 84)",
+  "review": "SELF_REVIEW_PASS",
+  "prompt": "Anime, antesala Pyrrok de basalto tibio, bancos redondeados, respiradero alto, arco hacia la residencia, luz serena, sin texto ni rosa."
+}

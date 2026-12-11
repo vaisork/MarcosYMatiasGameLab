@@ -1,4 +1,4 @@
-"""Exhaustive end-to-end integration tests for the complete Cumbres Veladas dragon world (50 rooms)."""
+"""Integration checks for the five Cumbres areas and the Primer Aliento forge."""
 import unittest
 from pathlib import Path
 from server import mechanics as m
@@ -70,24 +70,27 @@ class CumbresMundoCompletoTests(unittest.TestCase):
             room = self.engine.room(self.character, self.world)
             self.assertEqual(room['id'], room_id)
 
-    def test_all_fifty_rooms_exist_and_cover_all_five_areas(self):
+    def test_all_fifty_four_cumbres_rooms_exist_and_cover_all_five_areas(self):
         cumbres_rooms = [rid for rid in self.content.rooms if rid.startswith('cumbres_')]
-        self.assertEqual(len(cumbres_rooms), 50)
+        self.assertEqual(len(cumbres_rooms), 54)
+        self.assertTrue({'cumbres_antesala_primer_aliento', 'cumbres_forja_primer_aliento',
+                         'cumbres_galeria_primer_aliento', 'cumbres_mirador_primer_aliento'} <= set(cumbres_rooms))
+        core_rooms = [rid for rid in cumbres_rooms if not rid.endswith('primer_aliento')]
 
         # Check each area has exactly 10 rooms
-        area1 = [r for r in cumbres_rooms if any(x in r for x in ['paso_escamas', 'tunel', 'ciego', 'fumarolas', 'azufre', 'manantial', 'refugio', 'pilares', 'grieta', 'umbral'])]
+        area1 = [r for r in core_rooms if any(x in r for x in ['paso_escamas', 'tunel', 'ciego', 'fumarolas', 'azufre', 'manantial', 'refugio', 'pilares', 'grieta', 'umbral'])]
         self.assertEqual(len(area1), 10)
 
-        area2 = [r for r in cumbres_rooms if any(x in r for x in ['balcon', 'terrazas', 'resonadores', 'nidos', 'plaza_escamas', 'taller', 'bastion', 'residencia', 'puerta_clanes', 'salon_ceniza'])]
+        area2 = [r for r in core_rooms if any(x in r for x in ['balcon', 'terrazas', 'resonadores', 'nidos', 'plaza_escamas', 'taller', 'bastion', 'residencia', 'puerta_clanes', 'salon_ceniza'])]
         self.assertEqual(len(area2), 10)
 
-        area3 = [r for r in cumbres_rooms if any(x in r for x in ['atrio', 'primera_edad', 'segunda_edad', 'ala_ecos', 'prismas', 'tratados', 'observador', 'boveda_dorada', 'cripta_sabios', 'santuario_escriba'])]
+        area3 = [r for r in core_rooms if any(x in r for x in ['atrio', 'primera_edad', 'segunda_edad', 'ala_ecos', 'prismas', 'tratados', 'observador', 'boveda_dorada', 'cripta_sabios', 'santuario_escriba'])]
         self.assertEqual(len(area3), 10)
 
-        area4 = [r for r in cumbres_rooms if any(x in r for x in ['crestas', 'torbellinos', 'cornisa_aethelgard', 'baluarte_viento', 'nido_nubes', 'espolon', 'relampago', 'hielo_ceniza', 'mirador', 'puerta_falla'])]
+        area4 = [r for r in core_rooms if any(x in r for x in ['crestas', 'torbellinos', 'cornisa_aethelgard', 'baluarte_viento', 'nido_nubes', 'espolon', 'relampago', 'hielo_ceniza', 'mirador', 'puerta_falla'])]
         self.assertEqual(len(area4), 10)
 
-        area5 = [r for r in cumbres_rooms if any(x in r for x in ['descenso_crater', 'ribera', 'hornos', 'lago', 'fosa', 'altar', 'dragon_blanco', 'camara_sabiduria', 'santuario_resuello', 'trono_caldera'])]
+        area5 = [r for r in core_rooms if any(x in r for x in ['descenso_crater', 'ribera', 'hornos', 'lago', 'fosa', 'altar', 'dragon_blanco', 'camara_sabiduria', 'santuario_resuello', 'trono_caldera'])]
         self.assertEqual(len(area5), 10)
 
     def test_all_five_bosses_in_legend_bosses_with_achievements_and_legends(self):

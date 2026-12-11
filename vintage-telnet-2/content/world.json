@@ -2559,6 +2559,149 @@
       "description": "Cristal de nácar y fuego blanco entregado por el Archidragón como símbolo del pacto renovado.",
       "kind": "material",
       "price": 60
+    },
+    "espada_primer_aliento": {
+      "id": "espada_primer_aliento",
+      "name": "Espada del Primer Aliento",
+      "kind": "weapon",
+      "description": "Hoja ancha de basalto templado con una guarda que permite cubrirse. La escama azul forma una línea opaca en el lomo.",
+      "chronicle": "La hoja nació de una escama azul que el Dragón de las Aguas Antiguas dejó caer durante una prueba. Sarka no quiso arrancarle nada al dragón: esperó a que la pieza llegara a la orilla del Bastión y preguntó si podía usarla. La escama guardaba el frío de los canales y un brillo parecido al cielo antes del amanecer.\n\nPara darle forma, Sarka calentó basalto de la caldera hasta que cedió sin partirse. No golpeó la escama; la apoyó junto al metal y siguió sus curvas. La guarda ancha se hizo para una mano que protege mientras sostiene una promesa. Su borde no busca lucirse: sirve para mantener distancia y abrir camino.\n\nUn aprendiz llamado Eren llevó la espada a la galería, pero volvió al taller porque olvidó pulir el hueco de la empuñadura. Sarka le pidió que lo hiciera con calma. Eren entendió que el arma no estaba lista cuando parecía brillante, sino cuando su mano podía sujetarla sin dolor.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
+      "damage": 16,
+      "block": true,
+      "class_id": "juramentado",
+      "price": 780,
+      "sell_price": 195
+    },
+    "vara_aliento_quellor": {
+      "id": "vara_aliento_quellor",
+      "name": "Vara de la Corriente Guardada",
+      "kind": "weapon",
+      "description": "Foco de madera mineralizada con una escama azul en el centro. El aro deja pasar el calor sin quemar los dedos.",
+      "chronicle": "La corriente termal de la Sala de los Ecos llevó hasta Sarka una astilla azul, pulida por el agua. No era un trozo del canal ni una joya de la cámara: era una escama caída que el Clan Quellor había guardado para estudiar cómo viajaba el calor por la piedra. Sarka pidió permiso para usarla como centro de un foco.\n\nLa vara se hizo alrededor de una rama de basalto poroso. Su mango es ancho para que una mano no resbale y el aro permite que el calor salga poco a poco. La escama no contiene un hechizo. Solo recuerda la forma en que el agua encuentra su paso entre las rocas y puede ayudar a quien concentra su voluntad.\n\nLa primera vara se agrietó cuando Sarka enfrió el aro demasiado rápido. Un archivero Quellor le enseñó a esperar a que el vapor bajara por sí solo. Desde entonces, el aprendiz que ayuda en la forja cuenta sus respiraciones mientras enfría una pieza.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
+      "damage": 14,
+      "focus": true,
+      "class_id": "arcano",
+      "price": 820,
+      "sell_price": 205
+    },
+    "punal_sombra_humeante": {
+      "id": "punal_sombra_humeante",
+      "name": "Puñal de la Brasa Callada",
+      "kind": "weapon",
+      "description": "Puñal corto y ligero. Una veta de ceniza oscura recorre el mango, que cabe entero en la palma.",
+      "chronicle": "Este puñal comenzó como una brasa de la forja de Vaelok, rescatada cuando el horno ya estaba apagado. La ceniza no ardía, pero conservaba el dibujo de muchas pasadas de martillo. Sarka la mezcló con hierro de la caldera para recordar que incluso un golpe fuerte necesita pausa y dirección.\n\nUna visitante de la clase Sombra ayudó a probar el mango. No pidió una hoja larga; quería que el puñal respondiera sin estorbar sus pasos. Sarka estrechó la pieza y dejó una superficie mate para que la luz no saltara de ella. La punta sirve para encontrar una abertura, no para resolver todo con fuerza.\n\nEn la galería, el puñal está junto a una nota escrita por la ayudante: «Si no veo una salida, primero debo buscarla». Sarka conserva la nota porque dice mejor que cualquier maestro por qué un arma discreta también puede proteger.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
+      "damage": 15,
+      "class_id": "sombra",
+      "price": 720,
+      "sell_price": 180
+    },
+    "arco_artifice_basaltico": {
+      "id": "arco_artifice_basaltico",
+      "name": "Arco de las Vetas Calmas",
+      "kind": "weapon",
+      "description": "Arco de basalto flexible con cuerda trenzada. La placa gris en el centro protege el punto donde se apoya la mano.",
+      "chronicle": "La placa de Quebrarrocas llegó a la forja con marcas de líquenes y pequeños arañazos. Sarka no la trató como trofeo: la dejó sobre una mesa para que quienes conocían la criatura revisaran sus bordes. Después la usó como refuerzo de un arco, sin fingir que la placa podía contar por sí sola toda la historia del animal.\n\nEl cuerpo del arco se curva con madera endurecida por el vapor. Sarka probó varias cuerdas hasta que una trenza resistió el tirón sin chasquear. Una Artífice señaló que la zona de agarre podía lastimar la palma después de muchos disparos. La placa cubrió ese punto y repartió la presión.\n\nLa pieza recuerda a la gente del taller que una herramienta también depende de quien la prepara. La Maestra revisó la cuerda, la aprendiz revisó el agarre y el cazador que trajo la placa explicó dónde la encontró. Cada parte evitó que las otras fallaran.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
+      "damage": 16,
+      "ranged": true,
+      "class_id": "artifice",
+      "price": 760,
+      "sell_price": 190
+    },
+    "coraza_juramento_pyrrok": {
+      "id": "coraza_juramento_pyrrok",
+      "name": "Coraza del Umbral Firme",
+      "kind": "armor",
+      "description": "Coraza de basalto flexible con una escama gris sobre el pecho. Protege sin cubrir los hombros por completo.",
+      "chronicle": "Sarka encontró la escama gris en el sendero del Umbral, lejos de cualquier nido. La dejó en un estante hasta confirmar que nadie la estaba buscando. Cuando supo que podía usarla, pidió a una guardia del clan Pyrrok que probara una coraza hecha para avanzar y sostener la posición sin quedar rígida.\n\nLas placas de basalto se unen con tiras curtidas y se separan un poco al respirar. El pecho lleva la escama como recuerdo de quienes vigilan el paso, pero no como señal de rango. Cada pieza puede ajustarse; una armadura que no permite moverse termina siendo una carga.\n\nLa guardia volvió al taller después de recorrer el umbral. Dijo que el borde izquierdo rozaba su brazo cuando levantaba el escudo. Sarka limó la unión y le pidió probarla otra vez. La coraza de la galería conserva una marca corta: el sitio donde aprendieron a escuchar antes de corregir.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
+      "class_id": "juramentado",
+      "slot": "torso",
+      "armor_reduction": 0.12,
+      "price": 680,
+      "sell_price": 170
+    },
+    "manto_arcano_aguas": {
+      "id": "manto_arcano_aguas",
+      "name": "Manto de los Ecos Tibios",
+      "kind": "armor",
+      "description": "Manto de fibras oscuras con placas pequeñas de basalto cosidas en el borde. No tapa el cuello ni dificulta respirar.",
+      "chronicle": "Una archivista Quellor pidió a Sarka una protección que no pesara sobre los hombros. Pasaba horas en las cámaras de agua termal y quería llevar una pieza que aguantara las salpicaduras sin estorbar al leer. La Maestra eligió fibras resistentes y escamas pequeñas que no cerraran el movimiento.\n\nEl borde del manto lleva cristales de ventisca, pero ninguno queda expuesto como una punta. Su luz aparece cuando el aire cálido toca el hielo y se apaga al separarlos. La archivista dijo que parecía el sonido de una historia que se entiende de a poco: primero se escucha el eco, después se descubre quién habló.\n\nLa prenda no guarda mensajes ni lanza magia. Al examinarla se ve el cuidado de sus costuras, hechas para repararse sin desmontar el resto. La archivista todavía visita la forja para revisar un hilo que se suelta. Sarka siempre le ofrece una aguja y espera a que termine sola.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
+      "class_id": "arcano",
+      "slot": "torso",
+      "armor_reduction": 0.11,
+      "price": 740,
+      "sell_price": 185
+    },
+    "chaqueta_sombra_hollin": {
+      "id": "chaqueta_sombra_hollin",
+      "name": "Chaqueta de la Huella Leve",
+      "kind": "armor",
+      "description": "Chaqueta ligera de cuero oscuro con refuerzos de ceniza en codos y costados. Deja libres las rodillas.",
+      "chronicle": "La Chaqueta de la Huella Leve nació de una conversación entre Sarka y una exploradora Sombra. La visitante explicó que a veces un borde suelto se engancha en una grieta y que el ruido puede revelar dónde está quien camina. No pidió invisibilidad. Pidió una chaqueta que no estorbara al elegir por dónde pasar.\n\nSarka preparó cuero curtido y lo reforzó con polvo de la forja de Vaelok. La ceniza oscura no oculta a quien la viste; solo endurece las zonas que más rozan. En los codos añadió costuras suaves para que una caída no abra la tela de inmediato.\n\nLa exploradora probó la chaqueta en la galería y volvió con una hebra prendida en el puño. Sarka la quitó y añadió una vuelta de hilo. La marca interior lleva dos puntadas distintas: una de la Maestra y otra de la visitante, que aprendió a remendarla antes de marcharse.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
+      "class_id": "sombra",
+      "slot": "torso",
+      "armor_reduction": 0.1,
+      "price": 650,
+      "sell_price": 162
+    },
+    "chaleco_artifice_ceniza": {
+      "id": "chaleco_artifice_ceniza",
+      "name": "Chaleco de Herramientas Quietas",
+      "kind": "armor",
+      "description": "Chaleco de cuero claro con cuatro bolsillos firmes y una placa flexible sobre el pecho. Las correas pueden ajustarse.",
+      "chronicle": "Una ayudante Artífice llegó a la forja con herramientas que golpeaban entre sí cada vez que corría. No quería más bolsillos; quería que los que ya tenía fueran seguros. Sarka le pidió que trajera sus herramientas y midiera dónde quedaba cada una al moverse.\n\nEl chaleco tiene bolsillos de distintos tamaños y una correa que puede abrirse con una mano. Una escama del Ceniciento refuerza el pecho sin cubrirlo con una placa enorme. La ayudante escogió el cuero, probó cada hebilla y explicó que el espacio vacío también sirve: allí se guarda lo que haga falta durante el viaje.\n\nCuando terminó, dejaron el chaleco en la galería con una llave sin filo dentro del bolsillo mayor. No es un premio ni una herramienta encantada. Es una pieza de trabajo que recuerda que revisar el equipo antes de salir ahorra una vuelta a casa.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
+      "class_id": "artifice",
+      "slot": "torso",
+      "armor_reduction": 0.11,
+      "price": 670,
+      "sell_price": 167
+    },
+    "amuleto_clan_pyrrok": {
+      "id": "amuleto_clan_pyrrok",
+      "name": "Amuleto de la Brasa Compartida",
+      "kind": "accessory",
+      "description": "Pieza de basalto rojo con una escama pequeña en el reverso. El cordón se cambia sin romper la piedra.",
+      "chronicle": "El amuleto Pyrrok no pertenece a una familia ni se entrega al ganar una prueba. Sarka lo hizo para una visitante que preguntó cómo agradecer la hospitalidad del clan. La respuesta fue sencilla: traer una pieza útil al taller y dejar que alguien más la use después.\n\nLa piedra roja vino del borde de una fumarola, donde el basalto guarda calor sin quemar. Una escama pequeña forma un círculo abierto, igual al emblema que el clan usa para recordar que el fuego necesita aire. Si el círculo estuviera cerrado, no habría paso para el cordón ni para la respiración.\n\nCada amuleto queda distinto porque Sarka talla el nombre de quien lo recibe por dentro, nunca por fuera. Así puede recordarse quién lo hizo sin convertirlo en una medalla. La galería conserva el primero, cuyo cordón se ha cambiado muchas veces y sigue listo para quien lo necesite.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
+      "slot": "amuleto",
+      "bonus": {
+        "vida": 8,
+        "precision": 1
+      },
+      "price": 420,
+      "sell_price": 105
+    },
+    "amuleto_clan_aethelgard": {
+      "id": "amuleto_clan_aethelgard",
+      "name": "Amuleto del Viento que Regresa",
+      "kind": "accessory",
+      "description": "Círculo delgado de basalto gris con un cristal frío en el centro. Un pequeño hueco permite oír el aire al pasar.",
+      "chronicle": "Una viajera Aethelgard bajó de las terrazas después de una noche de viento. Traía una hebra rota de su capa y un cristal de ventisca que ya no quería cargar. Sarka aceptó el cristal con una condición: que la viajera explicara qué le hacía falta, en vez de pedir una pieza que nadie pudiera probar.\n\nEl amuleto tiene un hueco central por donde pasa el aire. No guarda una ráfaga ni permite volar; recuerda que el viento cambia de rumbo y que una persona puede detenerse antes de avanzar. El cristal frío queda sujeto por un aro de basalto, para que no se pierda si el cordón se rompe.\n\nLa viajera probó el ajuste y dijo que podía respirar sin sentir la piedra en la garganta. Sarka añadió un cierre fácil de abrir. En la galería se conserva un dibujo de las corrientes entre las terrazas, hecho por la propia viajera para que otras personas sepan dónde el viento suele cambiar.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
+      "slot": "amuleto",
+      "bonus": {
+        "precision": 2
+      },
+      "price": 440,
+      "sell_price": 110
+    },
+    "amuleto_clan_quellor": {
+      "id": "amuleto_clan_quellor",
+      "name": "Amuleto del Agua Recordada",
+      "kind": "accessory",
+      "description": "Disco azul oscuro con líneas talladas como canales. Una gota de agua cabe en el centro sin escaparse.",
+      "chronicle": "El amuleto Quellor nació cuando un archivista llevó a la forja un mapa de canales termales. Quería agradecer a quienes reparaban los conductos, pero no quería una medalla que dijera quién era más importante. Sarka tomó el mapa como guía y pidió permiso para copiar solo las líneas del agua.\n\nLa piedra azul se talló con caminos que se cruzan y vuelven a separarse. En el centro hay una hendidura poco profunda: retiene una gota, pero la deja salir cuando el amuleto se inclina. La forma sirve como recordatorio de que el agua encuentra muchas rutas y no necesita quedarse quieta para guardar memoria.\n\nEl archivista regresó al taller con una lista de nombres de quienes habían ayudado a cuidar los canales. Sarka no la grabó en la pieza; la guardó en el archivo para que cada nombre pudiera leerse completo. El amuleto quedó sencillo, listo para acompañar a cualquiera que quiera escuchar antes de hablar.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
+      "slot": "amuleto",
+      "bonus": {
+        "vida": 12,
+        "esquiva": 1
+      },
+      "price": 460,
+      "sell_price": 115
+    },
+    "campana_aliento": {
+      "id": "campana_aliento",
+      "name": "Campana de Aliento",
+      "kind": "quest",
+      "description": "Campana pequeña de basalto hueco, con una boquilla ancha y una tira de cuero. La Maestra dice que es un prototipo y que todavía no permite bucear.",
+      "chronicle": "La Campana de Aliento empezó como una pregunta de un viajero: cómo podría escuchar bajo el agua sin confundir el ruido con una voz. Sarka no tenía una respuesta. Pidió ayuda a los archivistas Quellor, que trajeron dibujos de cámaras vacías y conductos por donde el vapor subía desde la roca.\n\nEl objeto se hizo de basalto hueco, pero todavía no guarda aire ni protege a quien se sumerge. La boquilla solo deja pasar el sonido de manera distinta cuando se prueba en seco. Sarka la marcó como prototipo para que nadie la confunda con equipo terminado ni intente usarla donde no puede respirar.\n\nEn la galería, una nota acompaña la campana: «Primero entender qué necesita una persona; luego construir algo que de verdad la ayude». Cuando el mundo de las aguas largas esté listo, otras manos tendrán que probarla, corregirla y decidir qué hace. Por ahora es una pieza forjada y una promesa de trabajo futuro.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado."
     }
   },
   "quests": {
@@ -3278,6 +3421,113 @@
     "nhal_taller_cortezas": {
       "id": "nhal_taller_cortezas",
       "npc": "nhal_desi"
+    }
+  },
+  "forge_recipes": {
+    "espada_primer_aliento": {
+      "output": "espada_primer_aliento",
+      "materials": {
+        "escama_dragon": 1,
+        "colmillo_dragon": 1
+      },
+      "seals": 780
+    },
+    "vara_aliento_quellor": {
+      "output": "vara_aliento_quellor",
+      "materials": {
+        "escama_dragon": 1,
+        "cristal_ventisca_zephyros": 1,
+        "ceniza_forja_vaelok": 1
+      },
+      "seals": 820
+    },
+    "punal_sombra_humeante": {
+      "output": "punal_sombra_humeante",
+      "materials": {
+        "ceniza_forja_vaelok": 3,
+        "escama_ceniciento": 2
+      },
+      "seals": 720
+    },
+    "arco_artifice_basaltico": {
+      "output": "arco_artifice_basaltico",
+      "materials": {
+        "placa_quebrarrocas": 2,
+        "garra_rasgacumbres": 2,
+        "escama_ceniciento": 1
+      },
+      "seals": 760
+    },
+    "coraza_juramento_pyrrok": {
+      "output": "coraza_juramento_pyrrok",
+      "materials": {
+        "escama_ceniciento": 3,
+        "placa_quebrarrocas": 2
+      },
+      "seals": 680
+    },
+    "manto_arcano_aguas": {
+      "output": "manto_arcano_aguas",
+      "materials": {
+        "cristal_ventisca_zephyros": 2,
+        "escama_dragon": 1,
+        "fibra_espinajo": 2
+      },
+      "seals": 740
+    },
+    "chaqueta_sombra_hollin": {
+      "output": "chaqueta_sombra_hollin",
+      "materials": {
+        "ceniza_forja_vaelok": 2,
+        "cuero_curtido": 3,
+        "escama_ceniciento": 2
+      },
+      "seals": 650
+    },
+    "chaleco_artifice_ceniza": {
+      "output": "chaleco_artifice_ceniza",
+      "materials": {
+        "escama_ceniciento": 2,
+        "garra_rasgacumbres": 2,
+        "cuero_curtido": 3
+      },
+      "seals": 670
+    },
+    "amuleto_clan_pyrrok": {
+      "output": "amuleto_clan_pyrrok",
+      "materials": {
+        "ceniza_forja_vaelok": 1,
+        "escama_ceniciento": 2,
+        "escama_dragon": 1
+      },
+      "seals": 420
+    },
+    "amuleto_clan_aethelgard": {
+      "output": "amuleto_clan_aethelgard",
+      "materials": {
+        "cristal_ventisca_zephyros": 2,
+        "garra_rasgacumbres": 2,
+        "escama_dragon": 1
+      },
+      "seals": 440
+    },
+    "amuleto_clan_quellor": {
+      "output": "amuleto_clan_quellor",
+      "materials": {
+        "escama_dragon": 1,
+        "escama_dorsalodo": 1,
+        "cristal_ventisca_zephyros": 1
+      },
+      "seals": 460
+    },
+    "campana_aliento": {
+      "output": "campana_aliento",
+      "materials": {
+        "escama_dragon": 1,
+        "escama_dorsalodo": 1,
+        "ceniza_forja_vaelok": 1
+      },
+      "seals": 540
     }
   }
 }

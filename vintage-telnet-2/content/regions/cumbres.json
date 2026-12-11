@@ -806,11 +806,13 @@
       },
       "exits": {
         "sur": "cumbres_taller_basalto",
-        "este": "cumbres_puerta_clanes"
+        "este": "cumbres_puerta_clanes",
+        "oeste": "cumbres_antesala_primer_aliento"
       },
       "look": {
         "sur": "El taller de la forja queda al sur.",
-        "este": "La gran puerta de los clanes queda al oriente."
+        "este": "La gran puerta de los clanes queda al oriente.",
+        "oeste": "Un arco bajo conduce a la antesala de la nueva forja."
       },
       "arrivals": {},
       "npcs": [],
@@ -2338,6 +2340,128 @@
           "text": "Te sumerges en las aguas templadas siguiendo la corriente luminosa. La corriente te eleva con suavidad a través de una fractura de cuarzo rosa hasta una poza cristalina: la luz perlada del Santuario del Resuello Compartido te recibe en las Cumbres Veladas."
         }
       ]
+    },
+    "cumbres_antesala_primer_aliento": {
+      "id": "cumbres_antesala_primer_aliento",
+      "name": "Antesala del Primer Aliento",
+      "region": "cumbres",
+      "kind": "interior",
+      "description": "La antesala ocupa una hendidura protegida entre la Residencia Pyrrok y una pared de basalto. Dos bancos bajos permiten dejar herramientas y revisar las manos antes de entrar. Un conducto lleva el vapor hacia arriba; no hay brasas sueltas ni humo en el paso. La piedra conserva un calor tranquilo. Una placa junto a la entrada muestra dónde dejar cada objeto para que nadie tropiece al pasar.",
+      "day": "La luz de la mañana entra por la ranura alta y deja ver polvo gris sobre los bancos. Un aprendiz acomoda guantes junto a la puerta. Alguien deja agua junto al arco para quitarse el polvo de las manos.",
+      "night": "De noche, el vapor del conducto suena como una respiración lenta. Los bancos quedan libres para quien vuelve cansado del taller. El paso permanece despejado y las brasas siguen al otro lado de la puerta, lejos de los bancos.",
+      "rain": "La lluvia golpea afuera y el arco recoge gotas antes de que alcancen el piso tibio. Un canal de desagüe evita que el suelo se vuelva resbaloso; las herramientas pequeñas quedan secas.",
+      "clear": "El cielo despejado ilumina el basalto rojo que enmarca la puerta de la forja. Sarka repasa las marcas del arco y coloca un paño limpio sobre uno de los bancos.",
+      "return": "Vuelves a los bancos de piedra y al conducto que respira sobre la entrada. El banco queda libre y el arco deja paso hacia la residencia; puedes continuar sin prisa.",
+      "brief": "Bancos de piedra antes de la forja Pyrrok.",
+      "examine": {
+        "bancos": "Tienen bordes redondeados para apoyar herramientas sin dañarlas.",
+        "conducto": "El vapor sale por arriba y evita que la sala se llene de humo.",
+        "arco": "Una inscripción sencilla pide entrar con las manos limpias y escuchar a la Maestra."
+      },
+      "exits": {
+        "este": "cumbres_residencia_pyrrok",
+        "oeste": "cumbres_forja_primer_aliento"
+      },
+      "look": {
+        "este": "La residencia Pyrrok queda al otro lado del arco.",
+        "oeste": "La puerta ancha de la forja deja ver su fuego bajo."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": []
+    },
+    "cumbres_forja_primer_aliento": {
+      "id": "cumbres_forja_primer_aliento",
+      "name": "Forja del Primer Aliento",
+      "region": "cumbres",
+      "kind": "interior",
+      "forge_service": "cumbres_sarka_pyrrok",
+      "description": "El taller se abre alrededor de un yunque oscuro sobre el que corre vapor tibio. La Maestra Sarka Pyrrok trabaja frente a una caldera de fuego bajo; pinzas y moldes cuelgan en orden de una pared. Una puerta al norte da a la galería y otra al este vuelve a la antesala. Unas líneas talladas en el piso marcan dónde esperar, para no acercarse al fuego sin permiso.",
+      "day": "Durante el día, Sarka ordena los materiales y pregunta qué traes antes de encender el yunque. Sarka coloca cada escama sobre la bandeja, pregunta de dónde viene y escucha la respuesta antes de trabajar.",
+      "night": "Por la noche, el horno queda bajo y ordenado; las recetas se leen junto a los moldes, lejos de las brasas. La lámpara permite leer las recetas sin acercarse al fuego.",
+      "rain": "La lluvia sisea sobre el techo caliente. Sarka aparta las bandejas y deja secos los moldes. Una canaleta guía el agua lejos del taller y del paso. El suelo sigue firme.",
+      "clear": "Una corriente limpia baja por el respiradero y mantiene el aire claro sobre el yunque. La chimenea tira con fuerza y el taller huele a piedra caliente, no a humo acumulado.",
+      "return": "Regresas al yunque oscuro; Sarka deja pinzas limpias junto a las recetas. Las pinzas siguen en su soporte y Sarka deja espacio frente al yunque para que puedas preguntar. El vapor suena despacio.",
+      "brief": "El yunque de vapor tibio donde Sarka enseña sus recetas.",
+      "examine": {
+        "yunque": "El basalto conserva calor parejo y tiene muescas para piezas de varios tamaños.",
+        "recetas": "Cada placa muestra materiales, sellos y lo que todavía te falta.",
+        "respiradero": "El vapor sale por la chimenea; el taller no guarda humo en el aire.",
+        "pinzas": "Sus mangos de madera protegen las manos del calor."
+      },
+      "exits": {
+        "este": "cumbres_antesala_primer_aliento",
+        "norte": "cumbres_galeria_primer_aliento"
+      },
+      "look": {
+        "este": "La antesala tranquila queda detrás de ti.",
+        "norte": "La galería exhibe piezas bajo una luz cálida."
+      },
+      "arrivals": {},
+      "npcs": [
+        "cumbres_sarka_pyrrok"
+      ],
+      "signals": [],
+      "actions": []
+    },
+    "cumbres_galeria_primer_aliento": {
+      "id": "cumbres_galeria_primer_aliento",
+      "name": "Galería de Piezas Forjadas",
+      "region": "cumbres",
+      "kind": "interior",
+      "description": "Las piezas terminadas descansan sobre soportes de madera oscura y piedra. Cada una tiene una placa con su nombre y una historia que se puede leer al examinarla. La galería no parece un salón de trofeos: algunas correas están gastadas y hay marcas de reparaciones cuidadosas. Una línea marcada en el piso mantiene libre el paso y protege las piezas cuando llegan visitantes.",
+      "day": "La claridad del techo permite leer las placas sin tocar las piezas. Un paño cubre los amuletos y Sarka deja una lista de cuidados junto a los soportes. Sarka anota qué pieza necesita cuidado.",
+      "night": "Al anochecer, lámparas pequeñas iluminan cada soporte. Las sombras dejan libre el pasillo y vuelven cálidas las vetas del basalto. La Maestra comprueba que cada pieza descanse en su base antes de apagar las lámparas del pasillo.",
+      "rain": "La lluvia enfría las paredes exteriores; dentro, las piezas permanecen secas y el aire conserva el calor del taller. Unas canaletas recogen el agua afuera y mantienen secos el suelo, las placas y las correas expuestas.",
+      "clear": "Una ventana alta muestra el cielo entre las cumbres y da luz a las placas de la galería. La luz cae sobre cada soporte por separado, de modo que las piezas no se confunden entre sí.",
+      "return": "Regresas a los soportes de piedra y a las historias que cuentan sus marcas. Los soportes conservan su orden y el pasillo sigue despejado para mirar cada pieza con calma.",
+      "brief": "Armas, armaduras y amuletos junto a sus crónicas.",
+      "examine": {
+        "placas": "Sus letras grandes explican el nombre de cada pieza sin ocultar sus marcas de uso.",
+        "soportes": "La madera separa cada objeto para que no se golpeen entre sí.",
+        "reparaciones": "Hilos nuevos y bordes limados muestran que cuidar una pieza también forma parte de su historia."
+      },
+      "exits": {
+        "sur": "cumbres_forja_primer_aliento",
+        "este": "cumbres_mirador_primer_aliento"
+      },
+      "look": {
+        "sur": "La puerta de la forja queda abierta y deja oír el martillo.",
+        "este": "El mirador tiene una baranda ancha y vista a los riscos."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": []
+    },
+    "cumbres_mirador_primer_aliento": {
+      "id": "cumbres_mirador_primer_aliento",
+      "name": "Mirador del Primer Aliento",
+      "region": "cumbres",
+      "kind": "landmark",
+      "description": "Una plataforma de basalto se asoma sobre las laderas al norte de la Ciudadela Pyrrok. La baranda tiene aberturas para que el vapor pase sin cubrir el valle. Desde aquí se distingue el camino de regreso y las terrazas de vuelo; la altura invita a mirar, no a saltar. Unas marcas en el piso indican hasta dónde acercarse a la baranda para mirar sin riesgo.",
+      "day": "La luz recorre los riscos y dibuja una línea sobre las fumarolas. El aire mueve las cintas de la baranda. Sarka ata una cinta al poste para mostrar hacia dónde se mueve el viento.",
+      "night": "De noche, los respiraderos brillan como puntos cálidos en la ladera. Las terrazas lejanas quedan oscuras y quietas. La plataforma está tranquila y una lámpara sobre la puerta señala la salida de regreso a la galería.",
+      "rain": "La lluvia fina corre por canales tallados en la plataforma y sale por un borde seguro. Un borde elevado mantiene los pies secos mientras el agua corre por los canales del basalto.",
+      "clear": "El cielo despejado deja ver los picos y las terrazas sin que el vapor los esconda. Desde la baranda se distinguen senderos, respiraderos y terrazas; el aire despejado facilita orientarse.",
+      "return": "Regresas a la baranda tibia y reconoces el valle bajo las nubes. La cinta sigue en su poste y la puerta de la galería queda a pocos pasos, a resguardo del viento.",
+      "brief": "Una terraza segura con vista a las laderas de Cumbres.",
+      "examine": {
+        "baranda": "La piedra tiene una superficie rugosa y una altura cómoda para apoyarse.",
+        "valle": "Los caminos serpentean entre zonas de vapor y laderas oscuras.",
+        "cintas": "Pequeñas tiras de tela muestran hacia dónde viaja el viento."
+      },
+      "exits": {
+        "oeste": "cumbres_galeria_primer_aliento"
+      },
+      "look": {
+        "oeste": "La galería y sus piezas quedan al otro lado de la puerta."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": []
     }
   },
   "npcs": {
@@ -2532,6 +2656,39 @@
       "portrait": "/client/art/residents/cumbres_anciana_pyrr-anime-v1.webp",
       "role": "matriarca del Clan Pyrrok",
       "description": "Anciana dragona de un ojo de obsidiana templada; habla del fuego de la caldera y del pacto entre clanes."
+    },
+    "cumbres_sarka_pyrrok": {
+      "id": "cumbres_sarka_pyrrok",
+      "name": "Maestra Sarka Pyrrok",
+      "species": "draconico",
+      "role": "Herrera del Clan Pyrrok; enseña recetas de materiales dracónicos y prueba cada pieza antes de entregarla.",
+      "home_room": "cumbres_forja_primer_aliento",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "description": "Una dracónica Pyrrok de escamas rojizas y manos cubiertas por guantes gruesos. Habla con calma, muestra cada material antes de usarlo y no se burla de las preguntas. Lleva una libreta con dibujos claros de las piezas y sus ingredientes.",
+      "day": "Ordena los materiales en bandejas y limpia el yunque entre una receta y otra.",
+      "night": "Baja el fuego y revisa las piezas a la luz de una lámpara de cristal.",
+      "portrait": "/client/art/residents/cumbres_sarka_pyrrok-anime-v1.webp",
+      "topics": {
+        "saludo": {
+          "label": "Saludar",
+          "text": "Soy Sarka, del clan Pyrrok. Aquí usamos materiales que ya existen en el mundo. Mira la placa de recetas: dice qué necesitas y cuánto te falta."
+        },
+        "materiales": {
+          "label": "Preguntar por los materiales",
+          "text": "Las escamas, los colmillos y las brasas llegan de criaturas distintas. No hace falta arrancar nada de una criatura viva. Trae lo que ya tienes y veremos qué receta puedes completar."
+        },
+        "campana": {
+          "label": "Preguntar por la campana",
+          "text": "La Campana de Aliento es un prototipo. Todavía no protege a nadie bajo el agua. La forjo para que exista y pueda estudiarse después; no la uses para sumergirte."
+        },
+        "clanes": {
+          "label": "Preguntar por los clanes",
+          "text": "Pyrrok cuida la forja; Aethelgard conoce los vientos y Quellor guarda archivos y recuerdos del agua. Por eso cada amuleto cuenta algo distinto, aunque ninguno te obliga a pertenecer a un clan."
+        }
+      }
     }
   }
 }
