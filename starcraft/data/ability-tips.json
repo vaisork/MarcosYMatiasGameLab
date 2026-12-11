@@ -1,0 +1,174 @@
+{
+  "Stimpack": {
+    "es": "Úsalo al mover cuando necesites llegar más lejos y mejorar los ataques posteriores. Pon el daño en el marcador de tu grupo; no retires figuras por ese daño ahora. La mejora de velocidad es de 3. La precisión del arma es la que dice tu carta: 3 para Soldados y 2 para Merodeadores. Abajo se explica cómo convertir los dados fallidos. El daño acumulado sí contará cuando recibas daño normal.",
+    "en": "Use it during Movement when you need to go farther and improve later attacks. Add the damage to your group's marker; do not remove models for this damage now. Speed improves by 3. Use the Precision value on your card: 3 for Marines and 2 for Marauders. The glossary below explains how to convert failed dice. Accumulated damage will count when normal damage arrives."
+  },
+  "Concussive Shells": {
+    "es": "Es una respuesta a una carga declarada, no algo que haces en cualquier momento. Comprueba que el grupo amigo al que cargan esté a 8 pulgadas o menos. Conviene para reducir la velocidad del enemigo antes de que resuelva esa carga.",
+    "en": "This responds to a declared Charge; it is not something to use at any time. Check that the friendly group being charged is Within 8 inches. Use it to reduce the enemy's Speed before that Charge is resolved."
+  },
+  "Life Support": {
+    "es": "Espera a que otro grupo amigo biológico reciba daño a 4 pulgadas o menos. Cuenta solo tus Médicas que estén a esa distancia: cada una reduce el daño total en 1, antes de repartirlo. Conviene cuando esa reducción puede evitar una baja.",
+    "en": "Wait until another friendly Biological group suffers damage Within 4 inches. Count only your Medics within that distance: each reduces total damage by 1 before allocation. Use it when this reduction could prevent a casualty."
+  },
+  "Restoration": {
+    "es": "Reacciona justo cuando un grupo amigo a 4 pulgadas o menos recibe una penalización. Quita todas las penalizaciones que tenga ese grupo. Conviene para recuperar los atributos empeorados; no quita heridas.",
+    "en": "React when a friendly group Within 4 inches receives a Debuff. Remove all Debuffs on that group. Use it to restore worsened characteristics; this does not remove damage."
+  },
+  "Medpack": {
+    "es": "Al mover, elige otro grupo amigo biológico a 4 pulgadas o menos. Cuenta cuántas Médicas están a esa distancia y quita ese número de puntos de su marcador de daño. Conviene para atender figuras heridas; no devuelve las figuras que ya quitaste.",
+    "en": "During Movement, choose another friendly Biological group Within 4 inches. Count the Medics within that distance and remove that many points from its Damage Marker. Use it for wounded models; it does not bring removed models back."
+  },
+  "Optical Flare": {
+    "es": "Al mover, elige un grupo enemigo a 12 pulgadas o menos. Sus armas a distancia pierden 4 de alcance hasta el final de la ronda y no pueden aprovechar largo alcance. Conviene antes de que ese grupo dispare.",
+    "en": "During Movement, choose an enemy group Within 12 inches. Its ranged weapons lose 4 Range until the End of the Round and cannot benefit from Long Range. Use it before that group shoots."
+  },
+  "Commander": {
+    "es": "Al contar suministro para marcadores, objetivos o salir del combate, cuenta 1 más para este grupo. No aumenta el suministro para cualquier otro propósito. Recuérdalo cuando disputen un marcador.",
+    "en": "When counting Supply for markers, objectives or Disengage checks, count this group as 1 higher. This does not increase Supply for every other purpose. Remember it when contesting a marker."
+  },
+  "Freedom Fighters": {
+    "es": "Revisa los grupos amigos a 8 pulgadas o menos de Raynor. Para disputar marcadores y cumplir objetivos, cada uno cuenta con al menos 1 de suministro. Conviene recordarlo aunque el grupo haya sufrido bajas.",
+    "en": "Check friendly groups Within 8 inches of Raynor. For contesting markers and completing objectives, each counts as at least 1 Supply. Remember this even after the group has lost models."
+  },
+  "Orders": {
+    "es": "Al mover, elige otro grupo amigo biológico a 8 pulgadas o menos y escoge una opción. Por 1 punto de mando mejora su primera arma con impacto crítico 2; por 1 ignora la penalización por salir del combate durante esta ronda; por 2 quita su fichita de activación. Conviene según lo que ese grupo necesite hacer después. Es repetible si puedes pagar y cumplir las condiciones.",
+    "en": "During Movement, choose another friendly Biological group Within 8 inches and select an option. Spend 1 CP for Critical Hit 2 on its first used weapon, 1 CP to ignore its Disengage penalty this Round, or 2 CP to remove its Activation Marker. Choose based on what it needs to do next. Repeatable if you can pay and meet the conditions."
+  },
+  "Squadron": {
+    "es": "Al acomodar este grupo, su coherencia horizontal es de 4 pulgadas. Es una excepción de su carta: recuérdala al colocar tus Zerglings.",
+    "en": "When arranging this group, its Horizontal Coherency is 4 inches. This is a card exception: remember it when placing your Zerglings."
+  },
+  "Metabolic Boost": {
+    "es": "Al calcular la carga, tira dos dados normales y elige el mayor; no los sumes. Suma ese resultado a la velocidad del grupo. Conviene si necesitas mejorar la posibilidad de alcanzar al enemigo.",
+    "en": "When determining Charge Distance, roll two normal dice and choose the higher; do not add them together. Add that result to the group's Speed. Use it to improve the chance of reaching the enemy."
+  },
+  "Devastating Charge": {
+    "es": "Se resuelve justo después de una carga exitosa. Mira en el texto de tu carta cuántos dados tira cada figura del frente y del apoyo, y qué número necesita. Conviene preparar estos dados antes de pasar al siguiente grupo. El glosario explica la armadura y las excepciones.",
+    "en": "Resolve this immediately after a successful Charge. Read your card's text for how many dice each Fighting or Supporting model rolls and the required result. Prepare these dice before moving to the next group. The glossary explains Armour and exceptions."
+  },
+  "Burrow": {
+    "es": "Solo si no estás trabado, paga para entrar o salir del estado enterrado. Conviene revisar primero las restricciones de ese estado: cambia qué acciones puedes hacer y cómo cuentas en los marcadores. Consulta su explicación abajo.",
+    "en": "Only while Unengaged, pay to gain or lose Burrowed. Review the status restrictions first: it changes available actions and how you count at markers. Read its explanation below."
+  },
+  "Regeneration": {
+    "es": "Al activar este grupo en Asalto, revisa si está enterrado. Si lo está, quita 2 puntos de su marcador de daño. Conviene recordarlo antes de resolver su acción; no devuelve figuras eliminadas.",
+    "en": "When this group activates in Assault, check whether it is Burrowed. If so, remove 2 points from its Damage Marker. Remember this before resolving its action; it does not restore destroyed models."
+  },
+  "Spawn Creep Tumor": {
+    "es": "Coloca la ficha de tumor tocando la base de la Reina. Conviene cuando necesites colocar esa ficha; sus efectos se consultan en la regla de biomateria, no se calculan en el contador de dados.",
+    "en": "Set the Creep Tumor token touching the Queen's base. Use it when you need that token; consult the creep rules for its effects. The dice counter does not calculate them."
+  },
+  "Transfusion": {
+    "es": "Reacciona cuando otro grupo amigo biológico a 4 pulgadas o menos reciba daño, incluso si es una estructura. Resta 2 al daño total antes de repartirlo. Conviene cuando esa reducción puede conservar una figura.",
+    "en": "React when another friendly Biological group Within 4 inches suffers damage, including a Structure. Reduce total damage by 2 before allocation. Use it when this could save a model."
+  },
+  "Psionic Link": {
+    "es": "Una vez por ronda, cuenta las figuras amigas a 6 pulgadas o menos. Si hay al menos 7, puedes pagar 1 menos de biomasa por la habilidad de la Reina. Conviene comprobarlo antes de gastar el recurso.",
+    "en": "Once per Round, count friendly models Within 6 inches. With at least 7, reduce the Queen's special ability cost by 1 BM. Check before spending the resource."
+  },
+  "Crushing Grip": {
+    "es": "Al mover, elige un grupo enemigo a 12 pulgadas o menos y ponle una fichita: cuenta como ya activado en este momento. Conviene antes de que ese grupo enemigo haga su acción.",
+    "en": "During Movement, choose an enemy group Within 12 inches and put an Activation Marker next to it: it counts as activated in this Phase. Use it before that enemy group takes its action."
+  },
+  "Mutating Carapace": {
+    "es": "Al mover, señala un grupo enemigo a 18 pulgadas o menos. Kerrigan podrá tirar esquiva contra todos los ataques de ese grupo y mejorar en 2 el número objetivo de esas tiradas. Por ejemplo, de 6+ baja a 4+. Conviene frente al grupo cuyos ataques quieras resistir.",
+    "en": "During Movement, select an enemy group Within 18 inches. Kerrigan may Evade every attack from that group, reducing the Target Number by 2. For example, 6+ becomes 4+. Choose the group whose attacks you want to resist."
+  },
+  "Leaping Strike": {
+    "es": "En Asalto, si Kerrigan no está trabada, aplica colocar 6. Levanta la figura y colócala según la explicación del glosario, sin recorrer un camino. Conviene para cambiar de posición; revisa dónde puede terminar.",
+    "en": "In Assault, if Kerrigan is Unengaged, resolve Place 6. Pick up the model and set it using the glossary instructions, without following a path. Use it to reposition; check where it may end."
+  },
+  "Point Defense Laser": {
+    "es": "Se activa automáticamente cuando un ataque indicado apunta a otro grupo amigo a 4 pulgadas o menos. Quita hasta 2 dados de ataque y después retira el dron. Es una habilidad pasiva; no gasta una reacción.",
+    "en": "It activates automatically when a specified attack targets another friendly group Within 4 inches. Remove up to 2 Attack Pool dice, then remove the drone. This is a Passive Ability; it does not use a Reaction."
+  },
+  "Gliding": {
+    "es": "Si una figura que guía termina encima de esta pieza, aplica desplazamiento como se explica abajo. Recuérdalo al mover figuras cerca del dron.",
+    "en": "If a Leading Model ends on this piece, apply Displacement as explained below. Remember this when moving models near the drone."
+  },
+  "Structure": {
+    "es": "Esta pieza no toma turnos ni realiza acciones y no sirve para controlar o disputar marcadores. Conviene revisar sus otras habilidades para saber qué aporta en la mesa. Solo puede ser elegida por una habilidad que lo permita expresamente.",
+    "en": "This piece does not activate or perform actions and cannot control or contest markers. Read its other abilities to see what it provides on the table. An ability can only target it when explicitly allowed."
+  },
+  "Detection": {
+    "es": "Comprueba los enemigos a 6 pulgadas o menos: pierden el estado oculto. Conviene revisarlo cuando ese estado impida un ataque.",
+    "en": "Check enemies Within 6 inches: they lose Hidden. Remember this when that status would prevent an attack."
+  },
+  "Source of Creep": {
+    "es": "Los grupos Zerg terrestres a 6 pulgadas o menos cuentan como sobre biomateria, incluidos los enemigos. Conviene medir antes de usar habilidades que lo pidan.",
+    "en": "Ground Zerg groups Within 6 inches count as On Creep, including enemies. Measure before using abilities that require it."
+  },
+  "Omega Network": {
+    "es": "Usa la base del gusano como orilla de entrada para hasta 2 de suministro combinado por ronda. También puedes devolver a reserva un grupo cuya guía termine tocándola después de mover, salir del combate o correr. Conviene para elegir por dónde entran o salen tus figuras.",
+    "en": "Use the worm's base as an Entry Edge for up to 2 combined Supply per Round. You may also return a group to Reserves when its Leading Model ends touching it after Move, Disengage or Run. Use this to choose where models enter or leave."
+  },
+  "Underdeveloped Claws": {
+    "es": "Este grupo no puede obtener el estado enterrado. Recuérdalo antes de intentar aplicarle una habilidad que lo entierre; esta carta lo impide.",
+    "en": "This group cannot gain Burrowed. Remember this before trying to apply an ability that would burrow it; this card prevents that."
+  },
+  "Combat Shield": {
+    "es": "Actívalo al mover si esperas ataques cuerpo a cuerpo o daño de habilidades enemigas. Da permiso para tirar esquiva contra ellos; usa el valor de esquiva de tu carta.",
+    "en": "Activate during Movement if you expect close combat attacks or damage from enemy abilities. It allows Evade against them; use the Evade value on your card."
+  },
+  "Grenades - Frag": {
+    "es": "Cuando dispares el Rifle C-14 a 8 pulgadas o menos, usa un dado normal para la potenciación, en lugar del dado de 1 a 3. Conviene revisar la distancia antes de tirar.",
+    "en": "When firing the C-14 Rifle Within 8 inches, use a normal D6 for Surge instead of a D3. Check the distance before rolling."
+  },
+  "Slugthrower": {
+    "es": "Si disparas el Rifle C-14 a 8 pulgadas o menos, el enemigo empeora en 1 el número objetivo de sus tiradas de esquiva. Por ejemplo, de 4+ sube a 5+. Conviene cuando ese grupo tiene permiso para esquivar.",
+    "en": "When firing the C-14 Rifle Within 8 inches, the enemy's Evade Target Number increases by 1. For example, 4+ becomes 5+. Useful against a group allowed to Evade."
+  },
+  "Kinetic Foam": {
+    "es": "Cada figura aguanta 1 punto de daño más. Recuérdalo al repartir heridas y retirar bajas; el contador del entrenador conserva la vida de la carta base.",
+    "en": "Each model can take 1 more damage. Remember this when allocating wounds and removing casualties; the coach counter retains the base card HP."
+  },
+  "Laser Targeting Systems": {
+    "es": "El Quad K12 puede usar largo alcance hasta 16 pulgadas. Conviene para un enemigo más allá del alcance normal; revisa la penalización que explica el glosario.",
+    "en": "The Quad K12 gains Long Range to 16 inches. Useful beyond normal Range; check the penalty in the glossary."
+  },
+  "Veteran of Tarsonis": {
+    "es": "Comprueba si el grupo está a 3 pulgadas o menos de un marcador. Si lo está, aplica la mejora de armadura de su carta cuando tenga que defenderse.",
+    "en": "Check whether the group is Within 3 inches of a Mission Marker. If so, apply the card’s Armour improvement when defending."
+  },
+  "A-13 Flash Grenade Launcher": {
+    "es": "Al usar Destello óptico, puedes elegir un enemigo hasta a 16 pulgadas. Conviene cuando las 12 pulgadas de la habilidad base no alcanzan.",
+    "en": "When using Optical Flare, you can select an enemy up to 16 inches away. Useful when the base ability’s 12-inch Range is insufficient."
+  },
+  "Advanced Medic Facilities": {
+    "es": "Al calcular la reserva de suministro, este grupo cuenta como 0. Conviene recordarlo en ese cálculo; la mejora no dice que cambie el suministro para todos los demás usos.",
+    "en": "When calculating the Supply Pool, this group counts as 0. Remember this for that calculation; it does not say Supply changes for all other uses."
+  },
+  "Stabilizer Medpacks": {
+    "es": "Al calcular Soporte vital o Botiquín, cuenta una Médica adicional dentro del alcance. Conviene al determinar cuánto daño reduces o curas; no añade una figura real.",
+    "en": "When calculating Life Support or Medpack, count one additional Medic Within Range. Use this to calculate damage reduction or healing; it does not add a physical model."
+  },
+  "Burrow Ambush": {
+    "es": "Cuando elijas este grupo para entrar desde reserva, aplica colocar 18 desde tu orilla. No lo pongas a 10 pulgadas o menos de enemigos. Su activación termina al entrar así. Conviene para elegir una entrada distinta; mide antes de colocar.",
+    "en": "When nominating this group to Deploy from Reserves, apply Place 18 from your Entry Edge. Do not set models Within 10 inches of enemies. This ends its Activation. Useful for choosing a different deployment position; measure before placing."
+  },
+  "Adrenal Glands": {
+    "es": "Después de tirar con Garras o Garras desgarradoras, la precisión 2 permite convertir hasta 2 fallos en impactos. Conviene revisar esos dados antes de descartarlos.",
+    "en": "After rolling with Claws or Shredding Claws, Precision 2 converts up to 2 failures into hits. Check those dice before discarding them."
+  },
+  "Tunneling Claws": {
+    "es": "Si el grupo está enterrado, puede mover o correr sin salir de ese estado y atravesar bases de otros grupos. Conviene para reposicionarlo; las demás restricciones del estado siguen en su regla.",
+    "en": "While Burrowed, the group can Move or Run without losing the status and may pass through other groups’ bases. Useful for repositioning; check the status rule for other restrictions."
+  },
+  "Glial Reconstitution": {
+    "es": "Revisa si el grupo está sobre biomateria: mejora su velocidad en 2 si lo está, y en 1 si no. Conviene antes de desplazarte. Duda: revisar reglamento Part 5.2 y la carta; Data Disc indica 1 punto de mando, aunque sea una unidad Zerg.",
+    "en": "Check whether the group is On Creep: improve Speed by 2 if so, otherwise by 1. Use before moving. Unclear: check Part 5.2 and the card; Data Disc lists 1 CP despite this being a Zerg unit."
+  },
+  "Hydriodic Bile": {
+    "es": "La Saliva ácida gana potenciación contra figuras ligeras y usa un dado de 1 a 3 más 1. Conviene contra ese tipo de enemigo. El entrenador no aplica esta mejora al contador base.",
+    "en": "Acid Saliva gains Surge against Light models and uses D3+1. Useful against that type of enemy. The coach does not apply this upgrade to the base counter."
+  },
+  "Creep Speed": {
+    "es": "Mientras la Reina esté sobre biomateria, su velocidad aumenta en 2. Conviene comprobar esa condición antes de medir su movimiento.",
+    "en": "While the Queen is On Creep, its Speed increases by 2. Check that condition before measuring its movement."
+  },
+  "Domineering Presence": {
+    "es": "Elige otro grupo amigo a 6 pulgadas o menos, aunque no lo veas. Cuenta 1 más de suministro para controlar o disputar marcadores y cumplir objetivos. Conviene cuando ese punto extra pueda decidir el marcador.",
+    "en": "Choose another friendly group Within 6 inches, even without Line of Sight. Count 1 more Supply for controlling or contesting markers and completing objectives. Useful when that extra point could decide a marker."
+  }
+}

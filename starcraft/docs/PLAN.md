@@ -1,6 +1,6 @@
 # StarCraft TMG — guía y árbitro para jugar en familia
 
-Fecha: 29/11/2026. Autora: Claudi (arquitecta). Estado: **plan, sin código todavía**.
+Fecha: 29/11/2026. Autora: Claudi (arquitecta). Estado: **plan aprobado; etapa 1 implementada localmente por Codi, pendiente de revisión e integración por Claudi**.
 Encargo de Javier: «una aplicación que me vaya guiando paso a paso en el juego», dentro de Marcos y Matías Game Lab, en la que «nos conectemos los dos y cada uno ponga su lado» y que «sirva como árbitro o me conteste dudas». Regla del encargo: **no inventar reglas ni datos**; reunir, citar y consolidar lo que ya existe.
 
 Antecedentes: nota de Conocimiento `06-Proyectos/StarCraft-TMG-Arsenal-familiar.md` (expo, compra del starter, herramientas revisadas).
@@ -8,8 +8,8 @@ Antecedentes: nota de Conocimiento `06-Proyectos/StarCraft-TMG-Arsenal-familiar.
 ## 1. El juego
 
 - **StarCraft: Tabletop Miniatures Game (TMG)**, de Archon Studio bajo licencia de Blizzard. No es el videojuego ni el *StarCraft: The Board Game* antiguo.
-- Starter de la familia: **Terran contra Zerg** (según la nota de Conocimiento; falta foto de la caja para confirmar el contenido exacto).
-- Cada ronda tiene cuatro fases: **Movimiento, Asalto, Combate y Puntuación** (nombres de la guía de TMGCraft; confirmar contra el reglamento oficial al transcribir).
+- Starter de la familia: **Terran contra Zerg**. El encargo del 29/11/2026 confirma los perfiles del 2P Starter Set mediante el manual de montaje oficial; selección y fuentes en [`../data/README.md`](../data/README.md).
+- Cada ronda tiene cuatro fases: **Movimiento, Asalto, Combate y Puntuación y limpieza**, confirmadas en el inicio rápido oficial, p. 6–8, y Part 8.1 del reglamento.
 
 ## 2. Fuentes y qué tomamos de cada una
 
@@ -62,6 +62,17 @@ Regla de copia: **solo** copiamos datos donde hay permiso explícito (Data Disc)
 
 ## 7. Pendiente de Javier
 
-1. Foto de la caja del starter o de las cartas para confirmar unidades exactas.
+1. Resuelto para etapa 1: unidades confirmadas por el encargo del 29/11/2026 y el manual oficial de montaje. No se necesita foto para esta selección.
 2. Confirmar que el reglamento completo traducido viva solo en el servidor de la casa.
 3. Límite de gasto mensual para el árbitro con OpenAI y si usa la misma clave que Glamping o una aparte.
+
+## 8. Entrega local de etapa 1 (Codi, 29/11/2026)
+
+Implementación y uso en [`../README.md`](../README.md). Contadores manuales, una pantalla, sin servicio ni publicación. Discrepancias y citas dudosas en [`../data/README.md`](../data/README.md). Informe de revisión: `/home/jdiaz/proyectos/entregas/equipo/starcraft/etapa1-codex.md`. El sandbox impide escribir el índice Git: los cambios quedan sin commit para Claudi. Etapas 2–4 no implementadas.
+
+## Más unidades y Protoss (decisión de Javier, 30/11/2026)
+
+«Aunque en este momento no tengamos los otros Terran, Zerg y los Protoss, en algún momento sí… No lo agregues todavía.»
+- Hoy la app solo muestra el 2P Starter Set (`STARTER_IDS` en `game.mjs`).
+- Todo lo nuevo se escribe **por datos**: unidades, cartas y textos salen de los JSON de Data Disc (59 unidades de las tres razas, oleadas 1–4) y de `es.json`, nunca escritos a mano por unidad. Así, sumar unidades será agregar sus IDs a una lista de colección y su traducción.
+- Pendiente para cuando lleguen: lista «Mi colección» (qué cajas tiene la familia), Protoss como tercera facción (Shield, Psionic Energy y sus reglas propias), retratos propios por unidad.
