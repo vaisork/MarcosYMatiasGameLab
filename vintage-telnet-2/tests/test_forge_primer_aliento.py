@@ -44,6 +44,17 @@ class FirstBreathForgeTests(unittest.TestCase):
         self.assertEqual(piece['quantity'], 1)
         self.assertIn('forjado_primer_aliento', state['flags'])
 
+    def test_only_own_class_pieces_are_offered_and_forged(self):
+        self.first['class_id'] = 'arcano'
+        offered = {a['target'] for a in self.engine.actions(self.first, self.world) if a['id'] == 'forjar'}
+        self.assertIn('vara_aliento_quellor', offered)
+        self.assertNotIn('espada_primer_aliento', offered)
+        self.assertIn('campana_aliento', offered)
+        self.add(self.first, 'escama_dragon', 1)
+        self.add(self.first, 'colmillo_dragon', 1)
+        with self.assertRaises(RuleError):
+            self.engine.apply(self.first, self.world, {'id': 'forjar', 'target': 'espada_primer_aliento'})
+
     def test_another_character_does_not_inherit_inventory_or_achievement(self):
         self.add(self.first, 'escama_dragon', 1)
         self.add(self.first, 'colmillo_dragon', 1)
