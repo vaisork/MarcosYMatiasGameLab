@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_canal_salida.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "c5efb473571249981c611945a8847f8e51d8768883302ddb6643d5eaee7b2aba",
+  "bytes": 157794,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-6a38f777-eb39-409f-96a1-02c7f4e3fd98.png",
+  "source_sha256": "12af11ce78c9e06e5e757ee901d33ebf09bc172ba77d5fcecf889f599c36e8e7",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene; no actors or legible text.",
+  "prompt": "Top-down three-quarter freshwater canal widening into open blue sea, timber dock route, wooden post with blue ribbons, reeds and boats.",
+  "webp_quality": 42
+}

@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_ruta_borde.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "979161c99a1879d078d72ce576cca0507df545d4a66601fdd1604c223a36d24d",
+  "bytes": 110306,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-81757c5d-40ec-4884-b603-760927e576b9.png",
+  "source_sha256": "1036d537a7e67bd37822ce4ff141f2bbc1680e0de2adf27ee8c3fbc6b6288a22",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: room background without people, pink, or readable text.",
+  "prompt": "Top-down open sea boundary with distant islands and a gentle return current.",
+  "webp_quality": 42
+}

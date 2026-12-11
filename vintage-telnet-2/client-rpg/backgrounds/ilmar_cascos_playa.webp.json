@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_cascos_playa.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "442754632331b611c74371bf6568915d9e314eab69d5eed3967f70d117c4d62e",
+  "bytes": 142794,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-1ef65f02-abf6-44df-9f7d-85b3d773383c.png",
+  "source_sha256": "9436f5c70bb53f12534553f773796d3f55e66be68c66b175b2363365acb94e6a",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room background without readable text or modern materials.",
+  "prompt": "Top-down open sandy cove with weathered wooden hulls, shells and seaweed, no buildings.",
+  "webp_quality": 42
+}

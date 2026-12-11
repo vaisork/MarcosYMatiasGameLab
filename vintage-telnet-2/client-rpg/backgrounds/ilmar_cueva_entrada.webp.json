@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_cueva_entrada.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "4101eaf6f65f654934038111cd7d304427442f7dd70d38ba9bf28a6caed272ab",
+  "bytes": 145666,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-55fe9514-49fe-47db-9828-a4831421786d.png",
+  "source_sha256": "0aefb3be9d4536c309738fdd70446919e08760dc00084b194c666f9a12e3cf91",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art scene without characters, pink or legible text.",
+  "prompt": "Top-down natural sea-cave entrance at low tide, shells and bright daylight.",
+  "webp_quality": 42
+}

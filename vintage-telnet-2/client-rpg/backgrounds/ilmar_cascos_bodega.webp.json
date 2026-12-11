@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_cascos_bodega.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "9e400109c24c50ef6f4c889d76ff8d926a1735e5687f270d001f1c23df6cf826",
+  "bytes": 133440,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-7a65c3e9-ab30-405a-a7e2-aabcc407eaf1.png",
+  "source_sha256": "3d9f6472bfbf7587f0ec842476b21b7551c0b559b8d78947ac86d7f015c76ed6",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room background with no people or readable text.",
+  "prompt": "Top-down cargo hold of beached boat with empty wooden crates, beams and safe ladder to daylight.",
+  "webp_quality": 42
+}

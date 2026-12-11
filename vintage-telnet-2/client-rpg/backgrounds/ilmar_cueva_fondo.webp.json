@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_cueva_fondo.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "ca9751b7cccc7c09f815233b29710e5400c1f26f92fc6e56dba1ba37fb27d204",
+  "bytes": 135096,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-d5cbe240-274d-4310-8d3f-d02c69ae861c.png",
+  "source_sha256": "79a8f29329f838a0065892b113f98d70110b95ef4e134ce1899b58c5c143c47f",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room background without readable text or modern materials.",
+  "prompt": "Top-down back ledge with shell coffer, blank closed journal and shallow-water trail.",
+  "webp_quality": 42
+}

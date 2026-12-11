@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_sargazo_nido.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "fb8724ae427a198bec0fdac6c369604604c5d1f18e40f6f067c66128d2e8020a",
+  "bytes": 157558,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-568e710c-5457-473b-86c3-d41f9801ac39.png",
+  "source_sha256": "32fc945f6997b07948a379d44f3509f50e910665bd16c5bc68964f8966592554",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art underwater room scene with no people or legible text.",
+  "prompt": "Top-down sheltered kelp-root nest with small friendly golden eels and bright water.",
+  "webp_quality": 42
+}

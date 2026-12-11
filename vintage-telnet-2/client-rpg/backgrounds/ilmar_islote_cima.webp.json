@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_islote_cima.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "f9e2d4ecc050eedee714919b57fb22ab3952c2a048e6bae5333b185a20f5ec08",
+  "bytes": 140752,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-1a45a113-2685-4b21-a1a6-caa900464c36.png",
+  "source_sha256": "03b4736feee3467ce5c1e0a2e2becc841e202a10205440e88ec3a2a00ce0c49e",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art scene without characters, pink or legible text.",
+  "prompt": "Top-down island summit with soft nests, white feathers and lookout trail to the bay.",
+  "webp_quality": 42
+}

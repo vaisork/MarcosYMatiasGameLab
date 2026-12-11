@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_cueva_galeria.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "bac9e5c2e20a7fbaa7baa62c4140dad97d6d1bacc7af0335d72f4f5d2cb06870",
+  "bytes": 116824,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-01c4a507-482b-4540-91e2-56a9cf9a9cac.png",
+  "source_sha256": "ffc7a66473f320e007eee44464193dbba0efe7f1a7fdc09102bf82075a8e640a",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art scene without characters, pink or legible text.",
+  "prompt": "Top-down luminous sea-cave gallery with shell patterns and shallow-water route.",
+  "webp_quality": 42
+}

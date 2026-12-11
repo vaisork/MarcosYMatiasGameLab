@@ -15,6 +15,21 @@
     "parent_bytes": 399524
   },
   {
+    "target": "client/art/bestiary/anguila_sargazo-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/anguila_sargazo-anime-v1.webp",
+    "creatures": [
+      "anguila_sargazo"
+    ],
+    "bytes": 34028,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "9930edcdd77da0606d7c1bb20c04a8d38487d80e277d4c6719ad623a3bcba6dc",
+    "parent_sha256": "6403441b3c6e880c7e4e819a1dafd5600e217cf1b131071b61e3a8e3507d5a19",
+    "parent_bytes": 426916
+  },
+  {
     "target": "client/art/bestiary/archidragon_ignis_aethel-anime-v1-thumb.webp",
     "illustration": "/client/art/bestiary/archidragon_ignis_aethel-anime-v1.webp",
     "creatures": [
@@ -58,6 +73,21 @@
     "sha256": "65ed0889cf3708c5b65d26aa2e38556afe9a97c7ce3d2491af2928c55f85d0ed",
     "parent_sha256": "50e2d4dbafa478a851e1da9d31f31aa724e2dcac877e54b2576c03f56ae89ad0",
     "parent_bytes": 290022
+  },
+  {
+    "target": "client/art/bestiary/cangrejo_charca_gigante-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/cangrejo_charca_gigante-anime-v1.webp",
+    "creatures": [
+      "cangrejo_charca_gigante"
+    ],
+    "bytes": 30462,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "f1f6e8159dc7ed7b322453a9899d4377437c2d9d8225114fffceb7442640ea3f",
+    "parent_sha256": "2fa3b4c4932cdeb6d739752f77b05129ea769bdf8c3e25af87cbff6abfcfe6a8",
+    "parent_bytes": 416534
   },
   {
     "target": "client/art/bestiary/ceniciento_alado-anime-v1-thumb.webp",
@@ -240,6 +270,51 @@
     "parent_bytes": 360272
   },
   {
+    "target": "client/art/bestiary/gaviota_ladrona-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/gaviota_ladrona-anime-v1.webp",
+    "creatures": [
+      "gaviota_ladrona"
+    ],
+    "bytes": 23116,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "613963c3cb57264c7bed4b91c54873f72e264b6b36bd6c76cf636dd66726b778",
+    "parent_sha256": "5059d69fa1192c3960632e897d19578f8b0de033ba4ed02a9d011c37b533d11c",
+    "parent_bytes": 342892
+  },
+  {
+    "target": "client/art/bestiary/langosta_roca-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/langosta_roca-anime-v1.webp",
+    "creatures": [
+      "langosta_roca"
+    ],
+    "bytes": 39800,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "270dad56c3f8c08d3ac7479c1329c5f7a8940ab0699be39bbf01e5912d487fe4",
+    "parent_sha256": "c7e82689b65e5e9a1152f9c8c35bd33cbe353c8da428cf0e1955f70224f3955f",
+    "parent_bytes": 560796
+  },
+  {
+    "target": "client/art/bestiary/medusa_luz-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/medusa_luz-anime-v1.webp",
+    "creatures": [
+      "medusa_luz"
+    ],
+    "bytes": 23680,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "b71b281908ab7dd3d64ca68bb17ec3ea9e2480d4770db2354414f3a56874411a",
+    "parent_sha256": "d4a70340dc145e3c1f0c9f2bca723d753d2a69324861c231b21a97bdd9313d51",
+    "parent_bytes": 267406
+  },
+  {
     "target": "client/art/bestiary/mordesombra-anime-v1-thumb.webp",
     "illustration": "/client/art/bestiary/mordesombra-anime-v1.webp",
     "creatures": [
@@ -270,6 +345,21 @@
     "parent_bytes": 400916
   },
   {
+    "target": "client/art/bestiary/morena_muelle-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/morena_muelle-anime-v1.webp",
+    "creatures": [
+      "morena_muelle"
+    ],
+    "bytes": 34790,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "6b591d113682b1a61dc0ab14712563d9fdfff070d3d93c771549c140e571a145",
+    "parent_sha256": "6fa961a60a11623a99ba96742cb03239e0409be11f546f6372c85e0092f20bf4",
+    "parent_bytes": 511950
+  },
+  {
     "target": "client/art/bestiary/oros_khar_escriba-anime-v1-thumb.webp",
     "illustration": "/client/art/bestiary/oros_khar_escriba-anime-v1.webp",
     "creatures": [
@@ -285,6 +375,21 @@
     "parent_bytes": 499564
   },
   {
+    "target": "client/art/bestiary/pez_espada_joven-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/pez_espada_joven-anime-v1.webp",
+    "creatures": [
+      "pez_espada_joven"
+    ],
+    "bytes": 23890,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "dfad73e01dd6e5bc6ac50bcc0f800a59c10213d584f6197823f5fbdb76b335c2",
+    "parent_sha256": "63a1499b34192c7c89ef05ad9c1c60121dd56b9a470af70492fcc121b86cf1e9",
+    "parent_bytes": 323778
+  },
+  {
     "target": "client/art/bestiary/plumacresta_ceniza-anime-v1-thumb.webp",
     "illustration": "/client/art/bestiary/plumacresta_ceniza-anime-v1.webp",
     "creatures": [
@@ -298,6 +403,21 @@
     "sha256": "91deaf8b901c62db499a76042c78d5ba336d8f2c8fc9df95a32830938c2e9c66",
     "parent_sha256": "30183c09635a8df4028afbefc01868047af64393328754b2f9691801f9acc8fc",
     "parent_bytes": 469282
+  },
+  {
+    "target": "client/art/bestiary/pulpo_muelles-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/pulpo_muelles-anime-v1.webp",
+    "creatures": [
+      "pulpo_muelles"
+    ],
+    "bytes": 36082,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "6cf8c82c8e75bf0c87cd221fa705cb105de8425df942c27927993eb91bcdf2fb",
+    "parent_sha256": "950a03335baafb2f61b75c815ce60e32baa2de3a7354d977141366b4d4fe2200",
+    "parent_bytes": 571236
   },
   {
     "target": "client/art/bestiary/quebracascara-anime-v1-thumb.webp",
@@ -343,6 +463,21 @@
     "sha256": "af6bb1069fbdb1ffeca06972e1efd2a0d1547769fe2e0c104297211b1ef256f7",
     "parent_sha256": "cd170313f829a7daaca8a2f7d3a821e4f3447ad6da6d1937c48166351fa06242",
     "parent_bytes": 438394
+  },
+  {
+    "target": "client/art/bestiary/raya_arena-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/raya_arena-anime-v1.webp",
+    "creatures": [
+      "raya_arena"
+    ],
+    "bytes": 26256,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "724038392e8ba3e930a8032fc40ba017050cb07ee46c1bbf08461d01b2193dde",
+    "parent_sha256": "e21252127120bb2f135fdc48867190a6d19b4ffe16fdeaf82e619b7d72607958",
+    "parent_bytes": 420090
   },
   {
     "target": "client/art/bestiary/remolino_termico-anime-v1-thumb.webp",

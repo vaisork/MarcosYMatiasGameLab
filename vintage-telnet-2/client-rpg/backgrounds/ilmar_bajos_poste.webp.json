@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_bajos_poste.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "7af9f5b687c70a4fe380646c050bb33d55ac1291a247a11ef2aee0fdef97dfb3",
+  "bytes": 111366,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-8e653647-ffe0-4c94-a935-54a2dbc83549.png",
+  "source_sha256": "ae382083fe917761c46c6e8a40c3c96dbc6eaa497103affe86c48eba2e591061",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene, no characters or legible text.",
+  "prompt": "Top-down sand shelf and carved wooden tide-mark post with walkable shallows around it.",
+  "webp_quality": 42
+}

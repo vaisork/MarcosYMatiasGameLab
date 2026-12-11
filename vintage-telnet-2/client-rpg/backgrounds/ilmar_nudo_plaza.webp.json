@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_nudo_plaza.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "09b3c507aa60e4c9d2ff60eb7ad266f6e645928e506197ff49d2c1c4ff0571b1",
+  "bytes": 161880,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-05cf423d-6250-45ec-b68f-7f5a16227b62.png",
+  "source_sha256": "c50704f0f4eb3ecd537ea06152bd27d6a8227f1dbeab51e4835ef20b1df56227",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene; no actors or legible text.",
+  "prompt": "Top-down three-quarter broad floating square joined houseboat decks, blank notice board, oars, clear walkable center, blue water, ropes.",
+  "webp_quality": 42
+}

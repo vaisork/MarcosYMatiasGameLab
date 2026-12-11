@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_nudo_velas.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "6463ae83fe779ef58631f80407d49ca470f1f46b6dcae243917f7a4cddb956bc",
+  "bytes": 160978,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-29aab2ad-8303-4e3f-a268-4b5062ff81ca.png",
+  "source_sha256": "cc9363a30afb3c12b9d100a6cbfe316da875503e07a86a6c6eaee7b7c790e083",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: pixel-art room scene, no characters or legible text.",
+  "prompt": "Floating sailmaking deck with blue, ochre and green fabric and clear central route.",
+  "webp_quality": 42
+}
