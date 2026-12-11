@@ -6,6 +6,14 @@ export const colors = {
   friendly: '#d9ee8e', rival: '#eaa271', brote: '#c3dd68', prisma: '#80ece9'
 };
 
+// «Semillas al alba»: the same board at dawn. Fog reads as morning mist, not night.
+export const dawn = {
+  ...colors,
+  meadow: '#8fb45f', canopy: '#5f8f52', clearing: '#dcc88f',
+  hillside: '#a39a7a', shore: '#c2b58a', water: '#4fb6bd',
+  fog: '#f4e2cc', hidden: '#efd9c2'
+};
+
 function hash(x, z, seed) {
   return (Math.imul(x + seed, 374761393) ^ Math.imul(z - seed, 668265263)) >>> 0;
 }
