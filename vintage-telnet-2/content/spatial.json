@@ -1213,6 +1213,166 @@
     "ilmar_ruta_borde": [
       25,
       40
+    ],
+    "ilmar_arch_bancal": [
+      26,
+      40
+    ],
+    "ilmar_arch_banco_largo": [
+      27,
+      40
+    ],
+    "ilmar_arch_poza_estrellas": [
+      28,
+      40
+    ],
+    "ilmar_arch_poste_mayor": [
+      29,
+      40
+    ],
+    "ilmar_arch_arrecife_somero": [
+      30,
+      40
+    ],
+    "ilmar_arch_muelle_flotante": [
+      31,
+      40
+    ],
+    "ilmar_arch_nudo_pasarela": [
+      32,
+      40
+    ],
+    "ilmar_arch_nudo_plaza": [
+      33,
+      40
+    ],
+    "ilmar_arch_nudo_fogon": [
+      26,
+      41
+    ],
+    "ilmar_arch_nudo_mapas": [
+      27,
+      41
+    ],
+    "ilmar_arch_nudo_conchas": [
+      28,
+      41
+    ],
+    "ilmar_arch_nudo_tortugas": [
+      29,
+      41
+    ],
+    "ilmar_arch_nudo_canto": [
+      30,
+      41
+    ],
+    "ilmar_arch_nudo_cuidados": [
+      31,
+      41
+    ],
+    "ilmar_arch_nudo_vigia": [
+      32,
+      41
+    ],
+    "ilmar_arch_nudo_popa": [
+      33,
+      41
+    ],
+    "ilmar_arch_isla_palmas": [
+      26,
+      42
+    ],
+    "ilmar_arch_isla_manantial": [
+      27,
+      42
+    ],
+    "ilmar_arch_isla_cueva_viento": [
+      28,
+      42
+    ],
+    "ilmar_arch_isla_mirador": [
+      29,
+      42
+    ],
+    "ilmar_arch_anclada_huertos": [
+      30,
+      42
+    ],
+    "ilmar_arch_isla_anclada": [
+      31,
+      42
+    ],
+    "ilmar_arch_anclada_consejo": [
+      32,
+      42
+    ],
+    "ilmar_arch_anclada_embarcadero": [
+      33,
+      42
+    ],
+    "ilmar_arch_bajo_almejas": [
+      26,
+      43
+    ],
+    "ilmar_arch_bajo_dunas": [
+      27,
+      43
+    ],
+    "ilmar_arch_bajo_canal": [
+      28,
+      43
+    ],
+    "ilmar_arch_bajo_puente_partido": [
+      29,
+      43
+    ],
+    "ilmar_arch_bajo_corriente": [
+      30,
+      43
+    ],
+    "ilmar_arch_bajo_garzas": [
+      31,
+      43
+    ],
+    "ilmar_arch_bajo_restos": [
+      32,
+      43
+    ],
+    "ilmar_arch_bajo_niebla": [
+      33,
+      43
+    ],
+    "ilmar_arch_errante_orilla": [
+      26,
+      44
+    ],
+    "ilmar_arch_errante_escotilla": [
+      27,
+      44
+    ],
+    "ilmar_arch_errante_bodega": [
+      28,
+      44
+    ],
+    "ilmar_arch_errante_cubierta": [
+      29,
+      44
+    ],
+    "ilmar_arch_errante_palmar": [
+      30,
+      44
+    ],
+    "ilmar_arch_errante_guarida": [
+      31,
+      44
+    ],
+    "ilmar_arch_errante_mirador": [
+      32,
+      44
+    ],
+    "ilmar_arch_borde_arrecife": [
+      33,
+      44
     ]
   },
   "homes": {
@@ -14731,6 +14891,1078 @@
         [
           96,
           144
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_anclada_consejo",
+      "to": "ilmar_arch_isla_anclada",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          128,
+          168
+        ],
+        [
+          124,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_anclada_consejo",
+      "to": "ilmar_arch_anclada_embarcadero",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          128,
+          168
+        ],
+        [
+          132,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_anclada_consejo",
+      "to": "ilmar_arch_nudo_vigia",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          128,
+          168
+        ],
+        [
+          128,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_anclada_consejo",
+      "to": "ilmar_arch_bajo_restos",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          128,
+          168
+        ],
+        [
+          128,
+          172
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_anclada_embarcadero",
+      "to": "ilmar_arch_nudo_popa",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          132,
+          168
+        ],
+        [
+          132,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_anclada_embarcadero",
+      "to": "ilmar_arch_bajo_niebla",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          132,
+          168
+        ],
+        [
+          132,
+          172
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_anclada_huertos",
+      "to": "ilmar_arch_isla_mirador",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          120,
+          168
+        ],
+        [
+          116,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_anclada_huertos",
+      "to": "ilmar_arch_isla_anclada",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          120,
+          168
+        ],
+        [
+          124,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_anclada_huertos",
+      "to": "ilmar_arch_nudo_canto",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          120,
+          168
+        ],
+        [
+          120,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_anclada_huertos",
+      "to": "ilmar_arch_bajo_corriente",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          120,
+          168
+        ],
+        [
+          120,
+          172
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_arrecife_somero",
+      "to": "ilmar_arch_poste_mayor",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          120,
+          160
+        ],
+        [
+          116,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_arrecife_somero",
+      "to": "ilmar_arch_muelle_flotante",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          120,
+          160
+        ],
+        [
+          124,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_arrecife_somero",
+      "to": "ilmar_arch_nudo_canto",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          120,
+          160
+        ],
+        [
+          120,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_almejas",
+      "to": "ilmar_arch_bajo_dunas",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          104,
+          172
+        ],
+        [
+          108,
+          172
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_almejas",
+      "to": "ilmar_arch_isla_palmas",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          104,
+          172
+        ],
+        [
+          104,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_almejas",
+      "to": "ilmar_arch_errante_orilla",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          104,
+          172
+        ],
+        [
+          104,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_canal",
+      "to": "ilmar_arch_bajo_dunas",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          112,
+          172
+        ],
+        [
+          108,
+          172
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_canal",
+      "to": "ilmar_arch_bajo_puente_partido",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          112,
+          172
+        ],
+        [
+          116,
+          172
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_canal",
+      "to": "ilmar_arch_isla_cueva_viento",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          112,
+          172
+        ],
+        [
+          112,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_canal",
+      "to": "ilmar_arch_errante_bodega",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          112,
+          172
+        ],
+        [
+          112,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_corriente",
+      "to": "ilmar_arch_bajo_puente_partido",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          120,
+          172
+        ],
+        [
+          116,
+          172
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_corriente",
+      "to": "ilmar_arch_bajo_garzas",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          120,
+          172
+        ],
+        [
+          124,
+          172
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_corriente",
+      "to": "ilmar_arch_errante_palmar",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          120,
+          172
+        ],
+        [
+          120,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_dunas",
+      "to": "ilmar_arch_isla_manantial",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          108,
+          172
+        ],
+        [
+          108,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_dunas",
+      "to": "ilmar_arch_errante_escotilla",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          108,
+          172
+        ],
+        [
+          108,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_garzas",
+      "to": "ilmar_arch_bajo_restos",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          124,
+          172
+        ],
+        [
+          128,
+          172
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_garzas",
+      "to": "ilmar_arch_isla_anclada",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          124,
+          172
+        ],
+        [
+          124,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_garzas",
+      "to": "ilmar_arch_errante_guarida",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          124,
+          172
+        ],
+        [
+          124,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_niebla",
+      "to": "ilmar_arch_bajo_restos",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          132,
+          172
+        ],
+        [
+          128,
+          172
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_niebla",
+      "to": "ilmar_arch_borde_arrecife",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          132,
+          172
+        ],
+        [
+          132,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_puente_partido",
+      "to": "ilmar_arch_isla_mirador",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          116,
+          172
+        ],
+        [
+          116,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_puente_partido",
+      "to": "ilmar_arch_errante_cubierta",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          116,
+          172
+        ],
+        [
+          116,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bajo_restos",
+      "to": "ilmar_arch_errante_mirador",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          128,
+          172
+        ],
+        [
+          128,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bancal",
+      "to": "ilmar_arch_banco_largo",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          104,
+          160
+        ],
+        [
+          108,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bancal",
+      "to": "ilmar_arch_nudo_fogon",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          104,
+          160
+        ],
+        [
+          104,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_bancal",
+      "to": "ilmar_ruta_borde",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          104,
+          160
+        ],
+        [
+          100,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_banco_largo",
+      "to": "ilmar_arch_poza_estrellas",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          108,
+          160
+        ],
+        [
+          112,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_banco_largo",
+      "to": "ilmar_arch_nudo_mapas",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          108,
+          160
+        ],
+        [
+          108,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_borde_arrecife",
+      "to": "ilmar_arch_errante_mirador",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          132,
+          176
+        ],
+        [
+          128,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_errante_bodega",
+      "to": "ilmar_arch_errante_escotilla",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          112,
+          176
+        ],
+        [
+          108,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_errante_bodega",
+      "to": "ilmar_arch_errante_cubierta",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          112,
+          176
+        ],
+        [
+          116,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_errante_cubierta",
+      "to": "ilmar_arch_errante_palmar",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          116,
+          176
+        ],
+        [
+          120,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_errante_escotilla",
+      "to": "ilmar_arch_errante_orilla",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          108,
+          176
+        ],
+        [
+          104,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_errante_guarida",
+      "to": "ilmar_arch_errante_palmar",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          124,
+          176
+        ],
+        [
+          120,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_errante_guarida",
+      "to": "ilmar_arch_errante_mirador",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          124,
+          176
+        ],
+        [
+          128,
+          176
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_isla_anclada",
+      "to": "ilmar_arch_muelle_flotante",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          124,
+          168
+        ],
+        [
+          124,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_isla_cueva_viento",
+      "to": "ilmar_arch_isla_manantial",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          112,
+          168
+        ],
+        [
+          108,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_isla_cueva_viento",
+      "to": "ilmar_arch_isla_mirador",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          112,
+          168
+        ],
+        [
+          116,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_isla_cueva_viento",
+      "to": "ilmar_arch_nudo_conchas",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          112,
+          168
+        ],
+        [
+          112,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_isla_manantial",
+      "to": "ilmar_arch_isla_palmas",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          108,
+          168
+        ],
+        [
+          104,
+          168
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_isla_manantial",
+      "to": "ilmar_arch_nudo_mapas",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          108,
+          168
+        ],
+        [
+          108,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_isla_mirador",
+      "to": "ilmar_arch_nudo_tortugas",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          116,
+          168
+        ],
+        [
+          116,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_isla_palmas",
+      "to": "ilmar_arch_nudo_fogon",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          104,
+          168
+        ],
+        [
+          104,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_muelle_flotante",
+      "to": "ilmar_arch_nudo_pasarela",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          124,
+          160
+        ],
+        [
+          128,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_canto",
+      "to": "ilmar_arch_nudo_tortugas",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          120,
+          164
+        ],
+        [
+          116,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_canto",
+      "to": "ilmar_arch_nudo_cuidados",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          120,
+          164
+        ],
+        [
+          124,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_conchas",
+      "to": "ilmar_arch_nudo_mapas",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          112,
+          164
+        ],
+        [
+          108,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_conchas",
+      "to": "ilmar_arch_nudo_tortugas",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          112,
+          164
+        ],
+        [
+          116,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_conchas",
+      "to": "ilmar_arch_poza_estrellas",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          112,
+          164
+        ],
+        [
+          112,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_cuidados",
+      "to": "ilmar_arch_nudo_vigia",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          124,
+          164
+        ],
+        [
+          128,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_fogon",
+      "to": "ilmar_arch_nudo_mapas",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          104,
+          164
+        ],
+        [
+          108,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_pasarela",
+      "to": "ilmar_arch_nudo_plaza",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          128,
+          160
+        ],
+        [
+          132,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_pasarela",
+      "to": "ilmar_arch_nudo_vigia",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          128,
+          160
+        ],
+        [
+          128,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_plaza",
+      "to": "ilmar_arch_nudo_popa",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          132,
+          160
+        ],
+        [
+          132,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_popa",
+      "to": "ilmar_arch_nudo_vigia",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          132,
+          164
+        ],
+        [
+          128,
+          164
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_nudo_tortugas",
+      "to": "ilmar_arch_poste_mayor",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          116,
+          164
+        ],
+        [
+          116,
+          160
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_poste_mayor",
+      "to": "ilmar_arch_poza_estrellas",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          116,
+          160
+        ],
+        [
+          112,
+          160
         ]
       ]
     }

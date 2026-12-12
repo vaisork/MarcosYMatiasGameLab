@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_anclada_consejo.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "7104cae66c1f0ee0dcfeeececc84687add44db891cb0d1e96829bdbb087c1287",
+  "bytes": 114606,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-06.png",
+  "source_sha256": "66e981ff031a1313a4098d9c3ca8ad4fe215e174046ddc2e90829a9e5c89eace",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_anclada_consejo, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

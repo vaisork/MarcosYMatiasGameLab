@@ -64,6 +64,8 @@ class Engine:
         visit_requirement=item.get('requires_visits',{})
         visits=state.get('visits',{}).get(state['location'],0)
         if visits<visit_requirement.get('min',0) or ('max' in visit_requirement and visits>visit_requirement['max']):return False
+        quest_id=item.get('requires_quest')
+        if quest_id and state.get('quests',{}).get(quest_id,{}).get('status') not in ('accepted','ready'):return False
         for item_id,quantity in item.get('requires_items',{}).items():
             if sum(i.get('quantity',1) for i in state['inventory'] if i.get('catalog_id',i['id'])==item_id)<quantity:return False
         room=self.content.rooms.get(state['location'])
@@ -71,12 +73,13 @@ class Engine:
             key,_=self.region_for(state['species']);room={'region':key}
         ambient=self.ambient(room,world);phase=ambient['time_of_day'].lower();weather=ambient['weather'].lower()
         if item.get('requires_time') and phase not in item['requires_time']:return False
+        if item.get('requires_tide') and (('baja' if phase in ('amanecer','atardecer') else 'pleamar') != item['requires_tide']):return False
         if item.get('requires_weather') and weather not in item['requires_weather']:return False
         if weather in item.get('forbids_weather',[]):return False
         npc_id=item.get('requires_npc')
         if npc_id:
             npc=self.content.npcs.get(npc_id)
-            if not npc or npc_id not in room.get('npcs',[]) or npc.get('home_room',state['location'])!=state['location']:return False
+            if not npc or npc_id not in room.get('npcs',[]) or state['location'] not in [npc.get('home_room',state['location']),*npc.get('guest_rooms',[])]:return False
             if not self.allowed({k:v for k,v in npc.items() if k!='requires_npc'},state,world):return False
             if npc.get('schedule') and phase not in npc['schedule'] and not (phase in ('amanecer','atardecer') and 'día' in npc['schedule']):return False
         return True
@@ -135,7 +138,7 @@ class Engine:
         # Spawn is shared by the room. Personal knowledge filters visibility later,
         # and must not let the first visitor choose wildlife for everyone else.
         ambient_keys=('requires_time','requires_weather','forbids_weather')
-        candidates=[signal for signal in pool if self.allowed({k:v for k,v in signal.items() if k in ambient_keys},character['state'],world)
+        candidates=[signal for signal in pool if self.allowed({k:v for k,v in signal.items() if k in (*ambient_keys,'requires_tide')},character['state'],world)
                     and signal_present(dict(signal,persistent_trace=False),room,world,now)]
         # Fair fights are three times likelier than overwhelming fauna; most wild places hold something.
         weighted=[c for c in candidates for _ in range({'favorable':3,'comparable':3,'peligroso':2}.get(m.PROFILES.get(c['creature'],{}).get('category'),1))]
@@ -229,7 +232,7 @@ class Engine:
         people=[]
         for npc_id in room.get('npcs',[]):
             npc=self.content.npcs[npc_id]
-            if npc.get('home_room',room['id'])!=room['id'] or not self.allowed(npc,state,world):continue
+            if room['id'] not in [npc.get('home_room',room['id']),*npc.get('guest_rooms',[])] or not self.allowed(npc,state,world):continue
             schedule=npc.get('schedule')
             if schedule and ('noche' if ambient['time_of_day']=='Noche' else 'día') not in schedule:continue
             person=dict(npc,id=npc_id)
@@ -512,6 +515,14 @@ class Engine:
     def tick_action(self,character,world):
         state=character['state'];now=self.clock();combat=state['combat'];changed=False
         if not combat:
+            room=self.content.rooms.get(state.get('location'))
+            if room and room.get('region')=='ilmar':
+                phase=self.ambient(room,world)['time_of_day'];low=phase in ('Amanecer','Atardecer')
+                pushed=bool(room.get('tide_low') and state.get('tide_was_low') is True and not low and room.get('safe_tide_room') in self.content.rooms)
+                if pushed:
+                    self.visit(state,room['safe_tide_room']);state.setdefault('events',[]).insert(0,event('action','El agua te levanta los pies; nadas tres brazadas hasta la roca segura.'))
+                state['tide_was_low']=low
+            else:pushed=False
             elapsed=max(0,now-state['last_active']);previous_fatigue=state['fatigue'];state['fatigue']=max(0,state['fatigue']-math.floor(elapsed/10));state['last_active']+=math.floor(elapsed/10)*10
             greeted=False
             if elapsed>=4*3600:
@@ -521,7 +532,7 @@ class Engine:
                     state.setdefault('events',[]).append(event('info',cue))
                     state['last_active']=now
                     greeted=True
-            return state['fatigue']<previous_fatigue or greeted
+            return state['fatigue']<previous_fatigue or greeted or pushed
         # Persist every due round exactly once; reconnect does not pause combat.
         rounds=min(60,max(0,int((now-combat['next_round'])//4)+1))
         for _ in range(rounds):
@@ -871,6 +882,10 @@ class Engine:
                 actions.append({'id':'apoyo_numen','label':f"Apoyo de {active_numen['name']} ({numen_mod.get('power_name','Apoyo')})",'description':numen_mod.get('power_desc','Apoyo de tu compañero Númen.'),'disabled':bool(numen_cd),'reason':f"Recarga: {numen_cd} rondas" if numen_cd else numen_mod.get('power_desc','')})
             if combat['creature']=='mordelinde' and room.get('combat_context',{}).get('escape_can_be_opened'):
                 actions.insert(0,{'id':'abrir_salida','label':'Dejar libre la salida del Mordelinde'})
+            if room['id'].startswith('ilmar_arch_'):
+                tide='baja' if self.ambient(room,world)['time_of_day'] in ('Amanecer','Atardecer') else 'pleamar'
+                actions.append({'id':'subir_a_roca','label':'Subir a la roca','disabled':tide!='pleamar','reason':'Evita el siguiente golpe de criaturas nadadoras.' if tide=='pleamar' else 'Esta opción aparece con pleamar.'})
+                actions.append({'id':'cavar','label':'Cavar','disabled':tide!='baja','reason':'Encuentras almejas y distraes un momento a cangrejos y cangrejeras.' if tide=='baja' else 'Esta opción aparece con bajamar.'})
             if room.get('combat_context',{}).get('in_boat'):
                 actions.extend([
                     {'id':'remar','target':'esquivar','label':'Remar para esquivar','reason':'Cambias de posición para evitar la siguiente respuesta del rival.'},
@@ -891,12 +906,14 @@ class Engine:
             if state.get('pa',0)>=cost:actions.append({'id':'atributo','target':attribute,'label':f'Mejorar {attribute} · {cost} PA','confirmation':f'Aumentar {attribute} de {value} a {value+1} por {cost} PA. No podrás deshacerlo.'})
         actions += [{'id':'examinar','target':key,'label':f"Examinar {key.replace('_', ' ')}"} for key,value in room.get('examine',{}).items() if not isinstance(value,dict) or self.allowed(value,state,world)]
         actions += [{'id':'mirar_direccion','target':direction,'label':f'Mirar hacia el {direction}'} for direction in room.get('look',{}) if direction in room.get('exits',{})]
+        if room['region']=='ilmar':actions.append({'id':'marea','label':'Consultar marea'})
         for direction,destination in room.get('exits',{}).items():
             gate=room.get('exit_requirements',{}).get(direction,{})
+            tide_closed=bool(gate.get('requires_tide') and not self.allowed(gate,state,world))
             _,origin=self.region_for(character['species'])
             time_open=not gate.get('requires_time') or self.allowed(gate,state,world)
-            gate_open=time_open and (destination==origin['settlement'] or destination in state['visited'] or state.get('tester_enabled') is True or self.allowed(gate,state,world))
-            actions.append({'id':'mover','target':direction,'label':f"{direction.capitalize()} · {self.content.rooms[destination]['name'] if destination in state['visited'] else 'Salida por explorar'}",'disabled':not gate_open,'reason':gate.get('text','Solicita permiso antes de entrar.') if not gate_open else ''})
+            gate_open=time_open and (destination==origin['settlement'] or destination in state['visited'] or state.get('tester_enabled') is True or self.allowed(gate,state,world)) and not tide_closed
+            actions.append({'id':'mover','target':direction,'label':f"{direction.capitalize()} · {self.content.rooms[destination]['name'] if destination in state['visited'] else 'Salida por explorar'}",'disabled':not gate_open or tide_closed,'reason':('El agua cubre el banco; vuelve con la marea baja o busca una barca.' if tide_closed else gate.get('text','Solicita permiso antes de entrar.') if not gate_open else '')})
         _,region=self.region_for(character['species'])
         if state['location']==region['settlement']:actions.append({'id':'mover','target':'hogar','label':'Regresar a tu hogar'})
         if room.get('safe',room['kind'] in ('home','settlement','interior')):
@@ -1152,6 +1169,7 @@ class Engine:
             return ' '.join(re.sub(r'[^\w\s]',' ',value).split())
         if text.strip().casefold().startswith('decir '):return {'id':'decir','text':text.strip()[6:]}
         typed=normalize(text);state=character['state'];room=self.room(character,world);matches=[]
+        if typed in ('marea','mirar marea'):return {'id':'marea'}
         if typed in ('recetas','lista de recetas','listar recetas'):
             return {'id':'recetas'}
         if typed in ('mira','mirar','l') or strip_articles(typed) in ('mira','mirar'):typed='mirar'
@@ -1401,7 +1419,14 @@ class Engine:
 
     def apply_action(self,character,world,intent):
         state=character['state'];room=self.room(character,world);action=intent.get('id');target=intent.get('target')
-        now_clock=self.clock()
+        now_clock=self.clock();tide_push=None
+        if room['region']=='ilmar':
+            phase=self.ambient(room,world)['time_of_day'];low=phase in ('Amanecer','Atardecer')
+            was_low=state.get('tide_was_low')
+            if room.get('tide_low') and was_low is True and not low and room.get('safe_tide_room') in self.content.rooms:
+                self.visit(state,room['safe_tide_room']);room=self.room(character,world)
+                tide_push='El agua te levanta los pies; nadas tres brazadas hasta la roca segura.'
+            state['tide_was_low']=low
         returned_after_hours=(now_clock-state.get('last_active',now_clock))>=4*3600
         if action=='speedwalk':
             self.speedwalk(character,world,intent);return
@@ -1466,7 +1491,7 @@ class Engine:
             state['events']=[event('world',item['chronicle'])]
             return
         if action=='pescar':
-            fish=self.content.fishing.get(room['id'],{}).get('fish')
+            fish=[entry for entry in self.content.fishing.get(room['id'],{}).get('fish',[]) if not entry.get('requires_tide') or self.allowed({'requires_tide':entry['requires_tide']},state,world)]
             if state.get('combat') or not fish:raise RuleError('Aquí no puedes pescar.',409)
             now=self.clock();last=state.setdefault('fishing',{}).get(room['id'],0)
             stock=world.setdefault('fishing_stock',{}).get(room['id'],0)
@@ -1625,6 +1650,8 @@ class Engine:
             combat=state['combat']
             if combat.get('intervention'):raise RuleError('Ya has decidido tu intervención para esta ronda.',409)
             intervention={'id':action,'target':target}
+            if action=='cavar' and room['id'].startswith('ilmar_arch_') and self.ambient(room,world)['time_of_day'] in ('Amanecer','Atardecer') and not combat.get('tide_dig_used'):
+                self.add_item(state,'perla_marea');combat['tide_dig_used']=True
             if action=='invocar_eco':
                 human_ids={cid for cid,creature in self.content.creatures.items() if creature.get('combatant_kind')=='human'}
                 eco=next((e for e in m.ecos(state,human_ids) if e['id']==target),None)
@@ -1632,7 +1659,15 @@ class Engine:
                 intervention['eco']={'id':target,'name':self.content.creatures[target]['name'],'power':eco['power']}
             combat['intervention']=intervention;state['events']=[event('action','Tu decisión queda preparada para la próxima respuesta de tu rival.')]
             return
-        if action=='mirar_direccion':
+        if action=='marea':
+            phase=self.ambient(room,world)['time_of_day'];low=phase in ('Amanecer','Atardecer')
+            tide='baja' if low else 'alta'
+            next_low='al atardecer' if phase in ('Amanecer','Día') else 'al amanecer' if phase in ('Atardecer','Noche') else 'al amanecer'
+            motion='subiendo' if phase in ('Amanecer','Día') else 'bajando'
+            accurate='canto_de_marea' in state.get('flags',[])
+            suffix=f' La próxima bajamar llegará {next_low}.' if accurate or room['id']=='ilmar_arch_poste_mayor' else ''
+            state['events']=[event('world',f'La marea está {tide} y {motion}; el agua respira alrededor de las islas.{suffix}')]
+        elif action=='mirar_direccion':
             state['events']=[event('world',room['look'][target])]
         elif action in ('mirar','observar','examinar'):
             if action in ('mirar','observar'):self.observe(state,room,world)
@@ -1658,9 +1693,14 @@ class Engine:
                 self.learn_creature_behavior(state,room,target)
         elif action=='mover':
             _,region=self.region_for(character['species']);destination=state['home'] if target=='hogar' else room.get('exits',{}).get(target)
+            gate=room.get('exit_requirements',{}).get(target,{})
+            if gate.get('requires_tide') and not self.allowed(gate,state,world):
+                raise RuleError('El agua cubre el banco; vuelve con la marea baja o busca una barca.',409)
             if target=='hogar' and state['location']!=region['settlement']:raise RuleError('Tu hogar no está conectado con este lugar.',409)
             if not destination:raise RuleError('No hay una salida por ahí.')
+            crossed=room['id']=='ilmar_arch_banco_largo' and destination=='ilmar_arch_poza_estrellas' and self.ambient(room,world)['time_of_day'] in ('Amanecer','Atardecer')
             self.clear_attention(character,world);self.visit(state,destination);self.encounter(character,world)
+            if crossed and 'ilmar_cruzo_banco_largo' not in state.setdefault('flags',[]):state['flags'].append('ilmar_cruzo_banco_largo')
             new_room=self.room(character,world);self.observe(state,new_room,world);state['events']=self.narrative(character,world)
             active=m.get_active_numen(state)
             if active:
@@ -1794,6 +1834,9 @@ class Engine:
             payout=quest.get('payout')
             if not isinstance(payout,int) or not 0<=payout<=24:raise RuleError('El encargo no tiene una recompensa válida.',409)
             state['quests'][target]={'status':'accepted','accepted_at':self.clock(),'visited':[],'actions':[]}
+            if quest.get('give_items'):self.effects(state,world,{'give_items':quest['give_items']})
+            for flag in quest.get('accept_flags',[]):
+                if flag not in state.setdefault('flags',[]):state['flags'].append(flag)
             speaker=self.quest_speaker(quest,room,state,world)
             text=quest.get('accept_text',f"Aceptas {quest['name']}.")
             dialogue=quest.get('accept_dialogue')
@@ -1803,6 +1846,8 @@ class Engine:
             quest=self.content.quests[target];instance=state['quests'][target];now=self.clock()
             family,amount=self.quest_reward(state,target,now)
             state['seals']+=amount;state['ledger'].append({'kind':'errand','family':family,'quest':target,'at':now,'amount':amount});instance['status']='paid'
+            for flag in quest.get('complete_flags',[]):
+                if flag not in state.setdefault('flags',[]):state['flags'].append(flag)
             paid_flag='encargo_pagado:'+target
             if paid_flag not in state['flags']:state['flags'].append(paid_flag)
             self.sync_ranks(state)
@@ -2033,6 +2078,7 @@ class Engine:
             active_numen=m.get_active_numen(state)
             if active_numen and action not in ('vincular_numen','alimentar_numen','cuidar_numen','descansar'):
                 state['events'].insert(0,event('info',m.pick_numen_reaction(active_numen,'saludo_regreso',now=now_clock,rng=self.rng)))
+        if tide_push:state['events'].insert(0,event('action',tide_push))
         self.update_quests(state,world,intent,room['id'])
         state['last_active']=now_clock
         m.sync_numenes(state,now_clock)

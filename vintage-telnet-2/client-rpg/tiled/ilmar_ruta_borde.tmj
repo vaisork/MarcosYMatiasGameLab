@@ -466,7 +466,6 @@
         0,
         0,
         0,
-        1,
         0,
         0,
         0,
@@ -486,8 +485,6 @@
         0,
         0,
         0,
-        1,
-        1,
         0,
         0,
         0,
@@ -506,7 +503,10 @@
         0,
         0,
         0,
-        1,
+        0,
+        0,
+        0,
+        0,
         1,
         0,
         0,
@@ -680,7 +680,7 @@
           "x": 0,
           "y": 96,
           "width": 16,
-          "height": 32,
+          "height": 48,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -688,6 +688,24 @@
               "name": "direction",
               "type": "string",
               "value": "oeste"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "este",
+          "type": "exit",
+          "x": 304,
+          "y": 96,
+          "width": 16,
+          "height": 48,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "direction",
+              "type": "string",
+              "value": "este"
             }
           ]
         }
@@ -715,7 +733,7 @@
     }
   ],
   "nextlayerid": 7,
-  "nextobjectid": 4,
+  "nextobjectid": 5,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tileheight": 16,

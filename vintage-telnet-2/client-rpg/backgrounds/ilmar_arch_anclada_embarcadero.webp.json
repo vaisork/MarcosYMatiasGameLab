@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_anclada_embarcadero.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "c1ca3a45b92e59d0d6edffeae492c09b43f2eb1f91a360da9cb97e98824ef2ac",
+  "bytes": 99744,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-06.png",
+  "source_sha256": "66e981ff031a1313a4098d9c3ca8ad4fe215e174046ddc2e90829a9e5c89eace",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_anclada_embarcadero, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

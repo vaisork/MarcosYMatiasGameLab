@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_errante_escotilla.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "3ae6facc4f331a83d7390f4bcadb83fc23b137b678fe80dd6c59b628b5547706",
+  "bytes": 112082,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-09.png",
+  "source_sha256": "a65db24a60d8d43e5c871ba49e92556bd75c9516f7ff32bfd2d79bcdee9ed185",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_errante_escotilla, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

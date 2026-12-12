@@ -59,9 +59,13 @@ ACHIEVEMENTS = [
     ("ilmar_nudo_marea", "Atado con nudo de marea", "Aprende el nudo de marea en la Escuela de nudos", "ilmar_nudo_marea", 1),
     ("ilmar_mar_respira", "El mar respira", "Cierra el misterio de las barcas desatadas", "ilmar_mar_respira", 1),
     ("ilmar_brazos_mas", "Brazos de más", "Vence al Pulpo de los Muelles", "ilmar_brazos_mas", 1),
+    ("ilmar_entre_mareas", "Entre dos mareas", "Cruza el Banco largo durante la bajamar", "ilmar_entre_mareas", 1),
+    ("ilmar_canto_marea", "Canto de marea", "Resuelve el acertijo de Tía Brisa", "ilmar_canto_marea", 1),
+    ("ilmar_isla_con_patas", "Una isla con patas", "Cierra el misterio de la Isla que camina", "ilmar_isla_con_patas", 1),
+    ("ilmar_don_casco_muda", "Don Casco se muda", "Ayuda a Don Casco a encontrar una barca tranquila", "ilmar_don_casco_muda", 1),
 ]
 
-assert len(ACHIEVEMENTS) == 57
+assert len(ACHIEVEMENTS) == 61
 
 
 def metrics(state, content, world):
@@ -110,6 +114,10 @@ def metrics(state, content, world):
         "ilmar_nudo_marea": int("ilmar_nudo_de_marea" in state.get("flags", [])),
         "ilmar_mar_respira": int("ilmar_misterio_completado" in state.get("flags", [])),
         "ilmar_brazos_mas": int(any(flag.endswith(":pulpo_muelles") for flag in victories)),
+        "ilmar_entre_mareas": int("ilmar_cruzo_banco_largo" in state.get("flags", [])),
+        "ilmar_canto_marea": int("canto_de_marea" in state.get("flags", [])),
+        "ilmar_isla_con_patas": int("ilmar_misterio_cerrado" in state.get("flags", [])),
+        "ilmar_don_casco_muda": int("ilmar_don_casco_derrotado" in state.get("flags", [])),
     }
 
 

@@ -1884,7 +1884,16 @@ const bestiaryThumbnails=Object.freeze({
   "/client/art/bestiary/morena_muelle-anime-v1.webp": "/client/art/bestiary/morena_muelle-anime-v1-thumb.webp",
   "/client/art/bestiary/pez_espada_joven-anime-v1.webp": "/client/art/bestiary/pez_espada_joven-anime-v1-thumb.webp",
   "/client/art/bestiary/pulpo_muelles-anime-v1.webp": "/client/art/bestiary/pulpo_muelles-anime-v1-thumb.webp",
-  "/client/art/bestiary/raya_arena-anime-v1.webp": "/client/art/bestiary/raya_arena-anime-v1-thumb.webp"
+  "/client/art/bestiary/raya_arena-anime-v1.webp": "/client/art/bestiary/raya_arena-anime-v1-thumb.webp",
+  "/client/art/bestiary/almeja_labios_azules-anime-v1.webp": "/client/art/bestiary/almeja_labios_azules-anime-v1-thumb.webp",
+  "/client/art/bestiary/barracuda_plateada-anime-v1.webp": "/client/art/bestiary/barracuda_plateada-anime-v1-thumb.webp",
+  "/client/art/bestiary/cangrejera_arena-anime-v1.webp": "/client/art/bestiary/cangrejera_arena-anime-v1-thumb.webp",
+  "/client/art/bestiary/cangrejo_cocos-anime-v1.webp": "/client/art/bestiary/cangrejo_cocos-anime-v1-thumb.webp",
+  "/client/art/bestiary/cangrejo_ermitaño_colosal-anime-v1.webp": "/client/art/bestiary/cangrejo_ermitaño_colosal-anime-v1-thumb.webp",
+  "/client/art/bestiary/gavioton_palmas-anime-v1.webp": "/client/art/bestiary/gavioton_palmas-anime-v1-thumb.webp",
+  "/client/art/bestiary/pez_globo_marea-anime-v1.webp": "/client/art/bestiary/pez_globo_marea-anime-v1-thumb.webp",
+  "/client/art/bestiary/pulpo_poza-anime-v1.webp": "/client/art/bestiary/pulpo_poza-anime-v1-thumb.webp",
+  "/client/art/bestiary/tortuga_mordedora_bajo-anime-v1.webp": "/client/art/bestiary/tortuga_mordedora_bajo-anime-v1-thumb.webp"
 });
 export function bestiaryThumbnail(creature){
  const source=creature?.illustration;

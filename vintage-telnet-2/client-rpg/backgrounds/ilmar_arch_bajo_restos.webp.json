@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_bajo_restos.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "0ee1d809a44034a405c19206feb342aa632fcafea394bac0b34bb6f13294694c",
+  "bytes": 98028,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-08.png",
+  "source_sha256": "ada970618e17cc1e46242534916b0ba3978c1eaaf150976a57ed907104100c22",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_bajo_restos, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

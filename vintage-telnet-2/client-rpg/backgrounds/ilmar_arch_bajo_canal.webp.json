@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_bajo_canal.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "08ab3db539c58a8a9ef07fa6b4f2df2eb3b09d153cce6d833a6dfe90fd20cee0",
+  "bytes": 119008,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-07.png",
+  "source_sha256": "7ae7695e420c0a99a8fb26b7a824675a56abd888c5431789e80a4598e87d93e6",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_bajo_canal, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}
