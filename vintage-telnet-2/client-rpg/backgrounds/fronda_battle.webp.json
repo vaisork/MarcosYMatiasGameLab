@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_battle.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "e8edcbcafbd9c0b1efe049c47869d198c7c231960297d3dd2b233233692e4d9e",
+  "bytes": 247394,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-27f9f76a-f06e-4255-b14b-2ee2f55a3ca6.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: bright open forest clearing, safe tone and no text.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_battle; no sea or coastline.",
+  "webp_quality": 74
+}

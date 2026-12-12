@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_claro_abierto.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "4f12af3d8758586f81205e9d68ca4ed75534b59c9e22108f06dc4d1bed741f24",
+  "bytes": 246256,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-ed0cfee3-71cb-42be-ac37-6ccff3315a47.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_claro_abierto; no sea or coastline.",
+  "webp_quality": 74
+}

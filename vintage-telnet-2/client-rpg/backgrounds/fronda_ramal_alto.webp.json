@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_ramal_alto.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "b246d30ccb4fe1239cfd16316e94a2f19900fae33fbece93a1254dcc40fbb083",
+  "bytes": 248126,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-61e98907-6f7f-444c-aadc-684989cd6330.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_ramal_alto; no sea or coastline.",
+  "webp_quality": 74
+}

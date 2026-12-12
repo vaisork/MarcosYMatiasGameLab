@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_bosque_profundo.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "41fb605c78e64cbcf144d616840f8590ffc3ab467be130064ba827120f340c0a",
+  "bytes": 243446,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-e28f3f1b-3b04-4e1f-b42d-c5336736aa62.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_bosque_profundo; no sea or coastline.",
+  "webp_quality": 74
+}

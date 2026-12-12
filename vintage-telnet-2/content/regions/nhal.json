@@ -1660,7 +1660,8 @@
         }
       },
       "exits": {
-        "sur": "nhal_tronco_acostado"
+        "sur": "nhal_tronco_acostado",
+        "norte": "fronda_claro_regreso"
       },
       "arrivals": {},
       "npcs": [],
@@ -1840,7 +1841,10 @@
           ],
           "text": "Recuerdas lo que decidiste con Leris. El banco del borde sigue al fondo del patio, al abrigo de las hojas y a salvo de preguntas. Leris lo señala con cariño como un refugio para escuchar cuentos en paz, sin esperar palabras de quien descanse en él."
         }
-      ]
+      ],
+      "look": {
+        "norte": "Hacia el norte, el sendero entra en Fronda Honda."
+      }
     },
     "nhal_agua_sombreada": {
       "id": "nhal_agua_sombreada",
@@ -1969,7 +1973,8 @@
       },
       "exits": {
         "sur": "nhal_calle_hogares",
-        "norte": "nhal_roca_entre_copas"
+        "norte": "nhal_roca_entre_copas",
+        "oeste": "fronda_puente_copas"
       },
       "arrivals": {},
       "npcs": [],
@@ -2042,7 +2047,10 @@
           "text": "Reconoces el borde que permite evitar la parada sin cambiar de ruta regional."
         }
       ],
-      "brief": "La subida entre árboles."
+      "brief": "La subida entre árboles.",
+      "look": {
+        "oeste": "Hacia el oeste, el sendero entra en Fronda Honda."
+      }
     },
     "nhal_roca_entre_copas": {
       "id": "nhal_roca_entre_copas",

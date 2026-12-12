@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_senda_hebras.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "778874a51291924565f62be0bd26f37885b1c8cdb1ea5a3a980fe685d74791f1",
+  "bytes": 248530,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-eb12d952-7e65-4403-8479-5b0a6c80dad2.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_senda_hebras; no sea or coastline.",
+  "webp_quality": 74
+}

@@ -1,0 +1,1348 @@
+{
+  "regions": {
+    "fronda": {
+      "id": "fronda",
+      "name": "Fronda Honda",
+      "identity": "Bosque abierto de ríos someros, senderos de copas y un ascenso exterior hasta la copa más alta del Árbol Madre. Vesperi y Felaryn mantienen caminos compartidos.",
+      "settlement": "fronda_plaza_cesta_alta",
+      "species": "mixta",
+      "weather": {
+        "lluvia": "La lluvia pasa entre copas, alimenta el río claro y deja transitables las raíces anchas.",
+        "viento": "El viento mueve las hojas y señala los ramales abiertos sin cerrar ningún camino."
+      },
+      "source": "Ampliación autorizada por Javier: fila A de huecos-mapa/00-plan.md; versión de exploración sin mazmorra (2026-12-12)",
+      "search": {
+        "finds": [
+          {
+            "item": "bellota_fronda",
+            "weight": 2,
+            "text": "Junto a una raíz aparece una bellota pulida con una marca de cesta. Alguien la dejó para compartirla."
+          }
+        ],
+        "traces": [
+          "Huellas pequeñas rodean una cesta y regresan al claro.",
+          "Las luciérnagas repiten una curva hacia las ramas altas."
+        ]
+      }
+    }
+  },
+  "rooms": {
+    "fronda_umbral_piedra": {
+      "id": "fronda_umbral_piedra",
+      "name": "Umbral de piedra",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Una laja antigua marca el paso de Hoshai a un bosque de raíces anchas. El río se oye al sur y una senda de hebras vegetales sigue al este.",
+      "day": "El sol ilumina las marcas redondas de las botas sobre la piedra.",
+      "night": "De noche, luciérnagas cruzan el umbral en grupos pequeños, sin ocultar el camino.",
+      "rain": "La lluvia oscurece la piedra y deja brillante el musgo de sus bordes.",
+      "return": "La laja sigue señalando Hoshai; ahora reconoces el murmullo del río cercano.",
+      "examine": {
+        "laja": "La piedra está lisa donde muchas manos apoyaron una cesta.",
+        "musgo": "El musgo crece en la cara que recibe la lluvia.",
+        "senda": "Hebras trenzadas indican que el paso se mantiene abierto."
+      },
+      "exits": {
+        "este": "fronda_senda_hebras",
+        "oeste": "hoshai_lavadero_roca"
+      },
+      "arrivals": {
+        "hoshai_lavadero_roca": "Entras a Fronda Honda desde Hoshai. Sus senderos llegan hasta la copa más alta, donde viven criaturas de nivel treinta y siete a cuarenta; puedes pasear por el bosque bajo a tu ritmo."
+      },
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_senda_hebras": {
+      "id": "fronda_senda_hebras",
+      "name": "Senda de hebras",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Tallos flexibles forman una baranda baja junto al camino. Sus nudos son grandes y fáciles de revisar antes de seguir.",
+      "day": "Una ardilla lleva una hebra corta como si fuera una cinta de desfile.",
+      "night": "Los nudos brillan bajo pequeñas luces que vuelan cerca del suelo.",
+      "rain": "Las hojas anchas reciben el agua y la dejan caer gota a gota.",
+      "return": "Ya conoces la curva de los tallos y sabes que el río queda al sur.",
+      "examine": {
+        "nudos": "Cada nudo se puede soltar con una mano.",
+        "ardilla": "La ardilla deja la hebra y se esconde en una raíz hueca.",
+        "hojas": "Las hojas juntan agua limpia en pequeños pliegues."
+      },
+      "exits": {
+        "oeste": "fronda_umbral_piedra",
+        "sur": "fronda_orilla_musgo"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_orilla_musgo": {
+      "id": "fronda_orilla_musgo",
+      "name": "Orilla del río musgoso",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Un río claro pasa entre raíces que forman escalones bajos. Piedras planas permiten cruzar sin mojar las cestas.",
+      "day": "El agua lleva hojas en una fila que gira junto a la orilla.",
+      "night": "Reflejos de luciérnagas se estiran sobre la corriente lenta.",
+      "rain": "La lluvia añade círculos al agua, pero las piedras siguen firmes.",
+      "return": "Reconoces las piedras de cruce y el recodo tranquilo. ",
+      "examine": {
+        "corriente": "Una ramita flota despacio hasta la poza.",
+        "piedras": "Las piedras planas dejan espacio a cada paso.",
+        "musgo": "El musgo cubre solo la cara húmeda de las raíces."
+      },
+      "exits": {
+        "norte": "fronda_senda_hebras",
+        "este": "fronda_poza_tintineo"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": [
+        {
+          "creature": "fronda_sapo_campana",
+          "text": "Hay un croar redondo junto a la poza; el sapo conserva una orilla despejada.",
+          "level": 38
+        }
+      ]
+    },
+    "fronda_poza_tintineo": {
+      "id": "fronda_poza_tintineo",
+      "name": "Poza del tintineo",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "El río se ensancha en una poza poco profunda. Una cascada pequeña cae sobre cantos claros y suena como una campanita.",
+      "day": "Dos sapos se turnan para croar desde lados opuestos.",
+      "night": "La superficie refleja luces que parecen seguir el borde del agua.",
+      "rain": "La cascada se vuelve más sonora y moja las piedras cercanas.",
+      "return": "El tintineo de la poza te resulta familiar.",
+      "examine": {
+        "cascada": "El agua cae desde una raíz, no desde un risco alto.",
+        "cantos": "Los cantos claros se ven bajo el agua limpia.",
+        "sapo": "Un sapo salta a una hoja y se queda quieto."
+      },
+      "exits": {
+        "oeste": "fronda_orilla_musgo",
+        "este": "fronda_claro_flores"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_claro_flores": {
+      "id": "fronda_claro_flores",
+      "name": "Claro de flores",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Flores amarillas y azules forman un claro abierto. Ruska suele sentarse junto a una piedra baja para contar acertijos.",
+      "day": "Abejorros visitan las flores sin apurarse.",
+      "night": "Las flores cierran los pétalos mientras las luciérnagas toman su turno.",
+      "rain": "Las gotas hacen brillar cada pétalo como una cuenta de vidrio.",
+      "return": "El claro conserva el olor dulce de las flores después de la lluvia.",
+      "examine": {
+        "flores": "Las flores se abren hacia el sol y no tienen espinas.",
+        "piedra": "Ruska deja aquí acertijos escritos con tiza lavable.",
+        "abejorros": "Los abejorros vuelven a su nido bajo una raíz."
+      },
+      "exits": {
+        "oeste": "fronda_poza_tintineo",
+        "sur": "fronda_cruce_raices"
+      },
+      "arrivals": {},
+      "npcs": [
+        "fronda_seli"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "fronda_invitar_seli_fiesta",
+          "label": "Invitar a Ruska a la reunión",
+          "requires_flags": [
+            "fronda_encargo_iniciado"
+          ],
+          "forbids_flags": [
+            "fronda_seli_aviso_fiesta"
+          ],
+          "text": "Ruska acepta llevar sus acertijos a la fiesta de la plaza. Guarda sus notas y se queda en el claro hasta que termine su turno.",
+          "set_flags": [
+            "fronda_seli_aviso_fiesta"
+          ],
+          "scope": "player"
+        },
+        {
+          "id": "fronda_responder_sombra",
+          "label": "Responder: la sombra",
+          "forbids_flags": [
+            "fronda_acertijo_resuelto"
+          ],
+          "text": "Ruska ríe con suavidad: «La sombra te acompaña, pero no puede contestarte. Escucha otra vez; aquí cada intento trae una pista.»",
+          "set_flags": [
+            "fronda_acertijo_intento"
+          ],
+          "scope": "player"
+        },
+        {
+          "id": "fronda_responder_viento",
+          "label": "Responder: el viento",
+          "forbids_flags": [
+            "fronda_acertijo_resuelto"
+          ],
+          "text": "Ruska señala las hojas: «El viento mueve las ramas, pero no repite tu voz. Prueba otra idea; el bosque te dará tiempo.»",
+          "set_flags": [
+            "fronda_acertijo_intento"
+          ],
+          "scope": "player"
+        },
+        {
+          "id": "fronda_responder_eco",
+          "label": "Responder: el eco",
+          "forbids_flags": [
+            "fronda_acertijo_resuelto"
+          ],
+          "text": "«¡Correcto! El eco devuelve un sonido sin tener boca. El bosque responde, pero cada árbol conserva su propio silencio.»",
+          "set_flags": [
+            "fronda_acertijo_resuelto",
+            "fronda_eco_oido"
+          ],
+          "scope": "player"
+        }
+      ],
+      "wildlife_pool": [
+        {
+          "creature": "fronda_polilla_farol",
+          "text": "Una polilla luminosa descansa sobre una flor y puede retirarse entre los tallos.",
+          "level": 38
+        }
+      ]
+    },
+    "fronda_cruce_raices": {
+      "id": "fronda_cruce_raices",
+      "name": "Cruce de raíces",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Tres raíces anchas se cruzan sobre la tierra: al sur quedan flores, al norte semillas y al este un patio sombreado.",
+      "day": "Huellas pequeñas pasan por los tres ramales.",
+      "night": "Una luz baja recorre las raíces y marca sus bordes.",
+      "rain": "El agua corre por surcos que mantienen seco el cruce.",
+      "return": "Recuerdas que aquí puedes elegir entre tres caminos sin perder el rumbo.",
+      "examine": {
+        "raices": "La corteza tiene marcas de quienes revisan el paso.",
+        "surco": "El agua de lluvia encuentra salida al río.",
+        "huellas": "Las huellas se dirigen al patio y luego regresan."
+      },
+      "exits": {
+        "norte": "fronda_claro_flores",
+        "sur": "fronda_hondonada_semillas",
+        "este": "fronda_patio_semillas"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_hondonada_semillas": {
+      "id": "fronda_hondonada_semillas",
+      "name": "Hondonada de semillas",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Un hueco natural entre raíces guarda semillas grandes y pequeñas en grupos ordenados. Nada fue arrancado: cada cascarita quedó junto a su montón.",
+      "day": "Un tejedor de musgo acomoda una hoja caída sobre el borde.",
+      "night": "Las luciérnagas iluminan los montones sin posarse en ellos.",
+      "rain": "La lluvia golpea las hojas que protegen las semillas.",
+      "return": "Reconoces los montones por tamaño y la hoja que los cubre.",
+      "examine": {
+        "montones": "Los grupos están separados, como si alguien contara antes de guardarlos.",
+        "cascaritas": "Las cascaritas están enteras y no muestran dientes ni garras.",
+        "hoja": "La hoja sirve de techo y puede levantarse con facilidad."
+      },
+      "exits": {
+        "norte": "fronda_cruce_raices"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "fronda_observar_montones",
+          "label": "Comparar los montones de semillas",
+          "requires_examined": [
+            "montones"
+          ],
+          "forbids_flags": [
+            "fronda_semillas_ordenadas"
+          ],
+          "text": "Las semillas pequeñas forman grupos cortos y las grandes grupos largos. Las cáscaras repiten el mismo orden junto al roble.",
+          "set_flags": [
+            "fronda_semillas_ordenadas"
+          ],
+          "scope": "player"
+        }
+      ],
+      "wildlife_pool": [
+        {
+          "creature": "fronda_tejedor_musgo",
+          "text": "Fibras caídas se mueven bajo una hoja, cerca del refugio del tejedor.",
+          "level": 37
+        }
+      ],
+      "states": [
+        {
+          "requires_flags": [
+            "fronda_misterio_completado"
+          ],
+          "overrides": {
+            "day": "Las semillas quedaron junto a una cesta marcada para compartir. Las bellotas están ordenadas y las polillas encuentran sitio cerca.",
+            "night": "Las luciérnagas iluminan la reserva compartida y luego vuelven a los árboles."
+          }
+        }
+      ]
+    },
+    "fronda_patio_semillas": {
+      "id": "fronda_patio_semillas",
+      "name": "Patio de las semillas",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Un roble ancho abre un espacio circular entre las raíces. Cáscaras de bellota forman grupos con pausas regulares.",
+      "day": "El viento mueve las cáscaras y cada grupo suena distinto.",
+      "night": "Luciérnagas vuelan por encima del roble como puntos de una melodía.",
+      "rain": "La lluvia limpia las cáscaras y las deja junto al tronco.",
+      "return": "Las cáscaras conservan el mismo ritmo, aunque cambien de lugar.",
+      "examine": {
+        "cáscaras": "Hay grupos cortos y largos; nadie necesita romper nada para verlos.",
+        "roble": "El tronco está vivo y sus raíces rodean el patio.",
+        "ritmo": "Las pausas se repiten como una respuesta."
+      },
+      "exits": {
+        "oeste": "fronda_cruce_raices",
+        "sur": "fronda_roble_anillado",
+        "este": "fronda_mirador_tres_rutas"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "fronda_observar_ritmo",
+          "label": "Escuchar el ritmo de las cáscaras",
+          "requires_examined": [
+            "ritmo"
+          ],
+          "forbids_flags": [
+            "fronda_ritmo_descubierto"
+          ],
+          "text": "El ritmo no es una llamada de alarma. Su pausa regular parece marcar dónde dejar cada montón.",
+          "set_flags": [
+            "fronda_ritmo_descubierto"
+          ],
+          "scope": "player"
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "fronda_roble_anillado": {
+      "id": "fronda_roble_anillado",
+      "name": "Roble anillado",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Los anillos anchos del roble aparecen donde una rama antigua creció hacia el río. Un pasillo de corteza firme conduce a la plaza.",
+      "day": "Una polilla descansa bajo una hoja, con las alas cerradas.",
+      "night": "Pequeñas luces se reúnen sobre las ramas altas.",
+      "rain": "La corteza huele a tierra fresca.",
+      "return": "El árbol sigue marcando el paso entre el patio y la plaza.",
+      "examine": {
+        "anillos": "Cada anillo es una temporada de crecimiento. Una marca de bellota junto a la raíz señala la rampa que baja del claro alto.",
+        "rama": "La rama baja permite observar el río sin trepar.",
+        "corteza": "La corteza está firme, sin grietas recientes."
+      },
+      "exits": {
+        "norte": "fronda_patio_semillas",
+        "este": "fronda_plaza_cesta_alta"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_plaza_cesta_alta": {
+      "id": "fronda_plaza_cesta_alta",
+      "name": "Plaza de Cesta Alta",
+      "region": "fronda",
+      "kind": "settlement",
+      "description": "El pequeño pueblo ocupa plataformas amplias entre ramas resistentes. Cestas, bancos y escaleras dejan libres los senderos; las casas pertenecen a familias Vesperi y Felaryn.",
+      "day": "Tilu compara cestas mientras Tarek revisa una escalera. Tilu mantiene un banco de cuidados para quienes llegan.",
+      "night": "Faroles de hoja iluminan la plaza y las voces se vuelven tranquilas. El banco de cuidados permanece iluminado y atendido.",
+      "rain": "Los techos de hoja apartan la lluvia de las cestas comunitarias. El banco y los paños quedan secos bajo el techo de hojas.",
+      "return": "Vuelves a una plaza conocida; las cestas están en su sitio y la gente recuerda tu visita. Tilu comprueba que estés bien antes de ofrecerte el banco.",
+      "examine": {
+        "plataformas": "Cada unión se puede revisar desde el camino.",
+        "cestas": "Una etiqueta señala qué semillas son para compartir.",
+        "tablón": "El tablón ofrece encargos pequeños y claros.",
+        "cuidados": "Tilu dispone un banco firme, agua y paños limpios. El asiento ayuda a recuperarse con los cuidados de la plaza."
+      },
+      "exits": {
+        "oeste": "fronda_roble_anillado",
+        "norte": "fronda_mirador_tres_rutas",
+        "sur": "fronda_casa_escaleras",
+        "este": "fronda_comedor_copas"
+      },
+      "arrivals": {},
+      "npcs": [
+        "fronda_nima"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "fronda_nima_consulta",
+          "label": "Preguntar por las cestas movidas",
+          "text": "Tilu señala una hilera de cestas que cambió de lugar, pero dejó todas las semillas intactas. «Alguien las está ordenando con mucho cuidado.»",
+          "set_flags": [
+            "fronda_cestas_movidas"
+          ],
+          "forbids_flags": [
+            "fronda_cestas_movidas"
+          ],
+          "scope": "player"
+        },
+        {
+          "id": "fronda_cerrar_misterio",
+          "label": "Proponer una cesta compartida",
+          "requires_flags": [
+            "fronda_cestas_movidas",
+            "fronda_semillas_ordenadas",
+            "fronda_ritmo_descubierto",
+            "fronda_brote_reserva"
+          ],
+          "forbids_flags": [
+            "fronda_misterio_completado"
+          ],
+          "text": "Tilu escucha el relato y prepara una cesta con una etiqueta nueva. Descubres que Don Brote bajaba de noche por la rampa para acercar bellotas a las polillas. Desde ahora, la reserva puede compartirse.",
+          "set_flags": [
+            "fronda_misterio_completado"
+          ],
+          "scope": "player",
+          "journal": "Cierre: Don Brote bajaba de noche por la rampa y acercaba bellotas a las polillas. La reserva de semillas queda abierta para todos."
+        },
+        {
+          "id": "fronda_fiesta_visible",
+          "label": "Compartir la mesa preparada",
+          "requires_flags": [
+            "fronda_encargo_iniciado",
+            "fronda_manteles_listos",
+            "fronda_seli_aviso_fiesta"
+          ],
+          "forbids_flags": [
+            "participated:fronda_fiesta_compartida"
+          ],
+          "text": "La plaza se llena de mesas con manteles de hoja, sopa y cestas etiquetadas. Tilu recibe a quienes llegan; cada persona puede compartir la fiesta desde su propio rincón del pueblo.",
+          "set_flags": [
+            "fronda_fiesta_compartida"
+          ],
+          "scope": "world"
+        }
+      ],
+      "wildlife_pool": [],
+      "states": [
+        {
+          "requires_flags": [
+            "fronda_fiesta_compartida"
+          ],
+          "overrides": {
+            "day": "La fiesta sigue en la plaza: hay manteles de hoja, sopa y cestas para compartir. Tilu recibe a los visitantes desde su lugar.",
+            "night": "Faroles de hoja iluminan la plaza. La comida compartida y las conversaciones alegres anuncian que la fiesta continúa."
+          }
+        }
+      ],
+      "safe": true,
+      "recovery_service": true,
+      "recovery_npc": "fronda_nima"
+    },
+    "fronda_casa_escaleras": {
+      "id": "fronda_casa_escaleras",
+      "name": "Casa de escaleras",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "La casa de Tarek tiene escalones anchos y descansos a la altura de una banca. Una cuerda de apoyo está anudada a cada poste.",
+      "day": "Tarek prueba cada apoyo antes de guardar sus herramientas.",
+      "night": "Una lámpara baja deja visible el primer y último escalón.",
+      "rain": "El techo inclinado desvía el agua a un barril.",
+      "return": "Los apoyos siguen firmes; Tarek recuerda la revisión anterior.",
+      "examine": {
+        "escalones": "Los bordes están redondeados para no enganchar ropa.",
+        "cuerda": "Los nudos tienen la misma distancia entre sí.",
+        "barril": "El barril recoge lluvia para regar el jardín."
+      },
+      "exits": {
+        "norte": "fronda_plaza_cesta_alta",
+        "este": "fronda_taller_lianas"
+      },
+      "arrivals": {},
+      "npcs": [
+        "fronda_tarek"
+      ],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_taller_lianas": {
+      "id": "fronda_taller_lianas",
+      "name": "Taller de lianas",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Beren trenza fibras flexibles en una plataforma abierta. Las cestas terminadas se apoyan en un estante bajo, junto al camino.",
+      "day": "Beren cuenta cada hebra y pierde la cuenta cuando una ardilla pasa.",
+      "night": "El taller cierra sus herramientas en una caja, pero deja una lámpara encendida.",
+      "rain": "Las fibras húmedas se ponen a secar bajo un alero.",
+      "return": "Beren conserva las cestas ya trenzadas y te saluda como a quien conoce el taller.",
+      "examine": {
+        "fibras": "Son tallos caídos, recogidos sin cortar plantas vivas.",
+        "estante": "Las cestas listas quedan al alcance de todos.",
+        "diseño": "Los huecos dejan pasar el aire y sujetan semillas."
+      },
+      "exits": {
+        "oeste": "fronda_casa_escaleras",
+        "este": "fronda_sendero_copas"
+      },
+      "arrivals": {},
+      "npcs": [
+        "fronda_beren"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "fronda_preparar_manteles",
+          "label": "Recoger los manteles para la fiesta",
+          "requires_flags": [
+            "fronda_encargo_iniciado"
+          ],
+          "forbids_flags": [
+            "fronda_manteles_listos"
+          ],
+          "text": "Beren te entrega los manteles de hoja que preparó con material caído. Los llevas a la plaza sin cortar hojas nuevas.",
+          "set_flags": [
+            "fronda_manteles_listos"
+          ],
+          "scope": "player"
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "fronda_mirador_tres_rutas": {
+      "id": "fronda_mirador_tres_rutas",
+      "name": "Mirador de tres rutas",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Un balcón natural mira al río, al bosque profundo y al sendero que sube hacia las copas. Barandas de ramas gruesas rodean el borde.",
+      "day": "Desde aquí se distinguen las tres rutas y el techo del pueblo.",
+      "night": "Luciérnagas señalan curvas, no destinos, entre las ramas.",
+      "rain": "Nubes bajas pasan frente al mirador y se abren enseguida.",
+      "return": "La vista te ayuda a reconstruir los caminos que ya recorriste.",
+      "examine": {
+        "baranda": "Las ramas se sienten sólidas y están atadas por ambos lados.",
+        "río": "El agua refleja un tramo claro entre las hojas.",
+        "copas": "El Árbol Madre sobresale por encima del bosque."
+      },
+      "exits": {
+        "sur": "fronda_plaza_cesta_alta",
+        "oeste": "fronda_patio_semillas"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_sendero_copas": {
+      "id": "fronda_sendero_copas",
+      "name": "Sendero de copas",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Una franja de ramas anchas bordea el tronco principal. El camino está al aire libre y deja ver el suelo del bosque entre las hojas.",
+      "day": "Un pájaro de pecho dorado lleva una hebra caída hasta una rama segura.",
+      "night": "Los puntos luminosos aparecen cerca de una curva lateral.",
+      "rain": "Las hojas canalizan el agua lejos de las pisadas.",
+      "return": "Reconoces los apoyos y el giro que lleva al tronco.",
+      "examine": {
+        "ramas": "Cada rama tiene espacio para caminar sin rozar el borde.",
+        "apoyos": "Los nudos se pueden revisar sin herramientas.",
+        "suelo": "A través de las hojas se ve el bosque abierto.",
+        "pájaro": "El pájaro deja una hebra junto al camino y vuelve a las copas."
+      },
+      "exits": {
+        "oeste": "fronda_taller_lianas",
+        "norte": "fronda_curva_arbol"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "fronda_penca",
+          "level": 39,
+          "text": "Penca comprueba cada apoyo y propone un reto de equilibrio con espacio para retirarse.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_curva_arbol": {
+      "id": "fronda_curva_arbol",
+      "name": "Curva del Árbol Madre",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "El sendero rodea por fuera el tronco inmenso. Una rampa de raíces anchas sube en una pendiente suave; otra rama vuelve hacia el pueblo.",
+      "day": "Un caracol de concha verde avanza por una raíz húmeda.",
+      "night": "Varias luciérnagas aparecen en una curva lateral de la corteza.",
+      "rain": "La corteza absorbe la lluvia y sigue firme bajo los pies.",
+      "return": "Recuerdas el giro alrededor del tronco y la rampa exterior.",
+      "examine": {
+        "tronco": "El tronco es tan ancho que su curva sigue más allá de la vista.",
+        "rampa": "Hay descansos frecuentes para mirar el paisaje.",
+        "marcas": "Pequeños símbolos de cesta señalan el regreso.",
+        "caracol": "El caracol sigue su camino y deja una línea brillante sobre la raíz."
+      },
+      "exits": {
+        "sur": "fronda_sendero_copas",
+        "este": "fronda_rincon_luciernagas",
+        "norte": "fronda_ramal_alto"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_rincon_luciernagas": {
+      "id": "fronda_rincon_luciernagas",
+      "name": "Rincón de luciérnagas",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Un recodo abierto del sendero recibe luces pequeñas al caer la noche. En una raíz hay una marca de flecha que solo se distingue cuando las luciérnagas pasan cerca.",
+      "day": "Yeli anota dónde aparecen las luces y no intenta atraparlas.",
+      "night": "Luciérnagas recorren la raíz marcada y dejan ver un atajo lateral.",
+      "rain": "Las luces se refugian bajo hojas anchas hasta que pase la lluvia.",
+      "return": "Reconoces el recodo; por la noche, las luciérnagas vuelven a señalar el ramal.",
+      "examine": {
+        "raíz": "Una flecha sencilla apunta hacia una rama lateral.",
+        "luces": "Las luciérnagas se mueven libremente y no se pueden guardar.",
+        "hojas": "El agua corre por fuera del pequeño refugio."
+      },
+      "exits": {
+        "oeste": "fronda_curva_arbol",
+        "norte": "fronda_claro_abierto"
+      },
+      "arrivals": {},
+      "npcs": [
+        "fronda_yeli"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "fronda_seguir_luciernagas",
+          "label": "Seguir el sendero de luces",
+          "requires_time": [
+            "noche"
+          ],
+          "forbids_flags": [
+            "fronda_luz_seguida"
+          ],
+          "text": "Las luciérnagas recorren una rama lateral. Al seguirlas, descubres un atajo al claro abierto; el camino principal sigue libre.",
+          "set_flags": [
+            "fronda_luz_seguida"
+          ],
+          "scope": "player"
+        }
+      ],
+      "wildlife_pool": [
+        {
+          "creature": "fronda_saltahoja",
+          "text": "Hojas suaves se mueven hacia una raíz hueca; el Saltahoja no abandona su refugio.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {
+        "norte": {
+          "requires_flags": [
+            "fronda_luz_seguida"
+          ],
+          "text": "Espera a que las luciérnagas muestren el ramal hacia el claro."
+        }
+      }
+    },
+    "fronda_claro_abierto": {
+      "id": "fronda_claro_abierto",
+      "name": "Claro de la visita",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "La copa se abre en un claro ancho, lleno de flores de sombra y hierba suave. Hay espacio para que una criatura grande se acerque o se retire sin bloquear el paso.",
+      "day": "Un escarabajo deja una bellota junto a las flores y se aparta.",
+      "night": "Las luces flotan a la altura de las flores y el claro queda despejado.",
+      "rain": "La hierba se inclina bajo la lluvia y vuelve a levantarse.",
+      "return": "El claro permanece abierto y la criatura puede estar de visita o no.",
+      "examine": {
+        "flores": "Las flores no tapan la senda ni pinchan al tocarlas.",
+        "bellota": "La bellota fue colocada sobre la hierba, no enterrada.",
+        "borde": "Hay más de un camino para alejarse del claro."
+      },
+      "exits": {
+        "oeste": "fronda_ramal_alto",
+        "sur": "fronda_rincon_luciernagas"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "don_brote",
+          "level": 40,
+          "text": "Don Brote vuelve a sus bellotas junto a las flores y deja despejada la salida.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "fronda_observar_reserva",
+          "label": "Observar la reserva de bellotas",
+          "forbids_flags": [
+            "fronda_brote_reserva"
+          ],
+          "text": "Don Brote aparta una bellota grande y deja las pequeñas cerca de las polillas. No guarda todo para sí: organiza una reserva para el cambio de estación.",
+          "set_flags": [
+            "fronda_brote_reserva"
+          ],
+          "scope": "player",
+          "requires_flags": [
+            "fronda_cestas_movidas",
+            "fronda_semillas_ordenadas",
+            "fronda_ritmo_descubierto"
+          ]
+        }
+      ],
+      "wildlife_pool": [
+        {
+          "creature": "fronda_ardilla_copaazul",
+          "text": "Una cola azul desaparece hacia una rama hueca.",
+          "level": 39
+        }
+      ]
+    },
+    "fronda_ramal_alto": {
+      "id": "fronda_ramal_alto",
+      "name": "Ramal de ramas anchas",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Dos ramas firmes se unen en una curva ascendente. Una baranda natural acompaña el lado que da al bosque.",
+      "day": "Dos ardillas se turnan para cruzar la rama y guardar semillas.",
+      "night": "Luciérnagas recorren el borde de la baranda.",
+      "rain": "Las hojas forman un techo ralo sobre el ramal.",
+      "return": "La curva aún conduce al balcón y al mirador.",
+      "examine": {
+        "baranda": "La rama está anudada alrededor del tronco sin apretarlo.",
+        "hojas": "Entre las hojas se ve el claro abierto.",
+        "huella": "Una marca pequeña va hacia el refugio de la criatura.",
+        "ardillas": "Las ardillas esconden semillas en dos huecos y regresan al bosque."
+      },
+      "exits": {
+        "este": "fronda_claro_abierto",
+        "norte": "fronda_balcon_helechos",
+        "sur": "fronda_curva_arbol"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_balcon_helechos": {
+      "id": "fronda_balcon_helechos",
+      "name": "Balcón de helechos",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Helechos altos crecen en una repisa de ramas que recibe luz. El camino continúa hacia arriba por fuera del tronco, siempre al aire libre.",
+      "day": "Un nido vacío guarda una pluma azul entre helechos altos.",
+      "night": "Las gotas de rocío brillan como cuentas verdes.",
+      "rain": "Los helechos guardan agua en la parte baja de sus hojas.",
+      "return": "El balcón sigue siendo una pausa cómoda entre rampas.",
+      "examine": {
+        "helechos": "Los tallos dejan una abertura para mirar hacia el bosque.",
+        "repisa": "La repisa es ancha y tiene un banco de raíz.",
+        "rampa": "La siguiente rampa rodea el tronco, no entra en él.",
+        "nido": "La pluma azul llegó con el viento y no pertenece a un tesoro cerrado."
+      },
+      "exits": {
+        "sur": "fronda_ramal_alto",
+        "norte": "fronda_mirador_del_mundo"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_mirador_del_mundo": {
+      "id": "fronda_mirador_del_mundo",
+      "name": "Mirador del mundo",
+      "region": "fronda",
+      "kind": "landmark",
+      "description": "Desde una plataforma abierta se distinguen ríos, caminos, pueblos y montañas de Vaisgard. El aire llega limpio desde todas las direcciones.",
+      "day": "Un ave planea sobre los ríos y vuelve a una rama cercana.",
+      "night": "La luna ilumina los ríos como cintas plateadas.",
+      "rain": "La lluvia afina los colores del bosque y deja ver muy lejos.",
+      "return": "La vista cambia con el clima, pero reconoces todo el mapa hasta donde alcanza el cielo.",
+      "examine": {
+        "ríos": "Las líneas de agua atraviesan varias regiones.",
+        "pueblos": "Los tejados se ven como puntos entre los caminos.",
+        "cielo": "La copa del Árbol Madre queda todavía más arriba.",
+        "ave": "El ave traza un círculo amplio sobre Vaisgard y descansa en una rama."
+      },
+      "exits": {
+        "sur": "fronda_balcon_helechos",
+        "este": "fronda_arbol_madre"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_arbol_madre": {
+      "id": "fronda_arbol_madre",
+      "name": "El Árbol Madre",
+      "region": "fronda",
+      "kind": "landmark",
+      "description": "La última rampa exterior alcanza la copa más alta del mundo. No hay puerta ni cámara: el tronco queda al aire, el cielo rodea las ramas y todo Vaisgard cabe en la vista.",
+      "day": "El viento mueve las hojas como si el árbol saludara despacio.",
+      "night": "Estrellas y luces del bosque parecen conversar a lo lejos.",
+      "rain": "Una nube cruza la copa y se deshace sobre las ramas.",
+      "return": "Reconoces la vista completa; ninguna otra copa queda por encima.",
+      "examine": {
+        "copa": "Las ramas más altas sostienen hojas nuevas y firmes.",
+        "mapa": "Se alcanzan a ver las regiones recorridas y caminos de agua.",
+        "tronco": "La corteza continúa abierta al cielo en todas las direcciones."
+      },
+      "exits": {
+        "oeste": "fronda_mirador_del_mundo"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "fronda_contemplar_vaisgard",
+          "label": "Contemplar Vaisgard",
+          "forbids_flags": [
+            "fronda_copa_mundo"
+          ],
+          "text": "Desde la copa más alta distingues Vaisgard, las tierras de Khariel y Velmora, y el mar de Ilmar. El viento recorre el mundo como una invitación a seguir explorando.",
+          "set_flags": [
+            "fronda_copa_mundo"
+          ],
+          "journal": "La copa del Árbol Madre reúne en una sola vista Vaisgard, Khariel, Velmora y el mar de Ilmar.",
+          "scope": "player"
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "fronda_puente_copas": {
+      "id": "fronda_puente_copas",
+      "name": "Puente de las copas",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Un puente de ramas enlaza el Bosque de Nhal con Fronda Honda. Sus tablones vivos flexionan un poco y vuelven a su lugar.",
+      "day": "Una lagartija toma el sol en la baranda y se esconde cuando pasan viajeros.",
+      "night": "Faroles pequeños señalan la dirección de Nhal.",
+      "rain": "Las ramas sostienen las hojas altas como un toldo.",
+      "return": "Reconoces la entrada de Nhal y el puente que vuelve a ella.",
+      "examine": {
+        "tablones": "Cada tabla está tejida con ramas jóvenes, sin clavos.",
+        "baranda": "La baranda deja ver el bosque a ambos lados.",
+        "señales": "Las marcas indican rutas, no destinos cerrados."
+      },
+      "exits": {
+        "oeste": "fronda_curva_entrada",
+        "este": "nhal_sendero_altura"
+      },
+      "arrivals": {
+        "nhal_sendero_altura": "Llegas desde Nhal. El sendero bajo es tranquilo; las criaturas de la subida a las copas son de nivel treinta y siete a cuarenta."
+      },
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_curva_entrada": {
+      "id": "fronda_curva_entrada",
+      "name": "Curva de hojas grandes",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Hojas anchas hacen sombra en una curva junto al puente. Desde aquí se ve la bifurcación donde se encuentran los caminos altos y bajos.",
+      "day": "Una polilla farol abre y cierra las alas bajo una hoja grande.",
+      "night": "Las hojas dejan una luz suave sobre el sendero.",
+      "rain": "El agua cae por el borde exterior, lejos de las pisadas.",
+      "return": "Recuerdas que el puente de Nhal queda al este.",
+      "examine": {
+        "hoja": "La hoja es grande pero flexible.",
+        "vista": "La bifurcación queda hacia el oeste.",
+        "polilla": "La polilla pliega sus alas y se oculta entre helechos."
+      },
+      "exits": {
+        "este": "fronda_puente_copas",
+        "oeste": "fronda_bifurcacion"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_bifurcacion": {
+      "id": "fronda_bifurcacion",
+      "name": "Bifurcación de helechos",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "El camino de copas se une con una senda que baja al bosque profundo y otra que conduce al pueblo. Un helecho alto sirve de señal natural.",
+      "day": "Huellas de ida y vuelta conectan el pueblo con el río.",
+      "night": "Las luciérnagas recorren el sendero descendente sin bloquearlo.",
+      "rain": "Los helechos se inclinan y dejan libres las tres salidas.",
+      "return": "Reconoces el cruce entre pueblo, copas y bosque profundo.",
+      "examine": {
+        "helecho": "Una cinta de fibra señala el sendero ya revisado.",
+        "sendero": "El ramal bajo mantiene una pendiente tranquila.",
+        "huellas": "Las huellas pequeñas llevan de regreso al refugio."
+      },
+      "exits": {
+        "este": "fronda_curva_entrada",
+        "oeste": "fronda_taller_cestas",
+        "sur": "fronda_bosque_profundo"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "fronda_rulo",
+          "level": 38,
+          "text": "Rulo escucha el ritmo de las cestas y ofrece un reto amistoso junto a la señal.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_taller_cestas": {
+      "id": "fronda_taller_cestas",
+      "name": "Taller de cestas",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Una plataforma de trabajo mira al camino. Aquí se reparan cestas para semillas y se guardan manteles de hoja para las reuniones.",
+      "day": "Beren lleva un cesto terminado hacia la plaza.",
+      "night": "El taller queda en silencio, con las hebras guardadas.",
+      "rain": "Las fibras se secan bajo el techo de hoja.",
+      "return": "Las cestas y manteles vuelven a estar ordenados en el estante.",
+      "examine": {
+        "manteles": "Los manteles se hicieron con hojas caídas y lavadas.",
+        "cestas": "Cada cesta tiene una etiqueta de uso.",
+        "estante": "Hay lugar para devolver piezas prestadas."
+      },
+      "exits": {
+        "este": "fronda_bifurcacion",
+        "oeste": "fronda_comedor_copas"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_comedor_copas": {
+      "id": "fronda_comedor_copas",
+      "name": "Comedor de las copas",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Mesas bajas de hojas ocupan una plataforma amplia junto al pueblo. Mendi prepara sopa y deja un tablón visible para la próxima fiesta.",
+      "day": "Mendi cuenta platos; uno termina sobre su propia cabeza y todos se ríen.",
+      "night": "Las mesas quedan limpias y una lámpara marca la plaza.",
+      "rain": "El vapor de la olla se mezcla con el olor de las hojas mojadas.",
+      "return": "Mendi recuerda si ayudaste a preparar la fiesta y guarda sitio para saludarte.",
+      "examine": {
+        "mesas": "Las mesas son bajas para que nadie tropiece con bancos altos.",
+        "olla": "La sopa se mantiene tibia y huele a hierbas.",
+        "tablón": "El aviso propone una fiesta en la plaza; Mendi guarda sitio para Ruska y sus acertijos."
+      },
+      "exits": {
+        "este": "fronda_taller_cestas",
+        "oeste": "fronda_plaza_cesta_alta"
+      },
+      "arrivals": {},
+      "npcs": [
+        "fronda_oma"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "fronda_aceptar_encargo",
+          "label": "Ayudar a Mendi con la fiesta",
+          "forbids_flags": [
+            "fronda_encargo_iniciado"
+          ],
+          "text": "Mendi quiere reunir al pueblo en la plaza. Pide recoger los manteles que Beren dejó listos en su taller y avisar a Tilu. También invita a Ruska para que lleve sus acertijos.",
+          "set_flags": [
+            "fronda_encargo_iniciado"
+          ],
+          "scope": "player"
+        }
+      ],
+      "wildlife_pool": []
+    },
+    "fronda_bosque_profundo": {
+      "id": "fronda_bosque_profundo",
+      "name": "Bosque profundo",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Troncos jóvenes y helechos forman un bosque amplio, con claros entre cada grupo de árboles. Un sendero vuelve a las copas y otro baja hacia el agua.",
+      "day": "Una lagartija verde cruza de un claro al otro bajo las hojas.",
+      "night": "Luciérnagas marcan el borde del sendero y dejan el centro oscuro solo por descanso.",
+      "rain": "La lluvia cae en capas distintas entre hojas grandes y pequeñas.",
+      "return": "El bosque conserva sus claros y los caminos se distinguen con facilidad.",
+      "examine": {
+        "tronco": "Los troncos dejan espacio para pasar alrededor.",
+        "helechos": "Hay huecos por donde una criatura pequeña puede refugiarse.",
+        "sendero": "Las marcas de cesta llevan a la plaza.",
+        "lagartija": "La lagartija se esconde bajo un tronco hueco y deja libre el sendero."
+      },
+      "exits": {
+        "norte": "fronda_bifurcacion",
+        "oeste": "fronda_claro_helechos"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_claro_helechos": {
+      "id": "fronda_claro_helechos",
+      "name": "Claro de helechos",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Un claro redondo ofrece un banco de raíz y vista al bosque profundo. Cerca, los helechos se separan para dejar pasar a quien busca el río.",
+      "day": "Una libélula azul visita las flores junto al banco de raíz.",
+      "night": "Las luciérnagas se quedan sobre las flores del borde.",
+      "rain": "La lluvia llena una hoja ancha que sirve de bebedero a las aves.",
+      "return": "Recuerdas el banco y el paso abierto entre helechos.",
+      "examine": {
+        "banco": "La raíz está a poca altura y no tiene puntas.",
+        "flores": "Las flores crecen junto al borde, no en el camino.",
+        "huellas": "Unas huellas diminutas llegan al río y vuelven.",
+        "libélula": "La libélula se posa un instante en una hoja y vuelve hacia el río."
+      },
+      "exits": {
+        "este": "fronda_bosque_profundo",
+        "sur": "fronda_recodo_rio"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_recodo_rio": {
+      "id": "fronda_recodo_rio",
+      "name": "Recodo del río",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "El río forma un recodo fresco con grava clara y orillas suaves. Una raíz caída sirve de banco y no cruza el agua.",
+      "day": "Una ardilla bebe y se retira antes de que pase alguien.",
+      "night": "El río refleja luces que suben desde la plaza.",
+      "rain": "La corriente lleva hojas hacia una poza, sin cubrir la orilla.",
+      "return": "El recodo mantiene el mismo paso tranquilo junto al agua.",
+      "examine": {
+        "grava": "La grava está firme y no resbala.",
+        "raíz": "El banco queda completamente fuera del agua.",
+        "hojas": "Las hojas viajan río abajo sin atascarse."
+      },
+      "exits": {
+        "norte": "fronda_claro_helechos",
+        "oeste": "fronda_sendero_regreso"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": [
+        {
+          "creature": "fronda_escarabajo_raiz",
+          "text": "Pequeñas marcas rodean corteza caída junto al agua.",
+          "level": 39
+        }
+      ]
+    },
+    "fronda_sendero_regreso": {
+      "id": "fronda_sendero_regreso",
+      "name": "Sendero de regreso",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "El sendero baja por una loma cubierta de hierba hacia el claro meridional. Una señal sencilla muestra también el camino de vuelta al pueblo.",
+      "day": "Un escarabajo pequeño empuja una hoja hasta el borde del camino.",
+      "night": "Una hilera de luces bajas muestra el rumbo al claro de Nhal.",
+      "rain": "La hierba filtra la lluvia hacia el río.",
+      "return": "La señal sigue indicando pueblo y claro de regreso.",
+      "examine": {
+        "señal": "Dos marcas distintas señalan los dos rumbos.",
+        "hierba": "La hierba es corta junto a las pisadas.",
+        "loma": "La bajada es suave y tiene espacio para detenerse.",
+        "escarabajo": "El escarabajo deja una hoja junto a la señal y se oculta en la hierba."
+      },
+      "exits": {
+        "este": "fronda_recodo_rio",
+        "oeste": "fronda_senda_regreso"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_senda_regreso": {
+      "id": "fronda_senda_regreso",
+      "name": "Senda del claro de regreso",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "La senda termina en un claro conocido de Nhal. Una rama curva hace de arco y deja a la vista la salida hacia el sur.",
+      "day": "Una pluma verde descansa bajo el arco natural.",
+      "night": "Un farol de hoja permanece encendido junto a la salida.",
+      "rain": "La lluvia cae fuera del arco y no forma charcos en el camino.",
+      "return": "Reconoces el arco y sabes que el claro de Nhal queda al sur.",
+      "examine": {
+        "arco": "La rama creció así y no está cortada.",
+        "salida": "La señal indica Nhal, sin confundirla con el río.",
+        "tierra": "El suelo conserva pisadas de ida y regreso.",
+        "pluma": "La pluma se queda fuera del paso y señala la brisa que llega desde Nhal."
+      },
+      "exits": {
+        "sur": "fronda_claro_regreso",
+        "este": "fronda_sendero_regreso"
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    },
+    "fronda_claro_regreso": {
+      "id": "fronda_claro_regreso",
+      "name": "Claro de regreso",
+      "region": "fronda",
+      "kind": "wilderness",
+      "description": "Este claro enlaza el sur de Fronda Honda con el Bosque de Nhal. La hierba baja, la luz abierta y las rutas visibles invitan a orientarse antes de continuar.",
+      "day": "Una mariposa amarilla cruza el claro y se posa junto a la piedra.",
+      "night": "Las luciérnagas iluminan la salida sin ocultar el camino.",
+      "rain": "La lluvia resbala hacia la hierba y deja el centro transitable.",
+      "return": "Reconoces el claro de entrada y el sendero que devuelve al río.",
+      "examine": {
+        "piedra": "La piedra sirve de asiento y no tapa la senda.",
+        "hierba": "La hierba está aplastada solo en el camino.",
+        "ramas": "Las ramas dejan cielo abierto sobre el claro.",
+        "mariposa": "La mariposa vuelve a las ramas cuando el sol baja."
+      },
+      "exits": {
+        "norte": "fronda_senda_regreso",
+        "sur": "nhal_claro_silencio"
+      },
+      "arrivals": {
+        "nhal_claro_silencio": "Entras desde Nhal por un camino sereno. Las criaturas de la subida a las copas son de nivel treinta y siete a cuarenta, y puedes elegir otra ruta con calma."
+      },
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "wildlife_pool": []
+    }
+  },
+  "npcs": {
+    "fronda_nima": {
+      "id": "fronda_nima",
+      "name": "Tilu",
+      "species": "vesperi",
+      "role": "cuidadora de la plaza y las cestas",
+      "home_room": "fronda_plaza_cesta_alta",
+      "description": "Vesperi de ojos atentos que etiqueta cestas para que las semillas de todos vuelvan a casa.",
+      "day": "Tilu compara etiquetas y saluda con una inclinación.",
+      "night": "Tilu revisa que quede una lámpara encendida en la plaza.",
+      "topics": {
+        "bienvenida": {
+          "label": "Saludar a Tilu",
+          "text": "«Te damos la bienvenida a Cesta Alta. Aquí cada cesta tiene una etiqueta y cada etiqueta puede cambiarse. Así nadie se lleva por error la merienda del vecino.»"
+        },
+        "cestas": {
+          "label": "Preguntar por las cestas",
+          "text": "«Algunas cestas de semillas aparecen en otro lado. No faltan semillas, pero me gustaría saber quién las acomoda.»"
+        },
+        "fiesta": {
+          "label": "Preguntar por la fiesta compartida",
+          "requires_flags": [
+            "fronda_fiesta_compartida"
+          ],
+          "text": "«La mesa sigue lista y la plaza tiene sitio para todos. Cada quien ayuda desde su propio rincón del pueblo.»"
+        }
+      },
+      "memory": {
+        "fronda_misterio_completado": "«La cesta señalada sigue aquí para compartir con quien la necesite.»"
+      },
+      "portrait": "/client/art/residents/fronda_nima-anime-v1.webp"
+    },
+    "fronda_tarek": {
+      "id": "fronda_tarek",
+      "name": "Tarek",
+      "species": "felaryn",
+      "role": "revisor de escaleras y puentes",
+      "home_room": "fronda_casa_escaleras",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "description": "Felaryn de paso ágil que revisa apoyos antes de saltar a una rama.",
+      "day": "Tarek recorre los escalones en ambos sentidos.",
+      "night": "Tarek deja una lámpara en cada descanso.",
+      "topics": {
+        "escaleras": {
+          "label": "Preguntar por las escaleras",
+          "text": "«Las reviso antes de subir y al bajar. Si una rama cambia, lo marco para que nadie tenga que adivinar.»"
+        },
+        "copas": {
+          "label": "Preguntar por el Árbol Madre",
+          "text": "«Se sube por fuera, siguiendo rampas y descansos. No hay puerta escondida en el tronco.»"
+        }
+      },
+      "portrait": "/client/art/residents/fronda_tarek-anime-v1.webp"
+    },
+    "fronda_yeli": {
+      "id": "fronda_yeli",
+      "name": "Yeli",
+      "species": "vesperi",
+      "role": "observadora de luciérnagas",
+      "home_room": "fronda_rincon_luciernagas",
+      "schedule": [
+        "atardecer",
+        "noche"
+      ],
+      "description": "Vesperi curiosa que toma notas sin atrapar a los insectos.",
+      "day": "Yeli descansa bajo una hoja y ordena sus notas.",
+      "night": "Yeli cuenta las luces que recorren la corteza.",
+      "topics": {
+        "luces": {
+          "label": "Preguntar por las luciérnagas",
+          "text": "«No las sigo con la mano. Me basta esperar a que dibujen el ramal. Cuando vuelven a casa, yo también vuelvo.»"
+        }
+      },
+      "portrait": "/client/art/residents/fronda_yeli-anime-v1.webp"
+    },
+    "fronda_beren": {
+      "id": "fronda_beren",
+      "name": "Beren",
+      "species": "felaryn",
+      "role": "trenzador de cestas",
+      "home_room": "fronda_taller_lianas",
+      "schedule": [
+        "día",
+        "atardecer"
+      ],
+      "description": "Felaryn que recoge fibras caídas y las convierte en cestas ventiladas.",
+      "day": "Beren prepara hebras para varias cestas.",
+      "night": "Beren guarda las herramientas en su caja.",
+      "topics": {
+        "cestas": {
+          "label": "Preguntar cómo hace las cestas",
+          "text": "«Uso tallos caídos para no cortar plantas. Y dejo huecos: una semilla también necesita respirar.»"
+        },
+        "fiesta": {
+          "label": "Preguntar por los manteles",
+          "text": "«Los manteles de hoja están listos. Mendi puede llevarlos a la plaza cuando empiece la reunión.»"
+        }
+      },
+      "portrait": "/client/art/residents/fronda_beren-anime-v1.webp"
+    },
+    "fronda_oma": {
+      "id": "fronda_oma",
+      "name": "Mendi",
+      "species": "vesperi",
+      "role": "cocinera del comedor",
+      "home_room": "fronda_comedor_copas",
+      "schedule": [
+        "día",
+        "atardecer"
+      ],
+      "description": "Vesperi de voz cálida que cocina para el comedor y nunca pierde la cuenta de las cucharas.",
+      "day": "Mendi remueve una olla y cuenta platos en voz baja.",
+      "night": "Mendi deja lista la mesa para el turno de mañana.",
+      "topics": {
+        "encargo": {
+          "label": "Preguntar por la fiesta",
+          "text": "«Quiero reunir al pueblo para una cena bajo las copas. Beren dejó los manteles en el taller; ayúdame a llevarlos a la plaza.»"
+        },
+        "sopa": {
+          "label": "Preguntar por la sopa",
+          "text": "«Tiene raíz dulce, hojas de río y una pizca de sal. La pizca se me escapó una vez; todos dijeron que era sopa de océano.»"
+        },
+        "fiesta_lista": {
+          "label": "Preguntar cómo quedó la mesa",
+          "requires_flags": [
+            "fronda_fiesta_compartida"
+          ],
+          "text": "«La fiesta se ve desde la plaza: manteles de hoja, sopa y cestas con etiquetas. Lo mejor es que nadie tuvo que dejar su trabajo para que ocurriera.»"
+        }
+      },
+      "portrait": "/client/art/residents/fronda_oma-anime-v1.webp",
+      "memory": {
+        "fronda_fiesta_compartida": "«La plaza todavía habla de la mesa compartida. La olla está lista para la próxima reunión.»"
+      }
+    },
+    "fronda_seli": {
+      "id": "fronda_seli",
+      "name": "Ruska",
+      "species": "felaryn",
+      "role": "narradora de acertijos",
+      "home_room": "fronda_claro_flores",
+      "schedule": [
+        "día",
+        "atardecer"
+      ],
+      "description": "Felaryn que cuenta acertijos junto a una piedra baja en el claro de flores.",
+      "day": "Ruska prepara un acertijo y deja la respuesta en una bolsa cerrada.",
+      "night": "Ruska recoge sus notas antes de que las rocíe el sereno.",
+      "topics": {
+        "eco": {
+          "label": "Pedir un acertijo",
+          "text": "«No tengo boca y te contesto; no tengo pies y sigo tu paso. ¿Qué soy? Si quieres, prueba una respuesta. Equivocarse solo da otra pista.»"
+        },
+        "pista": {
+          "label": "Pedir una pista amable",
+          "requires_flags": [
+            "fronda_acertijo_intento"
+          ],
+          "text": "«Escucha entre los árboles: a veces el bosque devuelve la última parte de un sonido.»"
+        }
+      },
+      "portrait": "/client/art/residents/fronda_seli-anime-v1.webp"
+    }
+  },
+  "stories": {
+    "fronda_bellotas_compas": {
+      "id": "fronda_bellotas_compas",
+      "title": "Las bellotas del compás",
+      "region": "fronda",
+      "steps": [
+        "fronda_cestas_movidas",
+        "fronda_semillas_ordenadas",
+        "fronda_ritmo_descubierto",
+        "fronda_brote_reserva",
+        "fronda_misterio_completado"
+      ],
+      "summary": "Descubre quién ordena las semillas y por qué las cestas cambian de sitio."
+    }
+  }
+}

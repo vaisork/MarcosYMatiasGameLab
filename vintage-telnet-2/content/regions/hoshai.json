@@ -1574,7 +1574,8 @@
       },
       "exits": {
         "oeste": "hoshai_patio_hogares",
-        "norte": "hoshai_deposito_comun"
+        "norte": "hoshai_deposito_comun",
+        "este": "fronda_umbral_piedra"
       },
       "arrivals": {},
       "npcs": [],
@@ -1666,7 +1667,10 @@
           ],
           "text": "La piedra del lavadero te recuerda la mancha que la vecina busca cuando se seca la manga."
         }
-      ]
+      ],
+      "look": {
+        "este": "Hacia el este, el sendero entra en Fronda Honda."
+      }
     },
     "hoshai_deposito_comun": {
       "id": "hoshai_deposito_comun",

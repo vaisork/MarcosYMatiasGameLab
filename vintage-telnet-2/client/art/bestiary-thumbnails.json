@@ -823,5 +823,110 @@
     "sha256": "f8c83c004e186aeb51093ba2652f4bda3476471cdf30dbfe51f87ff34e7c1a85",
     "parent_sha256": "18dd43acf5dbdaee2460b876b042dcfa7e6496e99531d518c79d8587b19195d0",
     "parent_bytes": 411570
+  },
+  {
+    "target": "client/art/bestiary/fronda_saltahoja-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/fronda_saltahoja-anime-v1.webp",
+    "creatures": [
+      "fronda_saltahoja"
+    ],
+    "bytes": 40462,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "d242698e39b3dc08f9ca942fa5038e485dec67a3c506021b25b0b3a7c9454f9a",
+    "parent_sha256": "65590061f6eab04e8bd885914d2b7c7dc7cfe49a3d005dd2b1137575b3f9b984",
+    "parent_bytes": 249560
+  },
+  {
+    "target": "client/art/bestiary/fronda_tejedor_musgo-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/fronda_tejedor_musgo-anime-v1.webp",
+    "creatures": [
+      "fronda_tejedor_musgo"
+    ],
+    "bytes": 41074,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "67f32bebada46dc4773d398781aec727ae9e7071ee5bc62a8ad92c94319c7795",
+    "parent_sha256": "26578a40b8ed87bf5f4a6faabf9c10e364c5f1151abc9e07c24211ec2abd6c72",
+    "parent_bytes": 247500
+  },
+  {
+    "target": "client/art/bestiary/fronda_polilla_farol-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/fronda_polilla_farol-anime-v1.webp",
+    "creatures": [
+      "fronda_polilla_farol"
+    ],
+    "bytes": 36956,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "584dab72d1948ddeb5543d8412919d255b4ef5d96cccc7a4a4c865a0250268a6",
+    "parent_sha256": "d48847de9b664ef255eda639c1cada7e79980d30c7b93cc30ceb02dc64e470dd",
+    "parent_bytes": 247672
+  },
+  {
+    "target": "client/art/bestiary/fronda_sapo_campana-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/fronda_sapo_campana-anime-v1.webp",
+    "creatures": [
+      "fronda_sapo_campana"
+    ],
+    "bytes": 43122,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "7f61737b35e082944268361320a4c55e3fbbd11b35b995d50eff1cd5041a28cc",
+    "parent_sha256": "572ba6e5d7bb03d14ec6c2a10af81965aa2c56387f00d476b79e69df71a0b76e",
+    "parent_bytes": 243314
+  },
+  {
+    "target": "client/art/bestiary/fronda_ardilla_copaazul-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/fronda_ardilla_copaazul-anime-v1.webp",
+    "creatures": [
+      "fronda_ardilla_copaazul"
+    ],
+    "bytes": 45008,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "f407a002010558b30c3e26d3233aa8ebae4c500e3cd360db586f91d3f4e277c6",
+    "parent_sha256": "2d00f77d484cc8e4d34506cf6773dd97c71094c303ebd66ff5b2f2580333ce79",
+    "parent_bytes": 245520
+  },
+  {
+    "target": "client/art/bestiary/fronda_escarabajo_raiz-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/fronda_escarabajo_raiz-anime-v1.webp",
+    "creatures": [
+      "fronda_escarabajo_raiz"
+    ],
+    "bytes": 42488,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "1ab60c5e2b91121f5e38509cb5c12a1baa71216c01582c506ef894a5bd740239",
+    "parent_sha256": "6810254acb44df2698af0e519d1049bfe3c6be817fa6a769ad45de4a6f6b5102",
+    "parent_bytes": 246584
+  },
+  {
+    "target": "client/art/bestiary/don_brote-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/don_brote-anime-v1.webp",
+    "creatures": [
+      "don_brote"
+    ],
+    "bytes": 45340,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "0c9269e0e98b0c2fff5f2c5712f1f9c849ea7b5801dc7ca33fa1abab9115947b",
+    "parent_sha256": "f15e393f9f860b35bc83fcffcb1080fc6f93d44387daeaeea19b854e384e8824",
+    "parent_bytes": 249242
   }
 ]

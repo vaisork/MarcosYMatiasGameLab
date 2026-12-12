@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_comedor_copas.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "5b6a10a826c13c882bddc7788db03b8ae00e163b8e79f7100fe5ed403581a3e3",
+  "bytes": 244428,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-f54acb40-923e-4f6f-8e40-aa018dbbb8bb.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_comedor_copas; no sea or coastline.",
+  "webp_quality": 74
+}

@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_taller_cestas.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "66b1932000990507a4f109f833bbc9e7c740bbff8cc75383883ad8c3a5a6f672",
+  "bytes": 247392,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-6b522e92-927c-4022-8126-6d909e138c55.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_taller_cestas; no sea or coastline.",
+  "webp_quality": 74
+}

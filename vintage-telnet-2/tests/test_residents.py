@@ -15,8 +15,8 @@ class ResidentTests(unittest.TestCase):
 
  def test_every_authored_resident_has_full_size_portrait_and_thumbnail(self):
   residents=[npc for npc in self.content.npcs.values() if npc.get('portrait')]
-  self.assertEqual(len(self.content.npcs),60)
-  self.assertEqual(len(residents),60)
+  self.assertEqual(len(self.content.npcs),66)
+  self.assertEqual(len(residents),66)
   for npc in residents:
    with self.subTest(npc=npc['id']):
     portrait=self.root/npc['portrait'].lstrip('/')

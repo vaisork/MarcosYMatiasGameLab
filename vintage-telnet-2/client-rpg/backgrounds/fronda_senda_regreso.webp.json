@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_senda_regreso.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "de60b67ae4fe1cff69ea87082eb88e0438964f00a83d26f81f400871cf9330d6",
+  "bytes": 249622,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-5b7dbeeb-c22e-4554-8cfb-f1c20e2e6e9e.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_senda_regreso; no sea or coastline.",
+  "webp_quality": 50
+}

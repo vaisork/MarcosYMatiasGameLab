@@ -85,6 +85,9 @@ def scene_to_tiled(scene, tilesets_dir=DEFAULT_TILESETS_DIR):
     exit_objects = []
     for ex in scene['exits']:
         rx, ry, rw, rh = ex['rect']
+        properties = [{'name': 'direction', 'type': 'string', 'value': ex['direction']}]
+        if ex.get('requires_flags'):
+            properties.append({'name': 'requires_flags', 'type': 'string', 'value': ','.join(ex['requires_flags'])})
         exit_objects.append({
             'id': obj_id,
             'name': ex['direction'],
@@ -95,7 +98,7 @@ def scene_to_tiled(scene, tilesets_dir=DEFAULT_TILESETS_DIR):
             'height': rh * tile,
             'rotation': 0,
             'visible': True,
-            'properties': [{'name': 'direction', 'type': 'string', 'value': ex['direction']}],
+            'properties': properties,
         })
         obj_id += 1
 
@@ -252,6 +255,10 @@ def tiled_to_scene(tmj, tilesets_dir=DEFAULT_TILESETS_DIR, room_fallback=''):
                     int(round(obj['height'] / tile)),
                 ],
             })
+            requirements = next((p['value'] for p in obj.get('properties', [])
+                                 if p['name'] == 'requires_flags'), '')
+            if requirements:
+                exits[-1]['requires_flags'] = requirements.split(',')
 
     # NPCs
     npcs = []

@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_arbol_madre.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "4c9fd856c733958aa0b0c4aa9be60a75d24a5c0dc4398aa9ac3f7637d7476f44",
+  "bytes": 196968,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-4c84f59f-f22a-404c-9994-239e9a04a0af.png panel 1",
+  "normalization": "crop panel to 4:3, Lanczos resample, WebP quality 74; capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Fronda Honda anime forest scenery for fronda_arbol_madre, cropped from reviewed 2x2 contact sheet.",
+  "webp_quality": 74
+}

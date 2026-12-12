@@ -1373,6 +1373,134 @@
     "ilmar_arch_borde_arrecife": [
       33,
       44
+    ],
+    "fronda_umbral_piedra": [
+      19,
+      2
+    ],
+    "fronda_senda_hebras": [
+      20,
+      2
+    ],
+    "fronda_orilla_musgo": [
+      20,
+      3
+    ],
+    "fronda_poza_tintineo": [
+      21,
+      3
+    ],
+    "fronda_claro_flores": [
+      22,
+      3
+    ],
+    "fronda_cruce_raices": [
+      22,
+      4
+    ],
+    "fronda_hondonada_semillas": [
+      22,
+      5
+    ],
+    "fronda_patio_semillas": [
+      23,
+      4
+    ],
+    "fronda_roble_anillado": [
+      23,
+      8
+    ],
+    "fronda_plaza_cesta_alta": [
+      24,
+      8
+    ],
+    "fronda_casa_escaleras": [
+      24,
+      9
+    ],
+    "fronda_taller_lianas": [
+      25,
+      9
+    ],
+    "fronda_mirador_tres_rutas": [
+      24,
+      4
+    ],
+    "fronda_sendero_copas": [
+      26,
+      9
+    ],
+    "fronda_curva_arbol": [
+      26,
+      5
+    ],
+    "fronda_rincon_luciernagas": [
+      27,
+      5
+    ],
+    "fronda_claro_abierto": [
+      27,
+      4
+    ],
+    "fronda_ramal_alto": [
+      26,
+      4
+    ],
+    "fronda_balcon_helechos": [
+      26,
+      3
+    ],
+    "fronda_mirador_del_mundo": [
+      26,
+      2
+    ],
+    "fronda_arbol_madre": [
+      27,
+      2
+    ],
+    "fronda_puente_copas": [
+      31,
+      8
+    ],
+    "fronda_curva_entrada": [
+      30,
+      8
+    ],
+    "fronda_bifurcacion": [
+      29,
+      8
+    ],
+    "fronda_taller_cestas": [
+      28,
+      8
+    ],
+    "fronda_comedor_copas": [
+      27,
+      8
+    ],
+    "fronda_bosque_profundo": [
+      29,
+      9
+    ],
+    "fronda_claro_helechos": [
+      28,
+      9
+    ],
+    "fronda_recodo_rio": [
+      28,
+      14
+    ],
+    "fronda_sendero_regreso": [
+      26,
+      14
+    ],
+    "fronda_senda_regreso": [
+      23,
+      14
+    ],
+    "fronda_claro_regreso": [
+      23,
+      15
     ]
   },
   "homes": {
@@ -1407,6 +1535,10 @@
     "ilmar": [
       30,
       48
+    ],
+    "fronda": [
+      30,
+      10
     ]
   },
   "bends": [
@@ -15963,6 +16095,551 @@
         [
           112,
           160
+        ]
+      ]
+    },
+    {
+      "from": "fronda_umbral_piedra",
+      "to": "fronda_senda_hebras",
+      "points": [
+        [
+          76,
+          8
+        ],
+        [
+          80,
+          8
+        ]
+      ]
+    },
+    {
+      "from": "fronda_umbral_piedra",
+      "to": "hoshai_lavadero_roca",
+      "points": [
+        [
+          76,
+          8
+        ],
+        [
+          72,
+          8
+        ]
+      ]
+    },
+    {
+      "from": "fronda_senda_hebras",
+      "to": "fronda_orilla_musgo",
+      "points": [
+        [
+          80,
+          8
+        ],
+        [
+          80,
+          12
+        ]
+      ]
+    },
+    {
+      "from": "fronda_orilla_musgo",
+      "to": "fronda_poza_tintineo",
+      "points": [
+        [
+          80,
+          12
+        ],
+        [
+          84,
+          12
+        ]
+      ]
+    },
+    {
+      "from": "fronda_poza_tintineo",
+      "to": "fronda_claro_flores",
+      "points": [
+        [
+          84,
+          12
+        ],
+        [
+          88,
+          12
+        ]
+      ]
+    },
+    {
+      "from": "fronda_claro_flores",
+      "to": "fronda_cruce_raices",
+      "points": [
+        [
+          88,
+          12
+        ],
+        [
+          88,
+          16
+        ]
+      ]
+    },
+    {
+      "from": "fronda_cruce_raices",
+      "to": "fronda_hondonada_semillas",
+      "points": [
+        [
+          88,
+          16
+        ],
+        [
+          88,
+          20
+        ]
+      ]
+    },
+    {
+      "from": "fronda_cruce_raices",
+      "to": "fronda_patio_semillas",
+      "points": [
+        [
+          88,
+          16
+        ],
+        [
+          92,
+          16
+        ],
+        [
+          92,
+          16
+        ]
+      ]
+    },
+    {
+      "from": "fronda_patio_semillas",
+      "to": "fronda_roble_anillado",
+      "points": [
+        [
+          92,
+          16
+        ],
+        [
+          92,
+          32
+        ]
+      ]
+    },
+    {
+      "from": "fronda_patio_semillas",
+      "to": "fronda_mirador_tres_rutas",
+      "points": [
+        [
+          92,
+          16
+        ],
+        [
+          96,
+          16
+        ]
+      ]
+    },
+    {
+      "from": "fronda_roble_anillado",
+      "to": "fronda_plaza_cesta_alta",
+      "points": [
+        [
+          92,
+          32
+        ],
+        [
+          96,
+          32
+        ]
+      ]
+    },
+    {
+      "from": "fronda_plaza_cesta_alta",
+      "to": "fronda_casa_escaleras",
+      "points": [
+        [
+          96,
+          32
+        ],
+        [
+          96,
+          36
+        ]
+      ]
+    },
+    {
+      "from": "fronda_plaza_cesta_alta",
+      "to": "fronda_mirador_tres_rutas",
+      "points": [
+        [
+          96,
+          32
+        ],
+        [
+          96,
+          16
+        ]
+      ]
+    },
+    {
+      "from": "fronda_plaza_cesta_alta",
+      "to": "fronda_comedor_copas",
+      "points": [
+        [
+          96,
+          32
+        ],
+        [
+          108,
+          24
+        ],
+        [
+          108,
+          32
+        ]
+      ]
+    },
+    {
+      "from": "fronda_casa_escaleras",
+      "to": "fronda_taller_lianas",
+      "points": [
+        [
+          96,
+          36
+        ],
+        [
+          100,
+          36
+        ]
+      ]
+    },
+    {
+      "from": "fronda_taller_lianas",
+      "to": "fronda_sendero_copas",
+      "points": [
+        [
+          100,
+          36
+        ],
+        [
+          104,
+          36
+        ]
+      ]
+    },
+    {
+      "from": "fronda_sendero_copas",
+      "to": "fronda_curva_arbol",
+      "points": [
+        [
+          104,
+          36
+        ],
+        [
+          104,
+          20
+        ]
+      ]
+    },
+    {
+      "from": "fronda_curva_arbol",
+      "to": "fronda_rincon_luciernagas",
+      "points": [
+        [
+          104,
+          20
+        ],
+        [
+          108,
+          20
+        ]
+      ]
+    },
+    {
+      "from": "fronda_curva_arbol",
+      "to": "fronda_ramal_alto",
+      "points": [
+        [
+          104,
+          20
+        ],
+        [
+          112,
+          24
+        ],
+        [
+          104,
+          16
+        ]
+      ]
+    },
+    {
+      "from": "fronda_rincon_luciernagas",
+      "to": "fronda_claro_abierto",
+      "points": [
+        [
+          108,
+          20
+        ],
+        [
+          108,
+          16
+        ]
+      ],
+      "requires_flags": [
+        "fronda_luz_seguida"
+      ]
+    },
+    {
+      "from": "fronda_claro_abierto",
+      "to": "fronda_ramal_alto",
+      "points": [
+        [
+          108,
+          16
+        ],
+        [
+          112,
+          16
+        ],
+        [
+          104,
+          16
+        ]
+      ]
+    },
+    {
+      "from": "fronda_ramal_alto",
+      "to": "fronda_balcon_helechos",
+      "points": [
+        [
+          104,
+          16
+        ],
+        [
+          104,
+          12
+        ]
+      ]
+    },
+    {
+      "from": "fronda_balcon_helechos",
+      "to": "fronda_mirador_del_mundo",
+      "points": [
+        [
+          104,
+          12
+        ],
+        [
+          104,
+          8
+        ]
+      ]
+    },
+    {
+      "from": "fronda_mirador_del_mundo",
+      "to": "fronda_arbol_madre",
+      "points": [
+        [
+          104,
+          8
+        ],
+        [
+          108,
+          8
+        ]
+      ]
+    },
+    {
+      "from": "fronda_puente_copas",
+      "to": "fronda_curva_entrada",
+      "points": [
+        [
+          124,
+          32
+        ],
+        [
+          120,
+          32
+        ]
+      ]
+    },
+    {
+      "from": "fronda_puente_copas",
+      "to": "nhal_sendero_altura",
+      "points": [
+        [
+          124,
+          32
+        ],
+        [
+          128,
+          32
+        ]
+      ]
+    },
+    {
+      "from": "fronda_curva_entrada",
+      "to": "fronda_bifurcacion",
+      "points": [
+        [
+          120,
+          32
+        ],
+        [
+          116,
+          32
+        ]
+      ]
+    },
+    {
+      "from": "fronda_bifurcacion",
+      "to": "fronda_taller_cestas",
+      "points": [
+        [
+          116,
+          32
+        ],
+        [
+          112,
+          32
+        ]
+      ]
+    },
+    {
+      "from": "fronda_bifurcacion",
+      "to": "fronda_bosque_profundo",
+      "points": [
+        [
+          116,
+          32
+        ],
+        [
+          116,
+          36
+        ]
+      ]
+    },
+    {
+      "from": "fronda_taller_cestas",
+      "to": "fronda_comedor_copas",
+      "points": [
+        [
+          112,
+          32
+        ],
+        [
+          108,
+          32
+        ]
+      ]
+    },
+    {
+      "from": "fronda_bosque_profundo",
+      "to": "fronda_claro_helechos",
+      "points": [
+        [
+          116,
+          36
+        ],
+        [
+          112,
+          36
+        ]
+      ]
+    },
+    {
+      "from": "fronda_claro_helechos",
+      "to": "fronda_recodo_rio",
+      "points": [
+        [
+          112,
+          36
+        ],
+        [
+          112,
+          56
+        ]
+      ]
+    },
+    {
+      "from": "fronda_recodo_rio",
+      "to": "fronda_sendero_regreso",
+      "points": [
+        [
+          112,
+          56
+        ],
+        [
+          104,
+          56
+        ]
+      ]
+    },
+    {
+      "from": "fronda_sendero_regreso",
+      "to": "fronda_senda_regreso",
+      "points": [
+        [
+          104,
+          56
+        ],
+        [
+          92,
+          40
+        ],
+        [
+          92,
+          56
+        ]
+      ]
+    },
+    {
+      "from": "fronda_senda_regreso",
+      "to": "fronda_claro_regreso",
+      "points": [
+        [
+          92,
+          56
+        ],
+        [
+          92,
+          60
+        ]
+      ]
+    },
+    {
+      "from": "fronda_claro_regreso",
+      "to": "nhal_claro_silencio",
+      "points": [
+        [
+          92,
+          60
+        ],
+        [
+          92,
+          64
+        ]
+      ]
+    },
+    {
+      "from": "home:fronda",
+      "to": "fronda_plaza_cesta_alta",
+      "points": [
+        [
+          120,
+          40
+        ],
+        [
+          96,
+          40
+        ],
+        [
+          96,
+          32
         ]
       ]
     }

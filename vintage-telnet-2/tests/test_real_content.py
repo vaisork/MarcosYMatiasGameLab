@@ -131,7 +131,7 @@ class RealContentTests(unittest.TestCase):
 
  def test_each_human_rival_has_its_own_full_and_thumbnail_art(self):
   rivals={cid:creature for cid,creature in self.content.creatures.items() if creature.get('combatant_kind')=='human'}
-  self.assertEqual(len(rivals),11)
+  self.assertEqual(len(rivals),13)
   illustrations={}
   for cid,creature in rivals.items():
    illustration=creature['illustration'];self.assertTrue(illustration.startswith('/client/art/rivals/'))

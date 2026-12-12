@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_mirador_del_mundo.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "b43078185554c175689b54f3cc6c6010877c90e654d64938f3e8a409554351b7",
+  "bytes": 178756,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-c50c88af-98c9-4789-b4b1-769173298d69.png panel 4",
+  "normalization": "crop panel to 4:3, Lanczos resample, WebP quality 74; capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Fronda Honda anime forest scenery for fronda_mirador_del_mundo, cropped from reviewed 2x2 contact sheet.",
+  "webp_quality": 74
+}

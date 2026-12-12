@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_recodo_rio.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "8b2acfeb349f6695919c895e62119cd3945a5f345cfbd709b2e00c2295251828",
+  "bytes": 248868,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-3b20894e-14a7-4567-9dae-4ad9839bcc86.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_recodo_rio; no sea or coastline.",
+  "webp_quality": 74
+}

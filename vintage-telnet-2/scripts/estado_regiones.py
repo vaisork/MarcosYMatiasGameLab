@@ -45,6 +45,17 @@ def asset_exists(root: Path, value: str | None) -> bool:
     return bool(path and path.is_file())
 
 
+def is_new_region(root: Path, region_id: str) -> bool:
+    path = f"content/regions/{region_id}.json"
+    try:
+        return subprocess.run(
+            ["git", "-C", str(root), "cat-file", "-e", f"HEAD:{path}"],
+            capture_output=True, check=False,
+        ).returncode != 0
+    except OSError:
+        return False
+
+
 def load_world(root: Path):
     return read_json(root / "content/world.json")
 
@@ -93,7 +104,8 @@ def map_status(root: Path, region_id: str) -> tuple[str, str]:
         return "sí", "no"
     map_date = git_date(root, "client/art/map/mundo-anime-v1.webp")
     created = git_date(root, f"content/regions/{region_id}.json", added=True)
-    if map_date and created and map_date < created:
+    if map_date and ((created is None and is_new_region(root, region_id))
+                     or (created is not None and map_date < created)):
         return "sí", "revisar a ojo"
     return "sí", "sí"
 
