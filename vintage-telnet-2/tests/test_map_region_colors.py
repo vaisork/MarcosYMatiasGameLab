@@ -14,9 +14,10 @@ class MapRegionColorsTest(unittest.TestCase):
         self.assertEqual(regions, set(colors))
         self.assertEqual(len(set(colors.values())), len(colors))
 
-    def test_cumbres_has_2d_wash_north_of_painting(self):
+    def test_cumbres_painted_north_of_world_map(self):
         self.assertIn("world-art-cumbres", (ROOT / "client/app.js").read_text())
-        self.assertIn("world-art-cumbres", (ROOT / "client/style.css").read_text())
+        for client in ("client/app.js", "client-rpg/rpg.js"):
+            self.assertIn("mundo-cumbres-v1.webp", (ROOT / client).read_text(), client)
 
 
 if __name__ == "__main__":

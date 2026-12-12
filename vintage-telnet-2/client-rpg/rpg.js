@@ -923,12 +923,13 @@ function getCamera(cw,ch,cols,rows,avatarX,avatarY){
 // Misma vista pintada del cliente clásico: lienzo con niebla sobre lo no descubierto, caminos dibujados
 // y lugares marcados. Reutiliza el diseño del mapa clásico (/client/ui-data.js) y su arte (/client/art/map/).
 const MAP_ART='/client/art/map/mundo-anime-v1.webp';
+const MAP_CUMBRES_ART='/client/art/map/mundo-cumbres-v1.webp';
 const MAP_CELL=210, MAP_PAD_X=82, MAP_PAD_Y=66, MAP_MIN=0.05, MAP_MAX=4, MAP_HOME=0.85;
 let worldMapOpen=false, mapScale=MAP_HOME, mapPanX=0, mapPanY=0, mapAnimation=0;
 const mapPointers=new Map();
 let mapDragStartX=0, mapDragStartY=0, mapTapStart=null, mapDragMoved=false;
 let mapPinch=null;
-let mapHelpers=null, mapHelpersLoading=null, mapArtImage=null, mapFogCanvas=null;
+let mapHelpers=null, mapHelpersLoading=null, mapArtImage=null, mapCumbresArtImage=null, mapFogCanvas=null, mapArtCanvas=null;
 let mapGeometry=null, mapPlaces=[], mapSelectedId=null, mapNeedsFraming=false;
 
 function loadMapHelpers(){
@@ -944,10 +945,9 @@ function loadMapHelpers(){
 }
 
 function ensureMapArt(){
- if(mapArtImage||typeof Image!=='function')return;
- mapArtImage=new Image();
- mapArtImage.onload=()=>{if(worldMapOpen)drawMapCanvas();};
- mapArtImage.src=MAP_ART;
+ if(typeof Image!=='function')return;
+ if(!mapArtImage){mapArtImage=new Image();mapArtImage.onload=()=>{if(worldMapOpen)drawMapCanvas();};mapArtImage.src=MAP_ART;}
+ if(!mapCumbresArtImage){mapCumbresArtImage=new Image();mapCumbresArtImage.onload=()=>{if(worldMapOpen)drawMapCanvas();};mapCumbresArtImage.src=MAP_CUMBRES_ART;}
 }
 
 function mapViewportSize(){
@@ -1016,7 +1016,8 @@ function buildMapGeometry(){
  const ys=[...nodes.map(n=>n.y),...roads.flatMap(r=>r.map(p=>p[1]))];
  const bounds=xs.length?{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}:{x0:0,x1:0,y0:0,y1:0};
  const art={x:MAP_PAD_X-minX*MAP_CELL-MAP_CELL/2,y:MAP_PAD_Y-minY*MAP_CELL-MAP_CELL/2,w:35*MAP_CELL,h:42*MAP_CELL};
- return {nodes,roads,frontiers,holes,bounds,art,currentId};
+ const cumbresArt={...art,y:art.y-24*MAP_CELL,h:24*MAP_CELL};
+ return {nodes,roads,frontiers,holes,bounds,art,cumbresArt,currentId};
 }
 
 function renderWorldMap(){
@@ -1184,12 +1185,16 @@ function drawMapCanvas(){
  ctx.fillRect(0,0,canvas.width,canvas.height);
  // Niebla: el cuadro pintado sólo se ve alrededor de lo que el personaje ya conoce.
  const art=mapGeometry.art;
- if(mapArtImage&&mapArtImage.complete&&mapArtImage.naturalWidth&&document.createElement){
+ if((mapArtImage?.complete&&mapArtImage.naturalWidth||mapCumbresArtImage?.complete&&mapCumbresArtImage.naturalWidth)&&document.createElement){
   if(!mapFogCanvas)mapFogCanvas=document.createElement('canvas');
   if(mapFogCanvas.width!==canvas.width)mapFogCanvas.width=canvas.width;
   if(mapFogCanvas.height!==canvas.height)mapFogCanvas.height=canvas.height;
+  if(!mapArtCanvas)mapArtCanvas=document.createElement('canvas');
+  if(mapArtCanvas.width!==canvas.width)mapArtCanvas.width=canvas.width;
+  if(mapArtCanvas.height!==canvas.height)mapArtCanvas.height=canvas.height;
   const fog=mapFogCanvas.getContext('2d');
-  if(fog&&fog.createRadialGradient){
+  const artCtx=mapArtCanvas.getContext('2d');
+  if(fog&&artCtx&&fog.createRadialGradient){
    fog.setTransform(1,0,0,1,0,0);
    fog.globalCompositeOperation='source-over';
    fog.clearRect(0,0,canvas.width,canvas.height);
@@ -1202,16 +1207,24 @@ function drawMapCanvas(){
     fog.fillStyle=gradient;
     fog.fillRect(cx-outer,cy-outer,outer*2,outer*2);
    }
-   // Sólo se dibuja la parte visible del cuadro (hasta ×4 sería enorme entero).
+   // Sólo se dibujan los recortes visibles; el velo se aplica igual a ambas pinturas.
    const vx0=-mapPanX/s,vy0=-mapPanY/s,vx1=(w-mapPanX)/s,vy1=(h-mapPanY)/s;
-   const ix0=Math.max(art.x,vx0),iy0=Math.max(art.y,vy0),ix1=Math.min(art.x+art.w,vx1),iy1=Math.min(art.y+art.h,vy1);
-   if(ix1>ix0&&iy1>iy0){
-    const kx=mapArtImage.naturalWidth/art.w,ky=mapArtImage.naturalHeight/art.h;
-    fog.globalCompositeOperation='source-in';
-    fog.drawImage(mapArtImage,(ix0-art.x)*kx,(iy0-art.y)*ky,(ix1-ix0)*kx,(iy1-iy0)*ky,tx(ix0),ty(iy0),(ix1-ix0)*s*dpr,(iy1-iy0)*s*dpr);
-    fog.globalCompositeOperation='source-over';
-    ctx.drawImage(mapFogCanvas,0,0);
-   }
+   const drawArt=(image,region)=>{
+    if(!image?.complete||!image.naturalWidth)return;
+    const ix0=Math.max(region.x,vx0),iy0=Math.max(region.y,vy0),ix1=Math.min(region.x+region.w,vx1),iy1=Math.min(region.y+region.h,vy1);
+    if(ix1<=ix0||iy1<=iy0)return;
+    const kx=image.naturalWidth/region.w,ky=image.naturalHeight/region.h;
+    artCtx.drawImage(image,(ix0-region.x)*kx,(iy0-region.y)*ky,(ix1-ix0)*kx,(iy1-iy0)*ky,tx(ix0),ty(iy0),(ix1-ix0)*s*dpr,(iy1-iy0)*s*dpr);
+   };
+   artCtx.setTransform(1,0,0,1,0,0);
+   artCtx.globalCompositeOperation='source-over';
+   artCtx.clearRect(0,0,canvas.width,canvas.height);
+   drawArt(mapArtImage,art);
+   drawArt(mapCumbresArtImage,mapGeometry.cumbresArt);
+   artCtx.globalCompositeOperation='destination-in';
+   artCtx.drawImage(mapFogCanvas,0,0);
+   artCtx.globalCompositeOperation='source-over';
+   ctx.drawImage(mapArtCanvas,0,0);
   }
  }
  // Caminos: borde oscuro y trazo dorado; ancho de pantalla casi constante.

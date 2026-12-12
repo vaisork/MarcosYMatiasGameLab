@@ -209,7 +209,7 @@ Una región, mazmorra o parte nueva del juego no se publica solo con texto y mec
 - **Bestiario:** `illustration` + miniatura de cada criatura nueva.
 - **Rivales:** retrato de cada enemigo humano (`combatant_kind: "human"`), visible en combate y en la pestaña Rivales.
 - **Habitantes:** `portrait` + miniatura de cada habitante nuevo, visible al hablar y en la pestaña Habitantes.
-- **Mapa:** la región aparece en el mapa descubierto y en el mapa ilustrado del mundo (`client/art/map/mundo-anime-v1.webp`).
+- **Mapa:** la región aparece en el mapa descubierto y en el mapa ilustrado del mundo. La pintura del sur ocupa `y=0..41` en `client/art/map/mundo-anime-v1.webp`; Cumbres Veladas ocupa `y=-24..-1` en `client/art/map/mundo-cumbres-v1.webp`. Ambos clientes alinean las pinturas a la cuadrícula y aplican la misma niebla. Las miniaturas terminan en `-thumb.webp`.
 - **Hallazgos:** texto (`text`) en cada hallazgo de búsqueda.
 
 Las pruebas de contenido fallan si falta cualquiera de estos. Motivo: Cumbres Veladas salió sin 10 criaturas, sin rivales ni habitantes ilustrados y con «Buscar» roto; Marcos lo notó jugando.

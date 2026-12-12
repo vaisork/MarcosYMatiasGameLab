@@ -991,6 +991,7 @@ function keepMapToolFocus(label,change){
 }
 function discoveredMap(map,selected,onSelect){
  const worldArt='/client/art/map/mundo-anime-v1.webp';
+ const cumbresArt='/client/art/map/mundo-cumbres-v1.webp';
  // With the illustrated world as background, cells are square so the painting is not distorted.
  const art=Boolean(worldArt),CX=art?210:230,CY=art?210:170;
  const positions=discoveredLayout(map),links=discoveredPaths(map,positions),cells=[...positions.values(),...links.flatMap(link=>link.points.map(point=>point.map(v=>v/4)))];
@@ -1011,8 +1012,8 @@ function discoveredMap(map,selected,onSelect){
   // Fog: the painting is only visible around places this character has discovered.
   const left=82-minX*CX-CX/2,top=66-minY*CY-CY/2,hole=([x,y],inner,outer,t)=>`radial-gradient(circle at ${x-left}px ${y-t}px,#000 ${inner}px,transparent ${outer}px)`,fog=t=>[...map.nodes.map(node=>hole(point(node.id),CX*2.16,CX*3.6,t)),...links.map(link=>{const mid=link.points[Math.floor(link.points.length/2)];return hole(pixel(mid),CX*1.8,CX*3.12,t);})].join(','),clear=fog(top);
   sheet.append(el('div',{class:'world-art','aria-hidden':true,style:`left:${left}px;top:${top}px;width:${35*CX}px;height:${42*CY}px;background-image:url(${worldArt});-webkit-mask-image:${clear};mask-image:${clear}`}));
-  // The painting ends at y=0; Las Cumbres Veladas lies north of it (cells y<0), so it gets its own ember wash.
-  const north=minY<0?-minY*CY+CY:0,washTop=top-north,wash=fog(washTop);if(north)sheet.append(el('div',{class:'world-art world-art-cumbres','aria-hidden':true,style:`left:${left}px;top:${washTop}px;width:${35*CX}px;height:${north}px;-webkit-mask-image:${wash};mask-image:${wash}`}));
+  const cumbresTop=top-24*CY,cumbresMask=fog(cumbresTop);
+  sheet.append(el('div',{class:'world-art world-art-cumbres','aria-hidden':true,style:`left:${left}px;top:${cumbresTop}px;width:${35*CX}px;height:${24*CY}px;background-image:url(${cumbresArt});-webkit-mask-image:${cumbresMask};mask-image:${cumbresMask}`}));
  }
  sheet.append(roads);
  const vectors={norte:[0,-1],sur:[0,1],este:[1,0],oeste:[-1,0]};
