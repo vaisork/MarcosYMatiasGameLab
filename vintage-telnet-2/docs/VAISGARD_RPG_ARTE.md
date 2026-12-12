@@ -365,3 +365,14 @@ Fondos image_gen nativos, 1280×960 WebP ≤250000 bytes; pixel-art 3/4 coherent
 | `khariel_centro` | `backgrounds/khariel_centro.webp` | 130662 | `b2bab2b6472a88624cdefd90159d72ec259552d74c0f79da9881c8024eb89b52` |
 
 Validación: `node scripts/check-rpg-client.mjs` OK (296 mapas); `tests.test_rpg_scenes` 13/13 OK; suite completa 339 pruebas OK (1 omitida); `git diff --check` OK. Sin push, PR, merge ni despliegue.
+
+## Mapa ilustrado de Cumbres Veladas — 2026-12-11
+
+Pintura anime panorámica original generada con imagegen. El borde sur continúa la geografía norte de `mundo-anime-v1.webp`: nieve y roca a la izquierda, bosque a la derecha. Cubre 35×24 celdas (`x=0..34`, `y=-24..-1`), con niebla, fumarolas y barrios en terrazas. Miniatura proporcional de 480×329.
+
+| Asset ID | Dimensiones | Bytes | SHA-256 |
+|---|---:|---:|---|
+| `map/mundo-cumbres-v1.webp` | 2400×1646 | 1000508 | `e80382990c7468b2985c80029b0e4ae76b3a63e3511bb5f1dbde3eff99291150` |
+| `map/mundo-cumbres-v1-thumb.webp` | 480×329 | 88316 | `59a47c9fcab47440711d8475185408350278f5facac71ab4ec6e969c7c92e2e0` |
+
+El cliente clásico y el RPG cargan el asset regional con la misma cuadrícula y máscara de niebla que el mapa principal. `test_cumbres_map_art` valida existencia y dimensiones WebP. La unión se revisó en un recorte compuesto con el borde norte de `mundo-anime-v1.webp`.
