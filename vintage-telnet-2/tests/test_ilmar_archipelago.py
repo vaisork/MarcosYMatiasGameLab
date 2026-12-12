@@ -56,7 +56,7 @@ class ArchipelagoTests(unittest.TestCase):
   self.assertIn('próxima bajamar',self.state['events'][0]['text'])
  def test_canto_error_is_free_and_success_records_hazaña(self):
   self.state['location']=IDS[12];before=self.state['hp'];self.act('ilmar_canto_error');self.assertEqual(before,self.state['hp']);self.assertNotIn('canto_de_marea',self.state['flags'])
-  self.act('ilmar_canto_alta');self.assertIn('canto_de_marea',self.state['flags']);self.assertEqual(len(ACHIEVEMENTS),61)
+  self.act('ilmar_canto_alta');self.assertIn('canto_de_marea',self.state['flags']);self.assertEqual(len(ACHIEVEMENTS),65)
  def test_boss_is_prepared_softened_and_written_to_world_legends(self):
   boss='cangrejo_ermitaño_colosal';self.go(IDS[34]);self.state['flags']=['ilmar_isla_vigilia','ilmar_isla_huellas','ilmar_isla_restos','ilmar_isla_mapa','ilmar_misterio_cerrado']
   self.assertIn(boss,m.LEGEND_BOSSES);self.assertEqual(m.PARTY_HP[boss],3.0);self.assertEqual(len(m.PROFILES[boss]['preparations']),4);self.assertEqual(len(m.PROFILES[boss]['desgaste']),4)

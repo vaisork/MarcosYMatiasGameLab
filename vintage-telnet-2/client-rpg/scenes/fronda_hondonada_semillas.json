@@ -1,0 +1,90 @@
+{
+  "room": "fronda_hondonada_semillas",
+  "tile": 16,
+  "size": [
+    20,
+    15
+  ],
+  "tileset": "edran",
+  "exits": [
+    {
+      "direction": "norte",
+      "rect": [
+        8,
+        14,
+        3,
+        1
+      ]
+    },
+    {
+      "direction": "norte",
+      "rect": [
+        8,
+        0,
+        3,
+        1
+      ]
+    }
+  ],
+  "spawn": {
+    "default": [
+      10,
+      7
+    ],
+    "sur": [
+      9,
+      13
+    ],
+    "norte": [
+      9,
+      1
+    ]
+  },
+  "layers": {
+    "ground": [
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss"
+    ],
+    "solid": [
+      "11111111...111111111",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "1...................",
+      "1...................",
+      "1...................",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "11111111...111111111"
+    ]
+  },
+  "npcs": [],
+  "creatures": [
+    {
+      "id": "fronda_tejedor_musgo",
+      "at": [
+        13,
+        7
+      ]
+    }
+  ],
+  "background": "backgrounds/fronda_hondonada_semillas.webp"
+}

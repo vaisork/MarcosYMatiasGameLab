@@ -16,6 +16,7 @@ BOUNDARIES = {
     ('hoshai_estribacion', 'sur', 'veyra_rampa_grava'),
     ('hoshai_estacion_cuerda', 'este', 'nhal_relevo_altura'),
     ('hoshai_senda_dosel', 'norte', 'cumbres_paso_escamas'),
+    ('hoshai_lavadero_roca', 'este', 'fronda_umbral_piedra'),
 }
 
 
@@ -68,7 +69,7 @@ class RpgHoshaiTests(unittest.TestCase):
                     if target not in self.rooms:
                         boundaries.add((rid, direction, target))
                 exit_count += len(scene['exits'])
-        self.assertEqual(exit_count, 60)
+        self.assertEqual(exit_count, 61)
         self.assertEqual(boundaries, BOUNDARIES)
         self.assertEqual(npcs, {'hoshai_daren', 'hoshai_luma', 'hoshai_yesa',
                                'hoshai_iria', 'hoshai_seran', 'hoshai_ena'})

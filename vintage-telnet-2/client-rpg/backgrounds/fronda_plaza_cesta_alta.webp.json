@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_plaza_cesta_alta.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "cb746c0794ab4b89245e4110f3cd60b0e46c68f831d3a32f4d5015a2e9f537aa",
+  "bytes": 215218,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-e202b170-d42f-4a96-a520-385e7287ef7f.png panel 2",
+  "normalization": "crop panel to 4:3, Lanczos resample, WebP quality 74; capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Fronda Honda anime forest scenery for fronda_plaza_cesta_alta, cropped from reviewed 2x2 contact sheet.",
+  "webp_quality": 74
+}

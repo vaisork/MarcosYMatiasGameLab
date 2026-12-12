@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_claro_helechos.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "a38b63d2ec7e0a06a856684494868693eb23da7d0cdb62da1145c57c7dc8ff9f",
+  "bytes": 186366,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-3e4d7a56-bc66-4aaf-8ed3-9eaa0f930d57.png panel 4",
+  "normalization": "crop panel to 4:3, Lanczos resample, WebP quality 74; capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Fronda Honda anime forest scenery for fronda_claro_helechos, cropped from reviewed 2x2 contact sheet.",
+  "webp_quality": 74
+}

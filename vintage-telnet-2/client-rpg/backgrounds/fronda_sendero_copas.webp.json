@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_sendero_copas.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "3506e50b272bdbd23e798590e1afa385a3f63cf8929227516e25baa0bcb959c3",
+  "bytes": 167808,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-b89113ea-808d-46a4-8753-279af472ad0a.png panel 2",
+  "normalization": "crop panel to 4:3, Lanczos resample, WebP quality 74; capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Fronda Honda anime forest scenery for fronda_sendero_copas, cropped from reviewed 2x2 contact sheet.",
+  "webp_quality": 74
+}

@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_claro_flores.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "9fb9508c1ef30a93e39fd65c4b003bb173d670aa45d333812da0c647672668c5",
+  "bytes": 245480,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-0f7a7360-6167-4bfd-b118-af1f4b677eab.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_claro_flores; no sea or coastline.",
+  "webp_quality": 74
+}

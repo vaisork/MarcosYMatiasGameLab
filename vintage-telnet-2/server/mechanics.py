@@ -1542,3 +1542,73 @@ for _cid,_spec in {'bruma':(72,58,10),'trueno':(80,60,11),'gota':(68,56,9)}.item
  THREAT_OBSERVATIONS[_cid]='Los Pescadores de Bruma esperan una respuesta clara y pueden rendirse sin lastimarse.'
  PEACEFUL_WITHDRAWALS[_cid]='Te apartas con calma. Los hermanos recogen sus redes y dejan libre el paso.'
  CREATURE_PROSE[_cid]={'hit':['{n} te toca con una vara acolchada.','{n} marca el ritmo del reto sin apurarse.'],'miss':['Tu movimiento pasa junto a {n}.','{n} esquiva y espera tu siguiente decisión.']}
+
+# Fronda Honda fauna: un paso sobre Ilmar (36) y bajo Cumbres; Marcos nivel 38 gana ~2 de 3 (crítica 12/12).
+_FRONDA_PROFILES = {
+ 'fronda_saltahoja': (96, 60, 13, .05, 37),
+ 'fronda_tejedor_musgo': (94, 61, 13, .08, 37),
+ 'fronda_polilla_farol': (94, 62, 14, .03, 38),
+ 'fronda_sapo_campana': (98, 62, 14, .10, 38),
+ 'fronda_ardilla_copaazul': (104, 63, 15, .05, 39),
+ 'fronda_escarabajo_raiz': (104, 63, 15, .12, 39),
+ 'fronda_rulo': (124, 64, 16, .03, 38),
+ 'fronda_penca': (132, 65, 17, .05, 39),
+}
+for _cid, (_hp, _accuracy, _damage, _reduction, _level) in _FRONDA_PROFILES.items():
+ PROFILES[_cid] = {'hp':_hp,'accuracy':_accuracy,'damage':_damage,'reduction':_reduction,
+                   'evasion':8,'level':_level,'category':'comparable','family':_cid}
+ THREAT_OBSERVATIONS[_cid] = 'Observa por dónde se mueve y conserva un camino abierto hacia su refugio.'
+ PEACEFUL_WITHDRAWALS[_cid] = 'Te apartas con calma. La criatura conserva su refugio y el sendero queda libre.'
+ CREATURE_PROSE[_cid] = {'hit':['{n} responde con un movimiento breve y luego se aparta.','{n} marca su espacio sin cerrar la salida.'],
+                         'miss':['Tu movimiento pasa junto a {n}.','{n} se retira hacia un claro y deja el paso libre.']}
+CREATURE_PROSE.update({
+ 'fronda_saltahoja': {'hit':['El Saltahoja roza tu manga al brincar entre hojas.','El Saltahoja mueve una hoja y se aparta.'],'miss':['El Saltahoja salta a una rama cercana.','Tu movimiento pasa bajo las hojas que lo cubren.']},
+ 'fronda_tejedor_musgo': {'hit':['El tejedor de musgo te toca con una hoja doblada.','El tejedor aparta una ramita y vuelve a su refugio.'],'miss':['El tejedor se aplana bajo una hoja mullida.','Tu movimiento mueve el musgo, no a su pequeño guardián.']},
+ 'fronda_polilla_farol': {'hit':['La polilla farol roza tu manga con un ala suave.','Una vuelta luminosa de la polilla te toca antes de alejarse.'],'miss':['La polilla farol sube sobre una flor.','La luz de la polilla cruza el aire lejos de ti.']},
+ 'fronda_sapo_campana': {'hit':['El sapo de campana te toca al saltar junto a la poza.','Un salto corto del sapo termina con un croac.'],'miss':['El sapo cae en una piedra plana y croa.','Tu movimiento salpica agua, pero el sapo ya saltó.']},
+ 'fronda_ardilla_copaazul': {'hit':['La ardilla copaazul te roza al pasar con una semilla.','La cola azul de la ardilla te hace cosquillas al brincar.'],'miss':['La ardilla copaazul se esconde detrás de una rama.','Una semilla cae donde estaba la ardilla un instante antes.']},
+ 'fronda_escarabajo_raiz': {'hit':['El escarabajo de raíz te toca con su caparazón.','Una hoja que lleva el escarabajo te roza al pasar.'],'miss':['El escarabajo se mete bajo la raíz.','Tu paso llega cuando el escarabajo ya rodeó el tronco.']},
+ 'fronda_rulo': {'hit':['Rulo marca un toque con su bastón acolchado y ríe.','Rulo te alcanza con un golpe de práctica muy suave.'],'miss':['Rulo oye el paso y gira justo a tiempo.','Rulo esquiva al ritmo de las cestas.']},
+ 'fronda_penca': {'hit':['Penca toca tu hombro con el bastón y mantiene el equilibrio.','Penca hace un giro firme y te alcanza suavemente.'],'miss':['Penca cambia el peso y esquiva sobre la rama.','Tu movimiento pasa mientras Penca mantiene su postura.']},
+})
+THREAT_OBSERVATIONS.update({
+ 'fronda_saltahoja':'El Saltahoja se orienta hacia las hojas anchas de su refugio.',
+ 'fronda_tejedor_musgo':'El tejedor de musgo cubre su nido con una hoja suave.',
+ 'fronda_polilla_farol':'La polilla farol mueve las alas junto a una flor abierta.',
+ 'fronda_sapo_campana':'El sapo de campana busca una piedra plana junto a la poza.',
+ 'fronda_ardilla_copaazul':'La ardilla copaazul guarda una semilla en una rama baja.',
+ 'fronda_escarabajo_raiz':'El escarabajo de raíz se acerca a una grieta entre cortezas.',
+ 'fronda_rulo':'Rulo oye el paso y levanta su bastón acolchado para el reto.',
+ 'fronda_penca':'Penca prueba su equilibrio sobre una rama ancha antes del reto.',
+})
+PEACEFUL_WITHDRAWALS.update({
+ 'fronda_saltahoja':'El Saltahoja se esconde entre hojas blandas y deja libre el sendero.',
+ 'fronda_tejedor_musgo':'El tejedor vuelve bajo su hoja y conserva intacto el nido.',
+ 'fronda_polilla_farol':'La polilla regresa a una flor iluminada y deja el claro despejado.',
+ 'fronda_sapo_campana':'El sapo da un salto hasta la poza y deja la orilla libre.',
+ 'fronda_ardilla_copaazul':'La ardilla lleva su semilla a una rama y deja el paso abierto.',
+ 'fronda_escarabajo_raiz':'El escarabajo vuelve bajo la corteza y deja libre la raíz.',
+ 'fronda_rulo':'Rulo guarda el bastón acolchado y abre paso para otra vuelta.',
+ 'fronda_penca':'Penca baja de la rama con cuidado y despeja el sendero.',
+})
+_DON_BROTE_PREPARATIONS = [
+ {'id':'brote_bellota','name':'Brote de bellotas','accuracy':70,'interruptible':True,'frontal':False,'tell':'Don Brote coloca bellotas sobre la senda y anuncia que va a mover una de ellas; puedes detener el gesto o cambiar de camino.'},
+ {'id':'hoja_protectora','name':'Hoja protectora','accuracy':72,'interruptible':True,'frontal':True,'tell':'Don Brote levanta una hoja ancha a modo de escudo y se prepara para empujarla hacia delante.'},
+ {'id':'paso_de_raiz','name':'Paso de raíz','accuracy':68,'interruptible':False,'frontal':False,'tell':'Don Brote rodea una raíz con su caparazón y desplaza el musgo; puedes esquivar o retirarte por una salida abierta.'},
+]
+_DON_BROTE_PROFILE = {'hp':320,'accuracy':70,'damage':20,'reduction':.22,'evasion':5,'level':40,
+                      'category':'abrumador','family':'don_brote','prepared':True,
+                      'preparations':_DON_BROTE_PREPARATIONS,'prepared_action':_DON_BROTE_PREPARATIONS[0],
+                      'escala_jugador':True,'desgaste':[
+  'Don Brote deja una bellota a un lado y se toma un momento para ordenar la otra.',
+  'El caparazón verde pierde algunas hojas sueltas; las polillas siguen revoloteando cerca.',
+  'Don Brote apoya una pata en la raíz y hace una pausa antes de responder.',
+  'El guardián baja el caparazón y decide que el camino compartido ya está claro.'
+ ]}
+PROFILES['don_brote'] = _DON_BROTE_PROFILE
+PARTY_HP['don_brote'] = 2.8
+LEGEND_BOSSES = tuple(dict.fromkeys((*LEGEND_BOSSES, 'don_brote')))
+THREAT_OBSERVATIONS['don_brote'] = 'Don Brote avisa cada movimiento y siempre deja libre el camino para retirarse.'
+PEACEFUL_WITHDRAWALS['don_brote'] = 'Te retiras con calma. Don Brote vuelve a ordenar las bellotas y deja libre el claro.'
+CREATURE_PROSE['don_brote'] = {'hit':['Don Brote mueve una hoja protectora y luego hace una pausa.','El guardián aparta una bellota antes de responder.'],
+                               'miss':['Don Brote mueve el caparazón despacio y no te alcanza.','Te apartas de la raíz sin perder el equilibrio.']}

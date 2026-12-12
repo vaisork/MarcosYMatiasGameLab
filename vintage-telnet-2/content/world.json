@@ -1786,6 +1786,269 @@
           "max": 1
         }
       ]
+    },
+    "fronda_saltahoja": {
+      "id": "fronda_saltahoja",
+      "name": "Saltahoja",
+      "region": "fronda",
+      "level": 37,
+      "description": "Salta entre hojas anchas y busca una abertura cercana cuando oye pasos.",
+      "presagio": "Las hojas se mueven en un salto breve, cerca de una raíz hueca.",
+      "warning": "Una sombra ligera cruza el sendero; el Saltahoja mira el refugio antes de seguir.",
+      "habitat": "Vive en arbustos y ramas bajas de Fronda Honda. Deja libre el refugio y se aparta.",
+      "source": "Ampliación autorizada Fronda Honda (2026-12-12)",
+      "illustration": "/client/art/bestiary/fronda_saltahoja-anime-v1.webp",
+      "combatant_kind": "creature",
+      "combat_intro": "«Mira, me aparto entre estas hojas y puedes seguir.»",
+      "defeat_text": "El Saltahoja vuelve a su refugio de hojas.",
+      "behavior": [
+        "«Mira, me aparto entre estas hojas y puedes seguir.»",
+        "El Saltahoja vuelve a su refugio de hojas.",
+        "Salta entre hojas anchas y busca una abertura cercana cuando oye pasos."
+      ],
+      "loot": [
+        {
+          "item": "bellota_fronda",
+          "chance": 0.25
+        }
+      ],
+      "species": "criatura"
+    },
+    "fronda_tejedor_musgo": {
+      "id": "fronda_tejedor_musgo",
+      "name": "Tejedor de musgo",
+      "region": "fronda",
+      "level": 37,
+      "description": "Pequeño tejedor que reúne fibras caídas para cubrir su refugio.",
+      "presagio": "Un puñado de fibras se acomoda bajo el musgo sin arrancar hojas vivas.",
+      "warning": "El Tejedor de musgo asoma y vuelve a su hueco con una hebra.",
+      "habitat": "Habita raíces húmedas y claros tranquilos.",
+      "source": "Ampliación autorizada Fronda Honda (2026-12-12)",
+      "illustration": "/client/art/bestiary/fronda_tejedor_musgo-anime-v1.webp",
+      "combatant_kind": "creature",
+      "combat_intro": "«Esta hoja queda mejor sobre mi nido.»",
+      "defeat_text": "El tejedor acomoda su refugio de musgo.",
+      "behavior": [
+        "«Esta hoja queda mejor sobre mi nido.»",
+        "El tejedor acomoda su refugio de musgo.",
+        "Pequeño tejedor que reúne fibras caídas para cubrir su refugio."
+      ],
+      "loot": [
+        {
+          "item": "bellota_fronda",
+          "chance": 0.25
+        }
+      ],
+      "species": "criatura"
+    },
+    "fronda_polilla_farol": {
+      "id": "fronda_polilla_farol",
+      "name": "Polilla farol",
+      "region": "fronda",
+      "level": 38,
+      "description": "Polilla de alas claras que vuela despacio entre flores y árboles.",
+      "presagio": "Unas alas luminosas cruzan el claro y se posan bajo una hoja.",
+      "warning": "La Polilla farol mantiene distancia y busca un refugio de hojas.",
+      "habitat": "Vive en claros floridos y copas con plantas abundantes.",
+      "source": "Ampliación autorizada Fronda Honda (2026-12-12)",
+      "illustration": "/client/art/bestiary/fronda_polilla_farol-anime-v1.webp",
+      "combatant_kind": "creature",
+      "combat_intro": "«Mis alas brillan un poquito cuando descanso.»",
+      "defeat_text": "La polilla farol regresa a una flor tranquila.",
+      "behavior": [
+        "«Mis alas brillan un poquito cuando descanso.»",
+        "La polilla farol regresa a una flor tranquila.",
+        "Polilla de alas claras que vuela despacio entre flores y árboles."
+      ],
+      "loot": [
+        {
+          "item": "bellota_fronda",
+          "chance": 0.25
+        }
+      ],
+      "species": "criatura"
+    },
+    "fronda_sapo_campana": {
+      "id": "fronda_sapo_campana",
+      "name": "Sapo de campana",
+      "region": "fronda",
+      "level": 38,
+      "description": "Sapo de voz redonda que habita junto al río sin alejarse del agua.",
+      "presagio": "Un croar de campana resuena una vez desde la orilla.",
+      "warning": "El Sapo de campana se vuelve hacia la poza y deja una salida libre.",
+      "habitat": "Habita pozas someras y orillas cubiertas de musgo.",
+      "source": "Ampliación autorizada Fronda Honda (2026-12-12)",
+      "illustration": "/client/art/bestiary/fronda_sapo_campana-anime-v1.webp",
+      "combatant_kind": "creature",
+      "combat_intro": "«Croac, aquí hay sitio para los dos.»",
+      "defeat_text": "El sapo de campana vuelve junto a la poza.",
+      "behavior": [
+        "«Croac, aquí hay sitio para los dos.»",
+        "El sapo de campana vuelve junto a la poza.",
+        "Sapo de voz redonda que habita junto al río sin alejarse del agua."
+      ],
+      "loot": [
+        {
+          "item": "bellota_fronda",
+          "chance": 0.25
+        }
+      ],
+      "species": "criatura"
+    },
+    "fronda_ardilla_copaazul": {
+      "id": "fronda_ardilla_copaazul",
+      "name": "Ardilla copaazul",
+      "region": "fronda",
+      "level": 39,
+      "description": "Ardilla de cola azulada que esconde una semilla y olvida parte de sus escondites.",
+      "presagio": "Una cola azul desaparece tras el tronco; queda una semilla a la vista.",
+      "warning": "La ardilla se aparta hacia su rama hueca.",
+      "habitat": "Vive entre las copas medias y las ramas con nudos firmes.",
+      "source": "Ampliación autorizada Fronda Honda (2026-12-12)",
+      "illustration": "/client/art/bestiary/fronda_ardilla_copaazul-anime-v1.webp",
+      "combatant_kind": "creature",
+      "combat_intro": "«Guardo una semilla y dejo otra para el bosque.»",
+      "defeat_text": "La ardilla copaazul regresa a una rama.",
+      "behavior": [
+        "«Guardo una semilla y dejo otra para el bosque.»",
+        "La ardilla copaazul regresa a una rama.",
+        "Ardilla de cola azulada que esconde una semilla y olvida parte de sus escondites."
+      ],
+      "loot": [
+        {
+          "item": "bellota_fronda",
+          "chance": 0.25
+        }
+      ],
+      "species": "criatura"
+    },
+    "fronda_escarabajo_raiz": {
+      "id": "fronda_escarabajo_raiz",
+      "name": "Escarabajo de raíz",
+      "region": "fronda",
+      "level": 39,
+      "description": "Escarabajo que limpia restos de corteza sin dañar el árbol vivo.",
+      "presagio": "Pequeñas marcas ordenadas bordean una raíz ancha.",
+      "warning": "El Escarabajo de raíz se refugia bajo corteza caída.",
+      "habitat": "Habita debajo de hojas y cortezas sueltas.",
+      "source": "Ampliación autorizada Fronda Honda (2026-12-12)",
+      "illustration": "/client/art/bestiary/fronda_escarabajo_raiz-anime-v1.webp",
+      "combatant_kind": "creature",
+      "combat_intro": "«Esta raíz es mi puente pequeño.»",
+      "defeat_text": "El escarabajo de raíz vuelve bajo la corteza.",
+      "behavior": [
+        "«Esta raíz es mi puente pequeño.»",
+        "El escarabajo de raíz vuelve bajo la corteza.",
+        "Escarabajo que limpia restos de corteza sin dañar el árbol vivo."
+      ],
+      "loot": [
+        {
+          "item": "bellota_fronda",
+          "chance": 0.25
+        }
+      ],
+      "species": "criatura"
+    },
+    "don_brote": {
+      "id": "don_brote",
+      "name": "Don Brote, guardián de bellotas",
+      "region": "fronda",
+      "level": 40,
+      "description": "Escarabajo legendario de caparazón verde y dorado. Ordena bellotas cerca de las polillas y mantiene libre la salida del claro.",
+      "presagio": "Varias bellotas pequeñas quedan ordenadas junto a una flor.",
+      "warning": "Don Brote baja sus antenas en saludo y deja espacio suficiente para pasar o retirarse.",
+      "habitat": "Visita el claro abierto de Fronda Honda y se aparta cuando termina la conversación.",
+      "source": "Ampliación autorizada Fronda Honda (2026-12-12)",
+      "illustration": "/client/art/bestiary/don_brote-anime-v1.webp",
+      "combatant_kind": "creature",
+      "combat_intro": "Don Brote anuncia su movimiento con calma; siempre deja libre la salida.",
+      "defeat_text": "Don Brote se inclina, ordena una última bellota y se retira entre las hojas.",
+      "behavior": [
+        "Don Brote baja sus antenas en saludo y deja espacio suficiente para pasar o retirarse.",
+        "Visita el claro abierto de Fronda Honda y se aparta cuando termina la conversación.",
+        "Escarabajo legendario de caparazón verde y dorado. Ordena bellotas cerca de las polillas y mantiene libre la salida del claro."
+      ],
+      "loot": [
+        {
+          "item": "bellota_fronda",
+          "chance": 1.0
+        }
+      ],
+      "victory_flags": [
+        "fronda_don_brote_reconocido"
+      ]
+    },
+    "fronda_rulo": {
+      "id": "fronda_rulo",
+      "name": "Rulo",
+      "region": "fronda",
+      "level": 38,
+      "description": "Rulo es un rival Vesperi amistoso que cuida el circuito de cestas.",
+      "presagio": "Un bastón acolchado descansa junto a la señal del circuito.",
+      "warning": "Rulo explica que el reto es voluntario y espera a un lado del sendero.",
+      "habitat": "Se encuentra en el circuito de cestas de Fronda Honda.",
+      "source": "Ampliación autorizada Fronda Honda (2026-12-12)",
+      "illustration": "/client/art/rivals/fronda_rulo-anime-v1.webp",
+      "combatant_kind": "human",
+      "combat_intro": "«¡Ja! Oí venir tu paso por las hojas. ¿Probamos otra vuelta?»",
+      "defeat_text": "Rulo guarda su bastón acolchado y despeja el circuito.",
+      "seal_reward": 4,
+      "victory_flags": [
+        "fronda_rulo_reto_superado"
+      ],
+      "dialogue": {
+        "presentarse": "«Soy Rulo. Oigo las cestas antes de verlas; ¿te animas a seguir su ritmo?»",
+        "rendirse": "«Me rindo con una reverencia. Las cestas siguen cantando.»",
+        "retirarse": "«Claro. Escucharé otra vuelta mientras tanto.»"
+      },
+      "loot": [
+        {
+          "item": "fronda_cinta_practica",
+          "chance": 1.0
+        }
+      ],
+      "species": "criatura",
+      "behavior": [
+        "«¡Ja! Oí venir tu paso por las hojas. ¿Probamos otra vuelta?»",
+        "Rulo guarda su bastón acolchado y despeja el circuito.",
+        "Rulo es un rival Vesperi amistoso que cuida el circuito de cestas."
+      ]
+    },
+    "fronda_penca": {
+      "id": "fronda_penca",
+      "name": "Penca",
+      "region": "fronda",
+      "level": 39,
+      "description": "Penca es una rival Felaryn que cuida los puentes y propone practicar equilibrio.",
+      "presagio": "Una cinta marca dónde empieza el recorrido seguro.",
+      "warning": "Penca señala un banco desde donde se puede observar el reto sin participar.",
+      "habitat": "Se encuentra en los senderos de copas de Fronda Honda.",
+      "source": "Ampliación autorizada Fronda Honda (2026-12-12)",
+      "illustration": "/client/art/rivals/fronda_penca-anime-v1.webp",
+      "combatant_kind": "human",
+      "combat_intro": "«Mira mi equilibrio sobre esta rama ancha.»",
+      "defeat_text": "Penca baja de la rama y deja espacio para pasar.",
+      "seal_reward": 4,
+      "victory_flags": [
+        "fronda_penca_reto_superado"
+      ],
+      "dialogue": {
+        "presentarse": "«Soy Penca. Puedo mantener el equilibrio en una rama y también al bajar.»",
+        "rendirse": "«¡Buen paso! Recupero el equilibrio aquí mismo.»",
+        "retirarse": "«De acuerdo. La rama se queda abierta para ti.»"
+      },
+      "loot": [
+        {
+          "item": "fronda_cinta_practica",
+          "chance": 1.0
+        }
+      ],
+      "species": "criatura",
+      "behavior": [
+        "«Mira mi equilibrio sobre esta rama ancha.»",
+        "Penca baja de la rama y deja espacio para pasar.",
+        "Penca es una rival Felaryn que cuida los puentes y propone practicar equilibrio."
+      ]
     }
   },
   "items": {
@@ -3451,6 +3714,18 @@
       "name": "Cántaro de marea",
       "kind": "quest",
       "description": "Un cántaro limpio preparado para llevar agua dulce entre los dos pueblos."
+    },
+    "bellota_fronda": {
+      "id": "bellota_fronda",
+      "name": "Bellota de Fronda",
+      "kind": "material",
+      "description": "Una bellota lisa que se deja en la cesta común de la plaza."
+    },
+    "fronda_cinta_practica": {
+      "id": "fronda_cinta_practica",
+      "name": "Cinta del reto amistoso",
+      "kind": "quest",
+      "description": "Una cinta sencilla que recuerda el circuito de bastones acolchados de Fronda Honda."
     }
   },
   "quests": {

@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_sendero_regreso.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "4fcbb1060a04854023d3d538d91cb475b85ece75f6578a46d29006fe75ed4c93",
+  "bytes": 170356,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-2cbed808-380d-4340-a261-622589fc53e8.png panel 2",
+  "normalization": "crop panel to 4:3, Lanczos resample, WebP quality 74; capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Fronda Honda anime forest scenery for fronda_sendero_regreso, cropped from reviewed 2x2 contact sheet.",
+  "webp_quality": 74
+}

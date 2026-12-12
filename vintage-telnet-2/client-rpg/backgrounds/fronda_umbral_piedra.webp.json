@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_umbral_piedra.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "4c5d90f3382a72731ace8a3ffe0535f223c7a660c822629774a0dba2c4df2af2",
+  "bytes": 188060,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-7e0e0c66-509a-4419-94e3-27a12dfd0c90.png panel 1",
+  "normalization": "crop panel to 4:3, Lanczos resample, WebP quality 74; capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Fronda Honda anime forest scenery for fronda_umbral_piedra, cropped from reviewed 2x2 contact sheet.",
+  "webp_quality": 74
+}

@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_puente_copas.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "1487e12ddea94e19ac069430c5f2f6f7d272eeec84a2ce8ba64d87cb5088c98c",
+  "bytes": 249964,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-d6b1c7c2-cf00-4466-a522-33852b202750.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_puente_copas; no sea or coastline.",
+  "webp_quality": 74
+}

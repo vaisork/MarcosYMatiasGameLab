@@ -447,27 +447,7 @@
         0,
         0,
         1,
-        1,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        1,
         0,
         0,
         0,
@@ -487,7 +467,27 @@
         0,
         0,
         1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
+        0,
         0,
         0,
         0,
@@ -673,6 +673,18 @@
           "height": 0,
           "rotation": 0,
           "visible": true
+        },
+        {
+          "id": 4,
+          "name": "oeste",
+          "type": "spawn",
+          "point": true,
+          "x": 16,
+          "y": 112,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true
         }
       ]
     },
@@ -686,7 +698,7 @@
       "y": 0,
       "objects": [
         {
-          "id": 4,
+          "id": 5,
           "name": "sur",
           "type": "exit",
           "x": 144,
@@ -704,7 +716,7 @@
           ]
         },
         {
-          "id": 5,
+          "id": 6,
           "name": "norte",
           "type": "exit",
           "x": 144,
@@ -718,6 +730,24 @@
               "name": "direction",
               "type": "string",
               "value": "norte"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "oeste",
+          "type": "exit",
+          "x": 0,
+          "y": 96,
+          "width": 16,
+          "height": 48,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "direction",
+              "type": "string",
+              "value": "oeste"
             }
           ]
         }
@@ -743,7 +773,7 @@
       "y": 0,
       "objects": [
         {
-          "id": 6,
+          "id": 8,
           "name": "forajido_camino",
           "type": "creature",
           "point": true,
@@ -762,7 +792,7 @@
           ]
         },
         {
-          "id": 7,
+          "id": 9,
           "name": "clavaespina",
           "type": "creature",
           "point": true,
@@ -781,7 +811,7 @@
           ]
         },
         {
-          "id": 8,
+          "id": 10,
           "name": "garfarrama",
           "type": "creature",
           "point": true,
@@ -800,7 +830,7 @@
           ]
         },
         {
-          "id": 9,
+          "id": 11,
           "name": "rondamusgo",
           "type": "creature",
           "point": true,
@@ -822,7 +852,7 @@
     }
   ],
   "nextlayerid": 7,
-  "nextobjectid": 10,
+  "nextobjectid": 12,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tileheight": 16,

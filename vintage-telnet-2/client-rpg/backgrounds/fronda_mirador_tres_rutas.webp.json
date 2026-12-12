@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_mirador_tres_rutas.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "8a3aafa8fd1662d6f5e33f290a566940bae7a8453ac3a4bf2270d1c984280a0b",
+  "bytes": 180712,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-b89113ea-808d-46a4-8753-279af472ad0a.png panel 1",
+  "normalization": "crop panel to 4:3, Lanczos resample, WebP quality 74; capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Fronda Honda anime forest scenery for fronda_mirador_tres_rutas, cropped from reviewed 2x2 contact sheet.",
+  "webp_quality": 74
+}

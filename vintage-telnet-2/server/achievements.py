@@ -63,9 +63,13 @@ ACHIEVEMENTS = [
     ("ilmar_canto_marea", "Canto de marea", "Resuelve el acertijo de Tía Brisa", "ilmar_canto_marea", 1),
     ("ilmar_isla_con_patas", "Una isla con patas", "Cierra el misterio de la Isla que camina", "ilmar_isla_con_patas", 1),
     ("ilmar_don_casco_muda", "Don Casco se muda", "Ayuda a Don Casco a encontrar una barca tranquila", "ilmar_don_casco_muda", 1),
+    ("fronda_pasos_copa", "Pasos de copa", "Entra a Fronda Honda por sus tres caminos", "fronda_entradas", 3),
+    ("fronda_oido_hojas", "Oído de hojas", "Resuelve el acertijo de Ruska", "fronda_acertijo", 1),
+    ("fronda_cesta_compartida", "Cesta compartida", "Cierra el misterio y participa en la fiesta", "fronda_cierre", 1),
+    ("fronda_copa_mundo", "Copa del mundo", "Contempla Vaisgard, Khariel, Velmora y el mar de Ilmar desde el Árbol Madre", "fronda_copa_mundo", 1),
 ]
 
-assert len(ACHIEVEMENTS) == 61
+assert len(ACHIEVEMENTS) == 65
 
 
 def metrics(state, content, world):
@@ -118,6 +122,10 @@ def metrics(state, content, world):
         "ilmar_canto_marea": int("canto_de_marea" in state.get("flags", [])),
         "ilmar_isla_con_patas": int("ilmar_misterio_cerrado" in state.get("flags", [])),
         "ilmar_don_casco_muda": int("ilmar_don_casco_derrotado" in state.get("flags", [])),
+        "fronda_entradas": len({room for room in ("fronda_umbral_piedra", "fronda_puente_copas", "fronda_claro_regreso") if room in state.get("visited", [])}),
+        "fronda_acertijo": int("fronda_acertijo_resuelto" in state.get("flags", [])),
+        "fronda_cierre": int("fronda_misterio_completado" in state.get("flags", []) and "participated:fronda_fiesta_compartida" in state.get("flags", [])),
+        "fronda_copa_mundo": int("fronda_copa_mundo" in state.get("flags", [])),
     }
 
 

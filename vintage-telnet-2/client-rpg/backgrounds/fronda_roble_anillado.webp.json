@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_roble_anillado.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "88ce11565e71a8f1ea766f4b29ddc28d2eecd7d2b4c7932b78b19a01729eac4a",
+  "bytes": 245548,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-3817c0a0-f16d-4d10-a861-69c14d335504.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_roble_anillado; no sea or coastline.",
+  "webp_quality": 74
+}

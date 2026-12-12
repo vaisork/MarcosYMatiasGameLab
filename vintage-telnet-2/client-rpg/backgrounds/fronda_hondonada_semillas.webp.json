@@ -1,0 +1,15 @@
+{
+  "asset_id": "backgrounds/fronda_hondonada_semillas.webp",
+  "generation_tool": "OpenAI image_gen",
+  "sha256": "568bbe589d34e9490d93d522e0bd43ea535fae445aa092c730013e3ad61810f8",
+  "bytes": 249092,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "exec-f48090dd-b8ee-46d2-831c-e7663042e8ef.png",
+  "normalization": "4:3 crop, Lanczos 1280x960, WebP, capped at 250000 bytes",
+  "review": "SELF_REVIEW_PASS: warm child-safe forest landscape; no text, pink or frightening detail.",
+  "prompt": "Unique, room-correct inland Fronda anime background for fronda_hondonada_semillas; no sea or coastline.",
+  "webp_quality": 74
+}
