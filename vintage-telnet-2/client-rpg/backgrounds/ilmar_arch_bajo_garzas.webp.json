@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_bajo_garzas.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "f11a1e6ba4455a3e4a77a959f7cd24f937c6bcbab5fb5a7781a2c87947426fee",
+  "bytes": 125912,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-07.png",
+  "source_sha256": "7ae7695e420c0a99a8fb26b7a824675a56abd888c5431789e80a4598e87d93e6",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_bajo_garzas, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

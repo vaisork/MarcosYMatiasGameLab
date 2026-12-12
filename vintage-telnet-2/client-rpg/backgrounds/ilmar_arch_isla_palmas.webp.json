@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_isla_palmas.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "9cb9a88c634d6adf2e998d79985ce18a37d35f235a1c0e05803f773cbf15f39b",
+  "bytes": 108646,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-04.png",
+  "source_sha256": "55fcb649f13fa8a546762557390ffafc7d0c5abde4bc67a8131e2459005aa669",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_isla_palmas, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

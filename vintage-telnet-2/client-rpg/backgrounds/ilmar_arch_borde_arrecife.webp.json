@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_borde_arrecife.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "6ac9f9996e22dc5b1e2d47c19f9f27749c6e9c60c053383fa2918b925e411d0e",
+  "bytes": 79616,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-10.png",
+  "source_sha256": "59039c6d7ba8ec08ca2f10a06f5e7fbe0cee7a2f870ecc36330b89755a3a41cb",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_borde_arrecife, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_anclada_huertos.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "f6528dc473ee5070eab5cef6479c90cbafc38dc4262eac52ca77039d003aef47",
+  "bytes": 163924,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-05.png",
+  "source_sha256": "9d7234ded1b08bc7e6adf920a73824c04992550fa9d3cd369d97b1759bcec47d",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_anclada_huertos, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

@@ -1,0 +1,128 @@
+{
+  "room": "ilmar_arch_bajo_almejas",
+  "tile": 16,
+  "size": [
+    20,
+    15
+  ],
+  "tileset": "edran",
+  "background": "backgrounds/ilmar_arch_bajo_almejas.webp",
+  "exits": [
+    {
+      "direction": "este",
+      "rect": [
+        19,
+        6,
+        1,
+        3
+      ]
+    },
+    {
+      "direction": "norte",
+      "rect": [
+        8,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "direction": "sur",
+      "rect": [
+        8,
+        14,
+        3,
+        1
+      ]
+    }
+  ],
+  "spawn": {
+    "default": [
+      10,
+      7
+    ],
+    "oeste": [
+      2,
+      7
+    ],
+    "este": [
+      18,
+      7
+    ]
+  },
+  "npcs": [],
+  "creatures": [
+    {
+      "id": "almeja_labios_azules",
+      "at": [
+        4,
+        9
+      ]
+    },
+    {
+      "id": "cangrejera_arena",
+      "at": [
+        7,
+        9
+      ]
+    },
+    {
+      "id": "cangrejo_cocos",
+      "at": [
+        10,
+        9
+      ]
+    },
+    {
+      "id": "gavioton_palmas",
+      "at": [
+        13,
+        9
+      ]
+    },
+    {
+      "id": "tortuga_mordedora_bajo",
+      "at": [
+        4,
+        11
+      ]
+    }
+  ],
+  "layers": {
+    "ground": [
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss",
+      "ssssssssssssssssssss"
+    ],
+    "solid": [
+      "11111111...111111111",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "....................",
+      "....................",
+      "1...................",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "1..................1",
+      "11111111...111111111"
+    ]
+  },
+  "battle_background": "backgrounds/ilmar_battle.webp"
+}

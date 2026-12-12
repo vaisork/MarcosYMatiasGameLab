@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_nudo_vigia.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "0f9b3daa5b88def597920feb72317936dfac9c839d9e07dab31b2c5d0e6f62c5",
+  "bytes": 92776,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-04.png",
+  "source_sha256": "55fcb649f13fa8a546762557390ffafc7d0c5abde4bc67a8131e2459005aa669",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_nudo_vigia, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_poste_mayor.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "685a6f72d8c247cebac55a73c6245a56da14547d3ff134ef2170a01950842426",
+  "bytes": 87584,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-01.png",
+  "source_sha256": "ff9f8deb35356e5f7aa7b7c579b83b877d7059133f0c5f1d624914fbc3579882",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_poste_mayor, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

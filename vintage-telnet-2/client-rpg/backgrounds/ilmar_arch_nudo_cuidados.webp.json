@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_nudo_cuidados.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "15fc68a58c0822b0a8636720211b3a48d55ca326ed4d20b29f59e89892221ccf",
+  "bytes": 91608,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-03.png",
+  "source_sha256": "d11b75dee982dd11af4ecc21d2f4d977825dbc6490e34d068d14980925ab45ec",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_nudo_cuidados, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

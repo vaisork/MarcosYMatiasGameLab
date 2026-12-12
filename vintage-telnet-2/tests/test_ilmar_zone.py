@@ -54,7 +54,7 @@ class IlmarZoneTests(unittest.TestCase):
 
     def test_complete_route_entry_return_coordinates_and_rpg_parity(self):
         rooms = self.content.rooms
-        self.assertEqual(set(ROOM_IDS), {rid for rid in rooms if rid.startswith('ilmar_')})
+        self.assertTrue(set(ROOM_IDS).issubset(rooms)); self.assertEqual(sum(rid.startswith('ilmar_') for rid in rooms), 80)
         self.assertEqual(rooms['lethra_muelle_vecinal']['exits']['sur'], 'ilmar_canal_salida')
         self.assertEqual(rooms['ilmar_canal_salida']['exits']['norte'], 'lethra_muelle_vecinal')
         self.now = 7 * 3600
@@ -65,9 +65,8 @@ class IlmarZoneTests(unittest.TestCase):
         self.assertTrue(all(15 <= spatial[r][0] <= 30 and 36 <= spatial[r][1] <= 48 for r in ROOM_IDS))
         self.assertEqual(len({tuple(spatial[r]) for r in ROOM_IDS}), 40)
         scenes = {json.loads(p.read_text())['room'] for p in (ROOT / 'client-rpg/scenes').glob('ilmar_*.json')}
-        self.assertEqual(scenes, set(ROOM_IDS))
-        self.assertEqual(rooms['ilmar_ruta_borde']['blocked_exits']['este']['text'], 'la marea todavía no deja pasar')
-        self.assertTrue(any(a['id'] == 'ilmar_intentar_borde' for a in rooms['ilmar_ruta_borde']['actions']))
+        self.assertEqual({rid for rid in scenes if rid.startswith('ilmar_arch_')}, {rid for rid in rooms if rid.startswith('ilmar_arch_')})
+        self.assertEqual(rooms['ilmar_ruta_borde']['exits']['este'], 'ilmar_arch_bancal')
 
     def test_cave_entry_follows_tide_window_even_after_visit(self):
         self.walk('ilmar_islote_cima')

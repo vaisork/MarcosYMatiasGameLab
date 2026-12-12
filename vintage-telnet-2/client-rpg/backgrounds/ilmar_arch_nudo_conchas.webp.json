@@ -1,0 +1,16 @@
+{
+  "asset_id": "backgrounds/ilmar_arch_nudo_conchas.webp",
+  "generation_tool": "native image_gen",
+  "sha256": "84b63dca0f216cc8bfedea5c23121331d7517a0aa7a8b44d08fa0f0955ce1d53",
+  "bytes": 110102,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "source_original": "imagegen-zone2-sheet-03.png",
+  "source_sha256": "d11b75dee982dd11af4ecc21d2f4d977825dbc6490e34d068d14980925ab45ec",
+  "normalization": "Lanczos downsample to 640x480, nearest-neighbour upscale to 1280x960, WebP quality 42 (method 3).",
+  "review": "SELF_REVIEW_PASS: tropical child-safe scene; red/magenta hues shifted to orange/blue; no readable text, metal, concrete or technology.",
+  "prompt": "Zone 2 tropical archipelago location: ilmar_arch_nudo_conchas, anime scenery crop from 2x2 contact sheet.",
+  "webp_quality": 42
+}

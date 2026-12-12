@@ -845,8 +845,12 @@ def resolve_round(state, creature, rng, respond=True):
         'impulso_arcano':4,'velo_contencion':5,'destello_frio':4,
         'borrar_foco':5,'golpe_apertura':5,'distraccion':4,
         'tiro_interrupcion':5,'traba_campo':5,'balsamo_campo':2,
-        'apoyo_numen':0,'invocar_eco':6,'velo_espectral':5,'inspirar_valentia':4}
+        'apoyo_numen':0,'invocar_eco':6,'velo_espectral':5,'inspirar_valentia':4,'subir_a_roca':0,'cavar':0}
  if action=='defender':action=target
+ if action=='subir_a_roca':
+  combat['rock_guard']=True;enemy_accuracy=profile['accuracy'];events.append({'kind':'action','text':'Subes a una roca firme; el agua pasa por debajo sin alcanzarte.'})
+ if action=='cavar':
+  enemy_accuracy-=20;events.append({'kind':'action','text':'Encuentras una almeja entre la arena y la haces rodar; los cangrejos miran hacia ella un instante.'})
  if action=='usar':
   item=next((i for i in state['inventory'] if i['id']==target),None)
   text=use_consumable(state,item) if item else None
@@ -1055,8 +1059,10 @@ def resolve_round(state, creature, rng, respond=True):
   if barrier>0:
    absorbed=min(damage,barrier);damage-=absorbed
    events.append({'kind':'combat','text':ACTION_PROSE['velo_contencion']['absorb'].format(a=absorbed,c=creature['name'])})
-  if is_vaisork(state) or phase:damage=0
+  rock_guard=combat.pop('rock_guard',False)
+  if is_vaisork(state) or phase or rock_guard:damage=0
   if phase:events.append({'kind':'combat','text':f"El golpe de {creature['name']} te atraviesa como si fueras niebla. No sientes nada."})
+  elif rock_guard:events.append({'kind':'combat','text':f"Desde la roca dejas pasar el agua; el golpe de {creature['name']} no te alcanza."})
   elif damage>0:
    state['hp']-=damage;wound(state,damage)
    events.append({'kind':'combat','text':creature_prose(creature,'hit',damage,combat['round'])})
@@ -1488,7 +1494,7 @@ for creature_id, profile, preparations in (
  PEACEFUL_WITHDRAWALS[creature_id]=f"Retrocedes con respeto ante {creature_id.replace('_',' ').capitalize()}. La presencia ancestral permanece en su santuario."
 
 
-# Ilmar uses the existing comparable-creature curve from level 29 onward.
+# Ilmar Zone 1 uses the existing comparable-creature curve from level 29 onward.
 ILMAR_PROFILES = {
  'anguila_sargazo': (64, 52, 8, .05), 'cangrejo_charca_gigante': (78, 55, 9, .15),
  'gaviota_ladrona': (52, 50, 7, 0), 'medusa_luz': (48, 45, 6, 0),
@@ -1496,11 +1502,43 @@ ILMAR_PROFILES = {
  'langosta_roca': (82, 56, 10, .15), 'morena_muelle': (86, 60, 11, .05),
  'pulpo_muelles': (105, 58, 12, .10),
  'rasco': (72, 54, 9, 0), 'cortacabo_mara': (68, 54, 9, 0), 'cortacabo_bolo': (76, 56, 9, .05),
+ 'cangrejo_cocos':(60,52,8,.05),'cangrejera_arena':(58,50,7,0),'pez_globo_marea':(70,54,9,.05),
+ 'pulpo_poza':(64,53,9,.05),'barracuda_plateada':(78,58,10,.05),'tortuga_mordedora_bajo':(80,56,10,.10),
+ 'almeja_labios_azules':(88,58,10,.20),'gavioton_palmas':(72,52,8,0),
 }
 for _ilmar_id, (_hp, _accuracy, _damage, _reduction) in ILMAR_PROFILES.items():
+ _level=33 if _ilmar_id in ('cangrejo_cocos','cangrejera_arena') else 34 if _ilmar_id in ('pez_globo_marea','pulpo_poza') else 35 if _ilmar_id in ('barracuda_plateada','tortuga_mordedora_bajo') else 36 if _ilmar_id in ('almeja_labios_azules','gavioton_palmas') else 29
  PROFILES[_ilmar_id] = {'hp':_hp,'accuracy':_accuracy,'damage':_damage,'reduction':_reduction,
-                        'evasion':5,'level':29,'category':'comparable','family':_ilmar_id}
+                        'evasion':5,'level':_level,'category':'comparable','family':_ilmar_id}
  THREAT_OBSERVATIONS[_ilmar_id] = 'Observa el agua y los movimientos de tu rival antes de elegir una respuesta.'
  PEACEFUL_WITHDRAWALS[_ilmar_id] = 'Te apartas con calma. El habitante de la bahía conserva su espacio.'
  CREATURE_PROSE[_ilmar_id] = {'hit':['{n} te alcanza con un movimiento breve.','{n} responde y luego recupera su distancia.'],
                               'miss':['{n} se mueve y tu golpe pasa junto a él.','El agua cambia el rumbo del movimiento; no te alcanza.']}
+
+# Archipiélago de las Mareas: same gentle scaling, with distinct tide options.
+_DON_CASCO_PREPARATIONS = [
+ {'id':'casco_refugio','name':'Se esconde en el casco','accuracy':65,'interruptible':True,'frontal':False,'tell':'Don Casco se esconde en el casco y prepara una respuesta con su concha bien protegida.'},
+ {'id':'pinza_barca','name':'Pinza de barca','accuracy':68,'interruptible':True,'frontal':True,'tell':'Don Casco levanta una pinza del tamaño de una barca y anuncia un golpe frontal.'},
+ {'id':'ola_arena','name':'Ola de arena','accuracy':66,'interruptible':False,'frontal':False,'tell':'Don Casco mueve el casco y levanta una ola de arena; puedes subir a la roca con pleamar.'},
+ {'id':'llamar_cangrejeras','name':'Llama a las cangrejeras','accuracy':62,'interruptible':True,'frontal':False,'tell':'Don Casco hace una señal a las cangrejeras, que se acercan para ayudarle.'},
+]
+_CASCO_WEAR = [
+ 'La concha de Don Casco pierde algo de arena; el cangrejo hace una pausa para acomodarla.',
+ 'Don Casco mueve las pinzas más despacio y revisa que sus botones de concha sigan seguros.',
+ 'El guardián apoya una pinza en la arena y deja escapar un largo suspiro.',
+ 'Don Casco baja las pinzas, se refugia en el casco y reconoce que necesita una pausa.',
+]
+profile={'hp':430,'accuracy':68,'damage':24,'reduction':.25,'evasion':5,'level':36,'category':'abrumador','family':'cangrejo_ermitaño_colosal','prepared':True,'preparations':_DON_CASCO_PREPARATIONS,'prepared_action':_DON_CASCO_PREPARATIONS[0],'escala_jugador':True,'desgaste':_CASCO_WEAR}
+PROFILES['cangrejo_ermitaño_colosal']=profile
+PARTY_HP['cangrejo_ermitaño_colosal']=3.0
+LEGEND_BOSSES=tuple(dict.fromkeys((*LEGEND_BOSSES,'cangrejo_ermitaño_colosal')))
+THREAT_OBSERVATIONS['cangrejo_ermitaño_colosal']='Don Casco anuncia cada movimiento y deja espacio para responder. Cavar en bajamar puede interrumpir su refugio.'
+PEACEFUL_WITHDRAWALS['cangrejo_ermitaño_colosal']='Retrocedes con calma. Don Casco vuelve a acomodar la barca y deja libre el camino.'
+CREATURE_PROSE['cangrejo_ermitaño_colosal']={'hit':['{n} mueve una pinza con cuidado y te toca.','{n} sacude arena y luego vuelve a su casco.'],'miss':['Te apartas de la pinza de {n} con tiempo.','La arena cae lejos y no te alcanza.']}
+
+for _cid,_spec in {'bruma':(72,58,10),'trueno':(80,60,11),'gota':(68,56,9)}.items():
+ _hp,_acc,_dmg=_spec
+ PROFILES[_cid]={'hp':_hp,'accuracy':_acc,'damage':_dmg,'reduction':0,'evasion':5,'level':34,'category':'comparable','family':'pescadores_bruma'}
+ THREAT_OBSERVATIONS[_cid]='Los Pescadores de Bruma esperan una respuesta clara y pueden rendirse sin lastimarse.'
+ PEACEFUL_WITHDRAWALS[_cid]='Te apartas con calma. Los hermanos recogen sus redes y dejan libre el paso.'
+ CREATURE_PROSE[_cid]={'hit':['{n} te toca con una vara acolchada.','{n} marca el ritmo del reto sin apurarse.'],'miss':['Tu movimiento pasa junto a {n}.','{n} esquiva y espera tu siguiente decisión.']}

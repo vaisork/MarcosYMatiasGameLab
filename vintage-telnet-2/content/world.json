@@ -1503,6 +1503,289 @@
           "chance": 0.6
         }
       ]
+    },
+    "cangrejo_cocos": {
+      "id": "cangrejo_cocos",
+      "name": "Cangrejo de los cocos",
+      "region": "ilmar",
+      "description": "Cangrejo de los cocos vive entre las islas y reconoce los cambios del agua. Se mueve con cuidado por su espacio y deja señales claras antes de acercarse.",
+      "presagio": "Las marcas en la arena muestran por dónde pasó cangrejo de los cocos.",
+      "warning": "Cangrejo de los cocos señala su espacio con movimientos lentos y visibles; puedes conservar distancia.",
+      "habitat": "Vive entre los bajos, las palmas y las corrientes del Archipiélago de las Mareas.",
+      "combat_intro": "Cangrejo de los cocos se coloca frente a ti y deja espacio para que decidas cómo responder.",
+      "defeat_text": "Cangrejo de los cocos se aparta y recupera su espacio con calma.",
+      "loot": [
+        {
+          "item": "material_cangrejo_cocos",
+          "chance": 0.5
+        }
+      ],
+      "victory_flags": [
+        "ilmar_cangrejo_cocos_vencido"
+      ],
+      "illustration": "/client/art/bestiary/cangrejo_cocos-anime-v1.webp",
+      "material": "material_cangrejo_cocos"
+    },
+    "cangrejera_arena": {
+      "id": "cangrejera_arena",
+      "name": "Cangrejera de arena",
+      "region": "ilmar",
+      "description": "Cangrejera de arena vive entre las islas y reconoce los cambios del agua. Se mueve con cuidado por su espacio y deja señales claras antes de acercarse.",
+      "presagio": "Las marcas en la arena muestran por dónde pasó cangrejera de arena.",
+      "warning": "Cangrejera de arena señala su espacio con movimientos lentos y visibles; puedes conservar distancia.",
+      "habitat": "Vive entre los bajos, las palmas y las corrientes del Archipiélago de las Mareas.",
+      "combat_intro": "Cangrejera de arena se coloca frente a ti y deja espacio para que decidas cómo responder.",
+      "defeat_text": "Cangrejera de arena se aparta y recupera su espacio con calma.",
+      "loot": [
+        {
+          "item": "material_cangrejera_arena",
+          "chance": 0.5
+        }
+      ],
+      "victory_flags": [
+        "ilmar_cangrejera_arena_vencido"
+      ],
+      "illustration": "/client/art/bestiary/cangrejera_arena-anime-v1.webp",
+      "material": "material_cangrejera_arena"
+    },
+    "pez_globo_marea": {
+      "id": "pez_globo_marea",
+      "name": "Pez globo de marea",
+      "region": "ilmar",
+      "description": "Pez globo de marea vive entre las islas y reconoce los cambios del agua. Se mueve con cuidado por su espacio y deja señales claras antes de acercarse.",
+      "presagio": "Las marcas en la arena muestran por dónde pasó pez globo de marea.",
+      "warning": "Pez globo de marea señala su espacio con movimientos lentos y visibles; puedes conservar distancia.",
+      "habitat": "Vive entre los bajos, las palmas y las corrientes del Archipiélago de las Mareas.",
+      "combat_intro": "Pez globo de marea se coloca frente a ti y deja espacio para que decidas cómo responder.",
+      "defeat_text": "Pez globo de marea se aparta y recupera su espacio con calma.",
+      "loot": [
+        {
+          "item": "material_pez_globo_marea",
+          "chance": 0.5
+        }
+      ],
+      "victory_flags": [
+        "ilmar_pez_globo_marea_vencido"
+      ],
+      "illustration": "/client/art/bestiary/pez_globo_marea-anime-v1.webp",
+      "material": "material_pez_globo_marea"
+    },
+    "pulpo_poza": {
+      "id": "pulpo_poza",
+      "name": "Pulpo de poza",
+      "region": "ilmar",
+      "description": "Pulpo de poza vive entre las islas y reconoce los cambios del agua. Se mueve con cuidado por su espacio y deja señales claras antes de acercarse.",
+      "presagio": "Las marcas en la arena muestran por dónde pasó pulpo de poza.",
+      "warning": "Pulpo de poza señala su espacio con movimientos lentos y visibles; puedes conservar distancia.",
+      "habitat": "Vive entre los bajos, las palmas y las corrientes del Archipiélago de las Mareas.",
+      "combat_intro": "Pulpo de poza se coloca frente a ti y deja espacio para que decidas cómo responder.",
+      "defeat_text": "Pulpo de poza se aparta y recupera su espacio con calma.",
+      "loot": [
+        {
+          "item": "material_pulpo_poza",
+          "chance": 0.5
+        }
+      ],
+      "victory_flags": [
+        "ilmar_pulpo_poza_vencido"
+      ],
+      "illustration": "/client/art/bestiary/pulpo_poza-anime-v1.webp",
+      "material": "material_pulpo_poza"
+    },
+    "barracuda_plateada": {
+      "id": "barracuda_plateada",
+      "name": "Barracuda plateada",
+      "region": "ilmar",
+      "description": "Barracuda plateada vive entre las islas y reconoce los cambios del agua. Se mueve con cuidado por su espacio y deja señales claras antes de acercarse.",
+      "presagio": "Las marcas en la arena muestran por dónde pasó barracuda plateada.",
+      "warning": "Barracuda plateada señala su espacio con movimientos lentos y visibles; puedes conservar distancia.",
+      "habitat": "Vive entre los bajos, las palmas y las corrientes del Archipiélago de las Mareas.",
+      "combat_intro": "Barracuda plateada se coloca frente a ti y deja espacio para que decidas cómo responder.",
+      "defeat_text": "Barracuda plateada se aparta y recupera su espacio con calma.",
+      "loot": [
+        {
+          "item": "material_barracuda_plateada",
+          "chance": 0.5
+        }
+      ],
+      "victory_flags": [
+        "ilmar_barracuda_plateada_vencido"
+      ],
+      "illustration": "/client/art/bestiary/barracuda_plateada-anime-v1.webp",
+      "material": "material_barracuda_plateada"
+    },
+    "tortuga_mordedora_bajo": {
+      "id": "tortuga_mordedora_bajo",
+      "name": "Tortuga mordedora del bajo",
+      "region": "ilmar",
+      "description": "Tortuga mordedora del bajo vive entre las islas y reconoce los cambios del agua. Se mueve con cuidado por su espacio y deja señales claras antes de acercarse.",
+      "presagio": "Las marcas en la arena muestran por dónde pasó tortuga mordedora del bajo.",
+      "warning": "Tortuga mordedora del bajo señala su espacio con movimientos lentos y visibles; puedes conservar distancia.",
+      "habitat": "Vive entre los bajos, las palmas y las corrientes del Archipiélago de las Mareas.",
+      "combat_intro": "Tortuga mordedora del bajo se coloca frente a ti y deja espacio para que decidas cómo responder.",
+      "defeat_text": "Tortuga mordedora del bajo se aparta y recupera su espacio con calma.",
+      "loot": [
+        {
+          "item": "material_tortuga_mordedora_bajo",
+          "chance": 0.5
+        }
+      ],
+      "victory_flags": [
+        "ilmar_tortuga_mordedora_bajo_vencido"
+      ],
+      "illustration": "/client/art/bestiary/tortuga_mordedora_bajo-anime-v1.webp",
+      "material": "material_tortuga_mordedora_bajo"
+    },
+    "almeja_labios_azules": {
+      "id": "almeja_labios_azules",
+      "name": "Almeja gigante de labios azules",
+      "region": "ilmar",
+      "description": "Almeja gigante de labios azules vive entre las islas y reconoce los cambios del agua. Se mueve con cuidado por su espacio y deja señales claras antes de acercarse.",
+      "presagio": "Las marcas en la arena muestran por dónde pasó almeja gigante de labios azules.",
+      "warning": "Almeja gigante de labios azules señala su espacio con movimientos lentos y visibles; puedes conservar distancia.",
+      "habitat": "Vive entre los bajos, las palmas y las corrientes del Archipiélago de las Mareas.",
+      "combat_intro": "Almeja gigante de labios azules se coloca frente a ti y deja espacio para que decidas cómo responder.",
+      "defeat_text": "Almeja gigante de labios azules se aparta y recupera su espacio con calma.",
+      "loot": [
+        {
+          "item": "material_almeja_labios_azules",
+          "chance": 0.5
+        }
+      ],
+      "victory_flags": [
+        "ilmar_almeja_labios_azules_vencido"
+      ],
+      "illustration": "/client/art/bestiary/almeja_labios_azules-anime-v1.webp",
+      "material": "material_almeja_labios_azules"
+    },
+    "gavioton_palmas": {
+      "id": "gavioton_palmas",
+      "name": "Gaviotón de las palmas",
+      "region": "ilmar",
+      "description": "Gaviotón de las palmas vive entre las islas y reconoce los cambios del agua. Se mueve con cuidado por su espacio y deja señales claras antes de acercarse.",
+      "presagio": "Las marcas en la arena muestran por dónde pasó gaviotón de las palmas.",
+      "warning": "Gaviotón de las palmas señala su espacio con movimientos lentos y visibles; puedes conservar distancia.",
+      "habitat": "Vive entre los bajos, las palmas y las corrientes del Archipiélago de las Mareas.",
+      "combat_intro": "Gaviotón de las palmas se coloca frente a ti y deja espacio para que decidas cómo responder.",
+      "defeat_text": "Gaviotón de las palmas se aparta y recupera su espacio con calma.",
+      "loot": [
+        {
+          "item": "material_gavioton_palmas",
+          "chance": 0.5
+        }
+      ],
+      "victory_flags": [
+        "ilmar_gavioton_palmas_vencido"
+      ],
+      "illustration": "/client/art/bestiary/gavioton_palmas-anime-v1.webp",
+      "material": "material_gavioton_palmas"
+    },
+    "cangrejo_ermitaño_colosal": {
+      "id": "cangrejo_ermitaño_colosal",
+      "name": "Cangrejo Ermitaño Colosal «Don Casco»",
+      "region": "ilmar",
+      "description": "Don Casco es un cangrejo ermitaño colosal, terco y curioso. Lleva como concha una barca antigua cubierta de arena, palmas y conchas; protege su casa, no busca hacer daño.",
+      "presagio": "Las marcas en la arena muestran por dónde pasó cangrejo ermitaño colosal «don casco».",
+      "warning": "Cangrejo Ermitaño Colosal «Don Casco» señala su espacio con movimientos lentos y visibles; puedes conservar distancia.",
+      "habitat": "Vive entre los bajos, las palmas y las corrientes del Archipiélago de las Mareas.",
+      "combat_intro": "Cangrejo Ermitaño Colosal «Don Casco» se coloca frente a ti y deja espacio para que decidas cómo responder.",
+      "defeat_text": "Don Casco se rinde y se mete en el casco. Al saber que investigaste su viaje, acepta mudarse a una barca vieja que los dos pueblos reparan juntos. La Isla que camina queda quieta frente al Nudo Errante como isla de visita.",
+      "loot": [
+        {
+          "item": "concha_don_casco",
+          "chance": 1.0
+        }
+      ],
+      "victory_flags": [
+        "ilmar_don_casco_derrotado",
+        "ilmar_confianza_dos_pueblos",
+        "ilmar_isla_visita"
+      ],
+      "illustration": "/client/art/bestiary/cangrejo_ermitaño_colosal-anime-v1.webp"
+    },
+    "bruma": {
+      "id": "bruma",
+      "name": "Bruma",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Bruma es uno de los tres hermanos Pescadores de Bruma. Aprende a usar el anzuelo y a dejar espacio a las tortugas.",
+      "warning": "Bruma despliega una red de arrastre que asusta a las tortugas; todavía puedes pedirle que la recoja.",
+      "combat_intro": "Bruma acepta el reto amistoso y aparta su red antes de empezar.",
+      "defeat_text": "Bruma se rinde sin lastimarse y promete pescar con anzuelo para no espantar a las tortugas.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/bruma-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_bruma_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Soy Bruma. No quería espantar a las tortugas; pensé que la red era más rápida.",
+        "rendirse": "Me rindo. Desde ahora pescaré con anzuelo y dejaré libre el paso a las tortugas.",
+        "retirarse": "De acuerdo. Recogeré la red y dejaré tranquila esta orilla."
+      },
+      "loot": [
+        {
+          "item": "material_cangrejo_cocos",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "trueno": {
+      "id": "trueno",
+      "name": "Trueno",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Trueno es uno de los tres hermanos Pescadores de Bruma. Aprende a usar el anzuelo y a dejar espacio a las tortugas.",
+      "warning": "Trueno despliega una red de arrastre que asusta a las tortugas; todavía puedes pedirle que la recoja.",
+      "combat_intro": "Trueno acepta el reto amistoso y aparta su red antes de empezar.",
+      "defeat_text": "Trueno se rinde sin lastimarse y promete pescar con anzuelo para no espantar a las tortugas.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/trueno-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_trueno_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Soy Trueno. No quería espantar a las tortugas; pensé que la red era más rápida.",
+        "rendirse": "Me rindo. Desde ahora pescaré con anzuelo y dejaré libre el paso a las tortugas.",
+        "retirarse": "De acuerdo. Recogeré la red y dejaré tranquila esta orilla."
+      },
+      "loot": [
+        {
+          "item": "perla_marea",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "gota": {
+      "id": "gota",
+      "name": "Gota",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Gota es uno de los tres hermanos Pescadores de Bruma. Aprende a usar el anzuelo y a dejar espacio a las tortugas.",
+      "warning": "Gota despliega una red de arrastre que asusta a las tortugas; todavía puedes pedirle que la recoja.",
+      "combat_intro": "Gota acepta el reto amistoso y aparta su red antes de empezar.",
+      "defeat_text": "Gota se rinde sin lastimarse y promete pescar con anzuelo para no espantar a las tortugas.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/gota-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_gota_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Soy Gota. No quería espantar a las tortugas; pensé que la red era más rápida.",
+        "rendirse": "Me rindo. Desde ahora pescaré con anzuelo y dejaré libre el paso a las tortugas.",
+        "retirarse": "De acuerdo. Recogeré la red y dejaré tranquila esta orilla."
+      },
+      "loot": [
+        {
+          "item": "material_cangrejo_cocos",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
     }
   },
   "items": {
@@ -3058,6 +3341,116 @@
       "kind": "material",
       "description": "Un tramo de cuerda recuperado después de que los saqueadores se marchan.",
       "source": "Mar de Ilmar, zona 1 (2026-12-10)"
+    },
+    "concha_don_casco": {
+      "id": "concha_don_casco",
+      "name": "Concha de Don Casco",
+      "kind": "accessory",
+      "slot": "amuleto",
+      "description": "Una concha pequeña y lisa; recuerda que una casa puede viajar con calma.",
+      "price": 0,
+      "sell_price": 8,
+      "activated": true,
+      "bonus": {
+        "esquiva": 1
+      }
+    },
+    "perla_marea": {
+      "id": "perla_marea",
+      "name": "Perlita de marea",
+      "kind": "material",
+      "description": "Una perlita clara hallada en los bajos.",
+      "sell_price": 4
+    },
+    "sardina_banco": {
+      "id": "sardina_banco",
+      "name": "Sardina de banco",
+      "kind": "material",
+      "description": "Una sardina plateada que viaja en cardúmenes.",
+      "sell_price": 3
+    },
+    "almeja_labios_azules": {
+      "id": "almeja_labios_azules",
+      "name": "Almeja de labios azules",
+      "kind": "material",
+      "description": "Una almeja de labios azules recogida con cuidado en bajamar.",
+      "sell_price": 5
+    },
+    "anzuelo_ferro": {
+      "id": "anzuelo_ferro",
+      "name": "Anzuelo de Ferro",
+      "kind": "material",
+      "description": "Un anzuelo sencillo para pescar sin arrastrar redes.",
+      "sell_price": 2
+    },
+    "material_cangrejo_cocos": {
+      "id": "material_cangrejo_cocos",
+      "name": "Recuerdo de cangrejo cocos",
+      "kind": "material",
+      "description": "Un recuerdo limpio de la fauna del Archipiélago.",
+      "sell_price": 4
+    },
+    "material_cangrejera_arena": {
+      "id": "material_cangrejera_arena",
+      "name": "Recuerdo de cangrejera arena",
+      "kind": "material",
+      "description": "Un recuerdo limpio de la fauna del Archipiélago.",
+      "sell_price": 4
+    },
+    "material_pez_globo_marea": {
+      "id": "material_pez_globo_marea",
+      "name": "Recuerdo de pez globo marea",
+      "kind": "material",
+      "description": "Un recuerdo limpio de la fauna del Archipiélago.",
+      "sell_price": 4
+    },
+    "material_pulpo_poza": {
+      "id": "material_pulpo_poza",
+      "name": "Recuerdo de pulpo poza",
+      "kind": "material",
+      "description": "Un recuerdo limpio de la fauna del Archipiélago.",
+      "sell_price": 4
+    },
+    "material_barracuda_plateada": {
+      "id": "material_barracuda_plateada",
+      "name": "Recuerdo de barracuda plateada",
+      "kind": "material",
+      "description": "Un recuerdo limpio de la fauna del Archipiélago.",
+      "sell_price": 4
+    },
+    "material_tortuga_mordedora_bajo": {
+      "id": "material_tortuga_mordedora_bajo",
+      "name": "Recuerdo de tortuga mordedora bajo",
+      "kind": "material",
+      "description": "Un recuerdo limpio de la fauna del Archipiélago.",
+      "sell_price": 4
+    },
+    "material_almeja_labios_azules": {
+      "id": "material_almeja_labios_azules",
+      "name": "Recuerdo de almeja labios azules",
+      "kind": "material",
+      "description": "Un recuerdo limpio de la fauna del Archipiélago.",
+      "sell_price": 4
+    },
+    "material_gavioton_palmas": {
+      "id": "material_gavioton_palmas",
+      "name": "Recuerdo de gavioton palmas",
+      "kind": "material",
+      "description": "Un recuerdo limpio de la fauna del Archipiélago.",
+      "sell_price": 4
+    },
+    "pez_loro": {
+      "id": "pez_loro",
+      "name": "Pez loro",
+      "kind": "material",
+      "description": "Pez de colores que mordisquea algas sin dañar el arrecife.",
+      "sell_price": 6
+    },
+    "cantaros_marea": {
+      "id": "cantaros_marea",
+      "name": "Cántaro de marea",
+      "kind": "quest",
+      "description": "Un cántaro limpio preparado para llevar agua dulce entre los dos pueblos."
     }
   },
   "quests": {
@@ -3399,6 +3792,37 @@
       "delivery_text": "Le cuentas a Oma que la Sierpe mudó la piel y se quedó dormida en la veta más honda. Ella registra que las losas ya no se mueven.",
       "payment_dialogue": "«Cuarenta sellos. Hiciste el trabajo completo y ahora puedo escribir que el cauce está quieto.»",
       "paid_text": "Terminaste el encargo de Oma y recibiste 40 sellos."
+    },
+    "ilmar_agua_todos": {
+      "id": "ilmar_agua_todos",
+      "name": "Agua para todos",
+      "region": "ilmar",
+      "npc": "mareo",
+      "accept_room": "ilmar_arch_nudo_plaza",
+      "required_rooms": [
+        "ilmar_arch_isla_manantial"
+      ],
+      "required_actions": [
+        {
+          "id": "ilmar_agua_todos_llenar"
+        }
+      ],
+      "required_flags": [
+        "ilmar_cantaros_llenos"
+      ],
+      "payout": 1,
+      "give_items": {
+        "cantaros_marea": 2
+      },
+      "accept_text": "Mareo te presta dos cántaros. Lleva agua dulce a las familias del Nudo Errante y vuelve para contarle a Doña Coral.",
+      "accept_dialogue": "Gracias. El manantial alcanza para todos; lleva estos cántaros y luego hablamos de la fiesta.",
+      "ready_text": "Los cántaros llegaron al Nudo Errante. Vuelve con Mareo para acordar cómo compartirán el agua.",
+      "delivery_text": "Mareo y Doña Coral acuerdan celebrar cada luna una fiesta de marea baja en el Banco largo. Los errantes traerán pescado; los anclados compartirán calabazas y agua.",
+      "payment_dialogue": "La próxima marea baja tendrá faroles, comida e historias para ambos pueblos.",
+      "complete_flags": [
+        "ilmar_agua_todos_cerrado"
+      ],
+      "source": "Guion Zona 2 CM-87"
     }
   },
   "quest_templates": {
@@ -3779,6 +4203,29 @@
         {
           "item": "sardinas_nudo",
           "rarity": "comun"
+        }
+      ]
+    },
+    "ilmar_arch_arrecife_somero": {
+      "id": "ilmar_arch_arrecife_somero",
+      "fish": [
+        {
+          "item": "pez_loro",
+          "rarity": "raro",
+          "requires_tide": "pleamar"
+        },
+        {
+          "item": "sardina_banco",
+          "rarity": "común"
+        }
+      ]
+    },
+    "ilmar_arch_bajo_almejas": {
+      "id": "ilmar_arch_bajo_almejas",
+      "fish": [
+        {
+          "item": "almeja_labios_azules",
+          "rarity": "común"
         }
       ]
     }
