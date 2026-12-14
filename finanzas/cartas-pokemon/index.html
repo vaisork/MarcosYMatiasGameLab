@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu carpeta Pokémon como inversión · Game Lab</title>
+<meta name="description" content="Reporte financiero de la colección de cartas Pokémon de Marcos: cuánto vale, cómo se ha movido cada carta y qué nos enseña sobre invertir.">
+<link rel="icon" type="image/png" href="../../portal/marcosmatias-icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#11172b; --panel:#1a2240; --panel-2:#202949; --text:#f7f8ff; --muted:#b8c0df; --faint:#8790b5;
+  --accent:#c9ff77; --accent-ink:#17220b; --down:#ff8a5c; --up:#c9ff77; --gold:#ffd166; --line:#ffffff1f;
+  --serif:"Newsreader",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--text);font:400 17px/1.65 var(--sans);background:radial-gradient(1200px 600px at 85% -10%,#2a3b6b55,transparent 60%),var(--bg)}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;max-width:1120px;margin:0 auto}
+header.top a{color:var(--muted);text-decoration:none;font-weight:600}
+header.top a:hover{color:var(--text)}
+
+.hero{padding:40px 0 56px;display:grid;gap:40px;grid-template-columns:1.25fr 1fr;align-items:end}
+.hero h1{font:800 clamp(2.4rem,6vw,4.6rem)/1.02 var(--serif);letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lede{font-size:1.2rem;color:var(--muted);max-width:56ch;margin:0}
+.ticker{background:var(--panel);border-radius:16px;padding:24px;box-shadow:0 22px 48px #05081666}
+.ticker .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ticker .row:last-child{border:0}
+.ticker .label{color:var(--muted)}
+.ticker .big{font:700 2.6rem/1.1 var(--serif);letter-spacing:-.02em}
+.ticker .sub{color:var(--faint);font-size:.9rem;margin-top:4px}
+.down{color:var(--down)} .up{color:var(--up)}
+
+.layout{display:grid;grid-template-columns:220px 1fr;gap:48px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:.95rem}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:6px 0 6px 12px;border-left:1px solid var(--line)}
+nav.toc a:hover,nav.toc a.on{color:var(--text);border-left-color:var(--accent)}
+article{min-width:0}
+section{padding:24px 0 48px}
+section h2{font:700 clamp(1.8rem,3.6vw,2.6rem)/1.12 var(--serif);letter-spacing:-.02em;margin:24px 0 16px;text-wrap:balance}
+section h3{font:700 1.3rem/1.3 var(--serif);margin:36px 0 8px}
+.prose p,.prose li{max-width:68ch}
+.prose p{margin:0 0 16px}
+.prose li{margin-bottom:8px}
+.note{background:var(--panel-2);border-radius:12px;padding:16px 20px;color:var(--muted);max-width:68ch;margin:20px 0}
+.note strong{color:var(--text)}
+.pull{font:500 1.5rem/1.4 var(--serif);color:var(--text);max-width:40ch;margin:32px 0}
+
+figure{margin:24px 0;background:var(--panel);border-radius:16px;padding:20px}
+@media (max-width:640px){figure{overflow-x:auto}figure>svg{min-width:620px}tr.detalle td{padding:12px 4px}tr.detalle svg{min-width:0}}
+figcaption{color:var(--faint);font-size:.88rem;margin-top:10px;max-width:70ch}
+svg text{font-family:var(--sans)}
+
+/* Cartas */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 .9rem var(--sans);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+table.cartas{width:100%;border-collapse:collapse;font-size:.95rem}
+table.cartas th{text-align:left;color:var(--faint);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.cartas td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.cartas tr.carta{cursor:pointer}
+table.cartas tr.carta:hover td{background:#ffffff08}
+table.cartas td.r,table.cartas th.r{text-align:right}
+.nombre{font-weight:600}
+.set{color:var(--faint);font-size:.82rem}
+.badge.conf{background:#ffd16626;color:var(--gold)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:6px;background:#ffffff14;color:var(--muted);vertical-align:2px}
+tr.detalle td{background:var(--panel);padding:20px}
+.detalle-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+.detalle p{margin:0 0 12px;color:var(--muted)}
+.detalle p strong{color:var(--text)}
+button.toggle{background:none;border:0;color:var(--accent);font:600 .9rem var(--sans);cursor:pointer;padding:0}
+
+/* Calculadoras */
+.calc{background:var(--panel);border-radius:16px;padding:24px;margin:24px 0;max-width:760px}
+.calc label{display:block;color:var(--muted);font-weight:600;margin-bottom:6px}
+.calc input[type=range]{width:100%;accent-color:var(--accent)}
+.calc output{font:700 1.4rem var(--serif)}
+.calc .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:18px}
+.calc .res div{background:var(--panel-2);border-radius:12px;padding:14px}
+.calc .res span{display:block;color:var(--faint);font-size:.85rem}
+.calc .res b{font:700 1.5rem var(--serif)}
+
+/* Escenarios */
+.esc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+.esc div{background:var(--panel);border-radius:16px;padding:20px}
+.esc h3{margin:0 0 6px;font:700 1.1rem var(--serif)}
+.esc .v{font:700 1.8rem var(--serif)}
+.esc p{color:var(--muted);font-size:.95rem;margin:8px 0 0}
+
+/* Preguntas */
+.qa{max-width:760px}
+.qa textarea{width:100%;min-height:120px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font:400 1rem var(--sans);caret-color:var(--accent)}
+.qa textarea::placeholder{color:var(--faint)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px 18px;font:700 1rem var(--sans);cursor:pointer;text-decoration:none}
+.btn.sec{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.estado{color:var(--muted);min-height:1.5em}
+.pregunta{background:var(--panel);border-radius:16px;padding:20px;margin:16px 0}
+.pregunta .q{font:700 1.15rem/1.4 var(--serif);margin:0 0 4px}
+.pregunta .f{color:var(--faint);font-size:.85rem;margin-bottom:12px}
+.pregunta .a p{margin:0 0 12px;color:var(--muted)}
+.vacio{color:var(--faint)}
+.fuentes li{color:var(--muted);font-size:.92rem}
+footer{color:var(--faint);font-size:.88rem;padding:40px 0 60px;border-top:1px solid var(--line);margin-top:40px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  nav.toc{display:none}
+  .detalle-grid{grid-template-columns:1fr}
+  .esc{grid-template-columns:1fr}
+  table.cartas .hide-m{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  tr.detalle td{animation:abre .35s cubic-bezier(.16,1,.3,1)}
+  @keyframes abre{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="../../index.html">← Marcos y Matías Game Lab</a>
+  <a href="#preguntas">Hacer una pregunta</a>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Tu carpeta Pokémon vale <em id="h-total">…</em>. ¿Y en tres años?</h1>
+      <p class="lede">Un reporte de inversión de verdad, hecho con los precios reales de cada una de tus cartas. Para que veas cómo se mueve un mercado, por qué sube, por qué baja y qué hace la gente que sabe de dinero cuando ve algo así.</p>
+    </div>
+    <div class="ticker" aria-live="polite">
+      <div class="row"><div><div class="label">Valor de mercado hoy</div><div class="big num" id="t-hoy">…</div><div class="sub num" id="t-hoy-usd"></div></div></div>
+      <div class="row"><div class="label">Lo que te darían si vendes todo junto</div><div class="num" id="t-venta">…</div></div>
+      <div class="row"><div class="label">Cuánto valían esas mismas cartas en su mejor momento</div><div class="num" id="t-pico">…</div></div>
+      <div class="row"><div class="label">Caída desde el mejor momento</div><div class="num down" id="t-caida">…</div></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Índice">
+      <a href="#valor">Qué es el valor</a>
+      <a href="#historia">La historia del mercado</a>
+      <a href="#burbujas">Cómo se infla una burbuja</a>
+      <a href="#carpeta">Tus cartas, una por una</a>
+      <a href="#sobres">El negocio de los sobres</a>
+      <a href="#costo">Costo de oportunidad</a>
+      <a href="#futuro">Pasado, presente y futuro</a>
+      <a href="#otros">Los demás coleccionables</a>
+      <a href="#decidir">Cómo decide un inversionista</a>
+      <a href="#glosario">Glosario</a>
+      <a href="#preguntas">Tus preguntas</a>
+    </nav>
+
+    <article class="prose">
+      <section id="valor">
+        <h2>Primero: ¿qué significa que una carta «vale»?</h2>
+        <p>Una carta no tiene un valor escondido adentro. Vale <strong>lo que alguien está dispuesto a pagar por ella hoy</strong>. Ni lo que costó el sobre, ni lo que dice un video de YouTube, ni lo que pide un vendedor que nunca vende. Si nadie la quiere comprar, vale cero aunque tenga brillos.</p>
+        <p>Por eso en este reporte usamos el <strong>precio de mercado</strong>: el promedio de lo que la gente de verdad pagó en ventas recientes (datos de PriceCharting, que junta ventas reales de eBay y TCGplayer). Es la misma idea que el precio de una acción en la bolsa: el último precio al que dos personas se pusieron de acuerdo.</p>
+        <p>Y hay un detalle que casi nadie te dice: el precio de mercado <em>no</em> es lo que tú recibes. Si vendes a una tienda, la tienda necesita ganar, así que te paga entre 40 y 60 % del precio de mercado. Si vendes tú en Mercado Libre, te cobran comisión y envío. A esa diferencia entre lo que vale y lo que te dan se le llama <strong>spread</strong> o costo de salida, y en las cartas es enorme.</p>
+        <div class="note"><strong>Regla de oro #1.</strong> El valor de algo no es lo que dice la etiqueta: es lo que recibes cuando lo vendes, menos lo que te cuesta venderlo.</div>
+      </section>
+
+      <section id="historia">
+        <h2>La historia del mercado de cartas Pokémon</h2>
+        <p>Las cartas Pokémon llevan casi 30 años. En ese tiempo su precio no subió en línea recta: subió y bajó en olas, como casi todos los mercados donde la gente compra pensando en vender más caro.</p>
+        <figure>
+          <svg id="g-mercado" viewBox="0 0 760 320" role="img" aria-label="Gráfica del mercado de cartas Pokémon de 1999 a 2026"></svg>
+          <figcaption>Índice ilustrativo (base 2016 = 100). No es un índice oficial: lo armamos con los movimientos que reportaron los sitios de precios y las noticias para mostrar la forma de las olas. Las cartas «antiguas» son las de 1999–2003; las «modernas», las de 2020 para acá, como las tuyas.</figcaption>
+        </figure>
+        <h3>1999–2000: la primera fiebre</h3>
+        <p>Llegó el juego a Estados Unidos y fue una locura: escuelas prohibieron las cartas, había peleas en las tiendas, un Charizard se revendía en cientos de dólares. Para 2001 la moda pasó y los precios se desplomaron. Muchas cartas que en 1999 «valían una fortuna» valían centavos en 2003.</p>
+        <h3>2016: Pokémon GO</h3>
+        <p>El juego del celular trajo de regreso a los adultos que coleccionaban de niños. Ahora tenían dinero. Las cartas de 1999 empezaron a subir porque había muchos compradores y muy pocas cartas en buen estado: ya no se fabrican.</p>
+        <h3>2020–2021: pandemia e influencers</h3>
+        <p>Gente encerrada, con dinero de estímulos y aburrida. Logan Paul abrió cajas en vivo, otros youtubers lo copiaron, y las cartas se volvieron «inversión de moda». Había tiendas vacías y revendedores comprando todo. Fue el primer gran pico moderno.</p>
+        <h3>2022–2023: la corrección</h3>
+        <p>La Pokémon Company imprimió muchísimo más para que hubiera cartas para todos. Al haber más oferta, los precios de las cartas nuevas bajaron. Las antiguas bajaron menos.</p>
+        <h3>2024–2025: el segundo pico</h3>
+        <p>Sets muy buscados como Prismatic Evolutions, revendedores con bots, compradores en Japón y China, y la emoción por el 30 aniversario (que es en 2026) empujaron los precios otra vez hasta máximos a finales de 2025.</p>
+        <h3>2026: hoy</h3>
+        <p>Las cartas modernas más buscadas bajaron entre 20 y 45 % desde su máximo de finales de 2025, y los sobres y cajas cerrados entre 15 y 25 %. Las cartas sin calificar (como todas las tuyas) son las que más cayeron. Al mismo tiempo, las cartas antiguas siguen rompiendo récords: un Pikachu Illustrator se vendió en 16.5 millones de dólares. El mercado se partió en dos.</p>
+        <p class="pull">Lo escaso y antiguo sube. Lo nuevo e impreso por millones baja. Esa es casi toda la historia.</p>
+      </section>
+
+      <section id="burbujas">
+        <h2>Cómo se infla (y se desinfla) una burbuja</h2>
+        <p>Cuando la gente compra algo <strong>no porque lo quiera usar, sino porque cree que alguien más se lo va a comprar más caro</strong>, aparece una burbuja. Los economistas han visto la misma forma una y otra vez, con cosas muy distintas:</p>
+        <figure>
+          <svg id="g-burbuja" viewBox="0 0 760 300" role="img" aria-label="Las fases de una burbuja"></svg>
+          <figcaption>Las fases típicas de una burbuja, según el modelo clásico que usan los economistas. Ningún mercado sigue la curva exacta, pero casi todos se parecen.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Tulipanes, Holanda, 1637.</strong> Un solo bulbo de tulipán llegó a costar lo mismo que una casa. En unas semanas casi nadie quiso pagar y el precio se desplomó.</li>
+          <li><strong>Cómics, años 90.</strong> Las editoriales vieron que los cómics viejos valían mucho e imprimieron «ediciones de colección» por millones. Como todos los guardaban, ninguno se volvió raro. Marvel quebró en 1996. Es el ejemplo que más se parece a las cartas modernas.</li>
+          <li><strong>Beanie Babies, 1995–2000.</strong> Peluches de 5 dólares que se revendían en cientos. La gente los guardaba con protector en la etiqueta «para la universidad de sus hijos». Cuando la marca dejó de anunciar «retiros», el mercado se vino abajo. Hoy casi todos valen unos pesos.</li>
+          <li><strong>Pokémon, 1999 y 2021.</strong> Ya viviste parte de la segunda ola.</li>
+        </ul>
+        <p>¿Pokémon es igual que los Beanie Babies? <strong>No del todo</strong>, y es importante ser justos. Pokémon tiene algo que los peluches no tenían: un <strong>juego vivo</strong>, con torneos, videojuegos, series y niños nuevos que entran cada año. Por eso no creemos que Pokémon desaparezca. Lo que sí creemos es que las <strong>cartas modernas como inversión</strong> se parecen mucho a los cómics de los 90: se imprimen tantas que casi ninguna se vuelve rara.</p>
+        <div class="note"><strong>Regla de oro #2.</strong> Si algo sube solo porque todos esperan que siga subiendo, y no porque produzca algo, cuidado: a eso se le llama la «teoría del más tonto». Ganas solo si encuentras a alguien que pague más que tú. Cuando se acaban esas personas, el precio cae.</div>
+      </section>
+
+      <section id="carpeta">
+        <h2>Tus cartas, una por una</h2>
+        <p>Aquí está cada carta importante de tu carpeta con su historia de precio desde que salió. <strong>Toca cualquier renglón</strong> para ver la gráfica completa y lo que nos dice. Los precios son de la versión en inglés sin calificar; si tu carta está en español, francés o japonés, normalmente vale menos, y te lo calculamos aparte.</p>
+        <p>Fíjate en un patrón que se repite: muchas cartas tuvieron su <strong>precio más alto el primer mes</strong>, cuando eran nuevas y todos las buscaban. Miriam salió a US$205 en 2023 y hoy vale US$17. La Bellibolt de e-Nigma salió a US$145 y hoy vale US$22. Después llegó la oferta: millones de sobres abiertos, muchas copias a la venta y el precio cayendo mes con mes. Por eso dicen que en las cartas modernas <strong>la mejor hora para vender suele ser la primera semana</strong>.</p>
+        <div class="filters" role="group" aria-label="Filtrar cartas">
+          <button class="chip" data-f="todas" aria-pressed="true">Todas</button>
+          <button class="chip" data-f="top" aria-pressed="false">Las que más valen</button>
+          <button class="chip" data-f="cayeron" aria-pressed="false">Las que más cayeron</button>
+          <button class="chip" data-f="aguantan" aria-pressed="false">Las que aguantan</button>
+        </div>
+        <table class="cartas">
+          <thead><tr><th>Carta</th><th class="r hide-m">Salió en</th><th class="r hide-m">Mejor precio</th><th class="r">Hoy</th><th class="r">Desde el máximo</th></tr></thead>
+          <tbody id="tabla"></tbody>
+        </table>
+        <p class="note" id="resto-nota"></p>
+      </section>
+
+      <section id="sobres">
+        <h2>El negocio de los sobres (y por qué casi siempre pierdes)</h2>
+        <p>Un sobre cuesta alrededor de 5 dólares (unos $100 pesos). Los inversionistas usan una idea llamada <strong>valor esperado</strong>: si abrieras miles de sobres, ¿cuánto valdrían en promedio las cartas que salen de cada uno?</p>
+        <p>Los análisis de los sets modernos casi siempre dan lo mismo: el valor esperado de un sobre está entre el <strong>40 y el 70 % de lo que cuesta</strong>. O sea, en promedio pagas $100 y recibes cartas que valen $40–70. Unos cuantos tienen suerte y sacan una carta de $50 dólares; la mayoría saca comunes de unos centavos. Es exactamente como funciona un casino o una lotería: el que siempre gana es el que vende.</p>
+        <p>¿Quién gana dinero seguro con las cartas? La empresa que las imprime, las tiendas que las venden y los que cobran por calificarlas. Fíjate: todos ellos venden algo <strong>a muchas personas, muchas veces</strong>. Eso es un negocio. Comprar sobres esperando que te salga algo caro es una apuesta.</p>
+        <div class="note"><strong>Regla de oro #3.</strong> En cualquier mercado, pregúntate: ¿quién gana siempre aquí, pase lo que pase? Normalmente quieres estar de ese lado.</div>
+      </section>
+
+      <section id="costo">
+        <h2>Costo de oportunidad: lo que dejas de ganar</h2>
+        <p>Cada peso que pones en una cosa es un peso que no pones en otra. Lo que dejas de ganar por no elegir la otra opción se llama <strong>costo de oportunidad</strong>. Para compararlo de forma justa usamos los <strong>CETES</strong>: le prestas dinero al gobierno de México y te paga intereses. Hoy pagan cerca de <strong>6.2 % al año</strong> y son de lo más seguro que existe en México. Cualquier persona puede abrir una cuenta en cetesdirecto.com con ayuda de un adulto.</p>
+        <div class="calc" id="calc1">
+          <label for="c-monto">Si tuvieras este dinero: <output id="o-monto" class="num"></output></label>
+          <input id="c-monto" type="range" min="500" max="10000" step="100" value="3000">
+          <label for="c-anios" style="margin-top:14px">y esperaras estos años: <output id="o-anios" class="num"></output></label>
+          <input id="c-anios" type="range" min="1" max="10" step="1" value="3">
+          <div class="res">
+            <div><span>En CETES al 6.2 % anual</span><b class="num up" id="r-cetes"></b></div>
+            <div><span>En cartas modernas, si siguen cayendo 15 % al año</span><b class="num down" id="r-cartas"></b></div>
+            <div><span>Debajo del colchón (inflación ~4 %)</span><b class="num" id="r-colchon"></b></div>
+          </div>
+          <p class="sub" style="color:var(--faint);font-size:.88rem;margin:12px 0 0">Los CETES y la inflación son tasas aproximadas de diciembre de 2026. La caída de las cartas es un escenario, no una promesa: puede ser más o menos.</p>
+        </div>
+        <h3>El interés compuesto: la regla más poderosa</h3>
+        <p>Los CETES no solo te pagan intereses: si los reinviertes, el año siguiente ganas intereses <em>sobre tus intereses</em>. Eso se llama interés compuesto. Al principio parece poquito; con los años se vuelve enorme. Prueba ahorrar un poco cada mes:</p>
+        <div class="calc" id="calc2">
+          <label for="c-mes">Ahorro cada mes: <output id="o-mes" class="num"></output></label>
+          <input id="c-mes" type="range" min="100" max="2000" step="50" value="300">
+          <label for="c-tasa" style="margin-top:14px">Rendimiento anual: <output id="o-tasa" class="num"></output></label>
+          <input id="c-tasa" type="range" min="3" max="12" step="0.5" value="6.2">
+          <div class="res">
+            <div><span>A los 5 años</span><b class="num" id="r-5"></b></div>
+            <div><span>A los 10 años</span><b class="num" id="r-10"></b></div>
+            <div><span>A los 20 años</span><b class="num up" id="r-20"></b></div>
+          </div>
+          <p class="sub" style="color:var(--faint);font-size:.88rem;margin:12px 0 0" id="r-nota"></p>
+        </div>
+      </section>
+
+      <section id="futuro">
+        <h2>Pasado, presente y futuro de tu carpeta</h2>
+        <p>Nadie puede ver el futuro. Lo que hacen los inversionistas serios es pensar en <strong>escenarios</strong>: qué pasaría si las cosas van mal, normal o bien, y qué tan probable creen cada uno. Esto es lo que vemos para tus cartas en los próximos tres años (a diciembre de 2029):</p>
+        <div class="esc">
+          <div><h3>Si sigue bajando</h3><div class="v num down" id="e-mal"></div><p>Siguen saliendo sets nuevos cada tres meses, la fiebre se termina y las cartas modernas pierden la mitad de su valor. Así terminaron los cómics de los 90. <strong>Probabilidad: alta.</strong></p></div>
+          <div><h3>Lo más probable</h3><div class="v num" id="e-base"></div><p>Caída más lenta, de 25 a 35 %. Las cartas más bonitas y raras aguantan mejor; las demás se vuelven «cartas de juego» que valen unos pesos.</p></div>
+          <div><h3>Si hay sorpresa</h3><div class="v num up" id="e-bien"></div><p>La nostalgia del 30 aniversario o un nuevo boom en Asia empujan otra ola. Puede pasar, pero apostar a que la fiebre regrese justo cuando tú quieras vender es mucha suerte.</p></div>
+        </div>
+        <p>¿Por qué pensamos que lo más probable es que siga bajando? Por tres razones que puedes revisar tú mismo:</p>
+        <ul>
+          <li><strong>Oferta.</strong> En un solo año se imprimieron cerca de 10 mil millones de cartas. Tus cartas tienen miles o millones de copias iguales. Las de 1999 son valiosas porque quedan pocas en buen estado; las de 2024 nunca van a ser pocas.</li>
+          <li><strong>Más sets cada año.</strong> Cada tres meses sale una expansión nueva con cartas nuevas y brillantes. Los coleccionistas pasan a lo nuevo y la demanda de lo anterior baja.</li>
+          <li><strong>Quién compra.</strong> Cuando el mercado se llena de revendedores en vez de fans, el precio depende de que siga llegando gente nueva. Eso ya empezó a fallar en 2026.</li>
+        </ul>
+        <p>Y para ser justos, lo que podría salvarlas: Pokémon es la franquicia que más dinero ha generado en la historia del entretenimiento, tiene juego competitivo y cada generación de niños la descubre. Por eso no decimos que las cartas valdrán cero; decimos que <strong>no son una buena forma de guardar o hacer crecer tu dinero</strong>.</p>
+      </section>
+
+      <section id="otros">
+        <h2>¿Y los demás coleccionables?</h2>
+        <p>Papá le pidió a Chaty (la IA de ChatGPT) una segunda opinión, y encontró algo que vale mucho la pena entender: <strong>el coleccionismo no está desapareciendo, se está volviendo selectivo</strong>. Una empresa puede vender millones de juguetes y, al mismo tiempo, las colecciones de quienes los compraron pueden estar perdiendo valor.</p>
+        <p>Las ventas de juguetes nuevos están creciendo otra vez en 2026 (en Estados Unidos los coleccionables subieron 56 % de enero a septiembre, según Circana). Pero que se vendan muchos productos <em>nuevos</em> no hace más rico al que ya los tiene. Puede pasar lo contrario: si la fábrica produce más rápido de lo que crece la gente que quiere comprar de segunda mano, el precio de lo usado baja.</p>
+        <figure>
+          <svg id="g-indice" viewBox="0 0 760 260" role="img" aria-label="Cambio de valor de mayo a noviembre de 2026 por tipo de carta"></svg>
+          <figcaption>Cambio de valor entre mayo y noviembre de 2026. Fuente: Collector Nation Hobby Index, noviembre de 2026. Otro índice (Trading Card Axis) mide −45.4 % en Pokémon moderno de julio al 12 de diciembre de 2026.</figcaption>
+        </figure>
+        <p>Fíjate en la gráfica: en el mismo medio año, las cartas Pokémon <strong>antiguas subieron 20 %</strong> y las <strong>recientes bajaron 31.5 %</strong>. Tus cartas están del lado rojo.</p>
+        <table class="cartas" style="margin:20px 0">
+          <thead><tr><th>Coleccionable</th><th>¿Se vende mucho?</th><th>¿Guarda su valor al revender?</th></tr></thead>
+          <tbody>
+            <tr><td>Pokémon moderno</td><td>Muchísimo</td><td class="down">Bajando</td></tr>
+            <tr><td>Pokémon antiguo</td><td>Muchísimo</td><td class="up">Subiendo</td></tr>
+            <tr><td>LEGO descontinuado</td><td>Mucho</td><td class="up">Bien, en ciertos sets</td></tr>
+            <tr><td>Monster High</td><td>Creciendo</td><td>Solo algunas</td></tr>
+            <tr><td>Hot Wheels</td><td>Mucho</td><td>Solo los especiales (Super Treasure Hunt, RLC)</td></tr>
+            <tr><td>Funko Pop</td><td>Recuperándose</td><td class="down">Riesgo de saturación</td></tr>
+            <tr><td>Labubu</td><td>Bajando</td><td class="down">Corrección fuerte</td></tr>
+            <tr><td>Tenis de colección</td><td>Mercado maduro</td><td class="down">Mal en muchas ediciones</td></tr>
+          </tbody>
+        </table>
+        <h3>Labubu: los Beanie Babies de tu generación</h3>
+        <p>Labubu tuvo todo lo que tiene una burbuja: filas en las tiendas, escasez, reventa, ediciones secretas y gente comprando para ganar. Cuando hubo más producto y se acabó la novedad, el precio promedio de reventa cayó cerca de 30 % y los ingresos de Pop Mart cayeron 45–50 % en un trimestre (Financial Times). Esto pasó <em>después</em> de la pandemia: el ciclo especulativo sigue vivo y se repite con cada moda nueva.</p>
+        <p>Por eso brincar de Pokémon a la siguiente moda (One Piece, Lorcana, figuras virales) para «ganarle» puede ser exactamente el mismo error.</p>
+        <h3>LEGO: el que tiene mejores datos</h3>
+        <p>Un estudio de Brickfact (septiembre de 2026) con miles de sets descontinuados encontró que, un año después de dejar de fabricarse, el set típico subió entre 8 y 18 %… excepto los de 2022, que bajaron 1.8 %. O sea: ni lo «más seguro» sube siempre, y a eso hay que restarle almacenamiento, inflación y comisiones. Su gran ventaja es que LEGO sirve para algo aunque su precio baje: construir.</p>
+        <h3>Lo que dicen los datos sobre la idea de papá</h3>
+        <table class="cartas" style="margin:20px 0">
+          <thead><tr><th>La idea</th><th>Lo que muestran los datos</th></tr></thead>
+          <tbody>
+            <tr><td>La pandemia infló los precios</td><td class="up">Correcto</td></tr>
+            <tr><td>El boom original terminó</td><td>En parte</td></tr>
+            <tr><td>El coleccionismo está desapareciendo</td><td class="down">No: se volvió selectivo</td></tr>
+            <tr><td>Muchas piezas modernas están perdiendo valor</td><td class="up">Sí, sobre todo las cartas recientes</td></tr>
+            <tr><td>Hay sobreproducción y especulación</td><td class="up">Sí, en ciertos segmentos</td></tr>
+          </tbody>
+        </table>
+        <p>Si algún día quieres coleccionar algo que además te enseñe y guarde valor, Chaty sugiere cosas como <strong>monedas mexicanas</strong> (historia, metales, tirajes y escasez: todo lo que aprendiste aquí aplicado a algo real), <strong>LEGO bien elegido</strong> o el <strong>modelismo</strong>, como las figuras de StarCraft que pintas con papá: las habilidades que ganas se quedan contigo aunque las figuras bajen de precio.</p>
+        <div class="note"><strong>Regla de oro #5.</strong> Algo puede valer muchísimo para ti sin valer mucho dinero. Las dos cosas están bien; solo no las confundas.</div>
+      </section>
+
+      <section id="decidir">
+        <h2>Cómo decide un inversionista</h2>
+        <p>Papá tiene una opinión clara: el coleccionismo de cartas está llegando a su punto de cansancio, como pasó con los Beanie Babies y los cómics. Pero la decisión es tuya, y la mejor forma de decidir es como lo hace un inversionista, con opciones claras:</p>
+        <h3>Opción A · Vender ahora lo más valioso</h3>
+        <p>Vender las 10 cartas que más valen mientras el mercado todavía está alto (más o menos <span class="num" id="d-top"></span> si las vendes bien) y meter ese dinero en CETES o usarlo para algo que de verdad quieras. Es lo que haría un inversionista que cree que el precio va a bajar: <strong>vender antes que los demás</strong>.</p>
+        <h3>Opción B · Quedártelas porque te gustan</h3>
+        <p>Totalmente válido. Coleccionar por gusto está bien: es como un videojuego o una playera. Solo que entonces son <strong>un gasto en algo que disfrutas</strong>, no una inversión. Lo importante es no confundir las dos cosas.</p>
+        <h3>Opción C · Mezclar</h3>
+        <p>Vender las que más valen y que menos te importan, y quedarte con tus favoritas para jugar. Muchos inversionistas hacen eso: se llama <strong>diversificar</strong> y <strong>tomar ganancias</strong>.</p>
+        <h3>Lo que hace crecer el dinero de verdad</h3>
+        <p>Si te interesa ganar dinero, fíjate en la diferencia entre dos tipos de cosas:</p>
+        <ul>
+          <li><strong>Cosas que producen dinero por sí solas:</strong> un negocio que vende algo cada día, una casa que se renta, una empresa de la que tienes acciones, los CETES que pagan intereses. Valen porque <em>generan</em> dinero.</li>
+          <li><strong>Cosas que solo valen si alguien paga más después:</strong> cartas, peluches, tenis de edición limitada. No producen nada; dependen de que la moda siga.</li>
+        </ul>
+        <p>Los negocios de la familia, como Canvas 90 o el Glamping, son del primer tipo: cada renta, cada clase y cada noche reservada genera dinero. Eso es lo que los inversionistas buscan.</p>
+        <div class="note"><strong>Regla de oro #4.</strong> Compra cosas que te paguen por tenerlas. Disfruta, sin culpa, las cosas que te cuestan, pero sabiendo que te cuestan.</div>
+      </section>
+
+      <section id="glosario">
+        <h2>Glosario</h2>
+        <ul>
+          <li><strong>Precio de mercado:</strong> lo que la gente pagó en ventas recientes.</li>
+          <li><strong>Spread o costo de salida:</strong> la diferencia entre lo que vale y lo que de verdad recibes al vender.</li>
+          <li><strong>Liquidez:</strong> qué tan rápido puedes convertir algo en dinero sin perder valor. Los CETES son muy líquidos; las cartas, poco.</li>
+          <li><strong>Oferta y demanda:</strong> si hay muchas cosas y pocos compradores, el precio baja; si hay pocas y muchos compradores, sube.</li>
+          <li><strong>Burbuja:</strong> cuando el precio sube muy por encima de lo que algo vale porque todos compran para revender.</li>
+          <li><strong>Corrección:</strong> cuando un precio inflado baja a un nivel más razonable.</li>
+          <li><strong>Valor esperado:</strong> el promedio de lo que ganarías si repitieras algo muchísimas veces.</li>
+          <li><strong>Costo de oportunidad:</strong> lo que dejas de ganar por elegir una opción en vez de otra.</li>
+          <li><strong>Interés compuesto:</strong> ganar intereses sobre tus intereses.</li>
+          <li><strong>Inflación:</strong> cuando las cosas suben de precio con el tiempo y tu dinero alcanza para menos.</li>
+          <li><strong>Diversificar:</strong> no poner todo tu dinero en una sola cosa.</li>
+          <li><strong>Calificar (grading):</strong> mandar una carta a una empresa como PSA para que le pongan nota del 1 al 10. Una PSA 10 vale mucho más, pero calificar cuesta dinero y la mayoría de las cartas no sacan 10.</li>
+        </ul>
+      </section>
+
+      <section id="preguntas" class="qa">
+        <h2>Tus preguntas</h2>
+        <p>¿Algo no quedó claro? ¿Quieres saber cómo funcionan las acciones, cómo se gana dinero con un negocio o cuánto vale otra carta? Escríbelo aquí. Te respondemos en esta misma página, debajo, y cada pregunta nos sirve para seguir aprendiendo juntos.</p>
+        <label for="q-texto" class="vacio">Tu pregunta</label>
+        <textarea id="q-texto" maxlength="1500" placeholder="Por ejemplo: ¿cómo sé si una acción está cara o barata?"></textarea>
+        <div class="btns">
+          <button class="btn" id="q-papa" disabled>Mandársela a papá por WhatsApp</button>
+          <button class="btn sec" id="q-copiar" disabled>Copiar la pregunta</button>
+          <a class="btn sec" id="q-github" href="#" aria-disabled="true">Publicarla en GitHub</a>
+        </div>
+        <p class="estado" id="q-estado" role="status"></p>
+        <div id="respuestas"></div>
+      </section>
+
+      <section id="fuentes">
+        <h2>Fuentes</h2>
+        <ul class="fuentes">
+          <li>Precios e historial de cada carta: PriceCharting.com (ventas reales de eBay y TCGplayer), consultados en diciembre de 2026.</li>
+          <li>Estado del mercado en 2026: reportes de Slabfolio, Misprint, CardTrezor, Nerdbeak y PokemonPriceTracker (noviembre–diciembre de 2026).</li>
+          <li>CETES: subasta de Banxico, primera semana de diciembre de 2026 (28 días, 6.20 %).</li>
+          <li>Tipo de cambio: <span id="f-tc"></span> pesos por dólar, mediados de diciembre de 2026.</li>
+          <li>Fases de una burbuja: modelo clásico de Jean-Paul Rodrigue.</li>
+          <li>Segunda opinión de Chaty (ChatGPT), diciembre de 2026, con datos de Circana, Collector Nation Hobby Index, Trading Card Axis, eBay Collected 2026, Brickfact, Financial Times y reportes de Mattel y Funko ante la SEC. No verificamos cada cifra una por una.</li>
+        </ul>
+      </section>
+    </article>
+  </div>
+
+  <footer>Hecho por papá y Claudi para Marcos · Marcos y Matías Game Lab · Diciembre de 2026. Nada de esto es una recomendación profesional de inversión: es para aprender a pensar.</footer>
+</div>
+
+<script src="datos.js"></script>
+<script src="preguntas.js"></script>
+<script>
+(function(){
+const D = window.DATOS || {cartas:[],tc:20,resto_usd:30};
+const TC = D.tc;
+const FACTOR = {en:1, es:.6, fr:.6, ja:.7};
+const IDIOMA = {en:'inglés', es:'español', fr:'francés', ja:'japonés'};
+const mxn = v => '$' + Math.round(v).toLocaleString('es-MX') + ' MXN';
+const usd = v => 'US$' + (v>=100?Math.round(v).toLocaleString('es-MX'):v.toFixed(2));
+const pct = v => (v>0?'+':'') + Math.round(v) + ' %';
+const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fecha = ym => { if(!ym) return '—'; const [y,m]=ym.split('-'); return MESES[+m-1] + ' ' + y; };
+const $ = id => document.getElementById(id);
+
+// --- cálculo por carta
+const cartas = D.cartas.filter(c => c.historial && c.historial.length).map(c => {
+  const h = c.historial;
+  const ini = h[0][1], hoy = c.hoy_usd ?? h[h.length-1][1];
+  let max = h[0]; h.forEach(p => { if(p[1] > max[1]) max = p; });
+  const f = FACTOR[c.idioma] ?? 1;
+  return {...c, ini, hoy, max:max[1], maxf:max[0], f, tuya:hoy*f, tuyaMax:max[1]*f,
+    desdeMax:(hoy/max[1]-1)*100, desdeIni:(hoy/ini-1)*100};
+}).sort((a,b) => b.tuya - a.tuya);
+
+const seguras = cartas.filter(c=>!c.confirmar);
+const totHoy = seguras.reduce((s,c)=>s+c.tuya,0) + D.resto_usd;
+const totMax = seguras.reduce((s,c)=>s+c.tuyaMax,0) + D.resto_usd*1.4;
+$('h-total').textContent = mxn(totHoy*TC);
+$('t-hoy').textContent = mxn(totHoy*TC);
+$('t-hoy-usd').textContent = 'unos ' + usd(totHoy) + ' · tipo de cambio $' + TC;
+$('t-venta').textContent = mxn(totHoy*TC*.4) + ' – ' + mxn(totHoy*TC*.6);
+$('t-pico').textContent = mxn(totMax*TC);
+$('t-caida').textContent = pct((totHoy/totMax-1)*100);
+$('f-tc').textContent = TC;
+const top10 = seguras.slice(0,10).reduce((s,c)=>s+c.tuya,0);
+$('d-top').textContent = mxn(top10*TC*.6) + ' – ' + mxn(top10*TC*.8);
+$('e-mal').textContent = mxn(totHoy*TC*.5);
+$('e-base').textContent = mxn(totHoy*TC*.7);
+$('e-bien').textContent = mxn(totHoy*TC*1.1);
+$('resto-nota').innerHTML = '<strong>¿Y las demás?</strong> Tienes cerca de ' + (D.resto_n||60) + ' cartas más: comunes, holos sencillas, promos, energías y las japonesas. Juntas valen unos ' + mxn(D.resto_usd*TC) + '. Una a una valen centavos: son cartas para jugar, no para invertir.';
+
+// --- gráfica de una carta
+function grafica(c){
+  const W=640,H=260,P={l:52,r:16,t:16,b:32};
+  const h=c.historial, n=h.length, vmax=Math.max(...h.map(p=>p[1]))*1.12;
+  const x=i=>P.l+(W-P.l-P.r)*(n<2?0:i/(n-1)), y=v=>H-P.b-(H-P.t-P.b)*v/vmax;
+  const pts=h.map((p,i)=>[x(i),y(p[1])]);
+  const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const area=line+` L${x(n-1)} ${H-P.b} L${x(0)} ${H-P.b} Z`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Historial de precio de ${c.nombre}"><defs><linearGradient id="ga${c.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ff77" stop-opacity=".28"/><stop offset="1" stop-color="#c9ff77" stop-opacity="0"/></linearGradient></defs>`;
+  for(let k=0;k<=4;k++){const v=vmax*k/4,yy=y(v);s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${yy}" y2="${yy}" stroke="#ffffff14"/><text x="${P.l-8}" y="${yy+4}" text-anchor="end" fill="#8790b5" font-size="14">$${v<10?v.toFixed(1):Math.round(v)}</text>`;}
+  let last=''; h.forEach((p,i)=>{const yr=p[0].slice(0,4); if(yr!==last&&(p[0].endsWith('-01')||i===0)){last=yr;s+=`<text x="${x(i)}" y="${H-10}" fill="#8790b5" font-size="14" text-anchor="middle">${yr}</text>`;}});
+  s+=`<path d="${area}" fill="url(#ga${c.id})"/><path d="${line}" fill="none" stroke="#c9ff77" stroke-width="2.4" stroke-linejoin="round"/>`;
+  const im=h.findIndex(p=>p[0]===c.maxf);
+  const mark=(i,col,txt,anchor)=>{const[px,py]=pts[i];s+=`<circle cx="${px}" cy="${py}" r="5" fill="${col}" stroke="#11172b" stroke-width="2"/><text x="${px+(anchor==='end'?-8:anchor==='start'?8:0)}" y="${py-10}" fill="${col}" font-size="14" font-weight="700" text-anchor="${anchor}">${txt}</text>`;};
+  mark(0,'#b8c0df','Salió '+usd(c.ini),'start');
+  if(im>0&&im<n-1) mark(im,'#ffd166','Máximo '+usd(c.max),'middle');
+  mark(n-1,c.desdeMax<-10?'#ff8a5c':'#c9ff77','Hoy '+usd(c.hoy),'end');
+  return s+'</svg>';
+}
+
+function explica(c){
+  const p=[];
+  p.push(c.maxf===c.historial[0][0]
+    ? `<p>Salió en <strong>${fecha(c.lanzamiento||c.historial[0][0])}</strong> a unos <strong>${usd(c.ini)}</strong>, y ese fue su precio más alto: <strong>nunca volvió a valer tanto</strong>. Hoy está en <strong>${usd(c.hoy)}</strong>.</p>`
+    : `<p>Salió en <strong>${fecha(c.lanzamiento||c.historial[0][0])}</strong> a unos <strong>${usd(c.ini)}</strong>. Su mejor momento fue en <strong>${fecha(c.maxf)}</strong>, cuando llegó a <strong>${usd(c.max)}</strong>. Hoy está en <strong>${usd(c.hoy)}</strong>.</p>`);
+  if(c.historial.length<8) p.push(`<p>Ojo: esta carta salió hace pocos meses, así que su gráfica todavía es corta.</p>`);
+  if(c.desdeMax<=-50) p.push(`<p>Perdió <strong>${Math.round(-c.desdeMax)} %</strong> desde su máximo. Quien la compró en el pico hoy tiene menos de la mitad de su dinero. Así se ve el final de una fiebre.</p>`);
+  else if(c.desdeMax<=-20) p.push(`<p>Bajó <strong>${Math.round(-c.desdeMax)} %</strong> desde su máximo: la misma corrección que está viviendo todo el mercado moderno en 2026.</p>`);
+  else p.push(`<p>Está cerca de su máximo (${pct(c.desdeMax)}). Es de las que mejor aguantan, normalmente porque es de las más bonitas o difíciles de sacar de su set. Si piensas vender, este tipo de carta se vende mejor cuando todavía está arriba.</p>`);
+  if(c.desdeIni<-30) p.push(`<p>Incluso comparada con el día que salió vale menos (${pct(c.desdeIni)}). Comprarla sola, al precio de lanzamiento, habría sido mala inversión.</p>`);
+  else if(c.desdeIni>30) p.push(`<p>Comparada con su lanzamiento todavía vale más (${pct(c.desdeIni)}): quien la sacó de un sobre al principio y la vendió en el pico hizo buen negocio. El truco siempre es <em>cuándo</em> vender.</p>`);
+  if(c.f<1) p.push(`<p>La tuya está en <strong>${IDIOMA[c.idioma]}</strong>. Las versiones que no son en inglés suelen venderse más baratas porque hay menos compradores: la tuya vale aproximadamente <strong>${mxn(c.tuya*TC)}</strong>.</p>`);
+  else p.push(`<p>En pesos, la tuya vale aproximadamente <strong>${mxn(c.tuya*TC)}</strong> en el mercado.</p>`);
+  if(c.psa10_usd) p.push(`<p>Calificada como PSA 10 (perfecta) se vende en unos ${usd(c.psa10_usd)}, pero calificar cuesta y la mayoría de las cartas no sacan 10.</p>`);
+  if(c.nota_marcos) p.push(`<p>${c.nota_marcos}</p>`);
+  return p.join('');
+}
+
+let filtro='todas', abierta=null;
+function pinta(){
+  let lista=cartas;
+  if(filtro==='top') lista=cartas.slice(0,10);
+  if(filtro==='cayeron') lista=[...cartas].sort((a,b)=>a.desdeMax-b.desdeMax).slice(0,12);
+  if(filtro==='aguantan') lista=cartas.filter(c=>c.desdeMax>-15);
+  $('tabla').innerHTML = lista.map(c=>{
+    const fila=`<tr class="carta" tabindex="0" data-id="${c.id}" aria-expanded="${abierta===c.id}"><td><div class="nombre">${c.nombre}${c.f<1?`<span class="badge">${c.idioma.toUpperCase()}</span>`:''}${c.confirmar?'<span class="badge conf">¿cuál es?</span>':''}</div><div class="set">${c.set||''} ${c.numero?'· '+c.numero:''}</div></td><td class="r hide-m num">${usd(c.ini)}</td><td class="r hide-m num">${usd(c.max)}</td><td class="r num">${usd(c.hoy)}</td><td class="r num ${c.desdeMax<-10?'down':'up'}">${pct(c.desdeMax)}</td></tr>`;
+    const det = abierta===c.id ? `<tr class="detalle"><td colspan="5"><div class="detalle-grid"><div>${grafica(c)}</div><div class="detalle">${explica(c)}${c.url?`<p><a href="${c.url}" target="_blank" rel="noopener">Ver en PriceCharting</a></p>`:''}</div></div></td></tr>` : '';
+    return fila+det;
+  }).join('') || '<tr><td colspan="5" class="vacio">Ninguna carta en este grupo.</td></tr>';
+}
+$('tabla').addEventListener('click',e=>{const tr=e.target.closest('tr.carta'); if(!tr) return; abierta = abierta===tr.dataset.id?null:tr.dataset.id; pinta();});
+$('tabla').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr.carta')){e.preventDefault();e.target.click();}});
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');filtro=b.dataset.f;abierta=null;pinta();}));
+const hc=location.hash.match(/^#carta-(.+)$/); if(hc&&cartas.some(c=>c.id===hc[1])){abierta=hc[1];}
+pinta();
+if(abierta) setTimeout(()=>document.querySelector(`tr.carta[data-id="${abierta}"]`)?.scrollIntoView({block:'start'}),50);
+
+// --- gráfica del mercado (ilustrativa)
+(function(){
+  const años=[1999,2000,2001,2003,2006,2010,2014,2016,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+  const ant=[70,60,25,15,15,20,40,100,170,220,450,900,700,720,950,1150,1250];
+  const mod=[null,null,null,null,null,null,null,null,null,null,180,380,240,210,290,360,240];
+  const W=760,H=320,P={l:48,r:20,t:20,b:36},vmax=1300;
+  const x=a=>P.l+(W-P.l-P.r)*(a-1999)/(2026-1999), y=v=>H-P.b-(H-P.t-P.b)*v/vmax;
+  let s='';
+  [0,300,600,900,1200].forEach(v=>{s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff14"/><text x="${P.l-8}" y="${y(v)+4}" fill="#8790b5" font-size="14" text-anchor="end">${v}</text>`;});
+  [1999,2005,2010,2016,2021,2026].forEach(a=>s+=`<text x="${x(a)}" y="${H-12}" fill="#8790b5" font-size="14" text-anchor="middle">${a}</text>`);
+  const path=(arr,col,w)=>{let d='';arr.forEach((v,i)=>{if(v==null)return;d+=(d?'L':'M')+x(años[i]).toFixed(1)+' '+y(v).toFixed(1)+' ';});return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;};
+  s+=path(ant,'#ffd166',2.4)+path(mod,'#c9ff77',3);
+  const lab=(a,v,t,col)=>s+=`<circle cx="${x(a)}" cy="${y(v)}" r="4" fill="${col}"/><text x="${x(a)}" y="${y(v)-10}" fill="${col}" font-size="14" font-weight="700" text-anchor="middle">${t}</text>`;
+  lab(1999,70,'Primera fiebre','#b8c0df'); lab(2016,100,'Pokémon GO','#b8c0df'); lab(2021,380,'Pandemia','#c9ff77'); lab(2025,360,'Pico 2025','#c9ff77'); lab(2026,240,'Hoy','#ff8a5c');
+  s+=`<text x="${x(2003)}" y="${y(1180)}" fill="#ffd166" font-size="14" font-weight="700">— Cartas antiguas (1999–2003)</text><text x="${x(2003)}" y="${y(1080)}" fill="#c9ff77" font-size="14" font-weight="700">— Cartas modernas (2020 en adelante)</text>`;
+  document.getElementById('g-mercado').innerHTML=s;
+})();
+
+// --- burbuja
+(function(){
+  const W=760,H=300;
+  const d='M30 250 C120 248 160 235 210 215 C250 200 270 215 300 190 C340 150 370 60 410 40 C430 32 440 60 455 110 C470 160 480 150 495 140 C515 128 530 190 560 235 C600 262 660 255 730 245';
+  let s=`<path d="${d}" fill="none" stroke="#c9ff77" stroke-width="3"/>`;
+  const t=(x,y,a,b,col='#b8c0df')=>s+=`<text x="${x}" y="${y}" fill="${col}" font-size="13" font-weight="700" text-anchor="middle">${a}</text><text x="${x}" y="${y+16}" fill="#8790b5" font-size="14" text-anchor="middle">${b}</text>`;
+  t(110,212,'Silencio','compran los que saben');
+  t(255,170,'Se dan cuenta','sale en noticias');
+  t(410,24,'Manía','«esto solo sube»','#ffd166');
+  t(520,115,'Falsa esperanza','«solo es un rebote»');
+  t(640,220,'Pánico y regreso','todos venden','#ff8a5c');
+  s+=`<text x="560" y="290" fill="#ff8a5c" font-size="14" font-weight="700" text-anchor="middle">← Las cartas modernas, 2026</text>`;
+  document.getElementById('g-burbuja').innerHTML=s;
+})();
+
+// --- índice Collector Nation
+(function(){
+  const d=[['Pokémon antiguo',20.1],['Deportivas antiguas',5.7],['Deportivas modernas',-2.4],['Pokémon reciente',-31.5],['Deportivas recién lanzadas',-42.9]];
+  const W=760,H=260,cx=430,esc=6.2; let s=`<line x1="${cx}" x2="${cx}" y1="10" y2="${H-10}" stroke="#ffffff33"/>`;
+  d.forEach(([n,v],i)=>{const y=24+i*46,w=Math.abs(v)*esc,col=v>=0?'#c9ff77':'#ff8a5c',x=v>=0?cx:cx-w;
+    s+=`<text x="${v>=0?cx-12:cx+12}" y="${y+18}" fill="${/Pokémon/.test(n)?'#f7f8ff':'#b8c0df'}" font-size="13" font-weight="${/Pokémon/.test(n)?700:500}" text-anchor="${v>=0?'end':'start'}">${n}</text><rect x="${x}" y="${y}" width="${w}" height="26" rx="4" fill="${col}"/><text x="${v>=0?cx+w+8:cx-w-8}" y="${y+18}" fill="${col}" font-size="13" font-weight="700" text-anchor="${v>=0?'start':'end'}">${v>0?'+':''}${v} %</text>`;});
+  document.getElementById('g-indice').innerHTML=s;
+})();
+
+// --- calculadoras
+function calc1(){
+  const m=+$('c-monto').value,a=+$('c-anios').value;
+  $('o-monto').textContent=mxn(m); $('o-anios').textContent=a+(a===1?' año':' años');
+  $('r-cetes').textContent=mxn(m*Math.pow(1.062,a));
+  $('r-cartas').textContent=mxn(m*Math.pow(.85,a));
+  $('r-colchon').textContent=mxn(m/Math.pow(1.04,a))+' de poder de compra';
+}
+function calc2(){
+  const m=+$('c-mes').value,r=+$('c-tasa').value/100/12;
+  $('o-mes').textContent=mxn(m); $('o-tasa').textContent=$('c-tasa').value+' %';
+  const fv=n=>m*((Math.pow(1+r,n)-1)/r);
+  $('r-5').textContent=mxn(fv(60)); $('r-10').textContent=mxn(fv(120)); $('r-20').textContent=mxn(fv(240));
+  $('r-nota').textContent='En 20 años habrías puesto '+mxn(m*240)+' de tu bolsillo. Todo lo demás, '+mxn(fv(240)-m*240)+', lo ganaste por el interés compuesto.';
+}
+['c-monto','c-anios'].forEach(i=>$(i).addEventListener('input',calc1));
+['c-mes','c-tasa'].forEach(i=>$(i).addEventListener('input',calc2));
+calc1(); calc2();
+
+// --- índice activo
+const secs=[...document.querySelectorAll('article section[id]')], links=[...document.querySelectorAll('nav.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+
+// --- preguntas
+const ta=$('q-texto'), est=$('q-estado'), gh=$('q-github');
+try{ta.value=localStorage.getItem('marcos-pregunta')||'';}catch(e){}
+function actualiza(){
+  const t=ta.value.trim(), ok=t.length>3;
+  $('q-papa').disabled=!ok; $('q-copiar').disabled=!ok;
+  gh.setAttribute('aria-disabled',String(!ok));
+  gh.href=ok?'https://github.com/vaisork/MarcosYMatiasGameLab/issues/new?labels=pregunta-finanzas&title='+encodeURIComponent('Pregunta de Marcos: '+t.slice(0,60))+'&body='+encodeURIComponent(t):'#';
+  try{localStorage.setItem('marcos-pregunta',ta.value);}catch(e){}
+}
+ta.addEventListener('input',actualiza); actualiza();
+const textoPapa=()=>'Pregunta de Marcos (cartas y finanzas):\n'+ta.value.trim();
+$('q-papa').addEventListener('click',()=>{window.open('https://wa.me/?text='+encodeURIComponent(textoPapa()),'_blank','noopener');est.textContent='Se abrió WhatsApp con tu pregunta. Elige a papá y mándala.';});
+$('q-copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(textoPapa());est.textContent='Copiada. Pégasela a papá donde quieras.';}catch(e){est.textContent='No se pudo copiar; selecciona el texto y cópialo a mano.';}});
+gh.addEventListener('click',e=>{if(gh.getAttribute('aria-disabled')==='true'){e.preventDefault();est.textContent='Primero escribe tu pregunta.';}});
+const P=(window.PREGUNTAS||[]);
+$('respuestas').innerHTML = P.length ? P.map(p=>`<div class="pregunta"><p class="q">${p.pregunta}</p><div class="f">${p.fecha}</div><div class="a">${p.respuesta}</div></div>`).join('') : '<p class="vacio">Todavía no hay preguntas contestadas. La primera puede ser la tuya.</p>';
+})();
+</script>
+</body>
+</html>
