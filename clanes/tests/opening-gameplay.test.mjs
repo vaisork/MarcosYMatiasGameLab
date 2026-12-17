@@ -25,7 +25,7 @@ test('star boundaries: one advances, two requires no theft, three also requires 
   assert.equal(openingResult({ Carga: OPENING.goal }, 10800).winner, 1);
   assert.equal(openingResult({ Carga: OPENING.goal }, 10500, { penalty: 300 }).winner, 1);
 });
-test('first raid arrives in a paid pair at 1:15; finite stock and no replenishment', () => {
+test('first raid arrives in a paid pair at 0:40; finite stock and no replenishment', () => {
   const g = fresh(); step(g, OPENING.firstRaidTicks - 1); assert.equal(g.entities.filter(e => e.raid).length, 0);
   step(g); assert.equal(g.entities.filter(e => e.raid).length, 2); assert.equal(g.players[1].resources.Carga, 16 * 70); assert.equal(g.opening.reserve, 16);
   assert.equal(g.events.filter(e => e.type === 'raid-warning').length, 1);
@@ -147,4 +147,54 @@ test('workers sent to a busy parcel move to a free one instead of waiting', () =
   w.forEach(e => gather(g, e, 1));
   step(g, 900);
   assert.ok(new Set(w.filter(e => e.order?.action === 'gather').map(e => e.order.targetId)).size > 1);
+});
+
+test('§6.5: 80 carga, paid waves every 40 seconds or 60 in Brisa, including the first', () => {
+  assert.equal(OPENING.goal, 80);
+  for (const [difficulty,seconds] of [['Viento',40],['Brisa',60]]) {
+    const g=fresh(difficulty);
+    // Keep the crew out of the patrol route so a defeat does not stop the clock.
+    issue(g,{action:'move',ids:workers(g).map(e=>e.id),x:8,z:10});
+    for(let i=1;i<=3;i++) {
+      step(g,seconds*30-1);
+      assert.equal(g.opening.waves,i-1);
+      step(g);
+      assert.equal(g.opening.waves,i);
+      assert.equal(g.opening.reserve,18-2*i);
+    }
+  }
+});
+test('ash at 4:00 stops the far harvest until the player reassigns it', () => {
+  const g=fresh(), w=workers(g)[0], r=g.map.resources.find(n=>n.id===4);
+  g.opening.reserve=0;
+  step(g,240*30-1);
+  assert.equal(r.covered,undefined);
+  w.x=r.x; w.z=r.z;
+  assert.ok(gather(g,w,r.id).accepted);
+  step(g);
+  assert.ok(r.covered);
+  assert.equal(w.order,null);
+  assert.equal(gather(g,w,r.id).accepted,false);
+  assert.ok(gather(g,w,1).accepted);
+});
+test('sending everyone to the closest orchard once cannot earn three stars', () => {
+  const g=fresh();
+  workers(g).forEach(e=>gather(g,e));
+  step(g,OPENING.deadline);
+  assert.ok(g.result.stars<3);
+  assert.ok(g.opening.waves>=3);
+});
+
+test('Zancada uses the ground destination even when a parcel and a building share an ID', () => {
+  const g=fresh(), scout=g.entities.find(e=>e.name==='Zanquero'), r=g.map.resources[0];
+  const cmd=issue(g,{action:'ability',ids:[scout.id],targetId:r.id,x:r.x,z:r.z+1.2});
+  assert.ok(cmd.accepted);
+  assert.equal(scout.x,13);
+  assert.equal(scout.z,25.2);
+});
+test('harvest animation starts on arrival without a stale walking route', () => {
+  const g=fresh(), w=workers(g)[0];
+  gather(g,w);
+  until(g,()=>w.workTicks>0);
+  assert.equal(w.path.length,0);
 });

@@ -17,7 +17,7 @@ export function createGame({ seed = 917, catalog, mission = null, difficulty = '
     entities: [], players: [], commands: [], result: null, nextId: 1, events: [], eventId: 0 };
   if (opening) game.opening = { deposited: { Carga: 0, Cuarzo: 0 }, elapsed: 0, phase: 'harvest', choice: null,
     milestone: 0, thefts: 0, penalty: 0, deadline: (difficulty === 'Brisa' ? 420 : 360) * TICKS,
-    raidTicks: (difficulty === 'Brisa' ? 60 : 25) * TICKS, nextRaid: OPENING.firstRaidTicks + (difficulty === 'Brisa' ? 20 * TICKS : 0),
+    raidTicks: difficulty === 'Brisa' ? 60 * TICKS : OPENING.raidTicks, nextRaid: difficulty === 'Brisa' ? 60 * TICKS : OPENING.firstRaidTicks,
     reserve: 18, waves: 0, warned: false };
   for (const [id, clan, x, z] of [[0, 'Valdren', 8, 24], [1, opening ? 'Banda' : 'Brumak', 39, 24]]) {
     const p = { id, clan, resources: opening ? { Carga: id ? 18 * 70 : 0, Cuarzo: 0 } : { Carga: 650, Cuarzo: 220 }, population: opening && id ? 30 : 12, used: 0, buildings: [], queue: [], ai: !opening && id === 1 };
@@ -78,7 +78,9 @@ export function issue(game, command) {
   if (cmd.action === 'ability') units = units.filter(e => e.name === 'Zanquero' && !e.abilityCooldown);
   if (!units.length) return reject(game, cmd, 'no-unit', 'Selecciona tropas que puedan hacer esa tarea.');
   const node = cmd.action === 'gather' ? game.map.resources.find(r => r.id === cmd.targetId) : null;
-  const target = game.entities.find(e => e.id === cmd.targetId && alive(e));
+  // Resource and unit IDs occupy different namespaces. Ground commands use x/z only.
+  const target = ['attack','escort','build','repair'].includes(cmd.action)
+    ? game.entities.find(e => e.id === cmd.targetId && alive(e)) : null;
   if (cmd.action === 'gather' && (!node || node.amount <= 0 || node.covered)) return reject(game, cmd, 'empty-node', 'Ese huerto está vacío o cubierto. Elige otro.');
   if (['attack', 'escort', 'build', 'repair'].includes(cmd.action) && (!target || !visibleTo(game, 0, target) || (cmd.action === 'attack' ? target.owner === 0 : target.owner !== 0))) return reject(game, cmd, 'target', 'Elige un blanco visible apropiado.');
   if (['build', 'repair'].includes(cmd.action) && target.type !== 'building') return reject(game, cmd, 'target', 'Elige un edificio propio.');
@@ -178,6 +180,7 @@ function updateOpening(game) {
   }
   game.result = openingResult(s.deposited, s.elapsed, s);
   if (!game.result && !game.entities.some(e => e.owner === 0 && e.type === 'unit' && worker(e) && alive(e)) && game.players[0].resources.Carga < 20 && !game.players[0].queue.length) game.result = { winner: 1, stars: 0, bonuses: [false, false], reason: 'No quedan Hortelanos para recoger Carga.', hint: 'Usa Esconderse para retirar Hortelanos heridos y protege sus rutas.' };
+  if (game.result?.winner === 1 && s.thefts) game.result.hint = 'Manda a los Zanqueros por delante de los Hortelanos. Cada ladrón que escapa con Carga te quita 10 segundos.';
   if (game.result) { s.phase = game.result.winner ? 'lost' : 'won'; emit(game, game.result.winner ? 'defeat' : 'victory', game.result); }
 }
 
@@ -241,7 +244,7 @@ function updateRaider(game, e) {
     if (distance(e, target) <= e.stats.alcance && target.cargoKind === 'Carga' && target.cargo > 0) {
       r.stolen = Math.min(5, target.cargo); target.cargo -= r.stolen; e.cargo = r.stolen; e.cargoKind = 'Carga';
       game.opening.thefts++; r.phase = 'retreat'; e.path = [];
-      emit(game, 'theft', { unitId: target.id, x: e.x, z: e.z, message: '¡Robo de Carga! Intercepta al salteador antes del cruce.' }); return;
+      emit(game, 'theft', { unitId: target.id, amount: r.stolen, x: e.x, z: e.z, message: '¡Robo de Carga! Intercepta al salteador antes del cruce.' }); return;
     }
     chase(game, e, target); return;
   }
@@ -277,13 +280,18 @@ function updateUnit(game, e) {
       emit(game, 'deposit', { unitId: e.id, homeId: home.id, kind, amount, x: home.x, z: home.z });
       e.cargo = 0; e.cargoKind = null; route(game, e, node); return;
     }
-    if (node.amount <= 0 || node.covered) {
+    if (node.covered) {
+      e.order = null; e.path = []; e.workTicks = 0;
+      emit(game, 'worker-idle', { unitId: e.id }); return;
+    }
+    if (node.amount <= 0) {
       // Parcel spent: keep harvesting at the nearest parcel of the same kind before going idle.
       const next = game.map.resources.filter(n => n.kind === node.kind && n.amount > 0 && !n.covered).sort((x, y) => distance(e, x) - distance(e, y))[0];
       if (next) { order.targetId = next.id; e.path = []; e.workTicks = 0; route(game, e, next); return; }
       e.order = null; e.path = []; e.workTicks = 0; emit(game, 'worker-idle', { unitId: e.id }); return;
     }
     if (distance(e, node) > 1) { if (!e.path?.length) route(game, e, node); return move(e); }
+    e.path.length = 0;
     // Opening parcels have one harvest station: spreading workers beats stacking them.
     if (game.opening && game.entities.some(t => t.id < e.id && alive(t) && t.order?.action === 'gather' && t.order.targetId === node.id && !t.cargo && distance(t, node) <= 1)) {
       // Station busy: move on to the nearest free parcel instead of standing still.
@@ -303,6 +311,7 @@ function updateUnit(game, e) {
     const site = game.entities.find(b => b.id === order.targetId && b.owner === e.owner && alive(b));
     if (!site || site.complete && (order.action === 'build' || site.hp >= site.maxHp)) { e.order = null; return; }
     if (distance(e, site) > 1.6) { if (!e.path?.length) route(game, e, site); return move(e); }
+    e.path.length = 0;
     if (!site.complete) {
       const builders = game.entities.filter(u => alive(u) && u.order?.targetId === site.id && ['build', 'repair'].includes(u.order.action) && distance(u, site) <= 1.6);
       const rate = [1, .65, .4][builders.indexOf(e)]; if (rate) site.progress += rate / (site.stats.tiempo_s * TICKS);

@@ -1,6 +1,6 @@
 # Arquitectura técnica — Guerra de Clanes
 
-Estado: Etapa 0 no artística, retoma del 29/11/2026 sobre el WIP `e3b3cce5`. `src/render/three-view.mjs` usa Three.js 0.180.0 vendorizado en `vendor/three/`; la simulación sigue en módulos puros y sin dependencias gráficas. Las páginas `?prueba=50` (40 tropas + 10 salteadores en patrulla) y `?prueba=200` muestran mediana y p1 de FPS locales; no certifica rendimiento en teléfonos reales ni prepara conexión multijugador. Evidencia y límites de esta retoma en [VALIDACION_ETAPA0.md](VALIDACION_ETAPA0.md).
+Candidato local de Edran del 17/12/2026 sobre `a1f10f2f`. El cliente usa Three.js r180 y postprocessing 6.38.0 locales. Para medir, abrir `?prueba=50` (40 tropas y 10 salteadores en patrulla) o `?prueba=200`. La opción `?fps` muestra las mediciones en la misión. La consola y `window.clanesMetrics` informan FPS y llamadas WebGL del último dibujo 3D. La validación de Android requiere el equipo físico.
 
 ## Plataforma y módulos
 
@@ -20,13 +20,12 @@ Estado: Etapa 0 no artística, retoma del 29/11/2026 sobre el WIP `e3b3cce5`. `s
 
 ## Render 3D y presupuesto
 
-- Reutilizar geometrías y materiales. El prototipo agrupa celdas de terreno, agua, árboles y piezas por modelo con `InstancedMesh`; entidades fuera del frustum no actualizan matrices. Niebla cambia al revelar celdas, no cada frame. No hay sombras dinámicas ni LOD todavía.
-- Toon con `MeshToonMaterial` y rampa de cuatro tonos; contorno por extrusión de normales en back faces, solo en siluetas principales. No duplicar contorno en follaje pequeño ni cada accesorio.
-- Cámara ortográfica isométrica a 35°, centrada en el Nido al iniciar. Zoom inicial encuadra cerca de 14×10 celdas; el mínimo muestra el mapa completo. Unidades visibles conservan silueta de 0.6–0.9 celdas.
-- Iluminación hemisférica y direccional, sin sombras dinámicas. Evitar postprocesado caro en móvil; pixel ratio máximo 1.5.
-- Objetivo de prueba: 200 unidades y al menos 30 FPS. Este cambio añade culling por frustum y reduce actualizaciones de niebla; falta medirlo en Intel HD 5500. Registrar dispositivo, navegador, resolución, duración, mediana y percentil 1%; una captura no certifica rendimiento.
-- Presupuesto inicial por frame a 30 FPS: render GPU ≤22 ms; actualización de simulación ≤8 ms para 200 actores; interfaz/audio ≤3 ms; margen restante para GC y sistema. Límite de draw calls objetivo ≤80, memoria GPU ≤180 MB en móvil. Revalidar con arte final.
-- Adaptación: bajar primero resolución interna y LOD; después follaje y partículas; conservar tamaño de texto, contraste y feedback de selección.
+- `edran.mjs` carga glTF locales y calcula una textura de matrices por clip en el arranque. Cada vértice rígido usa la transformación de su articulación. El material usa atlas, AO, luz cálida por bandas y tinte de equipo. Un pase de postprocessing añade contornos de profundidad y gradación.
+- `fields.mjs` pinta caminos, parcelas y vegetación según la semilla. La acequia central vadeable tiene reflejos animados. Los obstáculos de agua profunda siguen la cuadrícula.
+- `three-view.mjs` agrupa mallas por modelo y distancia, con sombras de contacto instanciadas. El desplazamiento visual al coincidir dos tropas también se usa en el toque y la caja. El motor conserva las coordenadas lógicas.
+- Con menos de 33 píxeles CSS por celda se usa LOD1. Por debajo de 23, `distance.mjs` dibuja en Canvas las poses de esas mismas mallas capturadas desde ocho ángulos. Reutiliza el fondo hasta que cambien cámara, recursos o edificios. La niebla y la selección siguen actualizándose. En esta vista se congelan el viento y el agua entre actualizaciones del fondo. Las llamadas WebGL excluyen el HUD y la composición Canvas.
+- `feedback.mjs` recibe eventos de simulación para los clips de reacción, VFX y tonos de WebAudio. El primer toque o tecla habilita el audio.
+- El presupuesto de la misión es de 80 llamadas WebGL. Medir también p1 y mediana con el punto de vista indicado, pues un cambio de zoom cambia el coste.
 
 ## Cámara táctil e interfaz
 
@@ -42,18 +41,14 @@ Estado: Etapa 0 no artística, retoma del 29/11/2026 sobre el WIP `e3b3cce5`. `s
 - `La acequia seca`: cuatro Hortelanos y dos Zanqueros; 80 Carga depositada antes de 6:00 (Brisa 7:00). Dos salteadores cada 40 s (Brisa 60 s), aviso 20 s antes. Huerto lejano cubierto a 4:00; los otros a 5:00 y 5:30. Los robos que escapan restan 10 s.
 - La banda parte con una expedición finita de 18 y paga precio de catálogo por cada miembro; no recibe recursos ni curación periódica. Patrulla rutas fijas, solo persigue trabajadores visibles, roba hasta cinco de su carga y se retira herida, ante torre o cuatro defensores. Las tropas vencidas salen en estrellas y se eliminan definitivamente.
 - 1★ por objetivo; 2★ sin robos; 3★ además antes de 3:30. Gastar 20 Carga en el quinto Hortelano no reduce el total ya depositado. Un puesto de cosecha por huerto evita resolver la misión amontonando trabajadores; es una regla local de apertura, no de la futura economía completa.
-- Regresión de partida completa sin modificar recursos ni reloj: apertura desatendida pierde; defensa con reasignación al huerto cercano obtiene 2★ a 4:01; priorizar el lejano obtiene 3★ a 2:43. Estos escenarios no aíslan el efecto de defender: también varían las órdenes de reasignación. La IA, la retirada y los robos tienen pruebas independientes.
+- Regresión de partida completa sin modificar recursos ni reloj: apertura desatendida pierde; defensa con reasignación al huerto cercano obtiene 1★ con robo, priorizar el lejano obtiene 3★ en unos 182 segundos. Estos escenarios no aíslan el efecto de defender: también varían las órdenes de reasignación. La IA, la retirada y los robos tienen pruebas independientes.
 - Guardado local v3 con respaldo y mejor puntuación. El v2 de Semillas al alba no se migra por decisión del plan. Una estrella satisface el requisito previo, pero la misión 2 sigue sin implementación y bloqueada.
-- Se conservan las primitivas existentes; solo se añaden selección, vida, alcance de Zancada, distinción de salteadores, estrellas y polvo. El lote artístico, héroes completos, tecnologías y rosters futuros no se certifican aquí.
+- Las reservas son 35, 30 y 140. Una carga tarda 30 segundos y muestra el avance en amarillo. Agotar una parcela permite continuar en la siguiente. La ceniza deja libre al trabajador para que el jugador lo reasigne.
+- El encargo cubre cinco oficios y tres edificios. Las entidades de otros lotes usan modelos provisionales compartidos.
 
-## Streaming de arte y glTF
+## Producción del lote de Edran
 
-1. Bloquear silueta, escala, paleta y vista de lectura en concepto aprobado.
-2. Modelar y preparar malla base en Blender `/home/jdiaz/.local/bin/blender`; aplicar transformaciones, origen al suelo, nombres estables y escala 1 unidad = 1 metro.
-3. Exportar glTF 2.0 binario. Mantener texturas ≤1024 px por unidad/héroe y ≤512 px para props; atlas por clan. Preferir materiales simples, una textura base/normal/ORM si hace falta.
-4. Validar jerarquía, triángulos, materiales, UV, colisiones, animaciones, peso y licencia. LOD automático revisado visualmente; versión low-poly manual para figuras de lectura crítica.
-5. Optimizar por meshopt y KTX2/Basis en build. Comprimir sin alterar silueta toon; conservar fuente `.blend` fuera del paquete público si contiene capas de trabajo.
-6. Prueba visual con luz clara/oscura, zoom de juego y daltonismo; verificar nombres originales y que no haya recursos de terceros sin licencia.
+Ver [receta de Blender y glTF-Transform](../tools/arte/README.md). El arte se distribuye en glTF con buffers externos y un atlas PNG común. El exportador deduplica curvas y compacta atributos. Meshopt y KTX2 quedan fuera de esta versión.
 
 ## Carpetas propuestas
 

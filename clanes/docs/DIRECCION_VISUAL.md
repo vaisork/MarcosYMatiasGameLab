@@ -1,4 +1,10 @@
-# Guerra de Clanes: dirección visual de la escaramuza
+# Edran · La acequia seca · 17/12/2026
+
+La referencia vigente es la hoja concepto-3 de Javier y el apartado 8 de PLAN_DE_JUEGO. El lote de Valdren combina jubón acolchado, madera con veta, pañuelos rojos, herrajes y lino. El sombrero identifica al Hortelano, los zancos y escudo al Zanquero, la honda al Hondero y el carro reforzado al Carretero. La banda lleva capucha roja. El Granero Mayor tiene tejas rojas, el cobertizo amarillo deja visibles las pacas y la torre verde se alza sobre vigas cruzadas.
+
+Ver [arquitectura](ARQUITECTURA.md) y [receta del lote](../tools/arte/README.md). Las indicaciones siguientes documentan un prototipo retirado.
+
+## Histórico de la escaramuza
 
 La partida se lee como una maqueta de Nimbora: zonas de arena alrededor de las bases, lomas de piedra, copas agrupadas y agua turquesa. Las texturas de color salen de la semilla y no cambian la altura lógica, las rutas, los recursos ni la economía.
 

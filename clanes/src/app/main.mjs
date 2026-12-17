@@ -21,14 +21,21 @@ if (benchmark) {
   for (let i = 0; i < count; i++) spawnUnit(game, 0, ['Hortelano', 'Zanquero', 'Hondero de Surcos', 'Carretero'][i % 4], 8 + i % 10 * .75, 21 + Math.floor(i / 10) * .8);
   for (let i = 0; i < 10; i++) spawnUnit(game, 1, 'Salteador desesperado', 15 + i % 2 * .75, 21 + Math.floor(i / 2) * .8);
   // Repeatable moving load; no combat casualties can silently reduce the measured population.
+  // Both legs must end on land, including the return to the initial cell.
+  const land = point => {
+    while (game.map.terrain[Math.floor(point.z)*48+Math.floor(point.x)] === 2) point.x++;
+    return point;
+  };
   for (const e of game.entities.filter(e => e.type === 'unit')) {
-    const destination = { x: e.x + 2, z: e.z + 2 };
+    land(e);
+    const destination = land({ x: e.x + 2, z: e.z + 2 });
     e.order = { action: 'patrol', ...destination, origin: { x: e.x, z: e.z } };
     e.path = findPath(game.map, e.x, e.z, destination.x, destination.z);
   }
   step(game, 15);
 }
 export const view = new ThreeView($('#world'), game), selected = new Set();
+await view.ready;
 if (benchmark) { view.center.set(13, 0, 24); view.zoom = .35; view.resize(); }
 const chosen = () => game.entities.filter(e => selected.has(e.id) && e.owner === 0 && e.hp > 0);
 let infoTimer;
@@ -53,8 +60,8 @@ function select(ids, add = false, cycling = false) {
 }
 function candidates() {
   return game.entities.filter(e => visibleTo(game, 0, e)).map(e => {
-    const [x, y] = view.project(e.x + .5, e.z + .5);
-    const [edge] = view.project(e.x + (e.type === 'building' ? 1.8 : .95), e.z + .5);
+    const [x, y] = view.project(...view.position(e));
+    const [edge] = view.project(view.position(e)[0] + (e.type === 'building' ? 1.3 : .45), e.z + .5);
     return { id: e.id, entity: e, kind: e.type, owner: e.owner, x, y, radius: Math.abs(edge - x), visible: x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight };
   }).concat(game.map.resources.filter(r => !r.covered && r.amount && game.map.fog[0][Math.floor(r.z) * 48 + Math.floor(r.x)]).map(r => {
     const [x, y] = view.project(r.x + .5, r.z + .5);
@@ -72,7 +79,6 @@ function dispatch(command) {
   const result = issue(game, { ids: [...selected], ...command });
   if (result.accepted) {
     mode = null;
-    if (Number.isFinite(command.x)) cursorAt(...view.project(command.x, command.z), command.action);
   } else tell(result.message);
   hud(); return result.accepted;
 }
@@ -102,7 +108,7 @@ function mapTap(x, y, { double = false, hold = false, add = false, orderOnly = f
   }
   const order = mode ? { action: mode, ...point, targetId: target?.id } : smartOrder(chosen(), target, point);
   if (mode === 'attack' && target?.owner !== 1) order.action = 'attackMove';
-  if (order) { const ok = dispatch(order); record(ok); if (ok) cursorAt(x, y, order.action); }
+  if (order) { const ok = dispatch(order); record(ok); if (ok && order.action !== 'ability') cursorAt(x, y, order.action); }
   else record(false);
 }
 function updatePlacement(x, y) {
@@ -131,7 +137,7 @@ export const gestures = new Gestures(event => {
   else if (event.type === 'boxCancel') { $('#selection-box').hidden = true; boxEnd = null; }
   else if (event.type === 'placement') updatePlacement(event.x, event.y);
   else if (event.type === 'sheet') openSheet();
-}, { invert: true });   // Javier 29/11: un dedo mueve el mapa, dos hacen zoom; mantener y arrastrar = caja
+});
 const canvas = view.renderer.domElement;
 canvas.addEventListener('pointerdown', e => {
   if (e.button !== 0) return;
@@ -187,12 +193,12 @@ $('#pause').onclick = () => pause(); $('#home').onclick = () => view.home();
 $('#speed').onclick = () => { speed = speed === 1 ? 2 : 1; $('#speed').textContent = `${speed}×`; tell(`Práctica a ${speed}×. El reloj sigue el tiempo del juego.`); };
 function objective() {
   $('#settings').hidden = false; $('#details-title').textContent = mission?.title ?? 'Pruebas de Rutas';
-  $('#details-copy').textContent = mission ? `${mission.brief} ${game.opening.deadline === 420 * 30 ? `${OPENING.goal} Carga antes de 7:00 (Brisa).` : mission.objective} ${mission.bonuses.join(' ')} El huerto lejano se cubre a 4:00; cada salteador que escapa con carga resta 10 s. Un puesto de cosecha por huerto: reparte Hortelanos. Un dedo mueve el mapa; dos dedos hacen zoom; mantén y arrastra para agarrar tropas.` : 'Selecciona con caja y toca para ordenar. Ctrl+1–4 guarda grupos; F1 libres; F2 ejército.';
+  $('#details-copy').textContent = mission ? `${mission.brief} ${game.opening.deadline === 420 * 30 ? `${OPENING.goal} Carga antes de 7:00 (Brisa).` : mission.objective} ${mission.bonuses.join(' ')} El huerto lejano se cubre a 4:00; cada salteador que escapa con carga resta 10 s. Un puesto de cosecha por huerto: reparte Hortelanos. Arrastra con un dedo para seleccionar y con dos para mover el mapa o acercarte.` : 'Selecciona con caja y toca para ordenar. Ctrl+1–4 guarda grupos; F1 libres; F2 ejército.';
   $('#recruit').hidden = !mission; $('#details').showModal();
 }
 $('#objective').onclick = objective; $('#close-details').onclick = () => $('#details').close();
 $('#left-hand').onchange = e => document.body.classList.toggle('left-hand', e.target.checked);
-$('#invert').onchange = e => { gestures.cancel(); gestures.invert = e.target.checked; };
+$('#invert').onchange = e => { gestures.cancel(); gestures.invert = e.target.checked; hud(); };
 $('#recruit').onclick = () => { const ok = dispatch({ action: 'recruit' }); if (ok) { $('#details').close(); tell('Quinto Hortelano listo. Asígnale un huerto.'); } };
 function jumpAlert() { if (lastAlert) { view.center.set(lastAlert.x, 0, lastAlert.z); view.resize(); } }
 $('#alert').onclick = jumpAlert;
@@ -272,20 +278,21 @@ function hud() {
   const p = game.players[0], units = chosen(), building = units.find(e => e.type === 'building'), workers = units.some(e => e.stats.rol === 'trabajador');
   view.setRange(mode === 'ability' ? units.find(e => e.name === 'Zanquero' && !e.abilityCooldown) : null, 3);
   text($('#carga'), Math.floor(p.resources.Carga)); text($('#cuarzo'), Math.floor(p.resources.Cuarzo)); text($('#population'), `${p.used}/${p.population}`);
-  text($('#selection'), units.length ? `${units.length} · ${[...new Set(units.map(e => e.name))].join(', ')}` : 'Dibuja una caja para seleccionar');
+  text($('#selection'), units.length ? `${units.length} · ${[...new Set(units.map(e => e.name))].join(', ')}` : gestures.invert ? 'Mantén y arrastra para seleccionar' : 'Un dedo selecciona y dos mueven el mapa');
+  document.querySelector('.dock').classList.toggle('empty',!units.length);
   const types = [...new Set(units.map(e => e.name))];
-  portraitButtons.forEach((b, i) => {
+  if(units.length || !portraitButtons[0].hidden) portraitButtons.forEach((b, i) => {
     const name = types[i]; b.hidden = !name || i === 8 && types.length <= 8;
     if (b.hidden) return;
     const members = i === 8 ? units.filter(e => types.indexOf(e.name) >= 8) : units.filter(e => e.name === name);
-    b.dataset.ids = JSON.stringify(members.map(e => e.id)); b.title = name; b.setAttribute('aria-label', `${name}: ${members.length}`);
-    text(b.firstElementChild, i === 8 ? `+${members.length}` : `${name === 'Hortelano' ? '♧' : name === 'Zanquero' ? '↗' : name === 'Carretero' ? '▣' : '◉'} ×${members.length}`);
+    b.dataset.portrait = name; b.dataset.ids = JSON.stringify(members.map(e => e.id)); b.title = name; b.setAttribute('aria-label', `${name}: ${members.length}`);
+    text(b.firstElementChild, i === 8 ? `+${members.length}` : `×${members.length}`);
     b.lastElementChild.value = members.reduce((n, e) => n + e.hp / e.maxHp, 0) / members.length;
   });
   let actions = building ? [['Hortelano', 'train:Hortelano'], ['Zanquero', 'train:Zanquero'], ['Hondero', 'train:Hondero de Surcos'], ['Carretero', 'train:Carretero'], ['Reunión', 'rally'], ['Hoja', 'sheet'], ['Cancelar cola', 'cancelQueue'], ['X', 'cancel']]
     : workers ? [['Recolectar', 'gather'], ['Construir', 'build'], ['Reparar', 'repair'], ['Esconderse', 'hide'], ['Parar', 'stop'], ['Mover', 'move'], ['+', 'add'], ['X', 'cancel']]
     : [['Atacar', 'attack'], ['Mantener', 'hold'], ['Reunir', 'rally'], ['Parar', 'stop'], ['Zancada', 'ability'], ['Hoja', 'sheet'], ['+', 'add'], ['X', 'cancel']];
-  actions.forEach(([label, action], i) => {
+  if(units.length) actions.forEach(([label, action], i) => {
     if (action === 'ability') { const scouts = units.filter(e => e.name === 'Zanquero'); if (scouts.length && scouts.every(e => e.abilityCooldown)) label = `Zancada ${Math.ceil(Math.min(...scouts.map(e => e.abilityCooldown)) / 30)}s`; }
     const b = actionButtons[i]; text(b, label); b.dataset.action = action; b.title = descriptions[action] ?? label;
     b.disabled = !!game.result || !units.length && !['sheet', 'cancel', 'add'].includes(action) || action === 'ability' && !units.some(e => e.name === 'Zanquero' && !e.abilityCooldown) || action === 'cancelQueue' && !p.queue.length || action.startsWith('train:') && !['centro', 'produccion'].includes(building?.stats.rol);
@@ -310,7 +317,8 @@ function persistResult() {
   const ok = saveMission(storage, mission.id, game.result.stars); text($('#save-status'), ok ? 'Mejor resultado guardado. Una estrella permite avanzar cuando esté lista la misión 2.' : 'No se pudo guardar en este dispositivo.'); $('#retry-save').hidden = ok;
 }
 function showResult() {
-  resultShown = true; text($('#result-title'), game.result.winner === 0 ? '¡Misión cumplida!' : 'Inténtalo de nuevo'); text($('#result-rating'), game.result.stars == null ? game.result.reason : `${'★'.repeat(game.result.stars)} ${game.result.stars}/3 estrellas`);
+  resultShown = true; text($('#result-title'), game.result.winner === 0 ? '¡Misión cumplida!' : 'Inténtalo de nuevo'); text($('#result-rating'), game.result.stars == null ? game.result.reason : `${game.result.stars}/3 estrellas`);
+  $('#result-rating').dataset.stars = game.result.stars == null ? '' : '★'.repeat(game.result.stars)+'☆'.repeat(3-game.result.stars);
   text($('#result-hint'), game.result.hint ?? game.result.reason); if (mission && game.result.winner === 0) persistResult(); $('#mission-result').showModal();
 }
 $('#retry-save').onclick = persistResult; $('#replay').onclick = () => location.reload();
@@ -318,6 +326,7 @@ $('#mission-result').addEventListener('cancel', e => e.preventDefault());
 function events() {
   for (const event of game.events) {
     if (event.id <= lastEvent) continue; lastEvent = event.id;
+    if (event.type==='raid-warning' && game.tick-event.tick>=600) continue;
     if (['raid-warning', 'theft', 'escaped', 'dust'].includes(event.type)) tell(event.message);
     if (event.type === 'attacked' && game.entities.some(e => e.id === event.unitId && e.owner === 0) || ['raid-warning', 'theft'].includes(event.type)) {
       lastAlert = { ...event, until: performance.now() + 8000 }; view.alert = lastAlert; view.mapDirty = true;
@@ -349,7 +358,7 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(true); gestures.cancel(); } });
 window.addEventListener('blur', () => { gestures.cancel(); additive = plusHeld = false; });
-$('#fps').hidden = !benchmark;
+$('#fps').hidden = !benchmark && !params.has('fps');
 let fpsAt = performance.now();
 function frame(now) {
   const dt = now - previous; previous = now; gestures.tick(now);
@@ -363,10 +372,21 @@ function frame(now) {
   }
   view.draw(selected); events();
   if (now - lastHud >= 100) { hud(); lastHud = now; }
-  if (benchmark && dt > 0) {
+  if (dt > 0) {
     stats.frames.push(dt); if (stats.frames.length > 3600) stats.frames.shift();
-    if (now - fpsAt >= 1000) { const sorted = [...stats.frames].sort((a, b) => a - b); stats.medianFPS = 1000 / sorted[Math.floor(sorted.length * .5)]; stats.p1FPS = 1000 / sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * .99))]; text($('#fps'), `${game.entities.filter(e => e.type === 'unit').length} tropas · mediana ${stats.medianFPS.toFixed(1)} · p1 ${stats.p1FPS.toFixed(1)} FPS`); fpsAt = now; }
+    if (now - fpsAt >= 1000) {
+      const sorted = [...stats.frames].sort((a, b) => a - b);
+      stats.medianFPS = 1000 / sorted[Math.floor(sorted.length * .5)];
+      stats.p1FPS = 1000 / sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * .99))];
+      text($('#fps'), `${game.entities.filter(e => e.type === 'unit').length} tropas · mediana ${stats.medianFPS.toFixed(1)} · p1 ${stats.p1FPS.toFixed(1)} FPS`);
+      stats.drawCalls = view.renderer.info.render.calls;
+      stats.triangles = view.renderer.info.render.triangles;
+      if (benchmark || params.has('fps')) console.info('[Clanes]', $('#fps').textContent, stats.drawCalls, 'draw calls');
+      fpsAt = now;
+    }
   }
   requestAnimationFrame(frame);
 }
-hud(); tell('Un dedo: mover el mapa · dos: zoom · mantén y arrastra: agarrar tropas. Ovi: «Reparte la cosecha y cuida a quienes la llevan».', 9000); requestAnimationFrame(frame);
+hud();
+if (mission) tell('Ovi «Reparte la cosecha entre huertos. ¡Que los Zanqueros vayan delante!»', 5200);
+requestAnimationFrame(frame);
