@@ -12,6 +12,10 @@ export class ThreeView {
   constructor(host, game) {
     this.game = game;
     this.offsets = new Map();
+    this.cells = new Map();
+    this.clusters = [];
+    this.units = [];
+    this.actors = [];
     this.fx = new Feedback();
     this.dawn = !!game.opening;
     this.center = new THREE.Vector3(10.29,0,23.47);
@@ -29,7 +33,11 @@ export class ThreeView {
     overlay.style.cssText='position:absolute;inset:0;pointer-events:none';
     const mist=overlay.cloneNode();
     host.append(mist,overlay);
+    mist.width=mist.height=48;
+    mist.style.cssText+=';width:48px;height:48px;transform-origin:0 0;will-change:transform';
     this.mist=mist.getContext('2d');
+    this.sight=this.mist.createImageData(48,48);
+    this.sightColors=new Uint32Array(this.sight.data.buffer);
     this.ink=overlay.getContext('2d',{willReadFrequently:true});
     this.composer = finish(this.renderer,this.scene,this.camera);
     this.land = fields(this.scene,game,this.time);
@@ -37,7 +45,17 @@ export class ThreeView {
     this.buildShadows();
     this.resize();
     window.addEventListener('resize', () => this.resize());
-    this.ready = batches(this.scene,this.time).then(result => { this.models = result; });
+    this.ready = this.prepare();
+  }
+  async prepare() {
+    this.models=await batches(this.scene,this.time);
+    // Include instanceColor in every shader variant, even for future reinforcements.
+    for(const batch of Object.values(this.models)) batch.add(0,0,1);
+    this.shadows.count=0;
+    await this.renderer.compileAsync(this.scene,this.camera);
+    this.impostor=await distantAtlas(this);
+    // Upload the remaining geometries and warm the depth/grade pass before the clock starts.
+    this.render(0);
   }
   buildShadows() {
     const canvas=document.createElement('canvas');
@@ -120,8 +138,8 @@ export class ThreeView {
   resize() {
     if (this.w!==innerWidth || this.h!==innerHeight) {
       this.w=innerWidth;this.h=innerHeight;
-      this.ink.canvas.width=this.mist.canvas.width=this.w;
-      this.ink.canvas.height=this.mist.canvas.height=this.h;
+      this.ink.canvas.width=this.w;
+      this.ink.canvas.height=this.h;
       this.composer.setSize(this.w,this.h);
     }
     this.velocity.set(0,0);
@@ -187,11 +205,16 @@ export class ThreeView {
   }
   spread() {
     this.offsets.clear();
-    const groups = new Map();
+    const groups=this.cells;
+    groups.clear();
     for(const e of this.game.entities) {
       if(e.type!=='unit' || !visibleTo(this.game,0,e)) continue;
       const key=Math.round(2*e.x)+128*Math.round(2*e.z);
-      if(!groups.has(key)) groups.set(key,[]);
+      if(!groups.has(key)) {
+        const list=this.clusters[groups.size] ??= [];
+        list.length=0;
+        groups.set(key,list);
+      }
       groups.get(key).push(e);
     }
     for(const list of groups.values()) if(list.length>1) {
@@ -208,12 +231,17 @@ export class ThreeView {
     const {game,models}=this, tick=game.tick, fog=game.map.fog[0];
     this.time.value=tick/30;
     const distant=this.h/this.camera.top<46;
-    if (distant && !this.impostor) this.impostor=distantAtlas(this);
-    this.ink.clearRect(0,0,this.w,this.h);
+    // Poses, water and VFX are sampled at simulation ticks. Still respond to
+    // camera movement and commands between ticks, including tactical pause.
+    if (this.drawnTick===tick && !this.dirty && !this.mapDirty && !this.overlayDirty && this.fx.last===game.eventId) return;
+    this.drawnTick=tick;
+    this.overlayDirty=false;
+    if(this.painted) this.ink.clearRect(0,0,this.w,this.h);
     if (this.lastFogTick!==Math.floor(tick/15) || this.dirty) {
       this.lastFogTick=Math.floor(tick/15);
       this.mist.canvas.hidden=!distant;
-      this.land.update(distant);this.mapDirty=true;
+      this.mapDirty=true;
+      if(!distant) this.land.update(false);
       if (distant) {
         mapMist(this,fog);
         const resources=game.map.resources.map(r=>r.covered?2:r.amount && fog[r.z*48+r.x]?1:0);
@@ -225,37 +253,49 @@ export class ThreeView {
     }
     if(this.mapDirty) this.drawMinimap(fog);
     const refresh=!distant || this.dirty || this.ghost;
-    if(refresh) this.environment(fog);
+    if(refresh) {
+      if(distant) this.land.update(true);
+      this.environment(fog);
+    }
     this.fx.events(game);
     this.spread();
-    const units=[], actors=[];
+    const {units,actors}=this;
+    actors.length=0;
+    let count=0;
     for (const e of game.entities) {
-      const [x,z]=this.position(e), unit=e.type==='unit';
+      const unit=e.type==='unit';
+      const offset=this.offsets.get(e.id);
+      const x=offset?.[0] ?? e.x+.5, z=offset?.[1] ?? e.z+.5;
       if (!unit && !refresh) continue;
       if ((!visibleTo(game,0,e) && !(e.stars>0 && fog[Math.floor(z-.5)*48+Math.floor(x-.5)]===2)) || !this.visible(x,z,unit?1.6:4)) continue;
       const moving=e.path.length>0;
       const reaction=this.fx.reaction.get(e.id);
-      if(!distant || selected.has(e.id) || e.hp<e.maxHp || e.cargo || e.workTicks || e.owner) actors.push(e);
+      const bar=distant && unit && e.owner && !e.cargo && e.hp>0;
+      if(!bar && (!distant || selected.has(e.id) || e.hp<e.maxHp || e.cargo || e.workTicks || e.owner)) actors.push(e);
       const angle=reaction?.clip==='atacar'?Math.atan2(reaction.x-e.x,reaction.z-e.z):moving?Math.atan2(e.path[0][0]-e.x,e.path[0][1]-e.z):e.owner?-1:unit ? .67 : .11;
       const work=e.workTicks || e.order?.action==='build' || !e.complete;
       const clip=e.stars?'casa':reaction?.clip ?? (moving?'caminar':work?'trabajar':'idle');
       const elapsed=e.stars?(20-e.stars)/30:reaction?(tick-reaction.tick)/30:this.time.value+e.id*.31;
       const key=model(e)+(unit && this.h/this.camera.top<66?'-lod':'');
       if (unit && distant) {
-        const [u,v]=this.project(x,z,0);
-        units.push([key,u,v,angle,clip,elapsed]);
+        const item=units[count++] ??= {};
+        item.key=key;item.angle=angle;item.clip=clip;item.elapsed=elapsed;
+        item.hp=bar?e.hp/e.maxHp:0;
+        scratch.set(x,0,z).project(this.camera);
+        item.x=(scratch.x+1)*this.w/2;item.y=(1-scratch.y)*this.h/2;
         continue;
       }
-      models[key].add(x,z,unit ? .45 : e.complete ? .94 : .62,angle,clip,elapsed,e.owner?0xffbbbb:0xffffff);
+      models[key].add(x,z,unit ? .45 : e.complete ? .94 : .62,angle,clip,elapsed,0xffffff);
       this.shade(x,z,unit ? .84 : 2.85);
     }
     if(refresh) this.render(dt);
     this.dirty=false;
     if (distant) {
-
-      units.sort((a,b)=>a[2]-b[2]);
-      for(const unit of units) this.impostor(this.ink,...unit);
+      units.length=count;
+      units.sort((a,b)=>a.y-b.y);
     }
+    this.impostor(distant?units:null);
+    this.painted=actors.length>0 || this.fx.count>0;
     for (const e of actors) this.fx.unit(this,e,selected,e.path.length>0);
     this.fx.paint(this);
   }
@@ -291,8 +331,16 @@ export class ThreeView {
     const {models,shadows}=this;
     for (const {mesh,frames} of Object.values(models)) {
       mesh.visible=mesh.count>0;
-      if(mesh.visible) mesh.instanceMatrix.needsUpdate=mesh.instanceColor.needsUpdate=frames.needsUpdate=true;
+      if(mesh.visible) {
+        for(const attr of [mesh.instanceMatrix,mesh.instanceColor,frames]) {
+          attr.clearUpdateRanges();
+          attr.addUpdateRange(0,mesh.count*attr.itemSize);
+          attr.needsUpdate=true;
+        }
+      }
     }
+    shadows.instanceMatrix.clearUpdateRanges();
+    if(shadows.count) shadows.instanceMatrix.addUpdateRange(0,shadows.count*16);
     shadows.instanceMatrix.needsUpdate=true;
     this.renderer.info.reset();
     this.composer.render(dt);

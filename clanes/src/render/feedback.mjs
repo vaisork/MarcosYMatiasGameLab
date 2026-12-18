@@ -57,8 +57,23 @@ function spark(ctx,x,y,size,angle,star) {
 export class Feedback {
   constructor() {
     this.last=0;
-    this.effects=[];
+    // A burst needs one slot per event. Its nine sparks share a painted sprite.
+    this.effects=Array.from({length:128},()=>({}));
+    this.count=0;
+    const sprites=document.createElement('canvas');
+    sprites.width=96;sprites.height=48;
+    const ctx=sprites.getContext('2d',{willReadFrequently:true});
+    spark(ctx,24,24,20,0,false);
+    spark(ctx,72,24,20,0,true);
+    this.sprites=sprites;
     this.reaction=new Map();
+  }
+  spark(ctx,x,y,size,angle,star) {
+    ctx.save();
+    ctx.translate(x,y);ctx.rotate(angle);
+    const r=size*1.2;
+    ctx.drawImage(this.sprites,star?48:0,0,48,48,-r,-r,2*r,2*r);
+    ctx.restore();
   }
   events(game) {
     if(this.last===game.eventId && !this.reaction.size) return;
@@ -76,7 +91,11 @@ export class Feedback {
       }
       sound(event.action==='ability' && type==='order-confirmed'?'ability':type);
       if (['attacked','defeated','deposit','theft','order-confirmed','dust'].includes(type) && Number.isFinite(x)) {
-        this.effects.push(event);
+        if(this.count<this.effects.length) {
+          const slot=this.effects[this.count++];
+          slot.type=type;slot.tick=tick;slot.x=x;slot.z=z;
+          slot.action=event.action;slot.id=event.id;slot.amount=event.amount;
+        }
       }
     }
     this.last=game.eventId;
@@ -106,10 +125,16 @@ export class Feedback {
   }
   paint(view) {
     const ctx=view.ink,game=view.game;
-    this.effects=this.effects.filter(event=>{
+    for(let i=0;i<this.count;) {
+      const event=this.effects[i];
       const {type,action}=event;
       const t=(game.tick-event.tick)/(type==='attacked'?13:type==='defeated'?26:30);
-      if(t>=1) return false;
+      if(t>=1) {
+        this.effects[i]=this.effects[--this.count];
+        this.effects[this.count]=event;
+        continue;
+      }
+      i++;
       const [x,y]=view.project(event.x+.5,event.z+.5,type==='order-confirmed'?0:.68);
       ctx.globalAlpha=Math.min(1,(1-t)*2.5);
       if(type==='order-confirmed') {
@@ -117,18 +142,18 @@ export class Feedback {
         const color=jump?'#97ffff':action==='attack'?'#ff7052':'#fff776';
         ring(ctx,x,y,10+24*t,color,3);
         ring(ctx,x,y,6+10*(1-t),'#fffbdf',1);
-        if (jump) for(let i=0;i<9;i++) spark(ctx,x+Math.cos(i*2.4)*34*t,y-78*t+Math.sin(i)*21,6,t,false);
+        if (jump) for(let i=0;i<9;i++) this.spark(ctx,x+Math.cos(i*2.4)*34*t,y-78*t+Math.sin(i)*21,6,t,false);
       } else if(type==='deposit'||type==='theft'||type==='dust') {
         label(ctx,type==='dust'?'Ceniza':type==='deposit'?'+'+event.amount:'−'+event.amount,x,y-27-t*34,type==='theft'?'#ff8f61':'#ffe767');
       } else {
         const star=type==='defeated';
         for(let i=0;i<9;i++) {
           const a=i*2.4+event.id,r=(star?58:39)*Math.sqrt(t)*(i%2?.62:1);
-          spark(ctx,x+r*Math.cos(a),y+r*Math.sin(a)-(star?t*58:0),star?9:6*(1-t),a+t*3,star);
+          this.spark(ctx,x+r*Math.cos(a),y+r*Math.sin(a)-(star?t*58:0),star?9:6*(1-t),a+t*3,star);
         }
-        if(!star) spark(ctx,x,y,18*(1-t),.27+t,false);
+        if(!star) this.spark(ctx,x,y,18*(1-t),.27+t,false);
       }
-      ctx.globalAlpha=1;return true;
-    });
+      ctx.globalAlpha=1;
+    }
   }
 }

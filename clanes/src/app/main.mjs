@@ -168,6 +168,8 @@ function center(ids) {
   const units = game.entities.filter(e => ids.has(e.id) && e.hp > 0); if (!units.length) return;
   view.center.set(units.reduce((n, e) => n + e.x, 0) / units.length, 0, units.reduce((n, e) => n + e.z, 0) / units.length); view.resize();
 }
+const toggleGroups = $('#toggle-groups');
+toggleGroups.onclick = () => toggleGroups.setAttribute('aria-expanded', String(toggleGroups.getAttribute('aria-expanded') !== 'true'));
 function groupSelect(n) { select([...groups.get(n)].filter(id => game.entities.some(e => e.id === id && e.hp > 0))); }
 function groupAssign(n) { groups.set(n, new Set(chosen().map(e => e.id))); navigator.vibrate?.(25); tell(`Grupo ${n} guardado.`); hud(); }
 for (const button of document.querySelectorAll('[data-group]')) {
@@ -273,7 +275,8 @@ $('#open-sheet').addEventListener('pointerdown', e => { swipeStart = e.clientY; 
 $('#open-sheet').addEventListener('pointermove', e => { if (swipeStart != null && swipeStart - e.clientY >= 48) { openSheet(); swipeStart = null; } });
 $('#open-sheet').addEventListener('pointerup', () => { swipeStart = null; });
 function text(node, value) { const s = String(value); if (node.textContent !== s) node.textContent = s; }
-function hud() {
+function hud(changed=true) {
+  if(changed) view.overlayDirty=true;
   for (const id of selected) if (!game.entities.some(e => e.id === id && e.hp > 0)) selected.delete(id);
   const p = game.players[0], units = chosen(), building = units.find(e => e.type === 'building'), workers = units.some(e => e.stats.rol === 'trabajador');
   view.setRange(mode === 'ability' ? units.find(e => e.name === 'Zanquero' && !e.abilityCooldown) : null, 3);
@@ -371,7 +374,7 @@ function frame(now) {
     if (dx || dy) { view.pan(dx, dy); box({ start: gestures.start, end: boxEnd }); }
   }
   view.draw(selected); events();
-  if (now - lastHud >= 100) { hud(); lastHud = now; }
+  if (now - lastHud >= 100) { hud(false); lastHud = now; }
   if (dt > 0) {
     stats.frames.push(dt); if (stats.frames.length > 3600) stats.frames.shift();
     if (now - fpsAt >= 1000) {

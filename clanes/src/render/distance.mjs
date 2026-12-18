@@ -1,10 +1,11 @@
+import { paint } from './sprites.mjs';
 import * as T from '../../vendor/three/three.module.js';
 
 // Orthographic impostors at < 30 pixels. Bake the same rig and light from eight
 // directions. Camera tilt is fixed. No runtime readback during ordinary draws.
 const clips = { idle:[0,48,4], caminar:[4,16,8], atacar:[12,15,6], trabajar:[18,24,6], golpe:[24,9,3], casa:[27,18,5] };
 const size=32, step=Math.PI/4;
-export function distantAtlas(view) {
+export async function distantAtlas(view) {
   const { renderer, camera, models }=view;
   const atlas = document.createElement('canvas'), ctx = atlas.getContext('2d',{willReadFrequently:true});
   atlas.width=512;atlas.height=512*5;
@@ -37,7 +38,7 @@ export function distantAtlas(view) {
         if((frame>>4)!==half) continue;
         for (let a=0;a<8;a++) {
           pos.copy(right).multiplyScalar(((frame%16)-7.5)*1.75).addScaledVector(up,(7.5-2*a-half-.24)*1.75);
-          batch.add(pos.x,pos.z,.436,step*a,clip,period*i/length/24,name==='salteador-lod'?0xffbbbb:0xffffff,pos.y);
+          batch.add(pos.x,pos.z,.436,step*a,clip,period*i/length/24,0xffffff,pos.y);
         }
       }
       mesh.instanceMatrix.needsUpdate=mesh.instanceColor.needsUpdate=frames.needsUpdate=true;
@@ -47,31 +48,46 @@ export function distantAtlas(view) {
     view.scene.add(mesh);mesh.count=0;
   }
   renderer.setPixelRatio(ratio);renderer.setSize(view.w,view.h,false);
-  return (context,key,x,y,angle,clip,elapsed) => {
-    const [first,period,length]=clips[clip];
-    const frame=first+Math.floor(elapsed*24*length/period)%length;
-    const direction=(Math.round(angle/step)+8)%8;
-    const pixels=.875*view.h/view.camera.top;
-    context.drawImage(atlas,(frame%16)*size,offset[key]+(direction*2+(frame>>4))*size,
-      size,size,x-.5*pixels,y-.74*pixels,pixels,pixels);
+  const canvas=view.ink.canvas.cloneNode();
+  view.ink.canvas.before(canvas);
+  let worker,local,pending=false;
+  if(canvas.transferControlToOffscreen && window.Worker) {
+    worker=new Worker(new URL('./sprites.mjs',import.meta.url),{type:'module'});
+    const bitmap=await createImageBitmap(atlas);
+    const target=canvas.transferControlToOffscreen();
+    worker.postMessage({canvas:target,atlas:bitmap},[target,bitmap]);
+    worker.onmessage=()=>{pending=false;};
+  } else local=canvas.getContext('2d');
+  let data=new Float32Array(5*220);
+  return units=>{
+    canvas.hidden=!units;
+    if(!units || pending) return;
+    if(data.length<units.length*5) data=new Float32Array(units.length*5);
+    let i=0;
+    for(const {key,x,y,angle,clip,elapsed,hp} of units) {
+      const [first,period,length]=clips[clip];
+      const frame=first+Math.floor(elapsed*24*length/period)%length;
+      const direction=(Math.round(angle/step)+8)%8;
+      data[i++]=(frame%16)*size;
+      data[i++]=offset[key]+(direction*2+(frame>>4))*size;
+      data[i++]=x;data[i++]=y;data[i++]=hp;
+    }
+    const message={w:view.w,h:view.h,pixels:Math.round(.875*view.h/view.camera.top),items:data.subarray(0,i)};
+    if(worker) {
+      worker.postMessage(message);
+      pending=true;
+    } else paint(local,atlas,message);
   };
 }
 
 // At map scale the sight mask changes more frequently than the landscape.
 // Project the 48×48 mask onto the same ground plane as the resource nodes.
 export function mapMist(view, fog) {
-  const layer=document.createElement('canvas');
-  layer.width=layer.height=48;
-  const ctx=layer.getContext('2d'), pixels=ctx.createImageData(48,48);
-  const image=new Uint32Array(pixels.data.buffer);
-  for(let i=0;i<fog.length;i++) image[i]=[0x92463735,0x59463735,0][fog[i]];
-  ctx.putImageData(pixels,0,0);
-  const [x,y]=view.project(0,0,0), [a,b]=view.project(1,0,0), [c,d]=view.project(0,1,0);
-  const mist=view.mist;
-  mist.canvas.hidden=false;
-  mist.clearRect(0,0,view.w,view.h);
-  mist.save();
-  mist.setTransform(a-x,b-y,c-x,d-y,x,y);
-  mist.drawImage(layer,0,0);
-  mist.restore();
+  const colors=[0x92463735,0x59463735,0];
+  for(let i=0;i<fog.length;i++) view.sightColors[i]=colors[fog[i]];
+  view.mist.putImageData(view.sight,0,0);
+  if(view.dirty) {
+    const [x,y]=view.project(0,0,0), [a,b]=view.project(1,0,0), [c,d]=view.project(0,1,0);
+    view.mist.canvas.style.transform=`matrix(${a-x},${b-y},${c-x},${d-y},${x},${y})`;
+  }
 }
