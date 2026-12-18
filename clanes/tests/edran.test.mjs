@@ -35,3 +35,20 @@ test('buildings and irrigation props respect the mesh budget',()=>{
   }
   for(const name of ['arbol','junco','roca','cerca','huerto','cuarzo']) inspect(name,300);
 });
+
+test('Valdren silhouettes keep their game-scale ratios and equipment',()=>{
+  function bounds(name) {
+    const doc=JSON.parse(read(name+'.gltf'));
+    const {POSITION}=doc.meshes[0].primitives[0].attributes;
+    const {min,max}=doc.accessors[POSITION];
+    return max.map((v,i)=>v-min[i]);
+  }
+  const [,farmer]=bounds('hortelano'), [,scout]=bounds('zanquero');
+  const [,driver,cart]=bounds('carretero');
+  assert.ok(Math.abs(scout/farmer-1.5)<.01);
+  assert.ok(cart>driver);
+  assert.ok(Math.abs(bounds('granero')[1]*.75/(bounds('casa')[1]*.91)-1.4)<.02);
+  assert.ok(bounds('torre')[1]>bounds('torre')[0]*2);
+  assert.ok(inspect('hondero',2500).nodes.some(n=>n.name==='honda'));
+  inspect('empalizada',300);
+});

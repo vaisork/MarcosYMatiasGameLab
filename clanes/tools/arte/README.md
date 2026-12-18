@@ -10,3 +10,13 @@ Fuentes de herramientas y licencias locales
 - Three.js r180 con GLTFLoader y BufferGeometryUtils de examples/jsm de la misma versión, importaciones relativas en vendor/three.
 - Catálogo consultado en /home/jdiaz/proyectos/conocimiento/07-Agentes/Catalogo-de-herramientas-de-produccion-visual.md §13. Dirección y presupuesto de PLAN_DE_JUEGO §8 y encargo de Javier del 17/12.
 - pmndrs/postprocessing 6.38.0 de npm, build ESM con importación relativa de Three.js en vendor/postprocessing. Licencia Zlib incluida.
+
+## Ronda 3 · Biblia de Creative Architect del 17/12/2026
+
+Para reconstruir los modelos, junto al directorio `concepto-2d/` debe existir `direccion-arte/hojas/` con los originales aprobados de 1672 × 941. El atlas conserva el jubón y la cara del Zanquero de concepto-3 y toma las otras caras de las hojas 01, 03, 04 y 05. El montaje de retratos del HUD en `assets/edran/retratos.png` es una lámina independiente de ocho vistas frontales de esos modelos, en celdas de 128 px. Las ilustraciones fuente permanecen fuera del repositorio.
+
+El Zanquero mide 1,50 veces el Hortelano con el equipo puesto. Los humanos usan unas cinco cabezas sin contar zancos, capucha o herramienta. La escala de la casa y la torre es 0,91 y la del granero 0,75. En juego las alturas son 2,69, 4,83 y 3,77 celdas respectivamente. La casa inicial es decorado. El único centro seleccionable sigue siendo el Granero Mayor. La empalizada se exporta aparte de la cerca de huerto.
+
+La cámara de juego tiene 32° de campo vertical y 52° de inclinación. La prueba de carga conserva el alejamiento del banco de la ronda 2 y su atlas de poses. Las sombras proyectadas comparten transformaciones y poses con los modelos. El búfer de esténcil limita cada píxel a una sombra proyectada y una elipse independiente aporta el contacto.
+
+La acequia empieza seca en la misión 1. Para probar el agua desde el módulo de la aplicación, llamar a `view.setWaterReleased(true)` y revertir con `false`. La simulación todavía no emite una liberación de agua. La victoria por entregas y las reglas de paso siguen intactas. En el HUD, «+ Grupo» asigna la selección al primer número libre. Mantener un grupo existente sigue reemplazándolo.

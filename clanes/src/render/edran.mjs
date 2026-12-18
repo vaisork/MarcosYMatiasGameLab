@@ -5,7 +5,7 @@ import { Effect, EffectAttribute, EffectComposer, EffectPass, RenderPass, BlendF
 const names = {
   Zanquero: 'zanquero', Hortelano: 'hortelano', Carretero: 'carretero',
   'Hondero de Surcos': 'hondero', 'Salteador desesperado': 'salteador',
-  'Granero Mayor': 'casa', 'Cobertizo de Campo': 'granero', 'Torre de Hondas': 'torre'
+  'Granero Mayor': 'granero', 'Cobertizo de Campo': 'casa', 'Torre de Hondas': 'torre'
 };
 export function model(e) {
   return names[e.name] ?? (e.type === 'building' ? 'granero' : e.owner ? 'salteador' : 'hortelano');
@@ -42,7 +42,7 @@ function poses(gltf, mesh) {
 const vertexShader = `
 attribute vec4 color;
 varying vec2 paint;
-varying vec3 light;
+varying vec3 light, rim;
 uniform float time;
 #ifdef RIG
   uniform sampler2D poses;
@@ -64,18 +64,31 @@ void main(){
   #endif
   vec4 world = instanceMatrix*p;
   n = normalize(mat3(instanceMatrix)*n);
-  float sun = dot(n,vec3(-.56,.77,.31));
-  float ramp = .44*smoothstep(-.25,.08,sun)+.44*smoothstep(.4,.85,sun);
-  light = color.rgb*(vec3(.72,.71,.85)+vec3(1.04,.93,.74)*ramp);
-  light *= instanceColor;
+  #ifdef CAST
+    // Project along the same 50° sun ray onto the level field.
+    world.xz += world.y * vec2(.716,.437);
+    world.y = .009;
+  #else
+    float sun = dot(n,vec3(-.548,.766,-.335));
+    float ramp = .43*smoothstep(-.49,.08,sun)+.57*smoothstep(.27,.8,sun);
+    vec3 sky = mix(vec3(.147,.102,.042),vec3(.342,.552,.807),.5+.5*n.y);
+    light = color.rgb * min(vec3(1.),instanceColor) * (vec3(.07,.05,.147)+
+      1.77*(.35*sky+vec3(.09,.063,.044)+vec3(1.,.807,.54)*ramp));
+    rim=vec3(0.);
+    #ifdef RIG
+      float edge=1.-abs(dot(n,normalize(cameraPosition-world.xyz)));
+      rim=vec3(1.,.694,.352)*edge*edge*smoothstep(.0,.7,-sun)*.68;
+      if(instanceColor.r>1.) { light*=1.36; rim+=vec3(.038); }
+    #endif
+  #endif
   paint=uv;
   gl_Position=projectionMatrix*viewMatrix*world;
 }`;
 const fragmentShader = `
 uniform sampler2D atlas;
-varying vec3 light;
+varying vec3 light, rim;
 varying vec2 paint;
-void main(){ gl_FragColor=vec4(texture2D(atlas,paint).rgb*light,1.); }
+void main(){ gl_FragColor=vec4(texture2D(atlas,paint).rgb*light+rim,1.); }
 `;
 
 const loader = new GLTFLoader().setPath('./assets/edran/');
@@ -91,7 +104,7 @@ export async function batches(scene, time) {
   T.Cache.enabled = true;
   const result = {};
   let atlas;
-  await Promise.all([...Object.values(names), 'junco','roca','arbol','huerto','cerca','cuarzo'].map(async key => {
+  await Promise.all([...Object.values(names), 'empalizada','junco','roca','arbol','huerto','cerca','cuarzo'].map(async key => {
     const { gltf, source } = await load(key);
     atlas ??= source.material.map;
     const rig = source.isSkinnedMesh && poses(gltf, source);
@@ -108,18 +121,34 @@ export async function batches(scene, time) {
       mesh.frustumCulled = false;
       mesh.count = 0;
       scene.add(mesh);
+      let cast;
+      if (rig || key==='arbol' || key==='cerca' || key==='empalizada') {
+        // Shared instance buffers. Stencil prevents stacking translucent shadows.
+        cast=new T.InstancedMesh(geometry,new T.ShaderMaterial({
+          uniforms:material.uniforms,defines:{...material.defines,CAST:1},vertexShader,
+          fragmentShader:'void main(){gl_FragColor=vec4(.070,.050,.147,.45);}',
+          transparent:true,depthWrite:false,stencilWrite:true,stencilRef:1,
+          stencilFunc:T.NotEqualStencilFunc,stencilZPass:T.ReplaceStencilOp
+        }),0);
+        cast.instanceMatrix=mesh.instanceMatrix;
+        cast.instanceColor=null;
+        cast.frustumCulled=false;
+        cast.renderOrder=-1;
+        scene.add(cast);
+      }
       result[name] = {
+        cast,
         mesh, frames,
-        add(x, z, size, angle = 0, clip = 'idle', elapsed = 0, color = 0xffffff, height = 0) {
+        add(x, z, size, angle = 0, clip = 'idle', elapsed = 0, color = 0xffffff, height = 0, flash = false, squash = 1) {
           const index = mesh.count;
           if (index >= capacity) return;
           mesh.count++;
           transform.position.set(x, height, z);
           transform.rotation.y = angle;
-          transform.scale.setScalar(size);
+          transform.scale.set(size/squash,size*squash,size/squash);
           transform.updateMatrix();
           mesh.setMatrixAt(index, transform.matrix);
-          mesh.setColorAt(index, tint.set(color));
+          mesh.setColorAt(index, flash ? tint.setRGB(2,1,1) : tint.set(color));
           if (rig) {
             const { first, count } = rig.clips[clip] ?? rig.clips.idle;
             frames.setX(index, first + Math.floor(elapsed * 24) % count);
@@ -138,18 +167,19 @@ export async function batches(scene, time) {
 
 // Shallow depth discontinuities draw an ink edge; grade the same sample in one pass.
 export function finish(renderer, scene, camera) {
-  const composer = new EffectComposer(renderer);
+  const composer = new EffectComposer(renderer,{stencilBuffer:true});
   const grade = new Effect('Atardecer', `
     void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth, out vec4 outputColor) {
-      vec2 d = texelSize * .93;
+      vec2 d = texelSize * 2.2;
       float delta = max(max(depth-readDepth(uv+vec2(d.x,0.)), depth-readDepth(uv-vec2(d.x,0.))),
                         max(depth-readDepth(uv+vec2(0.,d.y)), depth-readDepth(uv-vec2(0.,d.y))));
-      float edge=smoothstep(.003,.009,delta);
+      float edge=smoothstep(.28,.62,delta*.5/((1.-depth+.00278)*(1.-depth+.00278)));
       vec3 c=inputColor.rgb;
-      c=mix(vec3(dot(c,vec3(.23,.68,.09))),c,1.09);
-      c=c*vec3(1.05,1.,.95)+vec3(.006,.002,.007);
+      c=mix(vec3(dot(c,vec3(.23,.68,.09))),c,.576);
+      c=max(vec3(.016,.013,.032),c*1.91-.161);
+      c=mix(c,vec3(.624,.791,.888),.15*smoothstep(.72,1.,uv.y));
       vec2 r=uv-.5;
-      outputColor=vec4(mix(c,vec3(.029,.013,.032),edge*.69)*(1.06-.44*dot(r,r)),1.);
+      outputColor=vec4(mix(c,vec3(.028,.023,.042),edge*.88)*(1.16-2.29*dot(r,r)),1.);
     }`, { attributes: EffectAttribute.DEPTH, blendFunction: BlendFunction.NORMAL });
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(new EffectPass(camera, grade));

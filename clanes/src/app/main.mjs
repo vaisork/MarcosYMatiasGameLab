@@ -51,7 +51,7 @@ function record(success) {
   stats.percent = Math.round(stats.failed / stats.attempts * 1000) / 10;
   console.info(`[Clanes] toques fallidos ${stats.failed}/${stats.attempts} (${stats.percent}%)`);
 }
-function tell(text, ms = 3200) { $('#notice').textContent = text; noticeUntil = performance.now() + ms; }
+function tell(text, ms = 3200) { $('#notice').classList.toggle('ovi',text.startsWith('Ovi')); $('#notice').textContent = text; noticeUntil = performance.now() + ms; }
 function select(ids, add = false, cycling = false) {
   if (!cycling) { subgroups = []; subgroupIndex = -1; }
   if (!add) selected.clear();
@@ -170,6 +170,12 @@ function center(ids) {
 }
 const toggleGroups = $('#toggle-groups');
 toggleGroups.onclick = () => toggleGroups.setAttribute('aria-expanded', String(toggleGroups.getAttribute('aria-expanded') !== 'true'));
+const objectiveLine=$('#mission-line');
+objectiveLine.onclick=()=>objectiveLine.setAttribute('aria-expanded',String(objectiveLine.getAttribute('aria-expanded')!=='true'));
+$('#save-group').onclick=()=>{
+  const empty=document.querySelector('[data-group][hidden]');
+  if(empty && selected.size) groupAssign(Number(empty.dataset.group));
+};
 function groupSelect(n) { select([...groups.get(n)].filter(id => game.entities.some(e => e.id === id && e.hp > 0))); }
 function groupAssign(n) { groups.set(n, new Set(chosen().map(e => e.id))); navigator.vibrate?.(25); tell(`Grupo ${n} guardado.`); hud(); }
 for (const button of document.querySelectorAll('[data-group]')) {
@@ -296,12 +302,24 @@ function hud(changed=true) {
     : workers ? [['Recolectar', 'gather'], ['Construir', 'build'], ['Reparar', 'repair'], ['Esconderse', 'hide'], ['Parar', 'stop'], ['Mover', 'move'], ['+', 'add'], ['X', 'cancel']]
     : [['Atacar', 'attack'], ['Mantener', 'hold'], ['Reunir', 'rally'], ['Parar', 'stop'], ['Zancada', 'ability'], ['Hoja', 'sheet'], ['+', 'add'], ['X', 'cancel']];
   if(units.length) actions.forEach(([label, action], i) => {
-    if (action === 'ability') { const scouts = units.filter(e => e.name === 'Zanquero'); if (scouts.length && scouts.every(e => e.abilityCooldown)) label = `Zancada ${Math.ceil(Math.min(...scouts.map(e => e.abilityCooldown)) / 30)}s`; }
-    const b = actionButtons[i]; text(b, label); b.dataset.action = action; b.title = descriptions[action] ?? label;
+    const b = actionButtons[i];
+    if (action === 'ability') {
+      const scouts = units.filter(e => e.name === 'Zanquero');
+      const remaining = Math.min(360, ...scouts.map(e => e.abilityCooldown));
+      if (scouts.length && remaining) label = 'Zancada ' + Math.ceil(remaining / 30) + 's';
+      b.style.setProperty('--cool', remaining + 'deg');
+    }
+    text(b, label); b.dataset.action = action; b.title = descriptions[action] ?? label;
     b.disabled = !!game.result || !units.length && !['sheet', 'cancel', 'add'].includes(action) || action === 'ability' && !units.some(e => e.name === 'Zanquero' && !e.abilityCooldown) || action === 'cancelQueue' && !p.queue.length || action.startsWith('train:') && !['centro', 'produccion'].includes(building?.stats.rol);
     b.classList.toggle('mode', mode === action); b.classList.toggle('cancel-armed', action === 'cancel' && !!(mode || buildName)); b.setAttribute('aria-pressed', String(action === 'add' ? additive : mode === action));
   });
-  for (const [n, ids] of groups) { const b = $(`[data-group="${n}"]`); text(b.lastElementChild, [...ids].filter(id => game.entities.some(e => e.id === id && e.hp > 0)).length); }
+  for (const [n, ids] of groups) {
+    const b = $(`[data-group="${n}"]`);
+    const count=[...ids].filter(id => game.entities.some(e => e.id === id && e.hp > 0)).length;
+    b.hidden=!count;
+    text(b.lastElementChild,count);
+  }
+  $('#save-group').hidden=!units.length || !document.querySelector('[data-group][hidden]');
   text($('#idle'), `Libres ${free().length}`);
   $('#queue').hidden = !p.queue.length;
   queueButtons.forEach((b, i) => { const q = p.queue[i]; b.hidden = !q; if (q) { text(b, `${q.name} ${Math.ceil(q.time / 30)}s ×`); b.title = 'Cancelar y recuperar costo'; } });
@@ -309,7 +327,7 @@ function hud(changed=true) {
   if (game.opening) {
     const s = game.opening, seconds = Math.max(0, Math.ceil((s.deadline - s.elapsed - s.penalty) / 30));
     text($('#timer'), `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`); text($('#mission-progress'), `${Math.min(OPENING.goal, s.deposited.Carga)}/${OPENING.goal} Carga`); $('#mission-meter').max = OPENING.goal; $('#mission-meter').value = s.deposited.Carga;
-    text($('#stars-live'), `1★ ${s.deposited.Carga}/${OPENING.goal} · 2★ ${s.thefts ? 'perdida: robo' : 'sin robos'} · 3★ ${s.thefts || s.elapsed >= OPENING.speedTicks ? 'perdida' : 'antes de 3:30'}`);
+    text($('#stars-live'), `★★ ${s.thefts ? 'robo' : 'sin robo'} · ★★★ ${s.thefts || s.elapsed >= OPENING.speedTicks ? 'perdida' : '3:30'}`);
     $('#recruit').disabled = !!s.choice || p.resources.Carga < 20 || !!game.result;
   } else $('#stars-live').hidden = true;
   if (performance.now() > noticeUntil) text($('#notice'), mode ? `Orden: ${descriptions[mode]?.split(':')[0] ?? mode}. X cancela.` : paused ? 'Pausa táctica · puedes ordenar' : '');
@@ -391,5 +409,5 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 hud();
-if (mission) tell('Ovi «Reparte la cosecha entre huertos. ¡Que los Zanqueros vayan delante!»', 5200);
+if (mission) tell('Ovi «Reparte la cosecha entre huertos. ¡Que los Zanqueros vayan delante!»', 4000);
 requestAnimationFrame(frame);

@@ -10,7 +10,7 @@ export async function distantAtlas(view) {
   const atlas = document.createElement('canvas'), ctx = atlas.getContext('2d',{willReadFrequently:true});
   atlas.width=512;atlas.height=512*5;
   const scene=new T.Scene(), c=new T.OrthographicCamera(-14,14,14,-14,.1,100);
-  c.position.set(17,34,38);c.lookAt(0,0,0);c.updateMatrixWorld();
+  c.position.copy(camera.position).sub(view.center);c.lookAt(0,0,0);c.updateMatrixWorld();
   const right=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0);
   const up=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,1);
   const pos=new T.Vector3(), offset={};
@@ -38,7 +38,7 @@ export async function distantAtlas(view) {
         if((frame>>4)!==half) continue;
         for (let a=0;a<8;a++) {
           pos.copy(right).multiplyScalar(((frame%16)-7.5)*1.75).addScaledVector(up,(7.5-2*a-half-.24)*1.75);
-          batch.add(pos.x,pos.z,.436,step*a,clip,period*i/length/24,0xffffff,pos.y);
+          batch.add(pos.x,pos.z,.334,step*a,clip,period*i/length/24,0xffffff,pos.y);
         }
       }
       mesh.instanceMatrix.needsUpdate=mesh.instanceColor.needsUpdate=frames.needsUpdate=true;
@@ -58,19 +58,19 @@ export async function distantAtlas(view) {
     worker.postMessage({canvas:target,atlas:bitmap},[target,bitmap]);
     worker.onmessage=()=>{pending=false;};
   } else local=canvas.getContext('2d');
-  let data=new Float32Array(5*220);
+  let data=new Float32Array(4*220);
   return units=>{
     canvas.hidden=!units;
     if(!units || pending) return;
-    if(data.length<units.length*5) data=new Float32Array(units.length*5);
+    if(data.length<units.length*4) data=new Float32Array(units.length*4);
     let i=0;
-    for(const {key,x,y,angle,clip,elapsed,hp} of units) {
+    for(const {key,x,y,angle,clip,elapsed} of units) {
       const [first,period,length]=clips[clip];
       const frame=first+Math.floor(elapsed*24*length/period)%length;
       const direction=(Math.round(angle/step)+8)%8;
       data[i++]=(frame%16)*size;
       data[i++]=offset[key]+(direction*2+(frame>>4))*size;
-      data[i++]=x;data[i++]=y;data[i++]=hp;
+      data[i++]=x;data[i++]=y;
     }
     const message={w:view.w,h:view.h,pixels:Math.round(.875*view.h/view.camera.top),items:data.subarray(0,i)};
     if(worker) {
@@ -87,7 +87,10 @@ export function mapMist(view, fog) {
   for(let i=0;i<fog.length;i++) view.sightColors[i]=colors[fog[i]];
   view.mist.putImageData(view.sight,0,0);
   if(view.dirty) {
-    const [x,y]=view.project(0,0,0), [a,b]=view.project(1,0,0), [c,d]=view.project(0,1,0);
-    view.mist.canvas.style.transform=`matrix(${a-x},${b-y},${c-x},${d-y},${x},${y})`;
+    const c=view.camera, m=new T.Matrix4().multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);
+    // Homogeneous world-to-CSS transform. Map canvas Y runs along world Z.
+    const css=new T.Matrix4().set(view.w/2,0,0,view.w/2,0,-view.h/2,0,view.h/2,0,0,0,0,0,0,0,1);
+    css.multiply(m).multiply(new T.Matrix4().makeRotationX(Math.PI/2));
+    view.mist.canvas.style.transform='matrix3d('+css.elements.join(',')+')';
   }
 }

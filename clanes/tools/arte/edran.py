@@ -15,11 +15,16 @@ samples = dict(face=(221,98,298,191), hair=(234,62,288,93), shield=(239,160,283,
                mail=(194,270,323,382), scarf=(211,193,310,245), metal=(350,202,389,256),
                hide=(88,374,119,431), arm=(132,261,157,330), pants=(191,496,232,563),
                boot=(134,688,173,702), buckle=(234,384,291,433))
-palette = dict(oak='99502b',pine='d4833d',bark='522934',gold='ffbd39',straw='f7ae3e',
-               stone='94827c',leaf='80bf27',fir='187457',lime='c1dc49',linen='ffdfa2',
-               red='cf3420',coal='373347',light='ffed72',water='29cedc',slate='376397',
-               rust='b24021',cream='fff2d1',peach='df7952',soil='853f21',plum='853ac2',
-               jade='189975',berry='e85221',silver='c3c6cf',amber='ff8f1d',blue='28528b')
+palette = dict(oak='99502b',pine='d4833d',bark='522934',gold='e0ae35',straw='e3b341',
+               stone='9c948a',leaf='4a6634',fir='354b35',lime='668a3a',linen='ffdfa2',
+               red='c94a3b',light='ffed72',water='b7d8ed',
+               rust='c4532f',cream='fff2d1',peach='df7952',plum='413b40',
+               jade='4e8f4a',berry='e85221',silver='c3c6cf',amber='ff8f1d')
+# Frontal crops from the approved sheets (coordinates in the 1672 x 941 originals).
+portraits = {'linenFace':('01-hortelano',241,128,342,242),
+             'capFace':('03-hondero',251,116,339,209),
+             'poorFace':('05-salteador',233,94,327,237),
+             'cartFace':('04-carretero',187,234,277,333)}
 atlas = bpy.data.images.new('Tejidos',width=512,height=512,alpha=False)
 sheet = bpy.data.images.load(str(source))
 pixels = np.array(sheet.pixels[:]).reshape(sheet.size[1],sheet.size[0],4)[::-1]
@@ -27,12 +32,19 @@ canvas = np.zeros((512,512,4),np.float32)
 canvas[:,:,3] = 1
 rects = {}
 rng = np.random.default_rng(1331)
-for i,key in enumerate([*samples,*palette]):
+for i,key in enumerate([*samples,*palette,*portraits]):
     row,col = divmod(i,6)
     a,b = col*85,row*85
     rects[key] = (a+6,b+6,73,73)
     v,u = np.clip((np.mgrid[0:85,0:85]-6)/73,0,1)
-    if key=='shield':
+    if key in portraits:
+        sheet_name,x,y,X,Y=portraits[key]
+        image=bpy.data.images.load(str(source.parents[1]/'direccion-arte'/'hojas'/(sheet_name+'-hoja-clanes.png')))
+        data=np.empty(image.size[1]*image.size[0]*4,np.float32)
+        image.pixels.foreach_get(data)
+        color=data.reshape(image.size[1],image.size[0],4)[::-1][(Y-v*(Y-y)).astype(int),(x+u*(X-x)).astype(int),:3]
+        bpy.data.images.remove(image)
+    elif key=='shield':
         grain = u+.014*np.sin(v*11+u*28)
         plank = (grain*5)%1
         stain = .87+.22*v+.09*np.sin(99*grain)-.39*(plank<.062)+.18*(plank>.92)
@@ -44,15 +56,21 @@ for i,key in enumerate([*samples,*palette]):
         base = np.array(list(bytes.fromhex(palette[key])))/255
         grain = u + .03*np.sin(6*v+u*7)+.012*np.sin(13*v+u*15)
         stroke = .83+.21*v+.045*np.sin(45*grain)+.035*np.cos(90*grain)+rng.normal(0,.018,u.shape)
-        if key in ('oak','pine','bark','straw','gold','soil'):
+        if key in ('leaf','lime','fir'):
+            leaves=np.sin(32*u+np.sin(v*26)*2)+np.sin(v*39+u*8)
+            stroke += .16*(leaves>.6)-.16*(leaves<-.55)
+        if key in ('oak','pine','bark','straw','gold'):
             stroke += .13*(np.sin(grain*56)>.8)-.19*(np.sin(grain*56)<-.8)
-        if key in ('jade','red','slate','blue','plum'):
+        if key in ('jade','red','plum'):
             stroke -= .2*(np.minimum(abs(np.sin((u+v)*12)),abs(np.sin((u-v)*12)))<.18)
             stroke += .22*((v>.86)&(v<.91)&(np.sin(55*u)>0))
         stroke += .14*(v>.96)-.16*(v<.06)
         color = base*stroke[:,:,None]
     if key=='peach':
         color += np.exp(-((u-.53)**2+(v-.59)**2)*32)[:,:,None]*np.array([.28,.35,.24])
+    if key in ('silver','metal'):
+        shine=np.exp(-((u-.4+v*.32)**2)*135)+.35*(np.sin(73*u-42*v)>.989)
+        color=np.minimum(1,color+.4*shine[:,:,None])
     if key=='mail':
         # Stitched, puffed diamonds. Keep the toggles on the centre seam.
         seams = np.minimum(abs(np.sin((u+v)*14)),abs(np.sin((u-v)*14)))
@@ -107,18 +125,18 @@ def loft(p,paint,profile,n=8,rot=(0,0,0),square=False):
         for j in range(n):
             t = (j+1)%n
             patch = paint
-            if paint=='face' and not (cos((j+.5)*2*pi/n)>.05):
+            if (paint=='face' or paint in portraits) and not (cos((j+.5)*2*pi/n)>.05):
                 patch = 'hair'
             if square:
                 u,U = 0,1
-            elif paint in ('face','scarf','mail','arm'):
+            elif paint in portraits or paint in ('face','scarf','mail','arm'):
                 u,U = [.5+.5*sin(2*pi*l/n) for l in (j,t)]
             else:
                 u,U = (j%(n//2))/(n//2),(j%(n//2)+1)/(n//2)
             v,V = [(l[0]-profile[0][0])/(profile[-1][0]-profile[0][0]) for l in profile[k:k+2]]
             face([low[j],low[t],high[t],high[j]],patch,[(u,v),(U,v),(U,V),(u,V)])
     for ring in [rings[0][::-1],rings[-1]]:
-        face(ring,'hair' if paint=='face' else paint,[(.5+.5*sin(i*2*pi/n),.5+.5*cos(i*2*pi/n)) for i in range(n)])
+        face(ring,'hair' if (paint=='face' or paint in portraits) else paint,[(.5+.5*sin(i*2*pi/n),.5+.5*cos(i*2*pi/n)) for i in range(n)])
 
 def roundel(x,y,z,r,d,h,paint,rot=(0,0,0),n=7):
     loft((x,y,z),paint,[(-h,r*.48,d*.48),(-.2*h,r,d),(.55*h,r*.88,d*.88),(h,r*.36,d*.36)],n,rot)
@@ -143,197 +161,263 @@ def soldier(name):
     global current
     start()
     scout,farmer,sling,tank,thief = [name==s for s in troops]
-    lift = .39 if scout else 0
-    bulk = 1.14 if tank else .92 if thief else 1
+    lift = 1.913 if scout else 0
+    bulk = 1.08 if tank else .77 if sling else .84 if thief else 1
     bone('raiz',(0,0,0),None)
     for sign in [-1,1]:
-        x = sign*.266*bulk
+        x = sign*.31*bulk
         bone('pie'+str(sign),(x,0,1.02+lift))
         if scout:
-            pole((x,0,0),(x,0,.77),.091,'oak')
-            for z in [.09,.4]:
-                pole((x,0,z-.075),(x,0,z),.112,'gold')
+            pole((x*1.21,0,0),(x,0,lift+.21),.083,'oak')
+            beam(x,0,lift-.05,.42,.52,.115,'pine')
+            pole((x*1.21,0,0),(x*1.19,0,.16),.112,'metal')
+            for z in [.42,1.22]:
+                pole((x*1.1,0,z-.075),(x*1.1,0,z),.108,'pine')
+        foot_start=len(verts)
         # Thick outsole, turned-up toe and folded cuff.
         loft((x,-.108,lift),'hide',[(0,.218,.34),(.058,.26,.387),(.164,.254,.386),(.28,.194,.236,.084)],8,(0,0,sign*10))
-        loft((x,0,lift),'hide',[(.161,.186,.19),(.41,.207,.213),(.44,.245,.25),(.55,.24,.247)],7)
-        loft((x,0,lift),'pants',[(.5,.174,.18),(.63,.223,.227,-.06),(.93,.264,.25),(1.18,.205,.218)],7)
+        loft((x,0,lift),'hide',[(.161,.186,.19),(.41,.207,.213),(.44,.245,.25),(.58,.24,.247)],7)
+        loft((x,0,lift),'pants',[(.462,.174,.18),(.63,.223,.227,-.06),(.93,.264,.25),(1.25,.205,.218)],7)
+        for point in verts[foot_start:]:
+            point.x=x+(point.x-x)*bulk*.88
+            point.z=lift+(point.z-lift)*1.16
     bone('pecho',(0,0,1+lift))
     tunic='plum' if thief else 'jade' if farmer else 'mail'
-    loft((0,0,lift),tunic,[(.88,.625*bulk,.405),(.966,.625*bulk,.41),(1.206,.521*bulk,.334),
-         (1.54,.642*bulk,.431),(1.838,.664*bulk,.373),(1.955,.344,.269)],12)
-    loft((0,0,lift),'hide',[(1.078,.611*bulk,.405),(1.261,.561*bulk,.368)],12)
-    beam(0,-.399,1.172+lift,.303,.106,.214,'gold',edge=.034)
-    beam(0,-.461,1.172+lift,.199,.028,.117,'hide')
-    beam(-.071,-.48,1.172+lift,.14,.024,.033,'gold')
-    band = 'gold' if thief else 'scarf'
-    loft((0,-.052,lift),band,[(1.69,.28,.36,-.089),(1.806,.485,.444),(1.939,.5,.451),(2.043,.41,.379)],10,(6,0,0))
-    if scout:
-        for i in range(2):
-            tuft((0,.18,2+lift),(-.65+i*.29,1.12+i*.18,2.36-i*.39+lift),.19,'red')
+    belly=.47 if farmer else .325*bulk
+    loft((0,0,lift),tunic,[(.85 if farmer else 1.04,.535*bulk,.36*bulk),(1.28,.51*bulk,belly),
+         (1.46,.469*bulk,belly),(1.84,.545*bulk,belly),(2.17,.54*bulk,.323*bulk),(2.34,.28,.233)],12)
+    belt='scarf' if sling else 'pine' if thief else 'hide'
+    loft((0,0,lift),belt,[(1.29,.54*bulk,belly+.036),(1.46,.499*bulk,belly+.031)],12)
+    if thief or farmer or sling:
+        beam(.22,-.31,1.162,.212,.069,.209,'linen' if sling else 'hide',(0,14,19))
+    else:
+        beam(0,-belly-.04,1.376+lift,.268,.086,.188,'gold')
+        beam(0,-belly-.088,1.376+lift,.157,.018,.094,'hide')
+    if not sling:
+        loft((0,-.05,lift+2.21),'red' if thief else 'scarf',
+             [(-.19,.17,.24,-.124),(-.04,.386,.389),(.086,.373,.35),(.15,.322,.29)],10)
     if thief:
         # Full linen sack slung off-centre, cinched neck and flared mouth.
-        loft((.364,.565,1.5),'linen',[(-.57,.199,.26),(-.46,.405,.399),(-.12,.45,.424),
+        loft((.364,.565,1.72),'linen',[(-.57,.199,.26),(-.46,.405,.399),(-.12,.45,.424),
              (.26,.361,.34),(.49,.121,.126),(.694,.232,.199)],9,(-16,13,0))
         pole((.47,.686,1.89),(.488,.713,1.986),.166,'bark',8)
         for i in [-1,1]:
             pole((.364+i*.26,.948,1.25),(.421+i*.17,.961,1.795),.036,'gold')
     elif farmer or sling:
-        loft((.06,.413,1.38),'pine' if farmer else 'oak',[(-.324,.23,.19),(.14,.39,.27),(.22,.36,.25),(.27,.4,.28)],9)
-        for i in range(3):
-            roundel((i-1)*.17,.48,1.68,.125,.124,.135,'stone' if sling else 'amber',n=5)
-    bone('cabeza',(0,0,lift+1.91),'pecho')
-    # Raise the chin towards the game camera. Eyebrows slope down to the nose.
-    loft((0,-.148,1.923+lift),'face',[(0,.23,.233,-.073),(.109,.326,.331,-.042),
-         (.386,.389,.385),(.541,.377,.367),(.644,.287,.26)],12,(-10,0,0))
-    for s in [-1,1]:
-        if not thief:
-            roundel(s*.371,-.103,lift+2.24,.083,.083,.119,'arm',n=5)
-        roundel(s*.156,-.424,2.51+lift,.158,.059,.048,'bark',(-8,-s*19,s*20),n=6)
-    roundel(0,-.492,2.371+lift,.108,.122,.091,'peach',n=7)
-    if thief:
-        loft((0,.079,2.33),'plum',[(-.406,.498,.425),(-.071,.488,.429),
-             (.29,.46,.476),(.52,.286,.331,.063),(.649,.038,.057,.34)],10)
-        for s in [-1,1]:
-            loft((s*.335,-.267,2.39),'plum',[(-.419,.186,.155),(.081,.092,.178),(.294,.142,.209)],6,(0,-s*7,0))
-        roundel(0,-.258,2.718,.414,.233,.137,'plum',n=9)
-        roundel(0,-.422,2.139,.334,.148,.154,'gold')
-    else:
-        roundel(0,-.056,2.61+lift,.423,.427,.221,'hair',n=10)
-        for side in [-1,1]:
-            tuft((side*.316,-.153,2.647+lift),(side*.375,-.275,2.29+lift),.112,'hair')
-    if farmer:
-        loft((0,0,2.676),'straw',[(-.08,.735,.692),(-.024,.78,.699),(.03,.423,.404),(.31,.273,.296)],12,(-12,-6,0))
-        loft((0,0,2.676),'jade',[(.042,.429,.409),(.124,.393,.39)],12,(-12,-6,0))
-    elif sling:
-        roundel(.076,.01,2.704,.48,.437,.234,'blue',(8,18,0))
-        roundel(-.09,-.352,2.665,.393,.242,.058,'pine',(-12,13,0))
-    elif not thief:
-        for j in range(7):
-            a = j*2*pi/7
-            tuft((.206*sin(a),-.193*cos(a),2.563+lift),(.387*sin(a)-.153,-.472*cos(a),2.748+.163*sin(2*a+.3)+lift),.182,'hair')
-    for s in [-1,1]:
-        x = s*.689*bulk
-        bone('brazo'+str(s),(x,0,1.778+lift),'pecho')
-        roundel(x,0,1.607+lift,.28*bulk,.272,.386,'arm',(4,-s*13,0))
-        if (s==1 or tank) and not thief:
-            rot=(0,s*16,0)
-            loft((x,-.01,1.784+lift),'metal',
-                 [(-.146,.352,.368),(-.079,.351,.368),(.148,.274,.296),(.251,.136,.157)],9,rot)
-            loft((x,-.01,1.784+lift),'silver',[(-.167,.35,.363),(-.12,.38,.397),(-.085,.347,.365)],9,rot)
-            for side in [-1,1]:
-                roundel(x+side*.163,-.321,1.799+lift,.037,.04,.04,'gold',n=4)
-        loft((x*1.15,-.178,1.343+lift),'hide',[(-.201,.192,.192),(.069,.233,.206),(.17,.226,.228)],7,(-35,0,0))
-        roundel(x*1.16,-.346,1.126+lift,.227,.238,.246,'arm',n=7)
-        roundel(x*1.16-s*.156,-.484,1.175+lift,.087,.108,.144,'arm',n=5)
-    current = 'brazo-1'
-    x = -.689*bulk*1.16
-    if sling:
-        for side in [-1,1]:
-            pole((x,-.416,1.13),(x+side*.196-.18,-.54,2.162),.037,'oak')
-        roundel(x-.18,-.54,2.215,.241,.134,.153,'hide')
-        roundel(x-.18,-.54,2.36,.129,.135,.122,'silver')
-    elif tank:
-        current = 'raiz'
-        for s in [-1,1]:
-            pole((s*.821,-.425,1.14),(s*.695,-.741,1.143),.098,'oak')
-        for i in range(4):
-            beam(0,-.735,.365+i*.243,1.52,.189,.24,'pine' if i%2 else 'oak')
-        for s in [-1,1]:
-            pole((s*.467,-.857,.28),(s*.467,-.857,1.239),.08,'metal')
-            for k,r in enumerate([.425,.311,.116]):
-                pole((s*(.73+k*.072),-.556,.43),(s*(.86+k*.062),-.556,.43),r,['boot','pine','metal'][k],10)
-    else:
-        pole((x,-.421,.66+lift),(x,-.421,2.21+lift),.066,'pine')
         if farmer:
-            beam(x,-.482,2.15,.45,.13,.248,'metal',(18,0,0))
+            for z in (1.62,1.87,2.014):
+                pole((.06,.513,z-.037),(.06,.513,z),.414 if z>1.8 else .319,'oak',9)
+            for j in range(5):
+                tuft((.19,.56,1.97),(.31+j*.06,.55,2.44-.049*j),.067,'straw')
+        loft((.06,.513,1.75) if farmer else (.39,-.098,1.29),'pine' if farmer else 'oak',[(-.324,.23,.19),(.14,.39,.27),(.22,.36,.25),(.27,.4,.28)],9)
+        for i in range(3):
+            roundel((i-1)*.17+(.0 if farmer else .39),.54 if farmer else -.098,2.08 if farmer else 1.59,.125,.124,.135,'stone' if sling else 'amber',n=5)
+    bone('cabeza',(0,0,lift+2.31),'pecho')
+    head=lift+2.31
+    skin={'hortelano':'linenFace','hondero':'capFace','salteador':'poorFace','carretero':'cartFace'}.get(name,'face')
+    loft((0,-.20 if thief else -.126,head),skin,[(0,.147,.156,-.056),(.09,.241,.225,-.034),
+         (.316,.283,.275),(.46,.265,.25),(.53,.211,.195)],12,(-12,0,0))
+    for side in [-1,1]:
+        if not thief:
+            roundel(side*.27,-.106,head+.255,.059,.068,.091,'arm',n=5)
+        if scout or tank:
+            roundel(side*.108,-.323,head+.416,.115,.046,.026,'bark',(-8,-side*14,side*20),n=5)
+    roundel(0,-.425 if thief else -.35,head+.298,.058 if sling else .079,.069,.069,'peach',n=5)
+    if thief:
+        loft((0,.044,2.58),'red',[(-.39,.444,.347),(-.044,.37,.329),(.26,.33,.34),
+              (.45,.219,.23,.038),(.74,.014,.016,.162)],10)
+        for side in [-1,1]:
+            loft((side*.244,-.241,2.58),'red',[(-.354,.155,.112),(.049,.079,.116),(.259,.103,.141)],6,(0,-side*7,0))
+        loft((0,-.251,2.825),'red',[(-.014,.299,.132),(.074,.256,.156),(.495,.014,.014,.44)],8)
+    else:
+        roundel(0,-.04,head+.518,.325,.324,.154,'hair',n=9)
+    if farmer:
+        loft((0,0,2.829),'straw',[(-.06,1.02,.924),(.009,1.03,.937),(.085,.361,.366),(.27,.238,.257)],16,(-8,-4,0))
+        loft((0,0,2.829),'jade',[(.089,.359,.36),(.151,.337,.33)],12,(-8,-4,0))
+    elif sling:
+        roundel(.071,.01,2.87,.386,.348,.193,'mail',(8,18,0))
+        roundel(-.09,-.291,2.845,.314,.191,.047,'mail',(-12,13,0))
+    elif not thief:
+        for j in range(5):
+            a=j*2*pi/5
+            tuft((.162*sin(a),-.153*cos(a),head+.429),(.254*sin(a)-.073,-.296*cos(a),head+.562+.039*sin(2*a+.3)),.124,'hair')
+    for s in [-1,1]:
+        x=s*.551*bulk
+        bone('brazo'+str(s),(x,0,2.119+lift),'pecho')
+        up=sling and s<0
+        elbow=(x*1.46,-.12,2.32+lift) if up else (x*1.26,-.113,1.72+lift)
+        hand=(x*1.23,-.24,2.914) if up else (x*1.22,-.62 if tank else -.393,(1.546 if tank else 1.388)+lift)
+        roundel(x*1.22,-.047,(2.17 if up else 1.93)+lift,.221*bulk,.22*bulk,.35,
+                'linen' if farmer else 'arm',(3,-s*16,0))
+        if tank or (scout and s==1):
+            rot=(0,s*16,0)
+            loft((x,-.01,2.124+lift),'metal',[(-.13,.275,.28),(-.05,.27,.28),(.139,.225,.23),(.21,.101,.128)],8,rot)
+            pole((x,-.01,2.001+lift),(x,-.01,2.066+lift),.302,'silver',8)
+        pole(elbow,hand,.185*bulk,'hide' if not sling else 'arm',7)
+        roundel(*hand,.183*bulk,.192*bulk,.195*bulk,'hide' if tank else 'arm',n=6)
+        roundel(hand[0]-s*.126,hand[1]-.099,hand[2]+.049,.068,.089,.106,'arm',n=4)
+    current='brazo-1'
+    x=-.551*bulk*1.22
+    if sling:
+        bone('honda',(x,-.24,2.914),current)
+        for side in [-1,1]:
+            pole((x,-.24,2.914),(x+.37,-.28+side*.06,3.291),.025,'hide')
+            pole((x+.37,-.28+side*.06,3.291),(.88,-.14+side*.096,3.43),.024,'oak')
+        roundel(.91,-.14,3.418,.185,.152,.104,'hide')
+        roundel(.91,-.14,3.497,.133,.106,.098,'stone')
+    elif tank:
+        current='raiz'
+        for s in [-1,1]:
+            pole((s*.738,-.664,1.323),(s*.705,-3.97,1.041),.078,'oak')
+            for i in range(2):
+                beam(s*.737,-2.746,.665+i*.34,.14,2.321,.33,'pine' if i else 'oak')
+            for k,r in enumerate([.622,.544,.153]):
+                pole((s*(.74+k*.095),-2.811,.62),(s*(.965+k*.06),-2.811,.62),r,['metal','shield','gold'][k],10)
+            for j in range(3):
+                a=j*pi/3
+                pole((s*1.025,-2.811-.493*sin(a),.62-.493*cos(a)),
+                     (s*1.025,-2.811+.493*sin(a),.62+.493*cos(a)),.045,'bark',4)
+        for y in [-1.61,-3.893]:
+            beam(0,y,.808,1.57,.134,.679,'shield')
+        for i in range(2):
+            y=-2.218-i*1.004
+            loft((0,y,1.15),'linen',[(-.616,.465,.33),(-.16,.684,.546),(.279,.571,.41),(.418,.317,.251)],7)
+            roundel(0,y,1.547,.324,.263,.106,'straw',n=5)
+            for j in range(2):
+                tuft((.21,y,1.54),(.37+j*.11,y-.13,1.792-.071*j),.064,'straw')
+    else:
+        pole((x,-.393,.036 if farmer else .79+lift),(x,-.393,3.195 if farmer else 2.38+lift),.056,'pine')
+        if farmer:
+            beam(x-.179,-.521,3.094,.509,.134,.271,'metal',(18,-14,0))
         elif scout:
-            tuft((x,-.421,2.53),(x,-.421,3.35),.192,'silver')
-            pole((x,-.421,2.552),(x,-.421,2.7),.096,'gold')
+            tuft((x,-.421,4.28),(x,-.421,4.923),.192,'silver')
+            pole((x,-.421,4.233),(x,-.421,4.383),.096,'gold')
             current = 'brazo1'
             # Round oak buckler with a hammered lip and a relief water drop.
             for j,r in enumerate([.518,.492,.438]):
-                pole((-x,-.535-j*.047,1.593),(-x,-.656-j*.047,1.593),r,['metal','silver','shield'][j],14)
-            loft((-x,-.764,1.591),'gold',[(-.24,.042,.033),(-.161,.131,.063),(-.059,.137,.071),
+                pole((-x,-.535-j*.047,3.564),(-x,-.656-j*.047,3.564),r,['metal','silver','shield'][j],14)
+            loft((-x,-.764,3.564),'gold',[(-.24,.042,.033),(-.161,.131,.063),(-.059,.137,.071),
                   (.094,.079,.054),(.289,.007,.007)],7,(0,17,0))
         else:
-            roundel(x,-.421,2.11,.17,.169,.267,'bark')
+            roundel(x,-.421,2.26,.15,.146,.264,'bark')
+    if scout:
+        for side in [-1,1]:
+            current='pie'+str(side)
+            for z in [.53,1.27]:
+                for slope in [-1,1]:
+                    pole((side*.34-.091,-.064,z-.081*slope),(side*.34+.091,-.064,z+.081*slope),.037,'straw',4)
+    if thief or tank:
+        for joint,(pivot,parent) in bones.items():
+            if joint=='raiz' or joint.startswith('pie'): continue
+            rotation=Euler((radians(15 if thief else 24),0,0)).to_matrix()
+            base=Vector((0,0,1.22))
+            bones[joint]=(base+rotation@(Vector(pivot)-base),parent)
+            for i in groups[joint]:
+                verts[i]=base+rotation@(verts[i]-base)
 
 def house(style):
     start()
     bone('raiz',(0,0,0),None)
-    tower = style=='torre'
-    h = 2.75 if tower else 1.63
-    w = .76 if tower else 1.24
-    roof = dict(torre='jade',casa='rust',granero='straw')[style]
-    beam(0,0,.134,2*w+.18,2.14,.289,'stone')
-    if not tower:
-        if style=='casa':
-            beam(0,0,.868,2*w-.086,1.93,1.42,'linen')
-        else:
-            beam(0,.521,.868,2*w-.086,.93,1.42,'oak')
-            for s in [-1,1]:
-                beam(s*1.13,0,.868,.167,1.891,1.42,'pine')
-            for i in range(5):
-                x = ((i%3)-1)*.71+(.34 if i>2 else 0)
-                z = .579+.56*(i//3)
-                beam(x,-.491,z,.713,.93,.57,'straw',(0,4*i-9,0))
-                for f in [-1,1]:
-                    beam(x+f*.19,-.491,z,.054,.965,.588,'oak',(0,4*i-9,0))
-
-    for s in [-1,1]:
-        for f in [-1,1]:
-            beam(s*(w-.074),f*.911,h/2,.24,.244,h+.22,'oak')
-            beam(s*(w-.074),f*.911,.319,.31,.317,.51,'stone')
-        if tower:
-            for slope in [-1,1]:
-                beam(s*w,0,1.21,.156,.15,2.54,'pine',(slope*43,0,0))
-            beam(0,s,2.12,w*2+.34,.182,.256,'oak')
-            beam(s*w,0,2.46,.242,2,.49,'pine')
-            for i in range(7):
-                beam((i-3)*.258,s,2.5,.24,.178,.68+.094*sin(i*4),'pine')
-        elif style=='casa':
+    if style=='granero':
+        # Broad gambrel, loft and two outward swinging, cross-braced doors.
+        beam(0,0,.134,3.94,2.95,.269,'stone')
+        beam(0,1.26,1.28,3.71,.19,2.29,'bark')
+        for side in [-1,1]:
+            for j in range(6):
+                beam(side*1.78,j*.46-1.15,1.31,.19,.456,2.39,'rust' if j%3 else 'oak')
             for f in [-1,1]:
-                beam(s*.811,f*.989,1,.47,.14,.649,'bark')
-                for j in [-1,1]:
-                    beam(s*.811+j*.088,f*1.064,1,.129,.055,.426,'light')
-                beam(s*.811,f*1.103,.69,.532,.215,.118,'oak')
-                beam(s*w,f*.45,1.08,.151,.191,1.215,'oak',(f*40,0,0))
-            beam(s*.189,-.998,.687,.367,.219,1.25,'oak')
-            beam(s*.19,-1.124,.799,.39,.083,.089,'pine',(0,40*s,0))
-            beam(0,0,.123,1.14,2.64,.256,'stone')
-        beam(0,s*.986,h-.083,2*w+.327,.241,.235,'oak')
-    if tower:
-        beam(0,0,2.163,1.91,2.24,.198,'bark')
-        h += .535
+                beam(side*1.8,f*1.36,1.32,.197,.236,2.56,'pine')
+                beam(side*1.8,f*1.36,.37,.272,.3,.53,'stone')
+            beam(side*1.47,-1.34,1.37,.599,.198,2.23,'rust')
+            # Hinges and open leaves
+            for x,z,w,h,tilt,paint in [(1.57,1.22,.93,1.86,0,'oak'),(1.57,1.22,.114,2,24,'pine'),
+                                        (1.57,1.22,.114,2,-24,'pine'),(1.114,1.24,.135,2.12,0,'pine')]:
+                beam(side*x,-1.68 if tilt else -1.53,z,w,.137,h,paint,(0,tilt,-side*18))
+            for j in range(2):
+                beam(side*.61,-.49,.573+j*.664,1.19,1.05,.64,'straw')
+                for f in [-1,1]:
+                    beam(side*.61+f*.289,-.49,.573+j*.664,.058,1.09,.655,'oak')
+            for k,(x,z,width,angle) in enumerate([(1.626,2.863,1.581,57),(.616,3.807,1.52,22)]):
+                for j in range(7):
+                    for row in [-1,1]:
+                        dx=row*width*.247
+                        beam(side*(x+dx*cos(radians(angle))),.47*(j-3),z-dx*sin(radians(angle)),
+                            width*.512,.47,.148,'oak' if (j+row+k)%3 else 'bark',(0,side*angle,0))
+                beam(side*x,-1.686,z,width+.12,.14,.21,'pine',(0,side*angle,0))
+        for f in [-1,1]:
+            beam(0,f*1.361,2.266,3.77,.234,.236,'pine')
+            for j,w in enumerate([3.49,3.1,2.68,2.26,1.71,.76]):
+                beam(0,f*1.29,2.48+j*.268,w,.19,.298,'rust')
+        beam(0,0,4.113,.209,3.46,.209,'pine')
+        beam(0,-1.45,3.03,1.164,.148,1.193,'bark')
+        for side in [-1,1]:
+            beam(side*.627,-1.58,3,.142,.29,1.233,'pine')
+            beam(side*.354,-1.653,3.69,.895,.74,.147,'oak',(0,side*28,0))
+            beam(side*1.035,-1.449,2.838,.382,.11,.44,'linen')
+            beam(side*1.035,-1.52,2.838,.296,.068,.36,'bark')
+        beam(0,-1.7,3.534,.185,1.286,.192,'pine')
+        pole((-.101,-2.167,3.302),(.101,-2.167,3.302),.218,'metal',10)
+        pole((0,-2.353,3.31),(0,-2.353,2.269),.035,'straw')
+        roundel(0,-2.353,2.241,.092,.091,.121,'gold')
+        bone('bandera',(0,0,4.18))
+        pole((0,0,4.18),(0,0,4.89),.037,'gold')
+        for j in range(5):
+            tuft((0,0,4.42+j*.094),((1-j%2*2)*.181,0,4.666+j*.094),.082,'gold')
+    elif style=='casa':
+        beam(0,0,.155,3.13,2.173,.309,'stone')
+        beam(0,0,.904,2.915,1.936,1.37,'cream')
         for s in [-1,1]:
             for f in [-1,1]:
-                beam(s*.66,f*.895,h-.38,.137,.137,1.02,'oak')
-    for s in [-1,1]:
+                beam(s*1.41,f*.934,.876,.186,.236,1.677,'oak')
+                beam(s*1.41,f*.934,.301,.282,.323,.477,'stone')
+            beam(s*.938,-.989,.921,.592,.169,.629,'bark')
+            for j in [-1,1]:
+                beam(s*.938+j*.119,-1.089,.943,.178,.061,.416,'light')
+            beam(s*.938,-1.11,.637,.63,.2,.124,'oak')
+            beam(s*.21,-1.028,.797,.421,.211,1.147,'shield')
+            beam(0,s*.997,1.527,3.176,.248,.217,'oak')
+            for i in range(4):
+                beam(s*1.401,0,1.714+i*.16,.153,1.768-.418*i,.169,'pine')
+                for j in range(9):
+                    d=(i+.5)*.332
+                    beam((j-4)*.375,s*d,2.418-d*.676+.019*sin(j*3+i),
+                         .376,.413,.159,'rust' if (i+3*j)%6 else 'berry',(-s*34,0,0))
+        beam(0,0,2.482,3.47,.239,.216,'rust')
+        beam(0,0,.122,1.101,2.628,.244,'stone')
         for i in range(5):
-            beam(0,s*.976,h+.081+i*.152,w*(1.929-.347*i),.154,.178,'pine')
-        beam(0,s*1.09,h+.213,.372,.11,.372,'gold',(0,45,0))
-        beam(0,s*1.15,h+.213,.198,.069,.198,'jade',(0,45,0))
-        for i in range(4):
-            for j in range(8):
-                dx = (i+.5)*(w+.29)/4
-                beam(s*dx,(j-3.5)*.329,h+.72*w+.14-dx*.72+.026*sin(j*5+i),
-                     (w+.29)*.397,.33,.181,roof if (i+3*j)%5 else {'rust':'berry','jade':'fir','straw':'gold'}[roof],
-                     (0,s*33,0))
-        beam(s*(w+.27)/2,-1.346,h+.377*w-.018,(w+.39)*1.263,.163,.177,'pine',(0,s*36,0))
-    top = h+.72*w+.24
-    beam(0,0,top,.262,2.86,.234,'oak')
-    if style=='casa':
-        beam(.799,.529,top-.212,.47,.49,1.265,'stone')
-        beam(.799,.529,top+.397,.609,.586,.18,'bark')
-        for i in range(3):
-            roundel(-1.32,-.61+i*.539,.38,.324,.287,.387,'straw')
-            pole((-1.32,-.61+i*.539,.393),(-1.32,-.61+i*.539,.463),.342,'oak',9)
-    pole((0,-.67,top),(0,-.67,top+.972),.048,'oak')
-    roundel(0,-.67,top+.972,.082,.082,.083,'gold')
-    bone('bandera',(0,-.67,top+.868))
-    for i in range(6):
-        beam(-.069-i*.135,-.67+.046*sin(i),top+.658-.016*i,.157,.054,.421-i*.024,
-             'gold' if i==1 else 'jade',(0,-5,0),.009)
+            beam(.97,.354,2.149+i*.151,.476,.519,.158,'stone',(0,0,i%2*5))
+        beam(.97,.354,2.89,.591,.609,.124,'stone')
+        beam(.519,-1.178,1.101,.184,.192,.306,'light')
+        for z in [.93,1.28]:
+            beam(.519,-1.178,z,.246,.226,.061,'metal')
+        pole((.519,-1,1.41),(.519,-1.22,1.284),.039,'oak')
+        bone('bandera',(-.585,-1.243,1.581))
+        beam(-.585,-1.243,1.18,.34,.038,.817,'jade')
+        beam(-.585,-1.273,1.09,.168,.049,.168,'gold',(0,45,0))
+    else:
+        for s in [-1,1]:
+            for f in [-1,1]:
+                beam(s*.653,f*.681,1.94,.191,.197,3.831,'oak')
+                beam(s*.653,f*.681,.145,.35,.331,.29,'stone')
+                for z in [.409,2.451]:
+                    pole((s*.653,f*.681,z),(s*.653,f*.681,z+.107),.173,'straw')
+                beam(s*.683,0,1.436,.112,.157,2.701,'pine',(f*31,0,0))
+                beam(0,s*.69,1.436,.161,.128,2.701,'pine',(0,f*31,0))
+            for j in range(7):
+                beam((j-3)*.245,s*.827,2.978,.241,.147,.577+.044*sin(j),'pine')
+                beam(s*.834,(j-3)*.248,2.978,.157,.243,.559,'pine')
+                beam(s*.49,(j-3)*.286,4.078,1.214,.284,.117,'pine' if j%3 else 'oak',(0,s*31,0))
+            pole((s*.419,-1.176,.05),(s*.419,-.962,3.14),.061,'oak')
+        for j in range(9):
+            pole((-.427,-1.16+j*.024,.345*j+.234),(.427,-1.16+j*.024,.345*j+.234),.05,'pine')
+        beam(0,0,2.686,1.879,1.913,.224,'bark')
+        beam(0,0,4.418,.174,2.046,.164,'oak')
+        for j in range(6):
+            roundel(.391+.135*sin(j*3),.24*cos(j),2.912+j*.058,.178,.161,.174,'stone')
+        pole((0,0,4.28),(0,0,5.313),.052,'oak')
+        bone('bandera',(0,0,5.251))
+        for i in range(8):
+            beam(.082+i*.174,.056*sin(i),5.042-.015*i,.193,.071,.451-i*.037,'jade',(0,5,0))
 
 def prop(key):
     start()
@@ -343,6 +427,13 @@ def prop(key):
             tuft((.066*x,.066*y,0),(.292*x,.292*y,.305+i*.073),.064,'leaf' if i%2 else 'lime')
         pole((0,0,0),(.06,0,.8),.018,'fir')
         pole((.06,0,.69),(.073,0,.954),.042,'oak')
+    elif key=='empalizada':
+        for j in range(5):
+            x=(j-2)*.205
+            h=1.14+.114*sin(j*4)
+            loft((x,0,0),'pine',[(0,.103,.11),(h,.102,.107),(h+.222,.008,.008)],6)
+            for z in [.325,.853]:
+                pole((x,0,z),(x,0,z+.061),.132,'straw',4)
     elif key=='cerca':
         for s in [-1,1]:
             beam(s*.731,0,.271,.127,.159,.562,'oak',(0,s*6,0))
@@ -357,12 +448,18 @@ def prop(key):
         roundel(0,0,.158,.445,.346,.261,'stone',(9,18,0))
         roundel(.28,.13,.076,.214,.186,.135,'silver')
     elif key=='cuarzo':
-        for i in [-1,0,1]:
-            tuft((i*.171,0,0),(.547*i,0,1-.362*abs(i)),.277,'water' if i else 'slate')
+        loft((0,0,0),'stone',[(-.08,.76,.62),(.21,.82,.65),(.64,.57,.46),(.81,.32,.29)],7,(0,12,0))
+        for x in [-.19,.12]:
+            points=[(x-.14,-.615,.18),(x,-.49,.56),(x-.05,-.34,.75),(x+.14,-.04,.81)]
+            for a,b in zip(points,points[1:]):
+                pole(a,b,.049,'water',5)
+        roundel(.14,-.44,.61,.07,.054,.09,'cream',n=4)
     elif key=='arbol':
         pole((0,0,0),(0,0,1.6),.186,'oak')
-        for i in range(5):
-            roundel(.45*sin(i*5),.45*cos(i*5),1.33+i*.161,.657,.598,.581,['fir','fir','leaf','leaf','lime'][i],n=7)
+        for i in range(6):
+            a=i*2.4
+            loft((.49*sin(a),.49*cos(a),1.19+i*.18),['fir','leaf','leaf','fir','lime','leaf'][i],
+                 [(-.33,.27,.24),(-.12,.61,.56),(.21,.53,.48),(.49,.19,.21)],6,(13,12*i%29,0))
 
 def animate(rig,building):
     for title,duration in ([('idle',48),('trabajar',24),('golpe',12)] if building else
@@ -373,7 +470,7 @@ def animate(rig,building):
             t = i/8
             phase = sin(2*pi*t)
             walk = phase if title=='caminar' else 0
-            hit = [0,-.3,-.8,-.94,1.55,1.31,.68,.18,0][i] if title=='atacar' else 0
+            hit = [0,-.94,1.55,1.31,.68,.35,.18,.08,0][i] if title=='atacar' else 0
             bend = (1-cos(2*pi*t))*.5 if title=='trabajar' else 0
             recoil = sin(pi*t)*(1-t)*1.8 if title=='golpe' else 0
             end = t if title=='casa' else 0
@@ -388,7 +485,9 @@ def animate(rig,building):
                     angle = .46*s*walk-.66*bend-(.86 if s<0 else .28)*hit
                     lean = -s*(.09+end*1.42+recoil*.71)
                 if b.name.startswith('pie'):
-                    angle = (.54 if '-' in b.name else -.54)*walk
+                    angle = (.32 if '-' in b.name else -.32)*walk-.96*end
+                if b.name=='honda':
+                    twist=4*pi*t
                 if b.name=='bandera':
                     twist = .19*phase+.18*bend
                 # Bone Y is vertical, its local Z points toward the viewer.
@@ -396,10 +495,10 @@ def animate(rig,building):
                 if b.name=='raiz':
                     h = 1+.021*phase-.098*abs(hit)-.117*recoil-.05*bend
                     if building: h = 1-.083*recoil+.018*bend
-                    size = max(.015,1-end**3)
+                    size = max(.015,1-end**5)
                     b.scale = (size/h**.5,size*h,size/h**.5)
-                    b.location = (0,.098*walk**2+1.42*end,.19*hit-.19*recoil)
-                    b.rotation_euler.y = 6.28*end
+                    b.location = (0,.098*walk**2+-.68*end*size,.19*hit-.19*recoil)
+                    b.rotation_euler.x = -.21*end
                     for attr in ['scale','location']:
                         b.keyframe_insert(attr,frame=1+round(t*duration))
                 b.keyframe_insert('rotation_euler',frame=1+round(t*duration))
@@ -468,6 +567,6 @@ def save(name):
 
 troops = ['zanquero','hortelano','hondero','carretero','salteador']
 buildings = ['casa','granero','torre']
-for key in troops+buildings+['junco','cerca','huerto','roca','cuarzo','arbol']:
+for key in troops+buildings+['empalizada','junco','cerca','huerto','roca','cuarzo','arbol']:
     (soldier if key in troops else house if key in buildings else prop)(key)
     save(key)

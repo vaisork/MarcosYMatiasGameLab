@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <defs>
+  <radialGradient id="sky" cy=".3"><stop stop-color="#cfe6f2"/><stop offset="1" stop-color="#3f64a8"/></radialGradient>
+  <radialGradient id="skin" cx=".35" cy=".32"><stop stop-color="#ffdfa2"/><stop offset=".72" stop-color="#e0a27a"/><stop offset="1" stop-color="#b86c46"/></radialGradient>
+ </defs>
+ <g stroke="#3a2618" stroke-width="2" stroke-linejoin="round">
+  <circle cx="32" cy="32" r="30" fill="url(#sky)" stroke="#b98248" stroke-width="3"/>
+  <path fill="#5e3a22" d="M14 26Q3 11 17 10L22 16Q40 1 51 22L47 44Q22 51 12 35Z"/>
+  <path fill="#c0342b" d="M11 51Q32 36 52 52Q33 71 11 51Z"/>
+  <path fill="url(#skin)" d="M16 32Q11 27 11 34T20 39Q35 58 49 38L47 23 34 16Z"/>
+  <path fill="#7a4a2a" d="M14 32Q8 17 26 11Q48 6 52 26L34 18Q26 30 14 32Z"/>
+  <path fill="none" stroke-linecap="round" d="M25 29L30 28M40 28L44 29M28 32V34M42 32V34M32 40Q36 43 40 39"/>
+  <path fill="none" stroke="#e0ae35" stroke-width="3" d="M13 27Q21 12 37 12"/>
+ </g>
+</svg>

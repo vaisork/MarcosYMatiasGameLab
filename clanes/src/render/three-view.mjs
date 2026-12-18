@@ -18,13 +18,13 @@ export class ThreeView {
     this.actors = [];
     this.fx = new Feedback();
     this.dawn = !!game.opening;
-    this.center = new THREE.Vector3(10.29,0,23.47);
+    this.center = new THREE.Vector3(10.08,0,innerWidth>innerHeight?23.25:23.92);
     this.zoom = 1;
     this.velocity = new THREE.Vector2();
     this.time = { value: 0 };
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#9bcbd4');
-    this.camera = new THREE.OrthographicCamera(-1,1,1,-1,.1,100);
+    this.camera = new THREE.PerspectiveCamera(32,1,.5,180);
     this.renderer = new THREE.WebGLRenderer({ alpha:true, powerPreference:'high-performance' });
     this.renderer.info.autoReset = false;
     this.renderer.setPixelRatio(clamp(devicePixelRatio,1.5,1.75));
@@ -61,20 +61,23 @@ export class ThreeView {
     const canvas=document.createElement('canvas');
     canvas.width=canvas.height=96;
     const ctx=canvas.getContext('2d'), gradient=ctx.createRadialGradient(48,48,0,48,48,48);
-    gradient.addColorStop(0,'#271333ae');
-    gradient.addColorStop(.56,'#35233e89');
-    gradient.addColorStop(1,'#38214b00');
+    gradient.addColorStop(0,'#3B2F4A73');
+    gradient.addColorStop(.56,'#3B2F4A73');
+    gradient.addColorStop(1,'#3B2F4A00');
     ctx.fillStyle=gradient;ctx.fillRect(0,0,96,96);
-    const mat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(canvas),transparent:true,depthWrite:false});
+    const map=new THREE.CanvasTexture(canvas);
+    map.colorSpace=THREE.SRGBColorSpace;
+    const mat=new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false});
     this.shadows=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),mat,2300);
     this.shadows.frustumCulled=false;
+    this.shadows.renderOrder=1;
     this.scene.add(this.shadows);
   }
   shade(x,z,r) {
     if (this.shadows.count >= 2300) return;
-    shadow.position.set(x+.2*r,.015,z-.11*r);
-    shadow.rotation.set(-Math.PI/2,0,.38);
-    shadow.scale.set(1.54*r,.91*r,1);
+    shadow.position.set(x,.015,z);
+    shadow.rotation.set(-Math.PI/2,0,0);
+    shadow.scale.set(1.1*r,.78*r,1);
     shadow.updateMatrix();
     this.shadows.setMatrixAt(this.shadows.count++,shadow.matrix);
   }
@@ -149,17 +152,22 @@ export class ThreeView {
   align() {
     this.dirty=true;
     const {w,h,camera:c,center} = this;
-    const span = (w<h ? 4.26*h/w : 3.84)/this.zoom;
-    c.left=-span*w/h;c.right=-c.left;c.top=span;c.bottom=-span;
+    // top/right are ground-centre half spans, also used for screen-size LOD.
+    c.top=(w<h ? 3.55*h/w : 4.28)/this.zoom;
+    c.aspect=w/h;c.right=c.top*c.aspect;
     center.x=clamp(center.x,0,48);center.z=clamp(center.z,0,48);
-    c.position.set(center.x+17,34,center.z+38);
+    const radius=c.top/Math.tan(c.fov*Math.PI/360), pitch=52*Math.PI/180;
+    c.position.set(.24*Math.cos(pitch),Math.sin(pitch),.971*Math.cos(pitch))
+      .normalize().multiplyScalar(radius).add(center);
     c.lookAt(center);c.updateProjectionMatrix();c.updateMatrixWorld();
     this.mapDirty=true;
   }
   world(x,y) {
+    const eye=this.camera.position;
     const p=scratch.set(x/this.w*2-1,1-y/this.h*2,0).unproject(this.camera);
-    const scale=p.y/this.camera.position.y;
-    return [clamp(p.x-17*scale,0,47.99),clamp(p.z-38*scale,0,47.99)];
+    const scale=eye.y/(eye.y-p.y);
+    p.sub(eye).multiplyScalar(scale).add(eye);
+    return [clamp(p.x,0,47.99),clamp(p.z,0,47.99)];
   }
   project(x,z,y=.5) {
     const p=scratch.set(x,y,z).project(this.camera);
@@ -169,11 +177,10 @@ export class ThreeView {
     const p=scratch.set(x,0,z).project(this.camera);
     return Math.abs(p.x)<1+pad/this.camera.right && Math.abs(p.y)<1+pad/this.camera.top;
   }
-  home() {this.center.set(10.29,0,23.47);this.zoom=1;this.resize();}
+  home() {this.center.set(10.08,0,innerWidth>innerHeight?23.25:23.92);this.zoom=1;this.resize();}
   shift(dx,dy) {
-    const s=2*this.camera.top/this.h;
-    this.center.x+=(-.913*dx+.647*dy)*s;
-    this.center.z+=(.408*dx+1.445*dy)*s;
+    const [x,z]=this.world(this.w/2-dx,this.h/2-dy);
+    this.center.set(x,0,z);
     this.align();
   }
   pan(dx,dy) {
@@ -183,7 +190,7 @@ export class ThreeView {
   }
   zoomBy(factor,x=this.w/2,y=this.h/2) {
     this.anchor=[x,y];
-    this.targetZoom=clamp(this.targetZoom*factor,Math.min(8.52/68,7.68/68),2.65);
+    this.targetZoom=clamp(this.targetZoom*factor,Math.min(1,42*2*this.camera.top*this.zoom/this.h),2.65);
   }
   glide(dt) {
     if (performance.now()-this.dragAt>38 && this.velocity.lengthSq()>.03) {
@@ -196,6 +203,10 @@ export class ThreeView {
       const [a,b]=this.world(...this.anchor);
       this.center.x+=x-a;this.center.z+=z-b;this.align();
     }
+  }
+  setWaterReleased(released) {
+    this.land.flowing.value=released;
+    this.dirty=true;
   }
   setGhost(name,x,z,valid) {this.dirty=true; this.ghost=name?{name,x,z,valid}:null;}
   setRange(unit,radius) {this.range=unit?{unit,radius}:null;}
@@ -270,9 +281,8 @@ export class ThreeView {
       if ((!visibleTo(game,0,e) && !(e.stars>0 && fog[Math.floor(z-.5)*48+Math.floor(x-.5)]===2)) || !this.visible(x,z,unit?1.6:4)) continue;
       const moving=e.path.length>0;
       const reaction=this.fx.reaction.get(e.id);
-      const bar=distant && unit && e.owner && !e.cargo && e.hp>0;
-      if(!bar && (!distant || selected.has(e.id) || e.hp<e.maxHp || e.cargo || e.workTicks || e.owner)) actors.push(e);
-      const angle=reaction?.clip==='atacar'?Math.atan2(reaction.x-e.x,reaction.z-e.z):moving?Math.atan2(e.path[0][0]-e.x,e.path[0][1]-e.z):e.owner?-1:unit ? .67 : .11;
+      if(!distant || selected.has(e.id) || e.hp<e.maxHp || e.cargo || e.workTicks) actors.push(e);
+      const angle=reaction?.clip==='atacar'?Math.atan2(reaction.x-e.x,reaction.z-e.z):moving?Math.atan2(e.path[0][0]-e.x,e.path[0][1]-e.z):e.owner?-1:unit ? .58 : .255;
       const work=e.workTicks || e.order?.action==='build' || !e.complete;
       const clip=e.stars?'casa':reaction?.clip ?? (moving?'caminar':work?'trabajar':'idle');
       const elapsed=e.stars?(20-e.stars)/30:reaction?(tick-reaction.tick)/30:this.time.value+e.id*.31;
@@ -280,13 +290,14 @@ export class ThreeView {
       if (unit && distant) {
         const item=units[count++] ??= {};
         item.key=key;item.angle=angle;item.clip=clip;item.elapsed=elapsed;
-        item.hp=bar?e.hp/e.maxHp:0;
         scratch.set(x,0,z).project(this.camera);
         item.x=(scratch.x+1)*this.w/2;item.y=(1-scratch.y)*this.h/2;
         continue;
       }
-      models[key].add(x,z,unit ? .45 : e.complete ? .94 : .62,angle,clip,elapsed,0xffffff);
-      this.shade(x,z,unit ? .84 : 2.85);
+      const flash=clip==='golpe' && elapsed<2/30;
+      const landing=e.abilityCooldown>354 ? 1-(e.abilityCooldown-354)*.028 : 1;
+      models[key].add(x,z,unit ? .50 : e.complete ? (key==='granero' ? .75 : .91) : .62,angle,clip,elapsed,0xffffff,0,flash,landing);
+      this.shade(x,z,unit ? 1.07 : 2.85);
     }
     if(refresh) this.render(dt);
     this.dirty=false;
@@ -295,7 +306,7 @@ export class ThreeView {
       units.sort((a,b)=>a.y-b.y);
     }
     this.impostor(distant?units:null);
-    this.painted=actors.length>0 || this.fx.count>0;
+    this.painted=this.dawn || actors.length>0 || this.fx.count>0;
     for (const e of actors) this.fx.unit(this,e,selected,e.path.length>0);
     this.fx.paint(this);
   }
@@ -304,11 +315,15 @@ export class ThreeView {
     for(const batch of Object.values(models)) batch.mesh.count=0;
     shadows.count=0;
     const far=this.h/this.camera.top<46;
+    if(this.dawn) {
+      models.casa.add(9.13,19.93,.91,.54);
+      this.shade(9.13,19.93,2.73);
+    }
     for (const {key,x,z,size,angle} of this.land.props) {
       if(!this.visible(x,z,2.5) || (far && key!=='arbol' && key!=='cerca')) continue;
       const sight=far?2:fog[Math.floor(z)*48+Math.floor(x)];
       models[key].add(x,z,size,angle,'idle',0,sight===2?0xffffff:0xabb0c2);
-      if(key==='arbol') this.shade(x,z,2*size);
+      if(key==='empalizada' || key==='arbol' || key==='cerca' || key==='roca') this.shade(x,z,1.53*size);
     }
     for (const r of game.map.resources) {
       const x=r.x+.5,z=r.z+.5;
@@ -318,7 +333,7 @@ export class ThreeView {
       } else if(r.amount>0) {
         if(r.kind==='Carga') {
           for(let j=0;j<12;j++) models.huerto.add(x+(j%4-1.5)*.49,z+(Math.floor(j/4)-1)*.56,1.18,j*1.6);
-        } else models.cuarzo.add(x,z,1.24);
+        } else models.cuarzo.add(x,z,.94);
         this.shade(x,z,1.98);
       }
     }
@@ -329,8 +344,9 @@ export class ThreeView {
   }
   render(dt) {
     const {models,shadows}=this;
-    for (const {mesh,frames} of Object.values(models)) {
+    for (const {mesh,frames,cast} of Object.values(models)) {
       mesh.visible=mesh.count>0;
+      if(cast) {cast.visible=mesh.visible;cast.count=mesh.count;}
       if(mesh.visible) {
         for(const attr of [mesh.instanceMatrix,mesh.instanceColor,frames]) {
           attr.clearUpdateRanges();

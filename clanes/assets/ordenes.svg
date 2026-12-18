@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="26" viewBox="0 0 312 26">
+ <defs>
+  <linearGradient id="metal" x2=".8" y2=".7"><stop stop-color="#647289"/><stop offset=".44" stop-color="#f2f5f8"/><stop offset=".52" stop-color="#becada"/><stop offset="1" stop-color="#677482"/></linearGradient>
+  <linearGradient id="brass" x2=".2" y2="1"><stop stop-color="#fff6af"/><stop offset=".6" stop-color="#e0ae35"/><stop offset="1" stop-color="#a35421"/></linearGradient>
+  <linearGradient id="hide" x2=".4" y2=".9"><stop stop-color="#d69b51"/><stop offset="1" stop-color="#703a22"/></linearGradient>
+  <path id="shield" d="M3 5L13 2 23 5Q24 19 13 24 2 19 3 5Z"/>
+ </defs>
+ <g stroke="#453042" stroke-width="1.4" stroke-linejoin="round" fill="url(#metal)">
+  <path d="M4 23L18 5" stroke-width="4"/><path d="M4 23L18 5" stroke="#b98248" stroke-width="2"/>
+  <path d="M23 2L21 11 13 13 12 6Z"/><path fill="url(#brass)" d="M10 9L16 14 13 16 8 12Z"/>
+  <g transform="translate(26)"><use href="#shield"/><use href="#shield" transform="translate(3 3) scale(.77)" fill="url(#hide)"/><path d="M13 6Q4 17 13 18 22 17 13 6Z" fill="url(#brass)"/></g>
+  <g transform="translate(52)"><path d="M6 24V2" stroke-width="3"/><path fill="#63a943" d="M6 4Q13 0 22 5L18 10 22 15Q13 10 6 14Z"/><path d="M9 7L16 9" stroke="#fff4af"/></g>
+  <g transform="translate(78)"><path d="M6 22L3 10Q4 7 8 13L7 5Q8 1 11 5L12 11V3Q14 0 15 4V11L17 4Q20 2 20 6L19 12Q22 6 23 11L20 22Z" fill="url(#hide)"/><path d="M6 20H21V24H6Z" fill="url(#brass)"/></g>
+  <g transform="translate(104)"><path d="M2 21Q4 8 15 6L14 2 25 7 17 16 16 12Q10 12 2 21Z" fill="url(#brass)"/><path d="M4 24L12 18M14 22L18 18" stroke="#fff3dc" stroke-width="2"/></g>
+  <g transform="translate(130)"><path d="M4 2H20V20L16 24H3L6 19Z" fill="url(#brass)"/><path d="M8 7H18M8 12H17M8 17H14"/></g>
+  <g transform="translate(156)"><path d="M9 2H17V9H24V17H17V24H9V17H2V9H9Z" fill="url(#brass)"/></g>
+  <path transform="translate(182 0) rotate(45 13 13)" d="M10 2H16V10H24V16H16V24H10V16H2V10H10Z" fill="#fff3dc"/>
+  <g transform="translate(208)"><path fill="url(#brass)" d="M4 25L12 15Q4 13 7 6L13 11Q10 5 17 2L17 8 23 5Q24 13 15 13L21 14Q17 21 11 18Z"/></g>
+  <g transform="translate(234) rotate(34 13 13)"><path d="M11 8H16V24H11Z" fill="url(#hide)"/><path d="M3 3H18L24 9 15 8H3Z"/></g>
+  <g transform="translate(260)"><path d="M16 3L15 9 19 10 23 6Q25 16 15 15L8 24 3 20 11 12Q8 4 16 3Z"/></g>
+  <g transform="translate(286)"><path d="M5 11V23H21V11L13 3Z" fill="url(#hide)"/><path d="M10 23V15H16V23" fill="#35263b"/><path d="M2 12L13 2 24 12 21 14 13 7 5 14Z" fill="url(#brass)"/></g>
+ </g>
+</svg>

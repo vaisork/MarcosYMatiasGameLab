@@ -10,9 +10,9 @@
   <div id="world" aria-label="Mapa de Vaisgard"></div>
   <main class="hud">
     <header class="top card">
-      <div class="resources"><span>Carga <b id="carga">0</b></span><span>Cuarzo <b id="cuarzo">0</b></span><span aria-label="Población"><b id="population">6/12</b></span></div>
-      <nav><button id="pause" aria-label="Pausa táctica">Ⅱ</button><button id="speed" title="Velocidad de práctica">1×</button><button id="home" aria-label="Centrar base"></button><button id="objective" aria-label="Objetivo y ajustes">⚑</button></nav>
-      <div id="mission-line"><strong id="mission-title"></strong><span id="timer"></span><span id="mission-progress"></span></div>
+      <div class="resources"><span aria-label="Carga"><b id="carga">0</b></span><span aria-label="Cuarzo"><b id="cuarzo">0</b></span><span aria-label="Población"><b id="population">6/12</b></span></div>
+      <span id="timer"></span><nav><button id="pause" aria-label="Pausa táctica">Ⅱ</button><button id="speed" title="Velocidad de práctica">1×</button><button id="home" aria-label="Centrar base"></button><button id="objective" aria-label="Objetivo y ajustes">⚑</button></nav>
+
       <progress id="mission-meter" max="80" value="0" aria-label="Carga depositada"></progress>
     </header>
     <aside class="navigator"><div id="minimap" aria-label="Minimapa táctil"></div>
@@ -20,10 +20,10 @@
       <div id="groups">
       <button data-group="1">○ 1 <small>0</small></button><button data-group="2">◇ 2 <small>0</small></button>
       <button data-group="3">□ 3 <small>0</small></button><button data-group="4">△ 4 <small>0</small></button>
-      <button id="army">Ejército</button><button id="idle">Libres</button>
+      <button id="save-group">+ Grupo</button><button id="army">Ejército</button><button id="idle">Libres</button>
     </div></aside>
     <button id="alert" hidden aria-label="Centrar última alerta">!</button>
-    <div id="notice" role="status"></div><div id="stars-live" class="card"></div>
+    <div id="notice" role="status"></div><button id="mission-line" class="card" aria-expanded="true"><strong id="mission-title"></strong><span id="mission-progress"></span><span id="stars-live"></span></button>
     <div id="selection-box" hidden><span></span></div><div id="cursor" hidden aria-hidden="true"></div>
     <section class="dock card">
       <div id="selection">Sin selección</div><div id="portraits" aria-label="Retratos de selección"></div>
