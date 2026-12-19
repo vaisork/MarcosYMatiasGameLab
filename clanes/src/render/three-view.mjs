@@ -52,7 +52,7 @@ export class ThreeView {
     this.models=await batches(this.scene,this.time);
     // Include instanceColor in every shader variant, even for future reinforcements.
     for(const batch of Object.values(this.models)) batch.add(0,0,1);
-    this.shadows.count=0;
+    this.shadows.count=this.rings.count=0;
     await this.renderer.compileAsync(this.scene,this.camera);
     this.impostor=await distantAtlas(this);
     // Upload the remaining geometries and warm the depth/grade pass before the clock starts.
@@ -73,6 +73,18 @@ export class ThreeView {
     this.shadows.frustumCulled=false;
     this.shadows.renderOrder=1;
     this.scene.add(this.shadows);
+    // Ground decals use the same depth buffer as the troops, even in tight ranks.
+    const decal=canvas.cloneNode(), ink=decal.getContext('2d');
+    ink.beginPath();ink.arc(48,48,38,0,Math.PI*2);
+    ink.lineWidth=14;ink.strokeStyle='#2F2A3A';ink.stroke();
+    ink.lineWidth=8;ink.strokeStyle='#F2C14E';ink.stroke();
+    const ring=new THREE.CanvasTexture(decal);
+    ring.colorSpace=THREE.SRGBColorSpace;
+    this.rings=new THREE.InstancedMesh(this.shadows.geometry,
+      new THREE.MeshBasicMaterial({map:ring,color:0xe0ceab,transparent:true,depthWrite:false}),220);
+    this.rings.frustumCulled=false;
+    this.rings.renderOrder=2;
+    this.scene.add(this.rings);
   }
   shade(x,z,r) {
     if (this.shadows.count >= 2300) return;
@@ -317,6 +329,12 @@ export class ThreeView {
       const landing=e.abilityCooldown>354 ? 1-(e.abilityCooldown-354)*.028 : 1;
       models[key].add(x,z,unit ? .50 : e.complete ? (key==='granero' ? .75 : .91) : .62,angle,clip,elapsed,0xffffff,0,flash,landing);
       this.shade(x,z,unit ? 1.07 : 2.85);
+      if(unit && selected.has(e.id) && e.hp>0 && this.rings.count<this.rings.instanceMatrix.count) {
+        const width=e.name==='Zanquero'?.82:1.32;
+        shadow.scale.set(width,width,1);
+        shadow.updateMatrix();
+        this.rings.setMatrixAt(this.rings.count++,shadow.matrix);
+      }
     }
     if(refresh) this.render(dt);
     this.dirty=false;
@@ -336,7 +354,7 @@ export class ThreeView {
   environment(fog) {
     const {models,shadows,game}=this;
     for(const batch of Object.values(models)) batch.mesh.count=0;
-    shadows.count=0;
+    shadows.count=this.rings.count=0;
     const far=this.h/this.camera.top<46;
     if(this.dawn) {
       models.casa.add(9.13,19.93,.91,.54);
@@ -378,6 +396,8 @@ export class ThreeView {
         }
       }
     }
+    this.rings.visible=this.rings.count>0;
+    if(this.rings.visible) this.rings.instanceMatrix.needsUpdate=true;
     shadows.instanceMatrix.clearUpdateRanges();
     if(shadows.count) shadows.instanceMatrix.addUpdateRange(0,shadows.count*16);
     shadows.instanceMatrix.needsUpdate=true;

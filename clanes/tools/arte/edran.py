@@ -108,7 +108,10 @@ texture = tree.nodes.new('ShaderNodeTexImage')
 texture.image = atlas
 tree.links.new(texture.outputs[0],tree.nodes.get('Principled BSDF').inputs['Base Color'])
 
+patina = {}
+
 def start():
+    patina.clear()
     global verts, faces, patches, bones, groups, current
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete(use_global=False)
@@ -186,11 +189,13 @@ def soldier(name):
         x = sign*.31*bulk
         bone('pie'+str(sign),(x,0,1.02+lift))
         if scout:
-            pole((x*1.21,0,0),(x,0,lift+.21),.083,'oak')
+            # Stagger the feet so the two shafts stay separate in a side lunge.
+            pole((x*1.51,-x,0),(x,0,lift+.21),.125,'pine')
             beam(x,0,lift-.05,.42,.52,.115,'pine')
-            pole((x*1.21,0,0),(x*1.19,0,.16),.112,'metal')
-            for z in [.42,1.22]:
-                pole((x*1.1,0,z-.075),(x*1.1,0,z),.108,'pine')
+            pole((x*1.51,-x,0),(x*1.47,-.92*x,.2),.156,'silver')
+            for z in [.46,1.21]:
+                y=x*(1-z/(lift+.21))
+                pole((x+y*.51,-y,z-.13),(x+y*.51,-y,z),.148,'bark')
         foot_start=len(verts)
         # Thick outsole, turned-up toe and folded cuff.
         loft((x,-.108,lift),'hide',[(0,.218,.34),(.058,.26,.387),(.164,.254,.386),(.28,.194,.236,.084)],8,(0,0,sign*10))
@@ -274,8 +279,13 @@ def soldier(name):
                 'linen' if farmer else 'arm',(3,-s*16,0))
         if tank or (scout and s==1):
             rot=(0,s*16,0)
+            shoulder=len(verts)
             loft((x,-.01,2.124+lift),'metal',[(-.13,.275,.28),(-.05,.27,.28),(.139,.225,.23),(.21,.101,.128)],8,rot)
             pole((x,-.01,2.001+lift),(x,-.01,2.066+lift),.302,'silver',8)
+            if scout:
+                pivot=Vector((x,0,2.001+lift))
+                for i in range(shoulder,len(verts)):
+                    verts[i]=pivot+(verts[i]-pivot)*1.22
         pole(elbow,hand,.185*bulk,'hide' if not sling else 'arm',7)
         roundel(*hand,.183*bulk,.192*bulk,.195*bulk,'hide' if tank else 'arm',n=6)
         roundel(hand[0]-s*.126,hand[1]-.099,hand[2]+.049,.068,.089,.106,'arm',n=4)
@@ -317,10 +327,15 @@ def soldier(name):
             pole((x,-.421,4.233),(x,-.421,4.383),.096,'gold')
             current = 'brazo1'
             # Round oak buckler with a hammered lip and a relief water drop.
-            for j,r in enumerate([.518,.492,.438]):
+            start_shield=len(verts)
+            for j,r in enumerate([.56,.528,.47]):
                 pole((-x,-.535-j*.047,3.564),(-x,-.656-j*.047,3.564),r,['metal','silver','shield'][j],14)
-            loft((-x,-.764,3.564),'gold',[(-.24,.042,.033),(-.161,.131,.063),(-.059,.137,.071),
-                  (.094,.079,.054),(.289,.007,.007)],7,(0,17,0))
+            loft((-x,-.79,3.564),'gold',[(-.27,.056,.043),(-.161,.173,.077),(-.059,.181,.083),
+                  (.094,.099,.064),(.32,.007,.007)],7)
+            grip=Vector((-x,-.535,3.564))
+            tilt=Euler((radians(-34),0,radians(-28))).to_matrix()
+            for i in range(start_shield,len(verts)):
+                verts[i]=grip+Vector((.085,-.06,-.24))+tilt@(verts[i]-grip)
         else:
             roundel(x,-.421,2.26,.15,.146,.264,'bark')
     if scout:
@@ -328,7 +343,9 @@ def soldier(name):
             current='pie'+str(side)
             for z in [.53,1.27]:
                 for slope in [-1,1]:
-                    pole((side*.34-.091,-.064,z-.081*slope),(side*.34+.091,-.064,z+.081*slope),.037,'straw',4)
+                    y=side*.31*(1-z/(lift+.21))
+                    x=side*.31+.51*y
+                    pole((x-.111,-y-.106,z-.09*slope),(x+.111,-y-.106,z+.09*slope),.041,'straw',4)
     if thief or tank:
         for joint,(pivot,parent) in bones.items():
             if joint=='raiz' or joint.startswith('pie'): continue
@@ -403,10 +420,18 @@ def house(style):
             beam(0,s*.997,1.527,3.176,.248,.217,'oak')
             for i in range(4):
                 beam(s*1.401,0,1.714+i*.16,.153,1.768-.418*i,.169,'pine')
-                for j in range(9):
-                    d=(i+.5)*.332
-                    beam((j-4)*.375,s*d,2.418-d*.676+.019*sin(j*3+i),
-                         .376,.413,.159,'rust' if (i+3*j)%6 else 'berry',(-s*34,0,0))
+                # Overlapping courses with half tiles at alternate gable ends.
+                left=-1.69
+                for j in range(9+i%2):
+                    right=min(1.69,(j-3.5-.5*(i%2))*.375+.022*sin(7*i+4*j))
+                    if j==8+i%2: right=1.69
+                    d=(i+.5)*.332+.018*sin(7*j+4*i)
+                    first=len(verts)
+                    beam((left+right)/2,s*d,2.418-d*.676+.013*sin(j*4+i),
+                         right-left+.009,.46,.132,'rust',(-s*28,0,0),.024)
+                    for k in range(first,len(verts)):
+                        patina[k]=.87+.28*sin(4*j+9*i)+.24*(k-first==13)
+                    left=right
         beam(0,0,2.482,3.47,.239,.216,'rust')
         beam(0,0,.122,1.101,2.628,.244,'stone')
         for i in range(5):
@@ -480,15 +505,23 @@ def prop(key):
                 pole(a,b,.049,'water',5)
         roundel(.14,-.44,.61,.07,.054,.09,'cream',n=4)
     elif key=='arbol':
-        pole((0,0,0),(.04,0,1.86),.157,'oak')
+        pole((0,0,0),(.04,0,2.16),.186,'pine')
         for side in (-1,1):
-            pole((0,0,.86),(.61*side,.11,1.63),.093,'pine',5)
-        for x,y,z,r,paint in [(-.67,.19,1.73,.5,'leaf'),(.58,.31,1.81,.528,'leaf'),
-                               (.26,-.62,1.86,.485,'lime'),(-.155,.012,2.31,.62,'lime')]:
-            loft((x,y,z),paint,[(-.78*r,.34*r,.32*r),(-.21*r,r,.91*r),
-                                 (.49*r,.86*r,.79*r),(.91*r,.26*r,.29*r)],8,(11,x*17,8))
+            pole((0,0,.91),(.72*side,.11,1.83),.102,'oak',5)
+        # Three rounded lobes. Project foliage across the cap without radial UV seams.
+        for x,y,z,r,paint in [(-.77,.04,1.82,.564,'leaf'),(.75,.03,1.74,.532,'leaf'),
+                               (-.05,.37,2.53,.667,'lime')]:
+            first,uv=len(faces),len(patches)
+            loft((x,y,z),paint,[(h*r,w*r,.92*w*r) for h,w in
+                 [(-.87,.45),(-.31,1),(.42,.90),(.9,.43)]],10,(9,x*13,8))
+            a,b,w,h=rects[paint]
+            for f in faces[first:]:
+                for k in f:
+                    point=(verts[k]-Vector((x,y,z)))/r
+                    patches[uv]=((a+w*(.5+.46*point.x))/512,(b+h*(.5+.36*point.y+.24*point.z))/512)
+                    uv+=1
 
-def animate(rig,building):
+def animate(rig,building,scout):
     for title,duration in ([('idle',48),('trabajar',24),('golpe',12)] if building else
             [('idle',48),('caminar',16),('atacar',15),('trabajar',24),('golpe',9),('casa',18)]):
         rig.animation_data_create()
@@ -507,9 +540,21 @@ def animate(rig,building):
                 if b.name=='pecho':
                     angle = .45*bend+.21*hit-.44*recoil+.044*phase
                     twist = .173*walk+.31*hit
+                    if scout:
+                        angle -= .18*hit
+                        twist -= .39*hit
                 if b.name.startswith('brazo'):
                     s = -1 if '-' in b.name else 1
                     angle = .46*s*walk-.66*bend-(.86 if s<0 else .28)*hit
+                    if scout:
+                        if s>0:
+                            angle += .28*hit
+                            twist -= .18*hit
+                        else:
+                            # Follow through with the spear while the torso stays upright.
+                            angle += 1.58*hit
+                            b.location.z=.42*hit
+                            b.keyframe_insert('location',frame=1+round(t*duration))
                     lean = -s*(.09+end*1.42+recoil*.71)
                 if b.name.startswith('pie'):
                     angle = (.32 if '-' in b.name else -.32)*walk-.96*end
@@ -521,6 +566,7 @@ def animate(rig,building):
                 b.rotation_euler = (angle,twist,lean)
                 if b.name=='raiz':
                     h = 1+.021*phase-.098*abs(hit)-.117*recoil-.05*bend
+                    if scout: h+=.077*abs(hit)
                     if building: h = 1-.083*recoil+.018*bend
                     size = max(.015,1-end**5)
                     b.scale = (size/h**.5,size*h,size/h**.5)
@@ -561,6 +607,7 @@ def save(name):
         origin = vertex.co+normal*.007
         blocked = sum(tree.ray_cast(origin,d if d.dot(normal)>=0 else -d,.44)[0]!=None for d in rays)
         ao = (1-blocked*.032)*min(1,.75+.126*vertex.co.z)
+        ao *= patina.get(vertex.index,1)
         light.data[vertex.index].color = (ao,ao,ao+(1-ao)*.134,1)
     if bones:
         bpy.ops.object.armature_add(enter_editmode=True)
@@ -576,7 +623,7 @@ def save(name):
             obj.vertex_groups.new(name=key).add(ids,1,'REPLACE')
         obj.parent = rig
         obj.modifiers.new('Esqueleto','ARMATURE').object = rig
-        animate(rig,name in buildings)
+        animate(rig,name in buildings,name=='zanquero')
     scene.frame_set(1)
     print(name, sum(len(f)-2 for f in faces),'triangles',flush=True)
     bpy.ops.export_scene.gltf(filepath=str(output/(name+'.glb')),export_format='GLB',

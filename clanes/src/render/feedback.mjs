@@ -144,7 +144,7 @@ export class Feedback {
       ctx.beginPath();ctx.ellipse(u+Math.cos(e.id)*t*9,v-t*6,2+5*t,1+3*t,0,0,6.29);ctx.fill();
     }
     if (selected.has(e.id)) {
-      ring(ctx,u,v,(building?1.55:.55)*scale+Math.sin(tick*.18), '#F2C14E',2.4);
+      if(building || scale<23) ring(ctx,u,v,(building?1.55:.42)*scale+Math.sin(tick*.18), '#F2C14E',2.4);
       if (view.range?.unit===e) ring(ctx,u,v,view.range.radius*scale,'#ffdf62');
     }
   }
@@ -221,8 +221,17 @@ export class Feedback {
           this.spark(ctx,x,y,radius*.8,.88,false);
         }
         const [u,v]=view.project(px,pz,0);
-        ctx.beginPath();ctx.ellipse(u,v,8+14*t,4+7*t,0,0,6.29);
-        ctx.lineWidth=2;ctx.strokeStyle='#B08048';ctx.stroke();
+        const r=14+14*t;
+        ctx.beginPath();ctx.ellipse(u,v,r,r*.48,0,0,6.29);
+        ctx.lineWidth=5;ctx.strokeStyle='#59381fa6';ctx.stroke();
+        ctx.lineWidth=3;ctx.strokeStyle='#B08048';ctx.stroke();
+        for(let j=0;j<7;j++){
+          const a=j*2.4+event.id, dx=u+r*Math.cos(a), dy=v+r*.48*Math.sin(a);
+          ctx.beginPath();ctx.arc(dx,dy,2.8-t,0,6.29);
+          ctx.fillStyle='#B08048';ctx.fill();
+          ctx.strokeStyle='#ffdc96';ctx.lineWidth=1.3;
+          ctx.beginPath();ctx.arc(dx,dy,2.8-t,3.2,5.1);ctx.stroke();
+        }
       } else {
         for(let i=0;i<9;i++) {
           const a=i*2.4+event.id,r=58*Math.sqrt(t)*(i%2?.62:1);

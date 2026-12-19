@@ -62,12 +62,14 @@ void main(){
   #ifdef WIND
     p.x += sin(time*2.+instanceMatrix[3].x*2.)*p.y*.028;
   #endif
+  paint=uv;
   vec4 world = instanceMatrix*p;
   n = normalize(mat3(instanceMatrix)*n);
   #ifdef CAST
     // Project along the same 50° sun ray onto the level field.
     world.xz += world.y * vec2(.716,.437);
     world.y = .009;
+    paint=world.xz;
   #else
     float sun = dot(n,vec3(-.548,.766,-.335));
     float ramp = .43*smoothstep(-.49,.08,sun)+.57*smoothstep(.27,.8,sun);
@@ -76,8 +78,9 @@ void main(){
       1.77*(.35*sky+vec3(.09,.063,.044)+vec3(1.,.807,.54)*ramp));
     rim=vec3(0.);
     #ifdef TREE
-      light=vec3(.42+.24*ramp);
-      rim=vec3(.065,.072,.053);
+      float skyward=smoothstep(-.36,.96,sun);
+      light=vec3(.33+.45*skyward);
+      rim=vec3(.052,.064,.039);
     #endif
     #ifdef RIG
       float edge=1.-abs(dot(n,normalize(cameraPosition-world.xyz)));
@@ -85,7 +88,6 @@ void main(){
       if(instanceColor.r>1.) { light*=.38; rim=vec3(.46); }
     #endif
   #endif
-  paint=uv;
   gl_Position=projectionMatrix*viewMatrix*world;
 }`;
 const fragmentShader = `
@@ -130,7 +132,15 @@ export async function batches(scene, time) {
         // Shared instance buffers. Stencil prevents stacking translucent shadows.
         cast=new T.InstancedMesh(geometry,new T.ShaderMaterial({
           uniforms:material.uniforms,defines:{...material.defines,CAST:1},vertexShader,
-          fragmentShader:'void main(){gl_FragColor=vec4(.070,.050,.147,.45);}',
+          fragmentShader:`
+            varying vec2 paint;
+            void main(){
+              // The level shadow plane bridges the sunken ditch. Soften
+              // its tint there to keep the clay visible under the eaves.
+              float bank=abs(paint.y-26.92-.51*sin(paint.x*.61));
+              float opacity=min(${key==='arbol'?'0.14':'0.45'},.16+.29*smoothstep(.52,.91,bank));
+              gl_FragColor=vec4(.070,.050,.147,opacity);
+            }`,
           transparent:true,depthWrite:false,stencilWrite:true,stencilRef:1,
           stencilFunc:T.NotEqualStencilFunc,stencilZPass:T.ReplaceStencilOp
         }),0);

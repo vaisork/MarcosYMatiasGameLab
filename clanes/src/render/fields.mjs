@@ -13,8 +13,10 @@ export function fields(scene, game, time) {
   };
   const props = [];
   function place(key,x,z,size,angle = random()*6.28) {
+    // Keep the fork open to the camera while varying the orientation.
+    if(key==='arbol') angle=.24+.43*Math.sin(angle);
     props.push({ key,x,z,size,angle });
-    dot(x+.11*size,z,size*.39,size*.29,'#3b2f4a73');
+    if(key!=='arbol') dot(x+.11*size,z,size*.39,size*.29,'#3b2f4a73');
   }
   ctx.fillStyle = '#668A3A';
   ctx.fillRect(0,0,48,48);
@@ -57,7 +59,7 @@ export function fields(scene, game, time) {
   // Shallow, fordable irrigation channel. Deep blue cells still follow the path grid.
   const canal = x=>26.92+.51*Math.sin(x*.61);
   // The banks and the floor use the same centre line as the terrain mesh.
-  for(const [radius,tone] of [[.86,'#7E5634'],[.65,'#5C3F2A'],[.54,'#805735']]){
+  for(const [radius,tone] of [[.86,'#7E5634'],[.6,'#5C3F2A'],[.54,'#7E5634']]){
     ctx.beginPath();
     for(const side of [-1,1]) for(let j=0;j<=480;j++){
       const x=side<0?j/10:48-j/10;
@@ -135,10 +137,17 @@ export function fields(scene, game, time) {
           }
         }
         if(abs(y)>.85 && c.g>c.r){
-          float bank=1.-smoothstep(1.25,2.35,abs(y));
-          c*=mix(.94+.17*bank,1.32,smoothstep(.135,.36,c.g));
+          float bank=1.-smoothstep(1.35,2.36,abs(y));
+          c*=mix(.94,1.32,smoothstep(.135,.36,c.g));
+          c+=bank*smoothstep(.08,.22,c.g)*vec3(.18,.215,.078);
         }
-        if(abs(y)<.57 && !flowing && abs(w.x-10.3)>.8 && c.r>c.g) c*=.91;
+        // Offset the toe of the grade on dry clay. The far slope catches
+        // sunlight, with a narrow occlusion seam where it meets the bed.
+        if(abs(y)<.9 && (abs(w.x-10.3)>.73 || abs(y)>=.56) && c.r>c.g && (!flowing || abs(y)>.57)){
+          float bank=smoothstep(.53,.82,abs(y));
+          float light=mix(.64,y<0.?2.42:1.38,bank);
+          c=vec3(.084)+light*max(vec3(.052,.018,0.),c*.87-vec3(.036));
+        }
         float sight=texture2D(fogMap,p).r;
         c=mix(vec3(.066,.064,.097),c,.18+.82*sight);
         gl_FragColor=vec4(mix(c,vec3(.66,.48,.29),ash*.36),1.);
