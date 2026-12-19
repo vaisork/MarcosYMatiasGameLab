@@ -195,7 +195,7 @@ export function finish(renderer, scene, camera) {
       c=mix(c,vec3(.624,.791,.888),.15*smoothstep(.72,1.,uv.y));
       vec2 r=uv-.5;
       // Keep the violet shadow floor through the vignette at the map edges.
-      c=mix(c,vec3(.028,.023,.042),edge*.88)*max(.73,1.16-2.29*dot(r,r));
+      c=mix(c,vec3(.028,.023,.042),edge*.88)*max(.92,1.-.16*dot(r,r));
       outputColor=vec4(max(c,shadow*.84),1.);
     }`, { attributes: EffectAttribute.DEPTH, blendFunction: BlendFunction.NORMAL });
   composer.addPass(new RenderPass(scene, camera));

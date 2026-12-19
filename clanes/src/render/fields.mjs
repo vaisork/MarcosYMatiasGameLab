@@ -149,7 +149,7 @@ export function fields(scene, game, time) {
           c=vec3(.084)+light*max(vec3(.052,.018,0.),c*.87-vec3(.036));
         }
         float sight=texture2D(fogMap,p).r;
-        c=mix(vec3(.066,.064,.097),c,.18+.82*sight);
+        c=mix(vec3(.32,.36,.43),c,sight);
         gl_FragColor=vec4(mix(c,vec3(.66,.48,.29),ash*.36),1.);
       }`
   });
