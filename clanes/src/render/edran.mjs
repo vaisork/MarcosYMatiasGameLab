@@ -75,10 +75,14 @@ void main(){
     light = color.rgb * min(vec3(1.),instanceColor) * (vec3(.07,.05,.147)+
       1.77*(.35*sky+vec3(.09,.063,.044)+vec3(1.,.807,.54)*ramp));
     rim=vec3(0.);
+    #ifdef TREE
+      light=vec3(.42+.24*ramp);
+      rim=vec3(.065,.072,.053);
+    #endif
     #ifdef RIG
       float edge=1.-abs(dot(n,normalize(cameraPosition-world.xyz)));
       rim=vec3(1.,.694,.352)*edge*edge*smoothstep(.0,.7,-sun)*.68;
-      if(instanceColor.r>1.) { light*=1.36; rim+=vec3(.038); }
+      if(instanceColor.r>1.) { light*=.38; rim=vec3(.46); }
     #endif
   #endif
   paint=uv;
@@ -110,7 +114,7 @@ export async function batches(scene, time) {
     const rig = source.isSkinnedMesh && poses(gltf, source);
     const material = new T.ShaderMaterial({
       uniforms: { atlas: {value: atlas}, time, poses: { value: rig?.tex } },
-      defines: rig ? { RIG: 1 } : ['arbol','junco','huerto'].includes(key) ? { WIND: 1 } : {},
+      defines: rig ? { RIG: 1 } : key==='arbol' ? { TREE:1, WIND:1 } : ['junco','huerto'].includes(key) ? { WIND: 1 } : {},
       vertexShader, fragmentShader
     });
     function make(name, geometry) {
@@ -176,10 +180,13 @@ export function finish(renderer, scene, camera) {
       float edge=smoothstep(.28,.62,delta*.5/((1.-depth+.00278)*(1.-depth+.00278)));
       vec3 c=inputColor.rgb;
       c=mix(vec3(dot(c,vec3(.23,.68,.09))),c,.576);
-      c=max(vec3(.016,.013,.032),c*1.91-.161);
+      const vec3 shadow=vec3(.028,.024,.044);
+      c=max(shadow,c*1.91-.161);
       c=mix(c,vec3(.624,.791,.888),.15*smoothstep(.72,1.,uv.y));
       vec2 r=uv-.5;
-      outputColor=vec4(mix(c,vec3(.028,.023,.042),edge*.88)*(1.16-2.29*dot(r,r)),1.);
+      // Keep the violet shadow floor through the vignette at the map edges.
+      c=mix(c,vec3(.028,.023,.042),edge*.88)*max(.73,1.16-2.29*dot(r,r));
+      outputColor=vec4(max(c,shadow*.84),1.);
     }`, { attributes: EffectAttribute.DEPTH, blendFunction: BlendFunction.NORMAL });
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(new EffectPass(camera, grade));

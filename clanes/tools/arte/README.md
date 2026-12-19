@@ -20,3 +20,11 @@ El Zanquero mide 1,50 veces el Hortelano con el equipo puesto. Los humanos usan 
 La cámara de juego tiene 32° de campo vertical y 52° de inclinación. La prueba de carga conserva el alejamiento del banco de la ronda 2 y su atlas de poses. Las sombras proyectadas comparten transformaciones y poses con los modelos. El búfer de esténcil limita cada píxel a una sombra proyectada y una elipse independiente aporta el contacto.
 
 La acequia empieza seca en la misión 1. Para probar el agua desde el módulo de la aplicación, llamar a `view.setWaterReleased(true)` y revertir con `false`. La simulación todavía no emite una liberación de agua. La victoria por entregas y las reglas de paso siguen intactas. En el HUD, «+ Grupo» asigna la selección al primer número libre. Mantener un grupo existente sigue reemplazándolo.
+
+## Ronda 4 · 18/12/2026
+
+La cámara abre y vuelve a casa a 0,89×, con tope de 1,6×. La altura se mide de extremo a extremo de la silueta renderizada, incluido el equipo. La vista horizontal desplaza el centro para evitar el borde del mapa. La prueba de carga conserva su encuadre de 50 tropas. A escala de mapa, con la cámara quieta, el render dibuja la niebla y el minimapa un fotograma después de calcular la visibilidad para repartir el trabajo.
+
+El golpe usa los fotogramas 1 a 3 del clip de ataque como preparación. En el cuarto se sincronizan el destello, el polvo y los dos fotogramas de reacción del objetivo. La simulación conserva sus tiempos. Las barras se dibujan al final para que el polvo de otra unidad no oculte el contorno. En la tarjeta de Zanquero, «Tropas y obras» conserva el acceso a la hoja y la habilidad ocupa dos celdas.
+
+El atlas reserva cuatro muestras para paja sombreada, saco, tejamanil y desgaste. El retrato del Zanquero usa una cámara ortográfica de 3,68 unidades centrada a altura 3,24 y profundidad 0,2. El cauce baja 0,20 celdas entre taludes y mantiene el cruce a nivel junto a las tablas. El cambio solo afecta a la malla de terreno.

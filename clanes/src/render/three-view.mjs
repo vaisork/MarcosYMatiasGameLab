@@ -6,6 +6,8 @@ import { fields } from './fields.mjs';
 import { model, batches, finish } from './edran.mjs';
 import { visibleTo } from '../sim/engine.mjs';
 
+const initialZoom = .89;
+const mistColors = [0x92463735,0x59463735,0];
 const clamp = THREE.MathUtils.clamp;
 const scratch = new THREE.Vector3(), shadow = new THREE.Object3D();
 export class ThreeView {
@@ -18,8 +20,7 @@ export class ThreeView {
     this.actors = [];
     this.fx = new Feedback();
     this.dawn = !!game.opening;
-    this.center = new THREE.Vector3(10.08,0,innerWidth>innerHeight?23.25:23.92);
-    this.zoom = 1;
+    this.center = new THREE.Vector3();
     this.velocity = new THREE.Vector2();
     this.time = { value: 0 };
     this.scene = new THREE.Scene();
@@ -43,7 +44,7 @@ export class ThreeView {
     this.land = fields(this.scene,game,this.time);
     this.buildMinimap();
     this.buildShadows();
-    this.resize();
+    this.home();
     window.addEventListener('resize', () => this.resize());
     this.ready = this.prepare();
   }
@@ -95,19 +96,26 @@ export class ThreeView {
     this.mapImage = new Uint32Array(this.mapPixels.data.buffer);
     this.mapTerrain.canvas.width=this.mapTerrain.canvas.height=48;
     this.minimap.imageSmoothingEnabled=false;
+    this.mapPalette=this.dawn
+      ? [[0xff484934,0xff555247,0xff806632],[0xff93b1b8,0xff9ab8c6,0xffbec19b]]
+      : [[0xff1e2414,0xff1e2414,0xff1e2414],[0xff364f39,0xff414452,0xff55542d]];
+    this.mapPalette.push([0xff5a9078,0xff759ca5,0xff989a40]);
     this.mapTerrainTick = -1;
     this.mapDirty = true;
     document.querySelector('#minimap').replaceChildren(canvas);
   }
   drawMinimap(fog) {
     const { size, terrain, resources } = this.game.map, ctx = this.minimap;
-    if (this.mapTerrainTick !== this.lastFogTick || this.mapTerrainTick < 0) {
-      // The miniature is one RGBA pixel per cell, expanded only when compositing.
-      const palette=this.dawn
-        ? [[0xff484934,0xff555247,0xff806632],[0xff93b1b8,0xff9ab8c6,0xffbec19b]]
-        : [[0xff1e2414,0xff1e2414,0xff1e2414],[0xff364f39,0xff414452,0xff55542d]];
-      palette.push([0xff5a9078,0xff759ca5,0xff989a40]);
-      for (let i=0;i<fog.length;i++) this.mapImage[i]=palette[fog[i]][terrain[i]];
+    const distant=!this.mist.canvas.hidden;
+    if (this.mapTerrainTick!==this.lastFogTick || this.mapTerrainTick<0 || (distant && this.dirty)) {
+      // Both maps use the same visibility scan and one pixel per cell.
+      const {mapImage,mapPalette,sightColors}=this;
+      for(let i=0;i<fog.length;i++) {
+        const sight=fog[i];
+        mapImage[i]=mapPalette[sight][terrain[i]];
+        if(distant) sightColors[i]=mistColors[sight];
+      }
+      if(distant) mapMist(this);
       this.mapTerrain.putImageData(this.mapPixels,0,0);
       this.mapTerrainTick=this.lastFogTick;
     }
@@ -177,7 +185,12 @@ export class ThreeView {
     const p=scratch.set(x,0,z).project(this.camera);
     return Math.abs(p.x)<1+pad/this.camera.right && Math.abs(p.y)<1+pad/this.camera.top;
   }
-  home() {this.center.set(10.08,0,innerWidth>innerHeight?23.25:23.92);this.zoom=1;this.resize();}
+  home() {
+    if(innerWidth>innerHeight) this.center.set(13.8,0,22.2);
+    else this.center.set(10.08,0,23.92);
+    this.zoom=initialZoom;
+    this.resize();
+  }
   shift(dx,dy) {
     const [x,z]=this.world(this.w/2-dx,this.h/2-dy);
     this.center.set(x,0,z);
@@ -190,7 +203,7 @@ export class ThreeView {
   }
   zoomBy(factor,x=this.w/2,y=this.h/2) {
     this.anchor=[x,y];
-    this.targetZoom=clamp(this.targetZoom*factor,Math.min(1,42*2*this.camera.top*this.zoom/this.h),2.65);
+    this.targetZoom=clamp(this.targetZoom*factor,Math.min(initialZoom,42*2*this.camera.top*this.zoom/this.h),1.6);
   }
   glide(dt) {
     if (performance.now()-this.dragAt>38 && this.velocity.lengthSq()>.03) {
@@ -221,12 +234,13 @@ export class ThreeView {
     for(const e of this.game.entities) {
       if(e.type!=='unit' || !visibleTo(this.game,0,e)) continue;
       const key=Math.round(2*e.x)+128*Math.round(2*e.z);
-      if(!groups.has(key)) {
-        const list=this.clusters[groups.size] ??= [];
+      let list=groups.get(key);
+      if(!list) {
+        list=this.clusters[groups.size] ??= [];
         list.length=0;
         groups.set(key,list);
       }
-      groups.get(key).push(e);
+      list.push(e);
     }
     for(const list of groups.values()) if(list.length>1) {
       const radius=Math.min(.87,.43+.12*(list.length-2));
@@ -242,6 +256,10 @@ export class ThreeView {
     const {game,models}=this, tick=game.tick, fog=game.map.fog[0];
     this.time.value=tick/30;
     const distant=this.h/this.camera.top<46;
+    // At map scale, composite the new fog and minimap one frame after the
+    // visibility scan. Camera changes still update both layers immediately.
+    if(this.pendingMist && distant && !this.dirty) this.drawMinimap(fog);
+    this.pendingMist=false;
     // Poses, water and VFX are sampled at simulation ticks. Still respond to
     // camera movement and commands between ticks, including tactical pause.
     if (this.drawnTick===tick && !this.dirty && !this.mapDirty && !this.overlayDirty && this.fx.last===game.eventId) return;
@@ -254,23 +272,24 @@ export class ThreeView {
       this.mapDirty=true;
       if(!distant) this.land.update(false);
       if (distant) {
-        mapMist(this,fog);
         const resources=game.map.resources.map(r=>r.covered?2:r.amount && fog[r.z*48+r.x]?1:0);
         const buildings=game.entities.filter(e=>e.type==='building' && visibleTo(game,0,e)).map(e=>[e.id,e.complete]);
         const state=JSON.stringify([resources,buildings]);
         this.dirty ||= this.backdrop!==state;
         this.backdrop=state;
+        this.pendingMist=!this.dirty;
       }
     }
-    if(this.mapDirty) this.drawMinimap(fog);
+    if(this.mapDirty && !this.pendingMist) this.drawMinimap(fog);
     const refresh=!distant || this.dirty || this.ghost;
     if(refresh) {
       if(distant) this.land.update(true);
       this.environment(fog);
     }
-    this.fx.events(game);
     this.spread();
+    this.fx.events(game,this.offsets);
     const {units,actors}=this;
+    const lod=this.h/this.camera.top<66;
     actors.length=0;
     let count=0;
     for (const e of game.entities) {
@@ -285,16 +304,16 @@ export class ThreeView {
       const angle=reaction?.clip==='atacar'?Math.atan2(reaction.x-e.x,reaction.z-e.z):moving?Math.atan2(e.path[0][0]-e.x,e.path[0][1]-e.z):e.owner?-1:unit ? .58 : .255;
       const work=e.workTicks || e.order?.action==='build' || !e.complete;
       const clip=e.stars?'casa':reaction?.clip ?? (moving?'caminar':work?'trabajar':'idle');
-      const elapsed=e.stars?(20-e.stars)/30:reaction?(tick-reaction.tick)/30:this.time.value+e.id*.31;
-      const key=model(e)+(unit && this.h/this.camera.top<66?'-lod':'');
+      const elapsed=e.stars?(20-e.stars)/30:reaction ? reaction.elapsed : this.time.value+e.id*.31;
+      const key=model(e)+(unit && lod?'-lod':'');
       if (unit && distant) {
         const item=units[count++] ??= {};
         item.key=key;item.angle=angle;item.clip=clip;item.elapsed=elapsed;
-        scratch.set(x,0,z).project(this.camera);
+        // visible() already projected this ground point into scratch.
         item.x=(scratch.x+1)*this.w/2;item.y=(1-scratch.y)*this.h/2;
         continue;
       }
-      const flash=clip==='golpe' && elapsed<2/30;
+      const flash=clip==='golpe' && tick-reaction.tick<2;
       const landing=e.abilityCooldown>354 ? 1-(e.abilityCooldown-354)*.028 : 1;
       models[key].add(x,z,unit ? .50 : e.complete ? (key==='granero' ? .75 : .91) : .62,angle,clip,elapsed,0xffffff,0,flash,landing);
       this.shade(x,z,unit ? 1.07 : 2.85);
@@ -309,6 +328,10 @@ export class ThreeView {
     this.painted=this.dawn || actors.length>0 || this.fx.count>0;
     for (const e of actors) this.fx.unit(this,e,selected,e.path.length>0);
     this.fx.paint(this);
+    // Dust from another fight must never cover the one-pixel health border.
+    for(const e of actors) if(e.hp>0 && (e.hp<e.maxHp || selected.has(e.id) || e.cargo || e.workTicks)) {
+      this.fx.status(this,e,selected);
+    }
   }
   environment(fog) {
     const {models,shadows,game}=this;

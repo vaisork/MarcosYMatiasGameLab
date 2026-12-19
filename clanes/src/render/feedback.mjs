@@ -1,5 +1,7 @@
 import { OPENING } from '../content/campaign.mjs';
 
+// The attack clip reaches full extension on frame four. Delay only the visual impact.
+const windup = 3;
 const notes = {
   'order-confirmed':[391,523], 'order-rejected':[207,147], attacked:[154,62],
   deposit:[523,659,784], ability:[492,987], defeated:[659,988,1318],
@@ -48,11 +50,11 @@ function spark(ctx,x,y,size,angle,star) {
   const tips=star?5:4;
   ctx.beginPath();
   for(let i=0;i<tips*2;i++) {
-    const theta=i*Math.PI/tips+angle,r=size*(i%2?(star?.54:.22):1);
+    const theta=i*Math.PI/tips+angle,r=size*(i%2?(star?.54:.33):1);
     ctx.lineTo(x+Math.cos(theta)*r,y+Math.sin(theta)*r);
   }
-  ctx.closePath();ctx.strokeStyle=star?'#cf6c24':'#f58527';ctx.lineWidth=2;ctx.stroke();
-  ctx.fillStyle=star?'#ffdb37':'#fff8cd';ctx.fill();
+  ctx.closePath();ctx.strokeStyle=star?'#cf6c24':'#ffbb18';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle=star?'#ffdb37':'#ffffff';ctx.fill();
 }
 
 export class Feedback {
@@ -76,8 +78,8 @@ export class Feedback {
     ctx.drawImage(this.sprites,star?48:0,0,48,48,-r,-r,2*r,2*r);
     ctx.restore();
   }
-  events(game) {
-    if(this.last===game.eventId && !this.reaction.size) return;
+  events(game,offsets) {
+    if(this.last===game.eventId && !this.reaction.size && !this.count) return;
     for(let i=0;i<game.events.length;i++) {
       const event=game.events[i];
       if(event.id<=this.last) continue;
@@ -87,7 +89,6 @@ export class Feedback {
         if(game.map.fog[0][Math.floor(z)*48+Math.floor(x)]!==2) continue;
         if(type==='attacked') {
           this.reaction.set(attackerId,{tick,clip:'atacar',x,z});
-          this.reaction.set(unitId,{tick,clip:'golpe'});
         }
       }
       sound(event.action==='ability' && type==='order-confirmed'?'ability':type);
@@ -95,8 +96,11 @@ export class Feedback {
         if(this.count<this.effects.length) {
           const slot=this.effects[this.count++];
           const attacker=type==='attacked' && game.entities.find(e=>e.id===attackerId);
-          slot.direction=attacker ? Math.sign(attacker.x-x) : 0;
+          slot.attacker=attacker;
+          slot.target=attacker && game.entities.find(e=>e.id===unitId);
+          slot.impacted=false;
           slot.sling=attacker?.name==='Hondero de Surcos';
+          slot.delay=slot.sling ? 8 : windup;
           if(slot.sling){slot.fromX=attacker.x;slot.fromZ=attacker.z;}
           slot.type=type;slot.tick=tick;slot.x=x;slot.z=z;
           slot.action=event.action;slot.id=event.id;slot.amount=event.amount;
@@ -104,7 +108,30 @@ export class Feedback {
       }
     }
     this.last=game.eventId;
-    for(const [id,event] of this.reaction) if(game.tick-event.tick>16) this.reaction.delete(id);
+    for(let i=0;i<this.count;i++) {
+      const hit=this.effects[i];
+      if(!hit.target) continue;
+      const age=game.tick-hit.tick;
+      if(age>=hit.delay && !hit.impacted){
+        hit.impacted=true;
+        this.reaction.set(hit.target.id,{tick:hit.tick+hit.delay,clip:'golpe'});
+      }
+      // Leave room for both silhouettes as the two models lean into the blow.
+      // Hit testing, shadows, health and sparks all follow the same offsets.
+      const a=hit.attacker,b=hit.target;
+      if(hit.sling || b.type!=='unit' || age>=10) continue;
+      const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz);
+      if(d>0 && d<1.48) {
+        const shift=(1.48-d)*.5/d*Math.min(1,(age+1)/3,(10-age)/4);
+        if(!offsets.has(a.id)) offsets.set(a.id,[a.x+.5-dx*shift,a.z+.5-dz*shift]);
+        if(!offsets.has(b.id)) offsets.set(b.id,[b.x+.5+dx*shift,b.z+.5+dz*shift]);
+      }
+    }
+    for(const [id,event] of this.reaction) {
+      const age=game.tick-event.tick;
+      if(age>(event.clip==='atacar'?14:11)) this.reaction.delete(id);
+      else event.elapsed=event.clip==='atacar'?(age+1)/24:age/30;
+    }
   }
   unit(view,e,selected,moving) {
     const ctx=view.ink, tick=view.game.tick, [x,z]=view.position(e);
@@ -120,9 +147,13 @@ export class Feedback {
       ring(ctx,u,v,(building?1.55:.55)*scale+Math.sin(tick*.18), '#F2C14E',2.4);
       if (view.range?.unit===e) ring(ctx,u,v,view.range.radius*scale,'#ffdf62');
     }
+  }
+  status(view,e,selected) {
+    const ctx=view.ink, [x,z]=view.position(e);
     const ratio=e.hp/e.maxHp;
-    const height=building?3.8:e.name==='Zanquero'?2.44:1.67;
-    let y=view.project(x,z,height)[1] - 11;
+    const height=e.type==='building'?3.8:e.name==='Zanquero'?2.44:1.67;
+    let [u,y]=view.project(x,z,height);
+    y-=16;
     if (ratio<1 || selected.has(e.id)) {
       meter(ctx,u,y,ratio,e.owner?'#C94A3B':'#5FB236');y-=10;
     }
@@ -147,18 +178,21 @@ export class Feedback {
       const event=this.effects[i];
       const {type,action}=event;
       const age=game.tick-event.tick;
-      const t=(age-(event.sling?8:0))/(type==='attacked'?7:type==='defeated'?26:30);
+      if(type==='attacked' && !event.sling && age<windup) {i++;continue;}
+      const t=(age-(type==='attacked'?event.delay:0))/(type==='attacked'?7:type==='defeated'?26:30);
       if(t>=1) {
         this.effects[i]=this.effects[--this.count];
         this.effects[this.count]=event;
         continue;
       }
       i++;
-      const [x,y]=view.project(event.x+.5,event.z+.5,type==='order-confirmed'?0:.68);
+      const [px,pz]=event.target ? view.position(event.target) : [event.x+.5,event.z+.5];
+      const height=event.target ? (event.target.name==='Zanquero'?1.69:.92) : .68;
+      const [x,y]=view.project(px,pz,type==='order-confirmed'?0:height);
       ctx.globalAlpha=Math.min(1,(1-t)*2.5);
       if(t<0) {
         const [a,b]=view.project(event.fromX+.5,event.fromZ+.5,1.68);
-        const progress=age/8;
+        const progress=age/event.delay;
         const arc=f=>b+(y-b)*f-124*f*(1-f);
         ctx.beginPath();
         for(let j=0;j<=6;j++){
@@ -181,13 +215,12 @@ export class Feedback {
       } else if(type==='deposit'||type==='theft'||type==='dust') {
         label(ctx,type==='dust'?'Ceniza':type==='deposit'?'+'+event.amount:'−'+event.amount,x,y-27-t*34,type==='theft'?'#ff8f61':'#ffe767');
       } else if(type==='attacked') {
-        const radius=Math.min(12,.092*view.h/view.camera.top)*(1-t*.64);
         if(!event.sling){
-          const hitX=x+event.direction*.31*view.h/(2*view.camera.top);
-          this.spark(ctx,hitX,y-6,radius,.2+t,false);
-          this.spark(ctx,hitX+radius*.72,y-6-radius*.65,radius*.43,.47,false);
+          const radius=Math.min(8.3,.22*view.h/(2*view.camera.top))*(1-.14*t);
+          this.spark(ctx,x,y,radius,.09,false);
+          this.spark(ctx,x,y,radius*.8,.88,false);
         }
-        const [u,v]=view.project(event.x+.5,event.z+.5,0);
+        const [u,v]=view.project(px,pz,0);
         ctx.beginPath();ctx.ellipse(u,v,8+14*t,4+7*t,0,0,6.29);
         ctx.lineWidth=2;ctx.strokeStyle='#B08048';ctx.stroke();
       } else {

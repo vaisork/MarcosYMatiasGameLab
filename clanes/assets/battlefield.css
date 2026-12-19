@@ -170,3 +170,10 @@ button:active,button[aria-pressed=true]{transform:translateY(2px);box-shadow:ins
 @media(max-height:480px){#mission-result:before{display:none}}
 body:has(#mission-result[open]) :is(.hud,#world>canvas:last-child){visibility:hidden}
 #notice.ovi:not(:empty):before{content:"";float:left;width:42px;height:42px;margin-right:8px;background:url(ovi.svg) center/contain}
+
+/* La Hoja ya se abre desde Tropas y obras. Su celda completa la Zancada. */
+#actions [data-action=ability] + [data-action=sheet]{display:none}
+#actions [data-action=ability]{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:5px}
+#actions [data-action=ability]:before{margin:0}
+#actions [data-action=ability]:disabled{opacity:1}
+#actions [data-action=ability]:after{content:"";position:absolute;bottom:1px;left:4%;height:3px;width:92%;background:#fff3dc;transform:scaleX(calc(var(--cool) / 360deg));transform-origin:left}

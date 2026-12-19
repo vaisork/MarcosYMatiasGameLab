@@ -56,49 +56,46 @@ export function fields(scene, game, time) {
   }
   // Shallow, fordable irrigation channel. Deep blue cells still follow the path grid.
   const canal = x=>26.92+.51*Math.sin(x*.61);
-  for(let i=0;i<960;i++){
-    const x=i/20,z=canal(x);
-    dot(x,z,.14,.74+random()*.074,'#795138');
-    dot(x,z,.116,.66,'#5C3F2A');
-    dot(x,z,.105,.558,'#7E5634');
-    if (i%23===0) {
-      const side=i%16===0?1:-1;
-      place('junco',x,z+.613*side,.33+random()*.53);
+  // The banks and the floor use the same centre line as the terrain mesh.
+  for(const [radius,tone] of [[.86,'#7E5634'],[.65,'#5C3F2A'],[.54,'#805735']]){
+    ctx.beginPath();
+    for(const side of [-1,1]) for(let j=0;j<=480;j++){
+      const x=side<0?j/10:48-j/10;
+      ctx.lineTo(x,canal(x)+side*(radius+.06*random()));
     }
+    ctx.fillStyle=tone;ctx.fill();
   }
-  // Staggered clay plates share their jagged boundaries along the channel.
   ctx.save();
   ctx.beginPath();
   for(const side of [-1,1]) for(let j=0;j<=240;j++){
     const x=side<0?j/5:48-j/5;
-    ctx.lineTo(x,canal(x)+side*.548);
+    ctx.lineTo(x,canal(x)+side*.54);
   }
   ctx.clip();
-  let previous;
-  for(let i=0;i<=161;i++){
-    const row=[];
-    for(let j=0;j<=5;j++){
-      const x=i*.302+random()*.174-.171;
-      const z=canal(x)-.81+j*.318+random()*.184;
-      row.push([x,z]);
-      if (!i || !j) continue;
-      ctx.beginPath();
-      for(const point of [previous[j-1],previous[j],row[j],row[j-1]]) ctx.lineTo(...point);
-      ctx.closePath();
-      ctx.fillStyle=['#90613e','#7E5634','#986946'][i*j%3];ctx.fill();
-      ctx.strokeStyle='#503424';ctx.lineWidth=.023;ctx.stroke();
+  // Shrinkage cracks branch from scattered Y-junctions, tapering into the mud.
+  for(let x=0;x<48;x+=.13+random()*.32){
+    const z=canal(x)+random()*.96-.48, angle=random()*6.28;
+    for(let arm=0;arm<3;arm++){
+      let a=x,b=z;
+      for(let j=0;j<3;j++){
+        const theta=angle+arm*2.09+random()*1.38-.69, length=.044+random()*.108;
+        ctx.beginPath();ctx.moveTo(a,b);
+        a+=length*Math.cos(theta);b+=length*Math.sin(theta);
+        ctx.lineTo(a,b);
+        ctx.strokeStyle='#5C3F2A';ctx.lineWidth=.043-j*.014;ctx.stroke();
+      }
     }
-    previous=row;
   }
   for(let x=.5;x<48;x+=1.77+random()){
     const z=canal(x)-.13+random()*.26;
-    for(const [r,color] of [[1.15,'#5C3F2A'],[1,'#516776'],[.76,'#7493a0']]){
+    for(const [r,color] of [[1.15,'#5C3F2A'],[1,'#24708F'],[.76,'#3FA3C8']]){
       dot(x,z,r*.388,r*.168,color,.24);
       dot(x+.242,z+.051,r*.257,r*.133,color,-.39);
     }
     dot(x+.03,z-.044,.161,.019,'#cfe6f2');
   }
   ctx.restore();
+  for(const x of [6.6,9.16,12.21]) place('junco',x,canal(x)+(x>10?.87:-.87),.84);
   for(const x of [5,6,7,8,9,13,14,15,16,17,24,25,26]) place('empalizada',x,30.4+Math.sin(x)*.13,1,.05);
   for(const [x,z] of [[6,20],[7,17],[14,18],[15,20],[7,29],[14,31],[21,19],[26,29]])
     place('arbol',x,z,.76+random()*.22);
@@ -137,12 +134,28 @@ export function fields(scene, game, time) {
             c=mix(vec3(.178,.059,.029),vec3(.61,.305,.093),smoothstep(.04,.16,f)-.19*f+.083*sin(w.y*27.));
           }
         }
+        if(abs(y)>.85 && c.g>c.r){
+          float bank=1.-smoothstep(1.25,2.35,abs(y));
+          c*=mix(.94+.17*bank,1.32,smoothstep(.135,.36,c.g));
+        }
+        if(abs(y)<.57 && !flowing && abs(w.x-10.3)>.8 && c.r>c.g) c*=.91;
         float sight=texture2D(fogMap,p).r;
-        c=mix(vec3(.064,.058,.103),c,.31+.69*sight);
+        c=mix(vec3(.066,.064,.097),c,.18+.82*sight);
         gl_FragColor=vec4(mix(c,vec3(.66,.48,.29),ash*.36),1.);
       }`
   });
-  const plane=new T.Mesh(new T.PlaneGeometry(48,48),material);
+  // Extra rows only along the cut. Leave a level crossing under the planks.
+  const rows=[-Infinity,-.85,-.51,.51,.85,Infinity];
+  const terrain=new T.PlaneGeometry(48,48,192,rows.length-1);
+  const {position,uv}=terrain.attributes;
+  for(let i=0;i<position.count;i++) {
+    const x=position.getX(i)+24, offset=rows[Math.floor(i/193)];
+    const z=T.MathUtils.clamp(canal(x)+offset,0,48);
+    position.setY(i,24-z);
+    if(Math.abs(offset)<.6 && Math.abs(x-10.3)>.74) position.setZ(i,-.2);
+    uv.setY(i,1-z/48);
+  }
+  const plane=new T.Mesh(terrain,material);
   plane.rotation.x=-Math.PI/2;plane.position.set(24,0,24);scene.add(plane);
   return { props, flowing:material.uniforms.flowing, update(distant) {
     for(let i=0;i<2304;i++) fog.image.data[i]=distant?255:[0,102,255][game.map.fog[0][i]];

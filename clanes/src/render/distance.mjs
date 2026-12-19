@@ -82,9 +82,7 @@ export async function distantAtlas(view) {
 
 // At map scale the sight mask changes more frequently than the landscape.
 // Project the 48×48 mask onto the same ground plane as the resource nodes.
-export function mapMist(view, fog) {
-  const colors=[0x92463735,0x59463735,0];
-  for(let i=0;i<fog.length;i++) view.sightColors[i]=colors[fog[i]];
+export function mapMist(view) {
   view.mist.putImageData(view.sight,0,0);
   if(view.dirty) {
     const c=view.camera, m=new T.Matrix4().multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);
