@@ -218,7 +218,7 @@ function artPeek(art,label,extraClass=''){
 function statusBar(c){
  const bar=(icon,label,value,max,tone,text)=>el('div',{class:`hud-bar hud-${tone}`,role:'img','aria-label':`${label}: ${text}`},controlIcon(icon),el('span',{class:'hud-track'},el('span',{class:'hud-fill',style:`width:${Math.max(0,Math.min(100,100*value/(max||1)))}%`})),el('span',{class:'hud-value'},text));
  const bonded=list(c.numenes?.bonded||state?.numenes?.bonded),activeId=c.numenes?.active||state?.numenes?.active,active=bonded.find(n=>n.id===activeId)||c.active_numen||null;
- const numenChip=(active||bonded.length)?button([controlIcon('paw'),el('span',{class:'hud-numen-text'},active?`${active.name} · ${active.mood||'contento'}`:'Compañero')],event=>{event.stopPropagation();navigate('numen');},{class:'hud-chip hud-numen','aria-label':active?`Compañero Númen: ${active.name}, ${active.mood||'contento'}`:'Ver compañero Númen',title:active?`${active.name} (${active.mood||'contento'})`:'Ver compañero Númen'}):null;
+ const numenChip=(active||bonded.length)?button([controlIcon('paw'),el('span',{class:'hud-numen-text'},active?`${active.name} · ${moodLabel(active.mood)}`:'Compañero')],event=>{event.stopPropagation();navigate('numen');},{class:'hud-chip hud-numen','aria-label':active?`Compañero Númen: ${active.name}, ${moodLabel(active.mood)}`:'Ver compañero Númen',title:active?`${active.name} (${moodLabel(active.mood)})`:'Ver compañero Númen'}):null;
  return el('div',{class:'hud',title:c.fatigue_help,onclick:()=>navigate('character')},bar('heart','Vida',c.hp,c.hp_max,'life',`${whole(c.hp)}/${whole(c.hp_max)}`),bar('bolt','Fatiga',c.fatigue||0,100,'fatigue',`Fatiga ${whole(c.fatigue||0)}%`),el('span',{class:'hud-chip','aria-label':`Sellos: ${c.seals}`},controlIcon('coin'),String(c.seals??0)),el('span',{class:'hud-chip hud-level','aria-label':`Nivel ${c.level}`},controlIcon('star'),`Nv ${c.level??1}`),numenChip);
 }
 function exitsPanel(available){
@@ -249,15 +249,6 @@ function adventure(){const readingPosition=captureReadingPosition();const room=s
  const night=/noche|atardecer/i.test(phase||''),timeChip=phase||weather?el('span',{class:'time-chip',title:[phase,weather].filter(Boolean).join(' · ')},controlIcon(night?'moon':'sun'),el('span',{},[phase,weather].filter(Boolean).join(' · '))):null;
  // One compact strip: place, region, time and tools; the reading below keeps the space.
  const hero=el('header',{class:'scene-hero scene-hero-plain'},el('div',{class:'scene-title'},el('h1',{},room.name),region?el('p',{},region):null),el('div',{class:'scene-tools'},timeChip,artButton,metadata,iconButton('⌁','Ver mapa',()=>navigate('map'),{class:'map-shortcut'})));
- const bondedNumenes=list(state.character?.numenes?.bonded||state?.numenes?.bonded),activeNumenId=state.character?.numenes?.active||state?.numenes?.active,activeNumen=bondedNumenes.find(n=>n.id===activeNumenId)||state.character?.active_numen||null;
- const numenAlert=(activeNumen&&['con hambre','decaído'].includes(activeNumen.mood))?el('aside',{class:`numen-care-notice mood-${activeNumen.mood==='con hambre'?'hungry':'down'}`,'aria-live':'polite'},
-  el('span',{class:'numen-notice-icon'},controlIcon('paw')),
-  el('div',{class:'numen-notice-content'},
-   el('strong',{class:'numen-notice-title'},activeNumen.mood==='con hambre'?`¡${activeNumen.name} tiene mucha hambre!`:`¡${activeNumen.name} necesita tu cariño!`),
-   el('p',{class:'numen-notice-msg'},activeNumen.mood==='con hambre'?`${activeNumen.name} camina a tu lado con ojitos tiernos esperando un rico Bocado de Númen.`:`${activeNumen.name} se siente decaído y camina despacio. Acompáñalo y dale mimos.`)
-  ),
-  button([controlIcon('heart'),` Cuidar a ${activeNumen.name}`],()=>navigate('numen'),{class:'primary numen-notice-btn','aria-label':`Ir a cuidar a ${activeNumen.name}`})
- ):null;
  const context=card(hero,statusBar(state.character));
  context.classList.add('room-context');
  if(state.character.combat){
@@ -288,7 +279,7 @@ function adventure(){const readingPosition=captureReadingPosition();const room=s
  }else{combatDecisionAt=0;if(combatTimerInterval){clearInterval(combatTimerInterval);combatTimerInterval=null;}}
  const reading=el('section',{class:'reading','aria-label':'Crónica de tu aventura'},el('h2',{},'Crónica de viaje'),terminalFeed,el('div',{class:'reading-footer'},'El mundo continúa. Tú decides.',el('span',{'aria-hidden':true})));const visitChanged=syncTerminal();
 
- const available=actions(state.actions),contextual=available.filter(a=>!['mover','hablar','equipar','desequipar','usar','atributo','tecnica','vender','comprar','fusionar','nombrar_numen'].includes(a.id)),shopCount=available.filter(a=>['comprar','vender'].includes(a.id)).length,choices=el('section',{class:'card quick-actions','aria-label':'Decide tu siguiente paso'},el('h2',{class:'panel-title'},state.character.combat?'Combate':'Acciones'),el('div',{class:'choices action-grid'},...(shopCount&&!state.character.combat?[button(el('span',{class:'action-content'},el('span',{class:'action-symbol','aria-hidden':true},controlIcon('coin')),el('span',{class:'action-label'},'Tienda'),el('small',{class:'action-reason'},shopCount===1?'1 cosa':`${shopCount} cosas`)),()=>{shopSection=null;navigate('shop');},{class:'game-action','data-tone':'trade'})]:[]),...(state.character.combat?contextual:contextual.slice(0,shopCount?8:9)).map(actionButton)));
+ const available=actions(state.actions),contextual=available.filter(a=>a.menu!=='companion'&&!['mover','hablar','equipar','desequipar','usar','atributo','tecnica','vender','comprar','fusionar','nombrar_numen'].includes(a.id)),shopCount=available.filter(a=>['comprar','vender'].includes(a.id)).length,choices=el('section',{class:'card quick-actions','aria-label':'Decide tu siguiente paso'},el('h2',{class:'panel-title'},state.character.combat?'Combate':'Acciones'),el('div',{class:'choices action-grid'},...(shopCount&&!state.character.combat?[button(el('span',{class:'action-content'},el('span',{class:'action-symbol','aria-hidden':true},controlIcon('coin')),el('span',{class:'action-label'},'Tienda'),el('small',{class:'action-reason'},shopCount===1?'1 cosa':`${shopCount} cosas`)),()=>{shopSection=null;navigate('shop');},{class:'game-action','data-tone':'trade'})]:[]),...(state.character.combat?contextual:contextual.slice(0,shopCount?8:9)).map(actionButton)));
  if(state.character.combat)choices.prepend(combatMeter(state.character.combat));
  const pendingBond=contextual.find(a=>a.id==='vincular_numen'&&namingNumen===`${a.id}:${a.target||''}`);
  if(pendingBond)choices.append(numenNameForm(pendingBond));
@@ -299,7 +290,7 @@ function adventure(){const readingPosition=captureReadingPosition();const room=s
  const readingTools=el('div',{class:'reading-tools'},iconButton('▶|','Mostrar completo',finishPrinting),iconButton('↓','Ir a lo último',()=>{following=true;followTerminal();}),iconButton('A⁻','Letra más pequeña',()=>readingFont(document.documentElement.classList.contains('small-reading')?'normal':'small'),{'data-font':'small','aria-pressed':document.documentElement.classList.contains('small-reading')}),iconButton('A⁺','Letra más grande',()=>readingFont(document.documentElement.classList.contains('large-reading')?'normal':'large'),{'data-font':'large','aria-pressed':document.documentElement.classList.contains('large-reading')}),iconButton('◐','Contraste',event=>{const on=!document.documentElement.classList.contains('high-contrast');document.documentElement.classList.toggle('high-contrast',on);try{localStorage.setItem('vt-new:contrast',on?'on':'off');}catch(_){}event.currentTarget.setAttribute('aria-pressed',String(on));},{'aria-pressed':document.documentElement.classList.contains('high-contrast')}));reading.prepend(readingTools);
  const people=list(room.npcs);if(people.length){const peopleDetails=el('details',{class:'more'},el('summary',{},`Hablar con personajes (${people.length})`));for(const person of people){const entry=el('article',{class:'npc'},el('h3',{},person.name),person.role?el('span',{class:'pill'},person.role):null,person.description?el('p',{},person.description):null),talk=available.filter(a=>a.id==='hablar'&&(!a.target||a.target===person.id));if(talk.length)entry.append(el('div',{class:'topics'},...talk.map(actionButton)));peopleDetails.append(entry);}choices.append(peopleDetails);}
  const command=el('form',{class:'command-entry stack',onsubmit:event=>{event.preventDefault();if(busy||pendingRetry||state.character.combat?.intervention_pending)return;const input=event.currentTarget.elements.decision,text=input.value.trim();if(text)mutate('/api/action',{text,request_id:requestId()});}},el('label',{class:'field'},'Escribe tu decisión',el('input',{name:'decision',type:'text',value:commandDraft,oninput:event=>{commandDraft=event.target.value;},onfocus:event=>setTimeout(()=>event.currentTarget.scrollIntoView({block:'center',behavior:'smooth'}),250),onkeydown:event=>{if(!['ArrowUp','ArrowDown'].includes(event.key))return;event.preventDefault();if(event.key==='ArrowUp'){if(commandHistoryIndex===commandHistory.length)commandHistoryDraft=event.currentTarget.value;commandHistoryIndex=Math.max(0,commandHistoryIndex-1);if(commandHistory.length)commandDraft=commandHistory[commandHistoryIndex];}else if(commandHistoryIndex<commandHistory.length-1){commandHistoryIndex++;commandDraft=commandHistory[commandHistoryIndex];}else if(commandHistoryIndex<commandHistory.length){commandHistoryIndex=commandHistory.length;commandDraft=commandHistoryDraft;}event.currentTarget.value=commandDraft;},maxLength:200,placeholder:'Observar, norte, examinar…',autocomplete:'off',autocapitalize:'none',autocorrect:'off',spellcheck:false,disabled:busy||Boolean(pendingRetry)||Boolean(state.character.combat?.intervention_pending)})),commandError?el('p',{class:'notice error',role:'alert'},commandError):null,el('button',{type:'submit',class:'primary',disabled:busy||Boolean(pendingRetry)||Boolean(state.character.combat?.intervention_pending)},'Decidir'));choices.append(command);
- const recent=el('details',{class:'history'},el('summary',{},'Releer lo vivido'),el('p',{class:'muted'},'Recuerdos de esta pestaña; las acciones actuales están arriba.'),el('div',{class:'reading'},...history.map(event=>narrativeNode(event))));main.replaceChildren(context,...(numenAlert?[numenAlert]:[]),...(state.character.combat?[choices,reading]:[reading,choices]),localPeople(state),recent);if(visitChanged){terminalFeed.scrollTop=0;following=true;}else restoreReadingPosition(readingPosition);if(instantReading()&&!visitChanged)followTerminal();}
+ const recent=el('details',{class:'history'},el('summary',{},'Releer lo vivido'),el('p',{class:'muted'},'Recuerdos de esta pestaña; las acciones actuales están arriba.'),el('div',{class:'reading'},...history.map(event=>narrativeNode(event))));main.replaceChildren(context,...(state.character.combat?[choices,reading]:[reading,choices]),localPeople(state),recent);if(visitChanged){terminalFeed.scrollTop=0;following=true;}else restoreReadingPosition(readingPosition);if(instantReading()&&!visitChanged)followTerminal();}
 function testerPanel(){if(!state.tester?.enabled)return null;return el('details',{class:'more'},el('summary',{},'Pruebas: cambiar de lugar'),subtitle('Sólo para este personaje. No revela caminos ni concede equipo o experiencia.'),el('form',{class:'stack',onsubmit:async event=>{event.preventDefault();if(busy)return;const data=new FormData(event.currentTarget);if(await mutate('/api/character/tester/travel',{destination:String(data.get('destination')),recover:data.get('recover')==='on'}))navigate('adventure');}},el('label',{class:'field'},'Destino',el('select',{name:'destination'},...state.tester.destinations.map(d=>el('option',{value:d.id,selected:d.id===state.character.location},d.name)))),el('label',{},el('input',{type:'checkbox',name:'recover',checked:true}),' Recuperar vitalidad y quitar fatiga/heridas para probar'),el('button',{type:'submit',class:'primary',disabled:busy},'Ir al destino de prueba')));}
 function characterStat(label,value,c){const entry=el('div',{class:'stat'},el('small',{},label),el('strong',{},String(value)));const range=label==='Vitalidad'?[c.hp,c.hp_max]:label==='Experiencia'?[c.xp,c.xp_next]:null;if(range&&Number(range[1])>0){const fill=el('span',{class:'stat-meter-fill'});fill.style.width=`${Math.max(0,Math.min(100,Number(range[0])/Number(range[1])*100))}%`;entry.classList.add(label==='Vitalidad'?'stat-vitality':'stat-experience');entry.append(el('span',{class:'stat-meter','aria-hidden':true},fill));}return entry;}
 const attributeNames={agilidad:'Agilidad',destreza:'Destreza',fuerza:'Fuerza',intelecto:'Intelecto',percepcion:'Percepción',presencia:'Presencia',resistencia:'Resistencia',voluntad:'Voluntad'},attributeIcons={agilidad:'bolt',destreza:'weapon',fuerza:'swords',intelecto:'≡',percepcion:'eye',presencia:'star',resistencia:'shield',voluntad:'fire'};
@@ -342,10 +333,11 @@ function attributeUpgrade(name){
  return button('+',()=>perform(action),{class:'attribute-upgrade','aria-label':action?.label||`Mejorar ${attributeNames[name]||name}: PA insuficientes`,title:action?.label||'PA insuficientes',disabled:busy||Boolean(pendingRetry)||!action||Boolean(action.disabled)});
 }
 const numenSilhouettes={a:'🐕',b:'🐈',c:'🦎',d:'🦦',e:'🦊',f:'🦉',g:'🐐',h:'🐢'};
+function moodLabel(mood){return mood==='decaído'?'necesita una pausa':mood==='con hambre'?mood:'con energía';}
 const numenMoodDescriptions={
- 'contento':'Contento · Te acompaña con energía y curiosidad.',
+ 'contento':'Te acompaña con energía y curiosidad.',
  'con hambre':'Con hambre · Te mira esperando un Bocado de Númen.',
- 'decaído':'Decaído · Lleva muchas horas sin comer o descansar, pero sigue a tu lado.'
+ 'decaído':'Prueba a compartir un Bocado de Númen. En casa puedes dejar que descanse.'
 };
 let numenAnim='',numenReactionText='';
 async function triggerNumenCare(action,animKind){
@@ -369,7 +361,7 @@ function numenCard(numen,isActive,availableActions){
  const stageName=trustStageNames[numen.trust_stage]||numen.trust_stage||`Etapa ${trustLevel}`;
  const stars='★'.repeat(trustLevel)+'☆'.repeat(Math.max(0,3-trustLevel));
  const moodTone=mood==='contento'?'care-good':mood==='con hambre'?'care-hungry':'care-need';
- const displayMood=mood;
+ const displayMood=moodLabel(mood);
  const cardEl=el('article',{class:`tile numen-card${isActive?' numen-active':''}`},
   el('div',{class:'numen-heading'},
    numenArt(numen,{class:'species-thumbnail'}),
@@ -386,9 +378,9 @@ function numenCard(numen,isActive,availableActions){
    numen.last_reaction?el('p',{class:'muted numen-last-reaction'},numen.last_reaction):null
   )
  );
- const renameAction=availableActions.find(a=>a.id==='nombrar_numen'&&a.target===numen.id)||{id:'nombrar_numen',target:numen.id,label:`Cambiar nombre de ${numen.name}`,reason:`Darle un nuevo nombre a ${numen.name}.`};
+ const renameAction=availableActions.find(a=>a.id==='nombrar_numen'&&a.target===numen.id);
  if(isActive){
-  const careActions=[...availableActions.filter(a=>['cuidar_numen','alimentar_numen','descansar_numen'].includes(a.id)),renameAction];
+  const careActions=[...availableActions.filter(a=>['cuidar_numen','alimentar_numen','descansar_numen'].includes(a.id)),renameAction].filter(Boolean);
   cardEl.append(el('div',{class:'numen-actions'},el('h4',{class:'numen-actions-title'},'Cuidados disponibles aquí:'),...careActions.map(actionButton),button([controlIcon('paw'),' Ver pantalla del compañero'],()=>navigate('numen'),{class:'primary numen-open-screen'})));
  }else{
   const activateAction=availableActions.find(a=>a.id==='activar_numen'&&a.target===numen.id);
@@ -398,10 +390,10 @@ function numenCard(numen,isActive,availableActions){
   if(activateAction)cardBtns.push(actionButton(activateAction));
   if(callAction)cardBtns.push(actionButton(callAction));
   if(feedRemoteAction)cardBtns.push(actionButton(feedRemoteAction));
-  cardBtns.push(actionButton(renameAction));
+  if(renameAction)cardBtns.push(actionButton(renameAction));
   cardEl.append(el('div',{class:'numen-actions'},...cardBtns));
  }
- if(namingNumen===`nombrar_numen:${numen.id}`)cardEl.append(numenNameForm(renameAction,numen.name));
+ if(renameAction&&namingNumen===`nombrar_numen:${numen.id}`)cardEl.append(numenNameForm(renameAction,numen.name));
  return cardEl;
 }
 function numenArt(numen,attrs={}){
@@ -423,7 +415,7 @@ function numenSection(c){
   section.append(subtitle('Todavía no caminas con ningún Númen. Los Númenes observan con paciencia a los viajeros en rincones tranquilos del mundo; no se capturan ni se compran.'));
   return section;
  }
- if(active)section.append(el('p',{class:'numen-status-line'},`${active.name} (${active.species_name||'Compañero Númen'}): ${active.mood||'contento'}.`));
+ if(active)section.append(el('p',{class:'numen-status-line'},`${active.name} (${active.species_name||'Compañero Númen'}): ${moodLabel(active.mood)}.`));
  section.append(subtitle(`Compañeros vinculados: ${bonded.length}/6 (máximo 1 activo en viaje).`));
  const available=actions(state.actions);
  if(active)section.append(numenCard(active,true,available));
@@ -608,7 +600,8 @@ function numenView(){
  if(tamagotchiLoopId){cancelAnimationFrame(tamagotchiLoopId);tamagotchiLoopId=null;}
  const c=state.character||{},numenes=c.numenes||state.numenes||{active:null,bonded:[]};
  const bonded=list(numenes.bonded),activeId=numenes.active;
- const active=bonded.find(n=>n.id===activeId)||c.active_numen||bonded[0]||null;
+ const active=bonded.find(n=>n.id===activeId)||c.active_numen||null;
+ if(!active&&bonded.length){main.replaceChildren(numenSection(c));return;}
  if(!active){
   main.replaceChildren(card(title('Tu compañero','Aún no caminas con un Númen'),subtitle('Los Númenes observan en silencio a quienes recorren el mundo sin prisa. Cuando formes un vínculo voluntario, podrás cuidarlo aquí.'),button([controlIcon('←'),' Volver a la aventura'],()=>navigate('adventure'))));
   return;
@@ -739,40 +732,8 @@ function numenView(){
  );
 
  const rosterSection=bonded.length>1?el('section',{class:'numen-companion-roster stack','aria-label':'Compañeros vinculados'},
-  el('h2',{class:'panel-title'},'¿Quién viaja contigo?'),
-  ...bonded.map(entry=>{
-   const traveling=entry.id===active.id;
-   const isHome=state.room?.kind==='home';
-   const seals=Number(state.character?.seals||0);
-   const callAct=available.find(a=>a.id==='traer_numen'&&a.target===entry.id)||{id:'traer_numen',target:entry.id,label:`Llamar a ${entry.name} · 15 sellos`,cost:15,disabled:seals<15||inCombat,reason:seals<15?`Te faltan ${15-seals} sellos para pagar al mensajero.`:`Pagar 15 sellos a un mensajero para que traiga a ${entry.name}.`};
-   const feedRemoteAct=available.find(a=>a.id==='alimentar_lejos'&&a.target===entry.id)||{id:'alimentar_lejos',target:entry.id,label:`Enviar comida a ${entry.name} · 4 sellos`,cost:4,disabled:seals<4||inCombat,reason:seals<4?`Te faltan ${4-seals} sellos para enviar comida.`:`Pagar 4 sellos (comida y mensajero) para alimentar a ${entry.name} en casa.`};
-   const activateAct=available.find(a=>a.id==='activar_numen'&&a.target===entry.id)||{id:'activar_numen',target:entry.id,label:`Viajar con ${entry.name}`,disabled:inCombat,reason:`Elegir a ${entry.name} como tu compañero activo.`};
-
-   let actionsRow=null;
-   if(traveling){
-    actionsRow=el('span',{class:'pill numen-pill-active'},'Viaja contigo');
-   }else if(isHome){
-    actionsRow=el('div',{class:'numen-roster-actions'},
-     button([controlIcon('paw'),` Viajar con ${entry.name}`],()=>perform(activateAct),{disabled:busy||Boolean(pendingRetry)||inCombat||Boolean(activateAct.disabled),title:activateAct.reason}),
-     button([controlIcon('heart'),` Enviar comida · 4 sellos`],()=>perform(feedRemoteAct),{disabled:busy||Boolean(pendingRetry)||inCombat||Boolean(feedRemoteAct.disabled),title:feedRemoteAct.reason})
-    );
-   }else{
-    actionsRow=el('div',{class:'numen-roster-actions'},
-     button([controlIcon('paw'),` Llamar · 15 sellos`],()=>perform(callAct),{disabled:busy||Boolean(pendingRetry)||inCombat||Boolean(callAct.disabled),title:callAct.reason}),
-     button([controlIcon('heart'),` Enviar comida · 4 sellos`],()=>perform(feedRemoteAct),{disabled:busy||Boolean(pendingRetry)||inCombat||Boolean(feedRemoteAct.disabled),title:feedRemoteAct.reason})
-    );
-   }
-
-   const gentleMoodText=entry.mood||'contento';
-
-   return el('div',{class:`tile numen-roster-item${traveling?' numen-active':''}`},
-    el('div',{class:'numen-roster-info'},
-     el('strong',{},entry.name),
-     el('span',{class:'muted'},` · ${entry.species_name||'Númen'} · ${gentleMoodText}`)
-    ),
-    actionsRow
-   );
-  })
+  el('h2',{class:'panel-title'},'En casa'),
+  ...bonded.filter(entry=>entry.id!==active.id).map(entry=>numenCard(entry,false,available))
  ):null;
 
  const detailsPanel=el('div',{class:'tile numen-tamagotchi-details'},
@@ -781,7 +742,7 @@ function numenView(){
     el('h3',{class:'numen-name'},active.name),
     el('p',{class:'muted numen-species'},active.species_name||'Compañero Númen')
    ),
-   el('span',{class:`pill ${moodTone} numen-mood-text`},mood)
+   el('span',{class:`pill ${moodTone} numen-mood-text`},moodLabel(mood))
   ),
   el('div',{class:'numen-details'},
    el('p',{class:'numen-feeling-line'},el('strong',{},'Cómo se siente: '),el('span',{},numenMoodDescriptions[mood]||numenMoodDescriptions.contento)),
@@ -789,6 +750,7 @@ function numenView(){
   ),
   reactionLine?el('blockquote',{class:'numen-reaction-box','aria-live':'polite'},reactionLine):null,
   namingNumen===`nombrar_numen:${active.id}`?numenNameForm(renameAct,active.name):null,
+  ...available.filter(a=>a.id==='descansar_numen').map(actionButton),
   rosterSection
  );
 

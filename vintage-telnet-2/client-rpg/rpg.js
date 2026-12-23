@@ -1666,6 +1666,12 @@ function render(){
   if(ranks.length)sInfo.append(node('p',`Rangos: ${ranks.join(' · ')}`));
   statsBox.append(sInfo);$('contexts').append(statsBox);
 
+  const companions=snapshot.actions.filter(a=>a.menu==='companion');
+  if(companions.length){
+   const roster=node('details','');roster.className='rpg-panel-section';roster.dataset.section='companions';roster.open=openPanelSections.has('companions');
+   roster.append(node('summary','Compañero'),...companions.map(actionButton));
+   $('contexts').append(roster);
+  }
   const echoes=c.ecos||[];
   const echoDetails=node('details','');echoDetails.className='rpg-panel-section';echoDetails.dataset.section='echoes';echoDetails.open=openPanelSections.has('echoes');
   echoDetails.append(node('summary',`Ecos (${echoes.length})`),echoes.length?node('p',echoes.map(e=>`${e.name} · fuerza ${e.power}`).join('  |  ')):node('p','Aún no guardas ecos de criaturas.'));
@@ -1706,7 +1712,7 @@ function render(){
   $('contexts').append(achievements);
  }
 
- const actions=snapshot.actions.filter(a=>focus?a.target===focus:menuGroup&&category(a)===menuGroup);
+ const actions=snapshot.actions.filter(a=>a.menu!=='companion'&&(focus?a.target===focus:menuGroup&&category(a)===menuGroup));
  $('actions').replaceChildren(...actions.map(actionButton));
  if(menuGroup&&actions.length===0&&!focus&&menuGroup!=='Personaje')$('actions').append(node('p','No hay decisiones disponibles aquí.'));
  if(pending){const b=node('button','Reintentar la misma decisión');b.onclick=()=>send(pending);$('actions').prepend(b);}
@@ -1730,6 +1736,11 @@ async function perform(action){
  if(!offered||offered.disabled){notice(offered?.reason||'Esta acción no está disponible ahora.');return;}
  const payload={id:offered.id,request_id:requestId()};
  for(const key of ['target','topic','confirmed'])if(offered[key]!==undefined)payload[key]=offered[key];
+ if(offered.id==='nombrar_numen'){
+  const name=window.prompt('¿Qué nombre le quieres dar a tu compañero?');
+  if(!name?.trim())return;
+  payload.name=name.trim();
+ }
  if(offered.confirmation){if(!window.confirm(offered.confirmation))return;payload.confirmed=true;}
  if(snapshot.character.combat){selectedRound=snapshot.character.combat.round;battleGroup=null;}
  lastAction={id:offered.id,at:performance.now()};

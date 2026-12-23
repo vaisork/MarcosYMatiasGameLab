@@ -471,7 +471,7 @@ def pick_numen_reaction(numen, situation='llegar', now=None, rng=None):
  else:
   pool = reacciones.get(situation) or reacciones.get('llegar') or ["{name} está a tu lado."]
   if mood == 'decaído':
-   suffix = ' Se nota decaído y sin fuerzas, pero sigue contigo.'
+   suffix = ''
   elif mood == 'con hambre':
    suffix = ' Notas que tiene hambre.'
  formatted = [tpl.format(name=name) + suffix for tpl in pool]
@@ -626,6 +626,16 @@ def feed_numen_remote(state, numen_id, now):
 def exploration_cue(numen, room, now=None, ambient=None, rng=None):
  if not numen:
   return None
+ mood = numen_mood(numen, now)
+ steps = numen.get('cue_steps', 0) + 1
+ if numen.get('cue_mood') == mood and steps < 5:
+  numen['cue_steps'] = steps
+  return None
+ numen.update(cue_mood=mood, cue_steps=0)
+ if mood in ('con hambre', 'decaído'):
+  cue = f"{numen['name']} mira tu mochila. Puedes compartir un Bocado de Númen y dejar que descanse en casa."
+  numen['last_reaction'] = cue
+  return cue
  sit = 'llegar'
  if ambient:
   weather = str(ambient.get('weather', '')).lower()

@@ -257,3 +257,18 @@ class QualityTests(unittest.TestCase):
         self.s['level'] = 31
         self.command('ir a lindero')
         self.assertEqual(self.s['location'], 'edran_lindero')
+
+    def test_companion_menu_and_mood_cadence(self):
+        n = m.bond_numen(self.s, 'a', 'Luna', self.now-90000)
+        cues = [m.exploration_cue(n, {}, self.now) for _ in range(6)]
+        self.assertIn('Bocado', cues[0])
+        self.assertIn('descanse', cues[5])
+        self.assertEqual(cues[1:5], [None]*4)
+        n['care']['last_fed'] = self.now
+        self.assertTrue(m.exploration_cue(n, {}, self.now))
+        self.e.apply(self.c, self.w, dict(id='descansar_numen',target=n['id']))
+        self.assertEqual(n['care']['last_rested'], self.now)
+        self.command('salir')
+        remote = [a for a in self.e.actions(self.c, self.w) if a.get('target') == n['id']]
+        self.assertEqual({a['id'] for a in remote}, {'traer_numen','alimentar_lejos','nombrar_numen'})
+        self.assertTrue(all(a['menu']=='companion' for a in remote))

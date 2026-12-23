@@ -1206,7 +1206,10 @@ class Engine:
                                     'reason':f"Necesitas {recipe['seals']} sellos y los materiales de la receta."})
         story_ids={item['id'] for item in room.get('actions',[])}
         numen_prio={'observar_numen','aproximar_numen','confiar_numen','calmar_numen','vincular_numen','cuidar_numen','alimentar_numen','nombrar_numen','activar_numen','descansar_numen','apoyo_numen','traer_numen','alimentar_lejos'}
-        actions.sort(key=lambda action:0 if action['id'] in story_ids or action['id'] in ('cobrar','examinar_criatura','buscar','combatir','acercarse','retirarse','calmar') or action['id'] in numen_prio else 1)
+        for action in actions:
+            if action['id'] in ('traer_numen','alimentar_lejos','nombrar_numen','activar_numen'):
+                action['menu']='companion'
+        actions.sort(key=lambda action:2 if action.get('menu')=='companion' else 0 if action['id'] in story_ids or action['id'] in ('cobrar','examinar_criatura','buscar','combatir','acercarse','retirarse','calmar') or action['id'] in numen_prio else 1)
         return actions
 
     def exit_summary(self,character,state,choices):
@@ -2174,6 +2177,7 @@ class Engine:
         elif action=='descansar_numen':
             active=m.get_active_numen(state)
             numen_name=active['name'] if active else 'Tu compañero'
+            if active:active.setdefault('care',{})['last_rested']=now_clock
             m.send_numen_home(state,target)
             state['events']=[event('action',f"{numen_name} descansa tranquilamente en tu hogar.")]
         else:
