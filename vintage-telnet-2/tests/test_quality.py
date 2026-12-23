@@ -302,3 +302,23 @@ class QualityTests(unittest.TestCase):
             self.command('examinar libro')
             self.assertIn('La cesta que volvió llena de viento', str(self.s['events']))
             self.assertIn('nota del cucharón', str(self.s['events']))
+
+    def test_commands_do_not_guess_transfers_or_rename_a_companion(self):
+        self.s['location'] = 'edran_canal_entrada'
+        self.e.add_item(self.s, 'cuerda_recuperada')
+        with self.assertRaises(RuleError):
+            self.command('hablar nela cuerd')
+        self.assertNotIn('edran_cuerda_entregada', self.s['flags'])
+        self.assertEqual(self.e.parse_intent(self.c,self.w,dict(text='1w'))['steps'],['oeste'])
+        luna = m.bond_numen(self.s,'a','Luna',self.now)
+        rayo = m.bond_numen(self.s,'b','Rayo',self.now)
+        m.activate_numen(self.s,luna['id'])
+        self.assertEqual(self.command('llamar Rayo')['target'], rayo['id'])
+        self.assertEqual(luna['name'], 'Luna')
+        self.assertEqual(m.get_active_numen(self.s)['name'], 'Rayo')
+
+    def test_goals_prioritize_delivery(self):
+        self.s['quests'] = {'valdren_estado_vado':dict(status='accepted'),
+                            'narevia_preparativos':dict(status='ready')}
+        goal = self.e.snapshot(self.c,self.w)['character']['goals'][0]
+        self.assertEqual(goal['text'], self.content.quests['narevia_preparativos']['ready_text'])

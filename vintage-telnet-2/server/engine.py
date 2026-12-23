@@ -1266,9 +1266,9 @@ class Engine:
         elif (len(typed.split())>1 or typed[:1].isdigit()) and re.fullmatch(r'(?:\d*[nsewo]|\d*(?:norte|sur|este|oeste|arriba|abajo|salir|hogar))(?:\s+\d*[nsewo]|\s+\d*(?:norte|sur|este|oeste|arriba|abajo|salir|hogar))*',typed):
             steps=[]
             for token in typed.split():
-                match=re.fullmatch(r'(\d*)(n|s|e|o|norte|sur|este|oeste|arriba|abajo|salir|hogar)',token)
+                match=re.fullmatch(r'(\d*)(n|s|e|o|w|norte|sur|este|oeste|arriba|abajo|salir|hogar)',token)
                 count=int(match.group(1) or 1);direction=match.group(2)
-                direction={'n':'norte','s':'sur','e':'este','o':'oeste'}.get(direction,direction)
+                direction={'n':'norte','s':'sur','e':'este','o':'oeste','w':'oeste'}.get(direction,direction)
                 if count<1 or count>20 or len(steps)+count>30:raise RuleError('Ese recorrido es demasiado largo; prueba hasta 30 pasos.')
                 steps.extend([direction]*count)
             return {'id':'speedwalk','steps':steps}
@@ -1276,7 +1276,7 @@ class Engine:
         elif typed.startswith('x '):typed='examinar '+typed[2:].strip()
         choices=self.actions(character,world)
         direction=typed.removeprefix('ir ').removeprefix('mover ')
-        direction={'n':'norte','s':'sur','e':'este','o':'oeste','ar':'arriba','ab':'abajo'}.get(direction,direction)
+        direction={'n':'norte','s':'sur','e':'este','o':'oeste','w':'oeste','ar':'arriba','ab':'abajo'}.get(direction,direction)
         if not state['combat'] and direction in ('norte','sur','este','oeste','arriba','abajo'):
             if not any(a['id']=='mover' and a.get('target')==direction for a in choices):
                 raise RuleError(f"No hay camino al {direction}. "+self.exit_summary(character,state,choices),409)
@@ -1291,7 +1291,7 @@ class Engine:
                 if v_choice:
                     if v_choice.get('disabled'):raise RuleError(v_choice.get('reason') or 'Esa decisión todavía no está disponible.',409)
                     return {'id':'vincular_numen','target':v_choice.get('target'),'name':raw_clean[len(prefix):]}
-        for prefix in ('nombrar numen ','renombrar numen ','nombrar ','renombrar ','llamar '):
+        for prefix in ('nombrar numen ','renombrar numen ','nombrar ','renombrar '):
             if raw_clean.casefold().startswith(prefix):
                 n_choice=next((c for c in choices if c['id']=='nombrar_numen'),None)
                 if n_choice:
@@ -1315,6 +1315,7 @@ class Engine:
                 if target=='hogar':aliases.update(('volver a casa','volver al hogar','casa'))
                 short={'norte':'n','sur':'s','este':'e','oeste':'o','arriba':'ar','abajo':'ab'}
                 if target in short:aliases.add(short[target])
+                if target=='oeste':aliases.add('w')
             elif id=='descansar':aliases.add('descansar')
             elif id=='examinar':
                 aliases.add(normalize('examinar '+target))
@@ -1396,16 +1397,16 @@ class Engine:
                         desc=', '.join(f"{k} {v}" for k,v in req.items())
                         raise RuleError(f'Requiere mayor formación: {desc}.',409)
                 matches.append({'id':authored['id']})
-        if not matches:
-            matches=partial
+        if matches:partial=[]
+        else:matches=partial
         if not matches and len(typed)>=5:
             # Several aliases can describe one action. Never guess a purchase or a decision.
             near=difflib.get_close_matches(typed,by_alias,n=max(1,len(by_alias)),cutoff=.8)
             possible=[choice for alias in near for choice in by_alias[alias]]
             if possible and all(choice==possible[0] for choice in possible):
-                if possible[0]['id'] in ('mirar','observar','examinar','examinar_objeto','examinar_criatura','evaluar','buscar','hablar','descansar'):
+                if possible[0]['id'] in ('mirar','observar','examinar','examinar_objeto','examinar_criatura','evaluar','buscar','descansar'):
                     matches=[possible[0]]
-        if len(matches)>1 and len({(m['id'],str(m.get('target','')).split(':')[0]) for m in matches})==1 and matches[0]['id'] in ('vender','fusionar'):
+        if len(matches)>1 and not partial and len({(m['id'],str(m.get('target','')).split(':')[0]) for m in matches})==1 and matches[0]['id'] in ('vender','fusionar'):
             matches=[matches[0]]
         if len(matches)!=1:
             priority={'cobrar':0,'forjar':1,'hablar':3,'combatir':4,'examinar':5,'mover':6}

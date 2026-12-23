@@ -176,8 +176,10 @@ def book(state, content, world):
 
 def goals(state, content, world):
     accepted = [(qid, quest) for qid, quest in state.get("quests", {}).items()
-                if quest.get("status") in ("accepted", "ready")]
-    next_quest = next((content.quests[qid] for qid, _ in accepted if qid in content.quests), None)
+                if qid in content.quests and quest.get("status") in ("accepted", "ready")]
+    accepted.sort(key=lambda pair: pair[1]['status'] != 'ready')
+    next_quest = content.quests[accepted[0][0]] if accepted else None
+    prompt = "ready_text" if accepted and accepted[0][1]['status'] == 'ready' else "accept_text"
     room_counts = {}
     for room_id, room in content.rooms.items():
         room_counts[room["region"]] = room_counts.get(room["region"], 0) + 1
@@ -194,7 +196,7 @@ def goals(state, content, world):
     unfinished = [story for story in content.stories.values()
                   if story.get("steps") and not all(step in state.get("flags", [])
                                                      for step in story["steps"])]
-    now = ({"title": next_quest["name"], "text": next_quest.get("accept_text", "Continúa tu encargo.")}
+    now = ({"title": next_quest["name"], "text": next_quest.get(prompt, "Continúa tu encargo.")}
            if next_quest else {"title": "Explora este lugar", "text": "Observa las señales y descubre qué puedes hacer aquí."})
     week = {"title": "Completa tu colección", "text": f"Bestiario: {len(fauna)-len(candidates)} de {len(fauna)} criaturas conocidas."
             if candidates else "Ya conoces todas las criaturas observadas disponibles."}

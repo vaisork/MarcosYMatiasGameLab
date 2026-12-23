@@ -1736,7 +1736,7 @@ async function perform(action){
  if(!offered||offered.disabled){notice(offered?.reason||'Esta acción no está disponible ahora.');return;}
  const payload={id:offered.id,request_id:requestId()};
  for(const key of ['target','topic','confirmed'])if(offered[key]!==undefined)payload[key]=offered[key];
- if(offered.id==='nombrar_numen'){
+ if(['nombrar_numen','vincular_numen'].includes(offered.id)){
   const name=window.prompt('¿Qué nombre le quieres dar a tu compañero?');
   if(!name?.trim())return;
   payload.name=name.trim();
