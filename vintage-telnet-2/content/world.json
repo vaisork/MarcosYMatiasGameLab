@@ -1,5 +1,19 @@
 {
   "version": 1,
+  "news": [
+    {
+      "id": "canal_ilmar",
+      "origin": "lethra_muelle_vecinal",
+      "direction": "sur",
+      "text": "¿A qué sabe el agua cuando el río se acaba? En Narevia, ve al sur desde el Muelle de las cestas. El canal se abre al mar de Ilmar."
+    },
+    {
+      "id": "arco_pyrrok",
+      "origin": "cumbres_residencia_pyrrok",
+      "direction": "oeste",
+      "text": "Ya suena el martillo de Sarka. Cruza el arco al oeste de la Residencia del Clan Pyrrok para llegar a la Forja del Primer Aliento. Allí puedes consultar «recetas»."
+    }
+  ],
   "creatures": {
     "mordelinde": {
       "id": "mordelinde",

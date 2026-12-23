@@ -544,6 +544,17 @@ class Engine:
             else:pushed=False
             elapsed=max(0,now-state['last_active']);previous_fatigue=state['fatigue'];state['fatigue']=max(0,state['fatigue']-math.floor(elapsed/10));state['last_active']+=math.floor(elapsed/10)*10
             greeted=False
+            for news in self.content.news:
+                if news['id'] in state.get('news_seen',[]):continue
+                origin=news['origin']
+                if origin not in state['visited'] and elapsed<4*3600:continue
+                destination=self.content.rooms[origin]['exits'][news['direction']]
+                if destination in state['visited']:continue
+                text='Noticias de Vaisgard · '+news['text']
+                state.setdefault('news_seen',[]).append(news['id'])
+                state['events'].append(event('discovery',text))
+                state['journal'].append(text)
+                greeted=True
             if elapsed>=4*3600:
                 active_numen=m.get_active_numen(state)
                 if active_numen:
@@ -2413,12 +2424,15 @@ class Engine:
         if state['location']==origin_region['settlement']:current_exits['hogar']=state['home']
         frontiers=[{'from':state['location'],'direction':direction} for direction in current_exits
                    if not any(r['from']==state['location'] and r['direction']==direction for r in routes)]
+        new_paths=[]
+        learned={(r['from'],r['direction']) for r in routes}
         for node in nodes:
             source=node['id']
             if not node['visited']:continue
             exits={'salir':origin_region['settlement']} if source==state['home'] else dict(self.content.rooms.get(source,{}).get('exits',{}))
             if source==origin_region['settlement']:exits['hogar']=state['home']
-            node['unexplored_directions']=[direction for direction in exits if not any(route['from']==source and route['direction']==direction for route in routes)]
+            node['unexplored_directions']=[direction for direction in exits if (source,direction) not in learned]
+            new_paths.extend({'from':source,'direction':d} for d,rid in exits.items() if rid not in known)
         combat=state['combat'];safe_combat=None
         if combat:
             creature=self.creature_prose(self.room(character,world),combat['creature'])
@@ -2470,7 +2484,7 @@ class Engine:
             'presence':[{k:v[k] for k in ('id','name','species','class_id')} for v in world.get('presence',{}).values() if v['id']!=character['id'] and v['room']==state['location'] and self.clock()-v['at']<30],
             'chat':[{k:v[k] for k in ('id','sender_id','sender','text','at')} for v in world.get('chat',[]) if v['room']==state['location'] and self.clock()-v['at']<600 and character['id'] in v['recipients']][-30:],
             'narrative':state.get('events') or scene,'scene':scene,'world_event':active_event,'actions':self.actions(character,world),
-            'map':{'nodes':nodes,'edges':[p for p in state['routes'] if set(p).issubset(known)],'routes':routes,'frontiers':frontiers,**({'recovery':state['last_recovery']} if state.get('last_recovery') else {})},
+            'map':{'nodes':nodes,'edges':[p for p in state['routes'] if set(p).issubset(known)],'routes':routes,'frontiers':frontiers,'new_paths':new_paths,**({'recovery':state['last_recovery']} if state.get('last_recovery') else {})},
             'inventory':state['inventory'],'residents':[{'id':npc_id,'name':self.content.npcs[npc_id]['name'],'region':self.content.regions.get(self.content.rooms.get(self.content.npcs[npc_id].get('home_room'),{}).get('region'),{}).get('name',self.content.rooms.get(self.content.npcs[npc_id].get('home_room'),{}).get('region','')),'role':self.content.npcs[npc_id].get('role',''),'description':self.content.npcs[npc_id].get('description',''),'portrait':self.content.npcs[npc_id].get('portrait'),'thumbnail':self.content.npcs[npc_id]['portrait'].replace('.webp','-thumb.webp')} for npc_id in state.get('known_residents',[]) if npc_id in self.content.npcs and self.content.npcs[npc_id].get('portrait')],
             'bestiary_total':len(achievement_book.fauna_ids(self.content)),
             'bestiary':[{**entry,'behavior':list(entry.get('behavior',[])),**({'illustration':self.content.creatures[cid]['illustration']} if self.content.creatures.get(cid,{}).get('illustration') else {})} for cid,entry in state['bestiary'].items() if cid in self.content.creatures and self.content.creatures[cid].get('combatant_kind')!='human'],

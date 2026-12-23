@@ -985,12 +985,12 @@ function discoveredMap(map,selected,onSelect){
  }
  for(const node of map.nodes){
   const [x,y]=point(node.id),current=node.id===map.current;
-  sheet.append(button(el('span',{},el('small',{},current?'Estás aquí':regionNames[node.region]||'Conocido'),node.name,null),()=>onSelect(node.id),{class:`discovered-place${current?' discovered-current':''}`,'aria-pressed':node.id===selected,'aria-label':`${node.name}${current?', estás aquí':''}. Consultar recorrido.`,style:`left:${x}px;top:${y}px`}));
+  sheet.append(button(el('span',{},el('small',{},current?'Estás aquí':regionNames[node.region]||'Conocido'),(node.newDirections?'✦ ':'')+node.name,null),()=>onSelect(node.id),{class:`discovered-place${current?' discovered-current':''}`,'aria-pressed':node.id===selected,'aria-label':`${node.name}${current?', estás aquí':''}. ${node.newDirections?'Por explorar al '+node.newDirections.join(', ')+'. ':''}Consultar recorrido.`,style:`left:${x}px;top:${y}px`}));
  }
  const plane=el('div',{class:'discovered-plane',style:`width:${width*scale}px;height:${height*scale}px`},sheet);
  const viewport=el('div',{class:'discovered-scroll',tabIndex:0,'data-scale':scale,'aria-label':'Mapa descubierto; desplázate para ver los caminos'},plane);
  const tools=el('div',{class:'map-tools'},el('span',{'aria-label':'Norte hacia arriba',title:'Norte hacia arriba'},'↑'),iconButton('−','Alejar mapa',()=>keepMapToolFocus('Alejar mapa',()=>{const next=Math.max(0.05,scale/1.5);if(next<0.85)mapOverview=true;mapScale=next;render();})),iconButton('+','Acercar mapa',()=>keepMapToolFocus('Acercar mapa',()=>{const next=Math.min(4,scale*1.5);if(next>=0.85)mapOverview=false;mapScale=next;render();})),iconButton('⤢','Ver todo lo descubierto',()=>keepMapToolFocus('Ver todo lo descubierto',()=>{mapOverview=true;mapScale=null;render();})),iconButton('◎','Volver a tu posición',()=>keepMapToolFocus('Volver a tu posición',()=>{mapOverview=false;mapScale=1;onSelect(map.current);})));
- const panel=card(tools,viewport,subtitle(mapOverview?'Vista general. Acerca el mapa para leer los lugares o elige un destino abajo. Punteadas: pasos por explorar.':`Todo tu mundo descubierto. Desplaza el mapa o usa Ver todo. Punteadas: pasos por explorar.`));panel.classList.add('discovered-panel');
+ const panel=card(tools,viewport,subtitle(mapOverview?'Vista general. Acerca el mapa para leer los lugares o elige un destino abajo. ✦ Camino sin explorar.':`Todo tu mundo descubierto. Desplaza el mapa o usa Ver todo. ✦ Camino sin explorar.`));panel.classList.add('discovered-panel');
  viewport.dataset.viewKey=JSON.stringify([map.current,map.nodes,map.routes,selected,scale]);
  const observer=new ResizeObserver(()=>{if(!viewport.isConnected){observer.disconnect();return;}const insetX=viewport.clientWidth/2,insetY=viewport.clientHeight/2;if(mapOverview&&mapScale===null){scale=Math.min(1,(viewport.clientWidth-24)/width,(viewport.clientHeight-24)/height);sheet.style.transform=`scale(${scale})`;viewport.dataset.scale=String(scale);}plane.style.width=(viewport.clientWidth+width*scale)+'px';plane.style.height=(viewport.clientHeight+height*scale)+'px';sheet.style.left=insetX+'px';sheet.style.top=insetY+'px';const target=positions.has(selected)?selected:map.current;if(positions.has(target)){const [x,y]=point(target);viewport.scrollLeft=Math.max(0,(mapOverview?width/2:x)*scale);viewport.scrollTop=Math.max(0,(mapOverview?height/2:y)*scale);}if(viewport.restoreMapScroll){viewport.scrollLeft=viewport.restoreMapScroll.left;viewport.scrollTop=viewport.restoreMapScroll.top;delete viewport.restoreMapScroll;}});observer.observe(viewport);
  return panel;
@@ -1011,6 +1011,7 @@ function mapView(){
  if(map.nodes.length)planner.append(el('label',{class:'field'},'Destino conocido',selector));else planner.append(subtitle('Los lugares aparecerán al recorrerlos.'));
  const destination=nodes.get(selectedPlace),route=knownRoute(map,map.current,selectedPlace);
  if(destination){
+  if(destination.newDirections)planner.append(subtitle('✦ Por explorar · '+destination.newDirections.join(', ')));
   const destinationArt=destination.visited?placeArt(destination):null;if(destinationArt)planner.append(button(`Ver vista de ${destinationArt.name}`,()=>openIllustration(destinationArt)));
   if(route===null)planner.append(el('p',{class:'map-note'},'No hay un recorrido conocido desde aquí hasta ese lugar.'));
   else if(route.length===0)planner.append(el('p',{class:'map-arrived'},'Ya estás en este lugar.'));

@@ -8,7 +8,7 @@ class Content:
     def __init__(self, root):
         self.root = Path(root)
         self.data = {key:{} for key in TABLES}
-        self.fishing={};self.crafting_stations={}
+        self.fishing={};self.crafting_stations={};self.news=[]
         files = sorted((self.root/'regions').glob('*.json'))
         if (self.root/'world.json').is_file():
             files.insert(0,self.root/'world.json')
@@ -22,6 +22,7 @@ class Content:
                         raise ValueError(f'Duplicate conflicting {table}:{key} in {filename.name}')
                     self.data[table][key] = value
             if filename.name=='world.json':
+                self.news=document.get('news',[])
                 self.fishing=document.get('fishing',{})
                 self.crafting_stations=document.get('crafting_stations',{})
         for npc_id, npc in self.npcs.items():

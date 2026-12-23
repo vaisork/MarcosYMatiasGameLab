@@ -814,7 +814,10 @@
         "este": "La gran puerta de los clanes queda al oriente.",
         "oeste": "Un arco bajo conduce a la antesala de la nueva forja."
       },
-      "arrivals": {},
+      "arrivals": {
+        "cumbres_taller_basalto": "Por el arco del oeste entra una bocanada de aire tibio. Al otro lado suena el martillo de la Forja del Primer Aliento.",
+        "cumbres_puerta_clanes": "Dos golpes de martillo y una pausa. El sonido viene del arco del oeste, camino de la Forja del Primer Aliento."
+      },
       "npcs": [],
       "signals": [],
       "actions": []

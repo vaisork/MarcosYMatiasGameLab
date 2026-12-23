@@ -272,3 +272,24 @@ class QualityTests(unittest.TestCase):
         remote = [a for a in self.e.actions(self.c, self.w) if a.get('target') == n['id']]
         self.assertEqual({a['id'] for a in remote}, {'traer_numen','alimentar_lejos','nombrar_numen'})
         self.assertTrue(all(a['menu']=='companion' for a in remote))
+
+    def test_remote_new_paths_hide_destinations_and_news_only_once(self):
+        self.s['visited'] += ['lethra_muelle_vecinal','cumbres_residencia_pyrrok']
+        self.s['known'] = self.s['visited'][:]
+        self.e.tick(self.c, self.w)
+        self.assertEqual(len(self.s['news_seen']), 2)
+        self.assertIn('Ilmar', str(self.s['journal']))
+        self.assertIn('Forja del Primer Aliento', str(self.s['journal']))
+        self.s['events'] = []
+        self.e.tick(self.c, self.w)
+        self.assertFalse(self.s['events'])
+        paths = self.e.snapshot(self.c, self.w)['map']['new_paths']
+        for origin, direction in [('lethra_muelle_vecinal','sur'),('cumbres_residencia_pyrrok','oeste')]:
+            self.assertIn({'from':origin,'direction':direction}, paths)
+        self.assertTrue(all(set(path)=={'from','direction'} for path in paths))
+        self.s['location'] = 'lethra_muelle_vecinal'
+        self.command('examinar cuerdas')
+        self.assertIn('sur', str(self.s['events']))
+        self.command('sur')
+        self.assertNotIn({'from':'lethra_muelle_vecinal','direction':'sur'},
+                         self.e.snapshot(self.c, self.w)['map']['new_paths'])

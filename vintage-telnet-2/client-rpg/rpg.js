@@ -1002,7 +1002,7 @@ function buildMapGeometry(){
  for(const n of map.nodes){
   if(!positions.has(n.id))continue;
   const [x,y]=point(n.id);
-  nodes.push({id:n.id,name:n.name||'Lugar',region:n.region,visited:n.visited!==false,current:n.id===currentId,x,y});
+  nodes.push({id:n.id,newDirections:n.newDirections,name:n.name||'Lugar',region:n.region,visited:n.visited!==false,current:n.id===currentId,x,y});
   holes.push({x,y,inner:MAP_CELL*2.16,outer:MAP_CELL*3.6});
   for(const direction of n.unexplored_directions||[]){
    const vector=vectors[direction];
@@ -1070,7 +1070,7 @@ function buildMapPlaces(){
   body.className='map-pin-body';
   const mark=document.createElement('span');
   mark.className='map-pin-mark';
-  mark.textContent=place.current?'★':'';
+  mark.textContent=place.current?'★':place.newDirections?'✦':'';
   body.append(mark);
   if(place.current){
    const pulse=document.createElement('span');
@@ -1082,7 +1082,7 @@ function buildMapPlaces(){
   label.className='map-label';
   const name=document.createElement('span');
   name.className='map-label-name';
-  name.textContent=place.name;
+  name.textContent=(place.newDirections?'✦ ':'')+place.name;
   label.append(name);
   if(place.current){
    const badge=document.createElement('span');
@@ -1110,7 +1110,7 @@ function updateMapInfo(){
  if(!info)return;
  const entry=mapPlaces.find(p=>p.place.id===mapSelectedId);
  if(!entry){info.hidden=true;info.textContent='';return;}
- info.textContent=mapPlaceLabel(entry.place);
+ info.textContent=mapPlaceLabel(entry.place)+(entry.place.newDirections?' · ✦ Por explorar al '+entry.place.newDirections.join(', '):'');
  info.hidden=false;
 }
 

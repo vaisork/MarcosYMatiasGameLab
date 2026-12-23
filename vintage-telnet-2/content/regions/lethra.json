@@ -1691,7 +1691,7 @@
       "return": "La cesta del asa remendada descansa en su apoyo. Por la altura de las tablas, el mercado queda arriba.",
       "examine": {
         "asas": "Los remiendos conservan una identidad de uso para sus propietarios.",
-        "cuerdas": "Sujetan embarcaciones; no hacen del canal una ruta peatonal."
+        "cuerdas": "Una cuerda trae prendida una hebra de alga azul. Al sur, el canal se ensancha y las barcas salen al mar de Ilmar."
       },
       "exits": {
         "norte": "lethra_mercado_hojas",
@@ -2859,6 +2859,7 @@
       "role": "comerciante de camino",
       "description": "Tila comprueba el junco por su extremo seco y separa las ramas de las cestas húmedas. Los puñales y las varitas esperan sobre una tabla elevada.",
       "topics": {
+        "mar": "Una vez me devolvieron una cesta llena de conchas. ¡Y yo la había mandado llena de peras! Si quieres conocer Ilmar, baja al muelle de las cestas y sigue el canal al sur.",
         "comprar": "Traemos puñales, varitas comunes y provisiones. Compro junco para amarres, resina para proteger uniones y ramas flexibles. Las otras armas se consiguen en Vaisgard o en los talleres de camino.",
         "vender": "La mochila muestra únicamente los materiales que necesita este puesto y el precio antes de vender. Conserva lo que vayas a usar en un encargo o en el afinado.",
         "reunión": "Mira prepara el paño para una reunión en la cocina. Mira las costuras en la plataforma; decide si llevarlo allí o recomendar un lugar cubierto. Nima necesita la noticia antes de poner los cuencos.",
