@@ -753,6 +753,20 @@ class Engine:
                 if target not in seen:seen.add(target);queue.append((target,path+[direction]))
         return None
 
+    def travel_danger(self,character,world):
+        state=character['state']
+        if not any(item.get('kind')=='danger' for item in state['events']):return False
+        room=self.room(character,world)
+        found=False
+        for signal in room.get('signals',[]):
+            if not self.allowed(signal,state,world) or not signal_present(signal,room,world,self.clock()):continue
+            profile=m.PROFILES.get(signal['creature'])
+            if not profile:continue
+            found=True
+            effective=m.scaled(profile,signal.get('level'),state['level'])
+            if effective['category']!='favorable' and effective['level']>state['level']-10:return True
+        return not found
+
     def speedwalk(self,character,world,intent):
         state=character['state'];neighbors=self.known_neighbors(character,state)
         if state.get('combat'):raise RuleError('No puedes viajar mientras estás en combate.',409)
@@ -761,11 +775,20 @@ class Engine:
             def normalize(value):
                 value=''.join(c for c in unicodedata.normalize('NFKD',str(value)) if not unicodedata.combining(c)).casefold()
                 return ' '.join(re.sub(r'[^\w\s]',' ',value).split())
-            known=[]
-            for room_id in state['known']:
-                room=self.room({**character,'state':{**state,'location':room_id}},world)
-                if normalize(room['name'])==normalize(intent['target']) or strip_articles(normalize(room['name']))==strip_articles(normalize(intent['target'])):known.append(room_id)
-            if len(known)!=1:raise RuleError('Elige el nombre exacto de una sala conocida.')
+            query=strip_articles(normalize(intent['target']))
+            names={rid:strip_articles(normalize(self.room({**character,'state':{**state,'location':rid}},world)['name']))
+                   for rid in state['known'] if rid==state['home'] or rid in self.content.rooms}
+            known=[rid for rid,name in names.items() if query==name]
+            if not known:
+                for region_id,region in self.content.regions.items():
+                    center=region['settlement']
+                    if center not in names:continue
+                    town=names[center].partition(' de ')[2]
+                    if query and query in (normalize(region_id),strip_articles(normalize(region['name'])),town):
+                        known.append(center)
+            if not known and query:
+                known=[rid for rid,name in names.items() if set(query.split())<=set(name.split())]
+            if len(known)!=1:raise RuleError('Prueba con el nombre de un pueblo conocido o añade otra palabra del lugar.')
             steps=self.known_route(character,state,known[0])
             if steps is None:raise RuleError('Todavía no conoces un camino hasta ese lugar.')
         if not steps:
@@ -785,7 +808,7 @@ class Engine:
             daily_errands.record_action(self,character,step,region)
             notices.extend(state['events'][offset:])
             del state['events'][offset:]
-            if state.get('combat') or any(item.get('kind')=='danger' for item in state.get('events',[])):
+            if state.get('combat') or self.travel_danger(character,world):
                 stopped=f' El camino se detuvo en {self.room(character,world)["name"]} al aparecer una señal de peligro.';break
         state['events'].extend(notices)
         total=len(steps);state['events'].insert(0,event('info',f'Recorriste {moved} de {total} {"sala" if total==1 else "salas"}.{stopped}'))

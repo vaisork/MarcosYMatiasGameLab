@@ -235,3 +235,25 @@ class QualityTests(unittest.TestCase):
             self.assertIn(term, self.s['events'][0]['text'])
         for topic in ('forja','mapa','descansar'):
             self.assertEqual(self.command('ayuda '+topic)['target'], topic)
+
+    def test_travel_uses_only_learned_paths_and_town_center(self):
+        with self.assertRaises(RuleError):
+            self.command('ir a narevia')
+        for rid in ('narevia_centro','lethra_mercado_hojas','lethra_muelle_vecinal'):
+            self.e.visit(self.s, rid)
+        self.command('ir a narevia')
+        self.assertEqual(self.s['location'], 'narevia_centro')
+        self.command('ir a cestas')
+        self.assertEqual(self.s['location'], 'lethra_muelle_vecinal')
+        self.command('ir a lethra')
+        self.assertEqual(self.s['location'], 'narevia_centro')
+
+    def test_travel_respects_danger_for_beginners(self):
+        for rid in ('edran_lindero','edran_surcos','edran_acequia'):
+            self.e.visit(self.s, rid)
+        self.command('ir a lindero')
+        self.assertEqual(self.s['location'], 'edran_surcos')
+        self.s['location'] = 'edran_acequia'
+        self.s['level'] = 31
+        self.command('ir a lindero')
+        self.assertEqual(self.s['location'], 'edran_lindero')
