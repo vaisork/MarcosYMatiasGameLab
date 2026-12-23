@@ -1041,7 +1041,7 @@ class Engine:
                 base_name=re.sub(r'\s*\+\d+$','',item['name'])
                 confirmation=f"¿Fusionar dos ejemplares para obtener {base_name} +{next_lvl}? Coste: {cost} sellos y {qty} {mat_name}. Uno de los dos objetos se consumirá."
                 actions.append({'id':'fusionar','target':item['id'],'label':f"Fusionar {item['name']} · {cost} sellos · +{next_lvl}",'confirmation':confirmation,'disabled':disabled,'reason':reason})
-            if item.get('kind') in ('weapon','armor','block','accessory'):
+            if item.get('kind') in ('weapon','armor','block','accessory') and item['id'] not in state['equipment'].values():
                 wrong_class=item.get('class_id') and item['class_id']!=character['class_id']
                 reason='La pieza fue forjada para otra clase.' if wrong_class else 'La pieza necesita reparación.' if item.get('condition','intact')!='intact' else 'La pieza requiere validación de Forja.' if not item.get('activated',True) else ''
                 actions.append({'id':'equipar','target':item['id'],'label':'Equipar '+item['name'],'disabled':bool(wrong_class) or item.get('condition','intact')!='intact' or not item.get('activated',True),'reason':reason})

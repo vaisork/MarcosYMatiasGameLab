@@ -134,3 +134,9 @@ class QualityTests(unittest.TestCase):
     def test_hit_punctuation(self):
         frog = self.content.creatures['fronda_sapo_campana']
         self.assertIn('croac: 8 de daño.', m.creature_prose(frog, 'hit', 8, 1))
+
+    def test_equipped_instance_hidden_but_spare_available(self):
+        weapon = self.s['inventory'][0]
+        self.s['inventory'].append(dict(weapon, id='spare'))
+        options = [a['target'] for a in self.e.actions(self.c, self.w) if a['id'] == 'equipar']
+        self.assertEqual(options, ['spare'])
