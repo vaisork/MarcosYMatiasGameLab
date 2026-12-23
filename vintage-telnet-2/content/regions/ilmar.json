@@ -94,7 +94,7 @@
           ],
           "traces": [
             "Un moño de alga recién hecho adorna una roca donde no hay nada que amarrar.",
-            "En la piedra hay una raya pareja, a la misma altura que en el pilar de junto."
+            "Un cangrejo dejó sus huellas en la arena y luego se arrepintió y regresó por las mismas."
           ],
           "empty": [
             "Revisas entre las esponjas y solo encuentras a un camarón que estaba muy a gusto.",
@@ -4193,7 +4193,7 @@
       "name": "Jardín somero",
       "region": "ilmar",
       "kind": "wilderness",
-      "description": "El primer fondo queda tan cerca de la superficie que el sol llega entero. La arena es clara y fina, y sobre ella crecen abanicos de coral que se mecen sin prisa. Los rayos de luz se mueven como cortinas. Aquí el agua está quieta: asomas, respiras, vuelves a bajar, y nada te empuja.",
+      "description": "El primer fondo queda tan cerca de la superficie que casi se toca desde la balsa. La arena es clara y fina, y sobre ella crecen abanicos de coral que se mecen sin prisa. Entre ellos pasan peces chicos, en fila y sin empujarse. Aquí el agua está quieta: asomas, respiras, vuelves a bajar, y nada te empuja.",
       "dawn": "La primera luz entra de lado y pinta de color durazno toda la arena.",
       "day": "Los rayos de sol bailan sobre el fondo y los peces chicos los persiguen.",
       "dusk": "El agua se pone color miel y los abanicos se ven casi negros.",
@@ -4222,7 +4222,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Arena clara, abanicos de coral y sol hasta el fondo.",
+      "brief": "El fondo más bajito del Arrecife, bueno para aprender.",
       "wildlife_pool": [
         {
           "creature": "pez_trompeta_pilares",
@@ -4260,7 +4260,7 @@
           "text": "Un bosque de columnas demasiado rectas bajo el agua; ningún árbol crece así.",
           "flag": "ilmar_pista_columnas"
         },
-        "filas": "Nadas a lo largo de una y luego a lo ancho. En las dos direcciones tardas lo mismo en llegar a la siguiente.",
+        "filas": "Nadas entre ellas sin rozar ninguna. Hay tantas que pierdes la cuenta y vuelves a empezar.",
         "sombras": "Un pez largo y flaco descansa de cabeza dentro de una sombra. Cuando pasas, la sombra parpadea."
       },
       "exits": {
@@ -4353,7 +4353,7 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "Una cortina de anémonas cierra el paso entre dos pilares gemelos.",
+      "brief": "Un paso angosto tapado por anémonas.",
       "wildlife_pool": [
         {
           "creature": "pez_trompeta_pilares",
@@ -4582,7 +4582,7 @@
       "name": "Amarres de la Plataforma",
       "region": "ilmar",
       "kind": "interior",
-      "description": "Aquí se juntan las cuerdas gordas que sostienen el pueblo. Cada una abraza la cabeza de un pilar con varias vueltas y un nudo del tamaño de una sandía. Desde que llegaron las familias nuevas, cada mañana amanece alguna desatada y vuelta a atar, muy bien atada, en otro pilar. Marisma ya se cansó de regresarlas.",
+      "description": "Aquí se juntan las cuerdas gordas que sostienen el pueblo. Cada una abraza la cabeza de un pilar con varias vueltas y un nudo del tamaño de una sandía. Desde que llegaron las familias nuevas, cada mañana amanece alguna cambiada de pilar. Marisma ya se cansó de regresarlas.",
       "dawn": "A esta hora se descubre cuál cuerda cambió de pilar durante la noche.",
       "day": "Las cuerdas crujen cuando el pueblo se mece, cada una con su voz.",
       "dusk": "Dos vecinos revisan los nudos uno por uno antes de irse a cenar.",
@@ -4616,7 +4616,7 @@
       "actions": [],
       "search": null,
       "safe": true,
-      "brief": "Las cuerdas gordas que sostienen el pueblo, cada una en su pilar.",
+      "brief": "Aquí se amarra todo lo que flota en la Plataforma.",
       "exit_requirements": {},
       "one_way_exits": [],
       "states": [
@@ -4670,7 +4670,7 @@
       "actions": [],
       "search": null,
       "safe": true,
-      "brief": "Un cuadro de agua cercado donde los niños practican con campanas.",
+      "brief": "La escuela de campanas de los más chicos.",
       "exit_requirements": {
         "sur": {
           "requires_flags": [
@@ -4848,7 +4848,7 @@
       "actions": [],
       "search": null,
       "safe": true,
-      "brief": "Cuerdas tendidas de pilar a pilar para cruzar sin mojarse.",
+      "brief": "Puentes colgantes que se mecen al pisarlos.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -4857,7 +4857,7 @@
       "name": "Laguna entre pilares",
       "region": "ilmar",
       "kind": "wilderness",
-      "description": "Cuatro pilares hacen las esquinas de un cuadro de agua quieta, protegida del oleaje. Los lirios de mar flotan sin irse a ningún lado. De día la laguna es un espejo verde; de noche el agua brilla sola cuando algo la toca. Los de la Plataforma vienen a pescar aquí con farol tapado, para no espantar la luz.",
+      "description": "Cuatro pilares hacen las esquinas de un cuadro de agua quieta, protegida del oleaje. Los lirios de mar flotan sin irse a ningún lado. El agua es verde y tan mansa que parece dormida, y guarda chispas que solo suelta cuando algo la toca. Los de la Plataforma vienen a pescar aquí con farol tapado, para no espantar la luz.",
       "dawn": "Una neblina delgada se queda atrapada entre las cuatro columnas.",
       "day": "El agua refleja los pilares tan bien que marea mirarla.",
       "dusk": "Los lirios cierran sus flores una por una.",
@@ -4886,7 +4886,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Un cuadro de agua quieta entre cuatro pilares.",
+      "brief": "Agua mansa guardada por pilares en las esquinas.",
       "wildlife_pool": [
         {
           "creature": "cangrejo_decorador",
@@ -4933,7 +4933,7 @@
       "actions": [],
       "search": null,
       "safe": true,
-      "brief": "Un muelle corto donde amarra la barca larga de Narevia.",
+      "brief": "El muelle por donde llega quien viene de Narevia.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -5246,7 +5246,7 @@
       "description": "Una balsa grande y descuidada flota amarrada al último pilar. Va cargada de costales abultados de los que asoman ramas de coral, y lleva un letrero pintado de prisa: «Se vende recuerdo». Hay un garfio de mango largo, cubetas apiladas y tres buzos que cuentan su cosecha sin mirar lo que dejaron abajo.",
       "dawn": "Los costales amanecen escurriendo y la balsa va más hundida que ayer.",
       "day": "Se oye el garfio raspar la roca y luego un chapoteo de costal lleno.",
-      "dusk": "Los tres buzos cuentan ramas bajo la última luz.",
+      "dusk": "Bajo la última luz, la balsa cruje con el peso de los costales.",
       "night": "La balsa cruje con cada ola por el peso que lleva.",
       "rain": "El letrero se despinta con la lluvia y queda diciendo «se ende ecuerdo».",
       "clear": "Desde aquí se nota el manchón blanco que quedó en el fondo.",
@@ -5420,7 +5420,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Un llano de pasto marino por donde ruedan los erizos.",
+      "brief": "Un campo verde lleno de erizos que ruedan.",
       "wildlife_pool": [
         {
           "creature": "erizo_rodador",
@@ -5495,7 +5495,7 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "Un hoyo redondo donde el agua se pone helada de golpe.",
+      "brief": "Un hoyo hondo donde el frío muerde.",
       "wildlife_pool": [
         {
           "creature": "sepia_tintera",
@@ -5567,7 +5567,7 @@
           "set_flags": [
             "ilmar_cronica_eco_leida"
           ],
-          "journal": "Baja la voz. No porque sea secreto: es que aquí el agua tiene buena memoria y repite lo que oye, y luego uno pasa años escuchándose a sí mismo decir tonterías.\n\nMe llamo Velo. Vengo de Velmora, donde la luz es poca y los oídos trabajan de más. Allá guardamos la memoria en recipientes y en cuentos dichos despacio. Un día pasó por mi casa un marino y dijo que conocía una gruta en el mar donde el agua repetía las cosas. Pensé que exageraba, como todos los marinos. Vine a comprobarlo. De eso hace catorce inviernos, y sigo comprobándolo.\n\nTe cuento cómo funciona, hasta donde entiendo. La gruta tiene forma de caracol. El agua entra con cada ola, da la vuelta y sale. Lo que suena afuera entra con ella, da la vuelta también y tarda en salir. Algunos sonidos tardan un momento. Otros tardan muchísimo. No sé por qué unos se quedan y otros no. Tengo una idea: se quedan los que se dijeron con ganas.\n\nEscucha. ¿Oyes ese golpecito, «toc… toc… toc»? Es un martillo de madera. Nadie martilla hoy. Ese martillo es de cuando amarraron la primera tabla de la Plataforma. Lo sé porque después del tercer golpe viene una voz que dice «¡ay!» y otra que se ríe. Se oye siempre igual. Alguien se pegó en un dedo hace más de cien inviernos y el mar todavía se acuerda. A mí me parece la mejor forma de pasar a la historia.\n\nCon los años fui juntando los pedazos, como quien arma una olla rota. Esto es lo que el agua cuenta, en el orden en que creo que pasó.\n\nPrimero se oyen remos. Muchos, cansados. Luego una niña que pregunta «¿ya llegamos?» y una mujer que contesta «no sé a dónde vamos, así que no sé si ya llegamos». Eran familias de flotilla, de las que nunca se quedan. Venían de una estación mala: tormentas, redes vacías, una barca perdida. La barca, no la gente; a la gente se le oye después, quejándose, que es buena señal.\n\nLuego se oye el silencio de cuando todos ven algo al mismo tiempo. Tú no sabías que el silencio se oía, pero aquí sí. Vieron los Pilares: parados en medio del agua, altos, derechos, con pájaros arriba y espuma abajo. Y una voz de viejo dice: «Aquí el mar no nos mueve».\n\nAhí empieza la discusión, que es mi parte favorita, porque nadie grita. Son dos hermanas. Una dice: «Si amarramos aquí, dejamos de ser de flotilla. ¿Qué somos entonces?». La otra dice: «Cansadas. Somos cansadas. Y aquí se descansa». La primera: «El mar se lleva a quien deja de moverse». La segunda: «Pues que venga por mí, que aquí lo espero sentada».\n\nEso último lo repite el agua tres veces. No sé si la hermana lo dijo tres veces o si al mar le hizo gracia.\n\nNo se pelearon. Hicieron lo que hace la gente del mar cuando no se pone de acuerdo: una mitad se fue y la otra se quedó, las dos mitades lloraron en la despedida y luego se mandaron pescado seco durante años. La hermana que se fue volvió de vieja. Se oye su bastón en las tablas, «tac, tac», y se oye que dice: «Bueno. No estaba tan mal tu idea». Y la otra: «Ya sé».\n\nLo que sigue lo he escuchado muchas veces, porque me preocupa un poco. Después del martillo y del «¡ay!» se oyen cuerdas. Cuerdas que se tensan alrededor de los Pilares, una tras otra. Y debajo, muy bajito, otro sonido: un roce blando, como una mano que se aparta. Sale cada vez que cae un ancla. No es de queja. Es más bien el de alguien muy educado a quien le pisaron el pie y no dijo nada.\n\nEsta estación llegaron familias nuevas y cayeron más anclas que en todos mis inviernos juntos. Desde entonces el roce ya no viene solo: después se oye una cuerda que se desata, despacito, y un nudo que se aprieta en otro lado.\n\nLos de la Plataforma no lo oyen. Ellos preguntaron a los Pilares si aguantaban, y los Pilares aguantaron. No se les ocurrió preguntar si abajo ya vivía alguien. No fue maldad. Uno no pregunta lo que no se imagina.\n\nYo no soy quién para decirles cómo amarrar su casa. Soy un invitado que come de su sopa y duerme en su gruta. Pero si tú andas de un lado a otro, como dicen, y oyes allá abajo algo que yo desde aquí no alcanzo, quizá puedas hacer la pregunta que falta.\n\nAntes de irte, escucha lo último. Es lo más viejo que guarda la gruta, más viejo que los remos. Tienes que cerrar los ojos; con los ojos abiertos uno oye peor, pregúntale a cualquiera de Velmora.\n\n¿Lo oyes? Es como un tarareo, sin palabras. Sube y baja despacio, igual que el agua. No sé quién canta. No es voz de marevyn ni de humano ni de nadie de mi gente. Timón dice que es el viento en los Pilares. El Maestro Burbuja dice que son sus campanas. Doña Percebe dice que es mi imaginación y que coma más.\n\nYo creo que el jardín de abajo tiene quien lo cuide, y que canta mientras trabaja, como cualquiera.\n\nLos marinos de aquí le pusieron letra hace mucho. Se la enseñan a los niños antes de su primera bajada:\n\n«Lo que se dice con ganas, el agua lo guarda;\nlo que se pisa sin ver, el agua lo cuenta.\nAmarra tu casa donde nadie duerma\ny pregunta al fondo antes de echar el ancla.»\n\nYa. Ahora sí puedes hablar fuerte. Pero di algo bonito, que se va a quedar."
+          "journal": "Baja la voz. No porque sea secreto: es que aquí el agua tiene buena memoria y repite lo que oye, y luego uno pasa años escuchándose a sí mismo decir tonterías.\n\nMe llamo Velo. Vengo de Velmora, donde la luz es poca y los oídos trabajan de más. Allá guardamos la memoria en recipientes y en cuentos dichos despacio. Un día pasó por mi casa un marino y dijo que conocía una gruta en el mar donde el agua repetía las cosas. Pensé que exageraba, como todos los marinos. Vine a comprobarlo. De eso hace catorce inviernos, y sigo comprobándolo.\n\nTe cuento cómo funciona, hasta donde entiendo. La gruta tiene forma de caracol. El agua entra con cada ola, da la vuelta y sale. Lo que suena afuera entra con ella, da la vuelta también y tarda en salir. Algunos sonidos tardan un momento. Otros tardan muchísimo. No sé por qué unos se quedan y otros no. Tengo una idea: se quedan los que se dijeron con ganas.\n\nEscucha. ¿Oyes ese golpecito, «toc… toc… toc»? Es un martillo de madera. Nadie martilla hoy. Ese martillo es de cuando amarraron la primera tabla de la Plataforma. Lo sé porque después del tercer golpe viene una voz que dice «¡ay!» y otra que se ríe. Se oye siempre igual. Alguien se pegó en un dedo hace más de cien inviernos y el mar todavía se acuerda. A mí me parece la mejor forma de pasar a la historia.\n\nCon los años fui juntando los pedazos, como quien arma una olla rota. Esto es lo que el agua cuenta, en el orden en que creo que pasó.\n\nPrimero se oyen remos. Muchos, cansados. Luego una niña que pregunta «¿ya llegamos?» y una mujer que contesta «no sé a dónde vamos, así que no sé si ya llegamos». Eran familias de flotilla, de las que nunca se quedan. Venían de una estación mala: tormentas, redes vacías, una barca perdida. La barca, no la gente; a la gente se le oye después, quejándose, que es buena señal.\n\nLuego se oye el silencio de cuando todos ven algo al mismo tiempo. Tú no sabías que el silencio se oía, pero aquí sí. Vieron los Pilares: parados en medio del agua, altos, derechos, con pájaros arriba y espuma abajo. Y una voz de viejo dice: «Aquí el mar no nos mueve».\n\nAhí empieza la discusión, que es mi parte favorita, porque nadie grita. Son dos hermanas. Una dice: «Si amarramos aquí, dejamos de ser de flotilla. ¿Qué somos entonces?». La otra dice: «Cansadas. Somos cansadas. Y aquí se descansa». La primera: «El mar se lleva a quien deja de moverse». La segunda: «Pues que venga por mí, que aquí lo espero sentada».\n\nEso último lo repite el agua tres veces. No sé si la hermana lo dijo tres veces o si al mar le hizo gracia.\n\nNo se pelearon. Hicieron lo que hace la gente del mar cuando no se pone de acuerdo: una mitad se fue y la otra se quedó, las dos mitades lloraron en la despedida y luego se mandaron pescado seco durante años. La hermana que se fue volvió de vieja. Se oye su bastón en las tablas, «tac, tac», y se oye que dice: «Bueno. No estaba tan mal tu idea». Y la otra: «Ya sé».\n\nLo que sigue lo he escuchado muchas veces, porque me preocupa un poco. Después del martillo y del «¡ay!» se oyen cuerdas. Cuerdas que se tensan alrededor de los Pilares, una tras otra. Y debajo, muy bajito, otro sonido: un roce blando, como una mano que se aparta. Sale cada vez que cae un ancla. No es de queja. Es más bien el de alguien muy educado a quien le pisaron el pie y no dijo nada.\n\nEsta estación llegaron familias nuevas y cayeron más anclas que en todos mis inviernos juntos. Desde entonces el roce ya no viene solo: después se oye una cuerda que se desata, despacito, y un nudo que se aprieta en otro lado.\n\nLos de la Plataforma no lo oyen. Ellos preguntaron a los Pilares si aguantaban, y los Pilares aguantaron. No se les ocurrió preguntar si abajo ya vivía alguien. No fue maldad. Uno no pregunta lo que no se imagina.\n\nYo no soy quién para decirles cómo amarrar su casa. Soy un invitado que come de su sopa y pasa las tardes en su gruta. Pero si tú andas de un lado a otro, como dicen, y oyes allá abajo algo que yo desde aquí no alcanzo, quizá puedas hacer la pregunta que falta.\n\nAntes de irte, escucha lo último. Es lo más viejo que guarda la gruta, más viejo que los remos. Tienes que cerrar los ojos; con los ojos abiertos uno oye peor, pregúntale a cualquiera de Velmora.\n\n¿Lo oyes? Es como un tarareo, sin palabras. Sube y baja despacio, igual que el agua. No sé quién canta. No es voz de marevyn ni de humano ni de nadie de mi gente. Timón dice que es el viento en los Pilares. El Maestro Burbuja dice que son sus campanas. Doña Percebe dice que es mi imaginación y que coma más.\n\nYo creo que el jardín de abajo tiene quien lo cuide, y que canta mientras trabaja, como cualquiera.\n\nLos marinos de aquí le pusieron letra hace mucho. Se la enseñan a los niños antes de su primera bajada:\n\n«Lo que se dice con ganas, el agua lo guarda;\nlo que se pisa sin ver, el agua lo cuenta.\nAmarra tu casa donde nadie duerma\ny pregunta al fondo antes de echar el ancla.»\n\nYa. Ahora sí puedes hablar fuerte. Pero di algo bonito, que se va a quedar."
         },
         {
           "id": "ilmar_arr_decir_bonito",
@@ -5861,7 +5861,7 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "Un pasillo entre pilares donde el agua corre como río.",
+      "brief": "Un pasillo entre pilares donde la corriente manda.",
       "wildlife_pool": [
         {
           "creature": "manta_corriente",
@@ -6104,7 +6104,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Un camino entre dos filas de anémonas que se mecen a compás.",
+      "brief": "El camino florido que lleva al centro del Jardín.",
       "wildlife_pool": [
         {
           "creature": "manta_corriente",
@@ -6169,6 +6169,17 @@
             "ilmar_arr_misterio_cerrado"
           ],
           "forbids_flags": [
+            "victoria:ilmar_arr_glorieta:senora_anemonas"
+          ]
+        },
+        {
+          "creature": "senora_anemonas",
+          "level": 39,
+          "text": "Alguien está convenciendo a la Señora. Tú ya la conoces: hoy vienes a acompañar, sin llevarte nada.",
+          "persistent_trace": false,
+          "companion": true,
+          "requires_encounter": true,
+          "requires_flags": [
             "victoria:ilmar_arr_glorieta:senora_anemonas"
           ]
         }
@@ -6244,7 +6255,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Pilares sembrados de anémonas bebé, cada una con su moñito.",
+      "brief": "La guardería de las anémonas chiquitas.",
       "wildlife_pool": [
         {
           "creature": "caballito_cabezon",
@@ -6319,7 +6330,7 @@
       "name": "Balcón del fondo",
       "region": "ilmar",
       "kind": "wilderness",
-      "description": "El suelo del Jardín se acaba aquí en un escalón de roca, limpio como el borde de una mesa. Más allá no hay fondo que se vea: el azul se va oscureciendo hasta volverse negro. Una corriente suave sube desde abajo, fresca. Y muy lejos, muy abajo, hay una luz chiquita que no es del sol y que no parpadea.",
+      "description": "El suelo del Jardín se acaba aquí en un escalón de roca cubierto de esponjas. Más allá no hay fondo que se vea: el azul se va oscureciendo hasta volverse negro. Una corriente suave sube desde abajo, fresca. Y muy lejos, muy abajo, hay una luz chiquita que no es del sol y que no parpadea.",
       "dawn": "La luz del amanecer llega hasta el escalón y ahí se detiene.",
       "day": "Los peces del Jardín se asoman al borde y se regresan.",
       "dusk": "Lo negro de abajo sube un poco, como una marea de sombra.",
@@ -6371,7 +6382,7 @@
       "name": "Borde de Ul",
       "region": "ilmar",
       "kind": "wilderness",
-      "description": "Es el último rincón del Jardín. Las anémonas se detienen en una línea, como si hubieran acordado no pasar. Más abajo el agua se queda sin luz y sin ruido: no se oye ni la propia campana. En el borde hay una piedra que el mar labró con paciencia, lisa y derecha. Aquí hay que darse la vuelta, por ahora.",
+      "description": "Es el último rincón del Jardín. Las anémonas se detienen en una línea, como si hubieran acordado no pasar. Más abajo el agua se queda sin luz y sin ruido: no se oye ni la propia campana. En el borde hay una piedra que el mar labró con paciencia, suave como jabón. Aquí hay que darse la vuelta, por ahora.",
       "dawn": "El amanecer no baja hasta aquí; se queda arriba, mirando.",
       "day": "Ni un pez cruza la línea donde acaban las flores.",
       "dusk": "La oscuridad de abajo y la de la tarde se dan la mano.",
@@ -6380,9 +6391,9 @@
       "clear": "Con el agua más clara, lo oscuro empieza exactamente en el mismo lugar.",
       "return": "Llegas hasta la línea de las flores y ahí te quedas.",
       "examine": {
-        "agua sin luz": "Más abajo el agua se queda sin luz; hace falta una luz que no se apague y alguien que sepa escuchar.",
+        "agua sin luz": "Metes la mano y deja de verse. Para ir más allá hace falta una luz que no se apague y alguien que sepa escuchar.",
         "silencio": "Das un toque a tu campana y no suena. Subes una brazada y vuelve a sonar, como si nada.",
-        "piedra labrada por el mar": "Es lisa, de orillas derechas, y está fría. Las anémonas crecen hasta tocarla y ni una se le sube."
+        "piedra labrada por el mar": "Está fría y cubierta de un verdín finito. Las anémonas crecen hasta tocarla y ni una se le sube."
       },
       "exits": {
         "norte": "ilmar_arr_casa_payasos",
@@ -6398,7 +6409,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "El último rincón del Jardín, donde el agua se queda sin luz.",
+      "brief": "Donde acaban las anémonas y empieza lo oscuro.",
       "exit_requirements": {},
       "one_way_exits": [],
       "combat_context": {
@@ -7004,7 +7015,7 @@
       "topics": {
         "medidas": {
           "label": "Preguntar por las medidas",
-          "text": "«Grueso: igual. Distancia de uno a otro: igual. En Brumak ninguna piedra se parece a su vecina.» Greda cierra el cuaderno con cuidado. «Yo solo mido. Pensar qué quiere decir se lo dejo a quien venga después.»"
+          "text": "«Grueso: igual. En Brumak ninguna piedra se parece a su vecina.» Greda cierra el cuaderno con cuidado. «Yo solo mido. Pensar qué quiere decir se lo dejo a quien venga después.»"
         },
         "brumak": {
           "label": "Preguntar por Brumak",

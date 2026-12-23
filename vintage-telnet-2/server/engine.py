@@ -77,6 +77,7 @@ class Engine:
         if not room:
             key,_=self.region_for(state['species']);room={'region':key}
         ambient=self.ambient(room,world);phase=ambient['time_of_day'].lower();weather=ambient['weather'].lower()
+        if item.get('requires_encounter') and f"{state['location']}:{item['creature']}" not in (world or {}).get('encounters',{}):return False
         if item.get('requires_time') and phase not in item['requires_time']:return False
         if item.get('requires_tide') and (('baja' if phase in ('amanecer','atardecer') else 'pleamar') != item['requires_tide']):return False
         if item.get('requires_weather') and weather not in item['requires_weather']:return False
@@ -450,7 +451,7 @@ class Engine:
             owner=world.setdefault('encounters',{}).get(key)
             primary=next((p for p in active if p['id']==owner),active[0]);world['encounters'][key]=primary['id']
             creature_id=primary['state']['combat']['creature'];creature=self.creature_prose(self.room(primary,world),creature_id)
-            prepared=primary['state']['combat'].get('prepared',False);prepared_action=primary['state']['combat'].get('prepared_action');responses=[]
+            prepared=primary['state']['combat'].get('prepared',False);prepared_action=primary['state']['combat'].get('prepared_action');prep_i=primary['state']['combat'].get('prep_i',0)+1;responses=[]
             for player in active:
                 state=player['state'];combat=state['combat'];combat['hp']=animal['hp'];combat['prepared']=prepared;combat['prepared_action']=prepared_action
                 if (combat.get('intervention') or {}).get('id')=='abrir_salida':
@@ -479,7 +480,8 @@ class Engine:
                 if animal['hp']<=0:
                     eligible=[p for p in active if p['state']['combat'] and p['state']['combat'].get('eligible')]
                     group=1 if len(eligible)==1 else .8 if len(eligible)==2 else .7 if len(eligible)==3 else .6
-                    for index,person in enumerate(eligible):self.victory(person,world,person['state']['combat'],creature,group,index==0)
+                    # Quien solo acompaña nunca ocupa el turno del botín.
+                    for index,person in enumerate(sorted(eligible,key=lambda p:bool(p['state']['combat'].get('companion')))):self.victory(person,world,person['state']['combat'],creature,group,index==0)
                     for person in active:
                         if person['state']['combat']:person['state']['combat']=None
                     return True
@@ -520,7 +522,7 @@ class Engine:
                     shared['prepared']=False
                     preps=m.preparations_for(shared['profile'],animal['hp'])
                     if preps:
-                        shared.update(prepared=True,prepared_action=preps[combat['round']%len(preps)])
+                        shared.update(prepared=True,prep_i=prep_i,prepared_action=preps[prep_i%len(preps)])
                         player['state']['events'].append(event('danger',shared['prepared_action']['tell']))
             due+=4
         return changed
@@ -605,7 +607,9 @@ class Engine:
         if sum(p['state']['combat'].get('surfaces',0) for p in fights)<m.BORED_SURFACES*len(fights):return False
         for player in fights:
             state=player['state'];key=f"{state['location']}:{state['combat']['creature']}"
-            self.clear_attention(player,world);world.setdefault('encounters',{}).pop(key,None);world.setdefault('creature_states',{}).pop(key,None)
+            self.clear_attention(player,world)
+            # Otra persona no agrupada puede seguir con la misma criatura: su combate conserva dueño y vida.
+            if world.get('encounters',{}).get(key) in (None,*(p['id'] for p in fights)):world.setdefault('encounters',{}).pop(key,None);world.setdefault('creature_states',{}).pop(key,None)
             state['combat']=None;state['events'].append(event('world','Se cansa de esperarte y se va a sus asuntos.'))
         return True
 
@@ -624,6 +628,10 @@ class Engine:
     def victory(self,character,world,combat,creature,group=1,salvage=True):
         # A resolved encounter cannot credit this character twice, including a repeated tick.
         if character['state']['combat'] is not combat:return
+        if combat.get('companion'):
+            # Acompañar: quien ya venció ayuda a otra persona; sin botín, experiencia, leyenda ni hazaña.
+            self.clear_attention(character,world);character['state']['combat']=None
+            character['state']['events'].append(event('world','Acompañaste hasta el final. Hoy el anillo y la historia son de quien vino contigo.'));return
         character['state'].get('alivio',{}).pop(combat['creature'],None)
         creature=self.creature_prose(self.room(character,world),combat['creature'])
         self.clear_attention(character,world)
@@ -667,10 +675,10 @@ class Engine:
             state['seals']+=amount
             state['ledger'].append({'kind':'combat_seals','creature':combat['creature'],'room':state['location'],'at':self.clock(),'amount':amount})
             state['events'].append(event('world',creature.get('defeat_text',f"{creature['name']} deja de impedirte el paso. El enfrentamiento ha terminado; ya puedes decidir por dónde seguir.")))
-            state['events'].append(event('reward',f"Vences a {creature['name']}. Ganas {gain} XP y {amount} sellos."))
+            state['events'].append(event('reward',f"Vences a {creature.get('victory_name',creature['name'])}. Ganas {gain} XP y {amount} sellos."))
         else:
             if creature.get('defeat_text'):state['events'].append(event('world',creature['defeat_text']))
-            state['events'].append(event('reward',f"Vences a {creature['name']}. Ganas {gain} XP; este enfrentamiento no entrega sellos."))
+            state['events'].append(event('reward',f"Vences a {creature.get('victory_name',creature['name'])}. Ganas {gain} XP; este enfrentamiento no entrega sellos."))
         stolen=combat.get('stolen_item')
         if stolen:
             self.add_item(state,stolen.get('catalog_id',stolen['id'].split(':')[0]))
@@ -1009,6 +1017,9 @@ class Engine:
                     {'id':'agarrarse','label':'Agarrarse al pilar','reason':'No atacas esta ronda. La corriente no te mueve, conservas el ritmo y eres más difícil de alcanzar.'},
                     {'id':'dejarse_llevar','label':'Dejarse llevar','reason':'Solo sirve cuando la corriente empuja: pasas por detrás del rival, lo esquivas y quedas cerca para tu siguiente golpe.'},
                 ])
+            if combat.get('air',1)<=0:
+                for available in actions:
+                    if available['id']!='respirar':available['disabled']=True;available['reason']='Primero sube a respirar.'
             if combat.get('intervention'):
                 for available in actions:
                     available['disabled']=True;available['reason']='Tu decisión está preparada para esta ronda.'
@@ -1976,6 +1987,7 @@ class Engine:
             prep_action=preps[0] if preps else profile.get('prepared_action')
             state['combat']={'creature':target,'profile':profile,'hp':start_hp,'round':0,'next_round':self.clock()+4,'prepared':bool(prep_action),'prepared_action':prep_action,'cooldown':0,
                              **({'boarding':True} if room.get('combat_context',{}).get('in_boat') else {}),
+                             **({'companion':True} if any(i.get('companion') and i['creature']==target and self.allowed(i,state,world) for i in room.get('signals',[])) else {}),
                              **({'air':m.AIR_MAX,'ritmo':0,'current':room['combat_context'].get('current_every',0)} if room.get('combat_context',{}).get('immersion') else {}),
                              **({'illustration':creature['illustration']} if creature.get('combatant_kind')=='human' and creature.get('illustration') else {})}
             if target=='gaviota_ladrona':
