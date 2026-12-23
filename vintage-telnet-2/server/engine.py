@@ -1301,7 +1301,7 @@ class Engine:
         direction={'n':'norte','s':'sur','e':'este','o':'oeste','w':'oeste','ar':'arriba','ab':'abajo'}.get(direction,direction)
         if not state['combat'] and direction in ('norte','sur','este','oeste','arriba','abajo'):
             if not any(a['id']=='mover' and a.get('target')==direction for a in choices):
-                raise RuleError(f"No hay camino al {direction}. "+self.exit_summary(character,state,choices),409)
+                raise RuleError(f"No hay camino {'hacia' if direction in ('arriba','abajo') else 'al'} {direction}. "+self.exit_summary(character,state,choices),409)
         if typed.isdigit():
             idx=int(typed)-1
             if 0<=idx<len(choices):

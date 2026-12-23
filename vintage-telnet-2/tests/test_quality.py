@@ -187,7 +187,10 @@ class QualityTests(unittest.TestCase):
         missing = 'arriba'
         with self.assertRaises(RuleError) as error:
             self.command(missing)
-        self.assertIn('No hay camino', str(error.exception))
+        self.assertIn('No hay camino hacia arriba.', str(error.exception))
+        self.content.rooms[self.s['location']]['exits'].pop('oeste', None)
+        with self.assertRaisesRegex(RuleError, 'No hay camino al oeste'):
+            self.command('oeste')
         self.assertIn('hogar (Hogar)', str(error.exception))
         self.assertNotIn('Quisiste', str(error.exception))
 
