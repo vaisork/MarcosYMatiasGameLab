@@ -1431,9 +1431,11 @@ class Engine:
         if len(matches)>1 and not partial and len({(m['id'],str(m.get('target','')).split(':')[0]) for m in matches})==1 and matches[0]['id'] in ('vender','fusionar'):
             matches=[matches[0]]
         if len(matches)!=1:
-            priority={'cobrar':0,'forjar':1,'hablar':3,'combatir':4,'examinar':5,'mover':6}
+            priority={'cobrar':0,'forjar':1,'acercarse':3,'examinar_criatura':3,'saludar':4,'hablar':4,'combatir':4,'examinar':5,'mover':6}
             priority.update({a['id']:2 for a in room.get('actions',[])})
-            local=sorted((a for a in choices if not a.get('disabled')),key=lambda a:priority.get(a['id'],7))
+            # A creature or a person in the room comes before the scenery; greeting first, then each topic.
+            greetings=[] if state['combat'] else [{'id':'saludar','label':'Hablar con '+npc['name']} for npc in self.people(room,state,world,self.ambient(room,world))]
+            local=sorted(greetings+[a for a in choices if not a.get('disabled')],key=lambda a:priority.get(a['id'],7))
             suggestions=[a['label'].replace('_', ' ') for a in local[:3]]
             if len(matches)>1:
                 options=' · '.join(dict.fromkeys(a.get('label',a['id']) for a in matches))
