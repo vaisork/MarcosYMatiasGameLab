@@ -47,6 +47,8 @@ def allowed(item,state,world):
          and check_attribute_requirement(item,state))
 
 class Engine:
+    FATIGUE_HELP = ('Desde 70 de fatiga tus golpes pierden fuerza y precisión. '
+                    'Para bajarla, elige «Descansar» en tu hogar o en un lugar seguro, o usa una provisión.')
     HELP_TOPICS = {
         'moverse': ('Moverse', 'Usa norte, sur, este u oeste para salir de una sala.', 'En el mapa, elige un lugar conocido y toca «Ir a».', 'Escribe «n n e» para seguir pasos que ya conoces.'),
         'hablar': ('Hablar', 'Elige un tema disponible junto al personaje.', 'Puedes escribir «hablar con nombre tema».', 'Para conversar con otro jugador, usa «decir» si está aquí.'),
@@ -1815,6 +1817,8 @@ class Engine:
             self.observe(state,room,world)
             if target in state['bestiary']:state['bestiary'][target]['status']='encontrado'
             state['events']=[event('danger',creature.get('combat_intro',creature.get('warning',f"{creature['name']} responde a tu acercamiento. Puedes intervenir antes de que actúe.")))]
+            if state['fatigue']>=70:
+                state['events'].append(event('info',f"Fatiga {state['fatigue']:.0f}/100. "+self.FATIGUE_HELP))
             if state['combat'].get('stolen_item'):
                 state['events'].append(event('danger','La Gaviota ladrona toma un objeto común de tu mochila. Si la vences, lo dejará caer.'))
             prepared=m.preparation(state['combat'])
@@ -2344,6 +2348,7 @@ class Engine:
                 if payments:entry['paid_amount']=payments[-1]['amount']
                 entry['summary']=quest.get('paid_text','Este encargo ya está completado.')
             quests.append(entry)
+        char['fatigue_help']=self.FATIGUE_HELP
         char['goal_book']=achievement_book.book(state,self.content,world)
         char['goals']=achievement_book.goals(state,self.content,world)
         active_event=world.get('active_event')

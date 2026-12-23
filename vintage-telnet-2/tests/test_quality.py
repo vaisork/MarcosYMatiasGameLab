@@ -140,3 +140,13 @@ class QualityTests(unittest.TestCase):
         self.s['inventory'].append(dict(weapon, id='spare'))
         options = [a['target'] for a in self.e.actions(self.c, self.w) if a['id'] == 'equipar']
         self.assertEqual(options, ['spare'])
+
+    def test_fatigue_warning_and_recovery(self):
+        self.s['fatigue'] = 96
+        self.command('descansar')
+        self.assertLess(self.s['fatigue'], 96)
+        self.s['fatigue'] = 70
+        self.start_fight()
+        hint = self.e.snapshot(self.c, self.w)['character']['fatigue_help']
+        self.assertIn('Descansar', hint)
+        self.assertIn(hint, str(self.s['events']))
