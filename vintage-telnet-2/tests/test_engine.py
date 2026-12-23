@@ -420,6 +420,13 @@ class JourneyTests(unittest.TestCase):
   self.assertEqual(state['character']['combat']['round'],1);self.assertFalse(state['character']['combat']['prepared']);self.assertEqual(state['character']['combat']['cooldown'],4)
   self.assertEqual(self.client.get('/api/state').json['character']['combat']['round'],1)
   self.clock.now+=60;state=self.client.get('/api/state').json;self.assertIsNone(state['character']['combat']);self.assertGreater(state['character']['xp'],0);self.assertEqual(state['character']['seals'],20)
+ def test_action_sent_as_round_falls_due_keeps_both_responses(self):
+  self.create('arcano');self.action('mover','salir');self.action('mover','norte');self.action('combatir','espinajo_rastrojo')
+  csrf=self.client.get('/api/state').json['csrf_token']
+  self.clock.now+=4
+  result=self.client.post('/api/action',json=dict(id='atacar',csrf_token=csrf,request_id='atacar-ronda')).json['narrative']
+  self.assertTrue(any(str(line.get('id')).startswith('round:') for line in result))
+  self.assertTrue(any('decisión queda preparada' in line['text'] for line in result))
  def test_rest_and_provision_preserve_budget(self):
   self.create()
   with self.app.extensions['store'].transaction() as db:
@@ -440,10 +447,18 @@ class JourneyTests(unittest.TestCase):
   available=other.get('/api/state').json
   self.assertTrue(any(a['id']=='combatir' for a in available['actions']))
   # Watching can advance the shared encounter but does not join it or earn XP.
+  self.clock.now+=4
+  other.get('/api/state')
+  first_round=f"round:{self.clock.now}:"
+  self.clock.now+=4
+  other.get('/api/state')
+  second_round=f"round:{self.clock.now}:"
   self.clock.now+=60
   shared=other.get('/api/state').json
   self.assertFalse(any(a['id']=='combatir' for a in shared['actions']))
   owner=self.client.get('/api/state').json;self.assertIsNone(owner['character']['combat']);self.assertGreater(owner['character']['xp'],0)
+  for stamp in (first_round,second_round):
+   self.assertTrue(any(str(line.get('id')).startswith(stamp) for line in owner['narrative']))
   daily_bonus=sum(item['reward'] for item in shared['daily_errands']['errands'] if item['completed'])
   self.assertEqual(shared['character']['xp'],2*mechanics.EXPLORATION_XP['room']+daily_bonus)
 

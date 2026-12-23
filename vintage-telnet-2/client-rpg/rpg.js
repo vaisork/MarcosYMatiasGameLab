@@ -224,8 +224,9 @@ function updateDialogueState(){
  if(dialogueExpanded){
   const fullText=$('dialogue-full-text');
   if(fullText){
-   const allItems=[...new Set([snapshot?.room?.description,...lines,...(snapshot?.narrative||[]).map(e=>typeof e==='string'?e:e.text)])].filter(Boolean);
-   fullText.replaceChildren(...allItems.map(t=>node('p',t)));
+   const description=snapshot?.room?.description;
+   const items=description&&!lines.includes(description)?[description,...lines]:lines;
+   fullText.replaceChildren(...items.map(t=>node('p',t)));
   }
  }
 }
@@ -256,8 +257,9 @@ function paintLine(){
  if(dialogueExpanded){
   const fullText=$('dialogue-full-text');
   if(fullText){
-   const allItems=[...new Set([snapshot?.room?.description,...lines,...(snapshot?.narrative||[]).map(e=>typeof e==='string'?e:e.text)])].filter(Boolean);
-   fullText.replaceChildren(...allItems.map(t=>node('p',t)));
+   const description=snapshot?.room?.description;
+   const items=description&&!lines.includes(description)?[description,...lines]:lines;
+   fullText.replaceChildren(...items.map(t=>node('p',t)));
   }
  }
 }

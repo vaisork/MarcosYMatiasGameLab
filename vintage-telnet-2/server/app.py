@@ -86,10 +86,19 @@ def create_app(config=None):
             groups.setdefault(key,[]).append(char)
         changed=False
         for participants in groups.values():
+            # Polling another account can advance this fight while its owner is away.
+            unread={p['id']:p['state']['events'] for p in participants if p['state'].get('unread_combat')}
             if e.tick_shared(participants,world):
-                for char in participants:store.save(db,char)
+                for char in participants:
+                    st=char['state']
+                    if char['id'] in unread:
+                        st['events']=unread[char['id']]+st['events']
+                    st['unread_combat']=True
+                    store.save(db,char)
                 changed=True
         if changed:store.save_world(db,world)
+        char=selected(db)
+        return char,char['state'].pop('unread_combat',False)
 
     def state(db,e):
         account=db.execute('SELECT id,username FROM accounts WHERE id=?',(session.get('account_id',-1),)).fetchone()
@@ -102,8 +111,7 @@ def create_app(config=None):
         if char['status']!='approved':result.update(character=dict({k:char[k] for k in ('id','name','species','class_id','status')},gender=char['state'].get('gender')),pending_approval=True);return result
         world=store.world(db)
         update_world_calendar(e,world)
-        settle_combat(db,e,world)
-        char=selected(db)
+        char,_=settle_combat(db,e,world)
         changed=e.tick(char,world)
         e.sync_achievements(char,world)
         heartbeat(e,char,world);store.save_world(db,world)
@@ -394,16 +402,14 @@ def create_app(config=None):
             previous=db.execute('SELECT intent,result FROM requests WHERE character_id=? AND request_id=?',(char['id'],request_id)).fetchone()
             if previous:
                 if previous['intent']!=encoded:raise RuleError('Esa identidad de petición ya corresponde a otra acción.',409)
-                e=engine();world=store.world(db);settle_combat(db,e,world);char=selected(db)
+                e=engine();world=store.world(db);char,_=settle_combat(db,e,world)
                 if e.tick(char,world):store.save_world(db,world)
                 heartbeat(e,char,world);store.save_world(db,world);store.save(db,char);result=e.snapshot(char,world);result['social']=social.snapshot(db,world,char,e,e.clock());result.update(authenticated=True,csrf_token=csrf());
                 if char['state'].get('tester_enabled') is True:result['tester']={'enabled':True,'destinations':tester_destinations(e,char)}
                 return jsonify(result)
-            previous_events=char['state'].get('events',[])
-            e=engine();world=store.world(db);update_world_calendar(e,world);settle_combat(db,e,world);char=selected(db);e.tick(char,world)
+            e=engine();world=store.world(db);update_world_calendar(e,world);char,unread=settle_combat(db,e,world);e.tick(char,world)
             # A decision may arrive just as the server resolves due rounds.
             feedback=char['state']['events']
-            rounds=feedback if feedback!=previous_events and any(str(line.get('id')).startswith("round:") for line in feedback) else []
             command=str(intent.get('text','')).strip()
             social_command=(intent.get('id')=='social' or command.casefold() in ('buzon','buzón','quien','quién','quienes','quiénes','grupo','grupo aceptar','grupo salir','salir grupo','dejar de seguir','dejar seguir','confirmar regalo','confirmar dar') or command.casefold().startswith(('buzon ','buzón ','seguir ','seguir\t','grupo invitar ','invitar ','susurrar ','dar ')))
             if social_command:
@@ -414,8 +420,8 @@ def create_app(config=None):
                 parsed=e.parse_intent(char,world,intent);previous_location=char['state'].get('location');e.apply(char,world,parsed)
                 if char['state'].get('location')!=previous_location:
                     social.stop_following(world,char['id']);social.follow_move(db,world,char,e)
-            if rounds and char['state']['events'] is not feedback:
-                char['state']['events'][:0]=rounds
+            if unread and char['state']['events'] is not feedback:
+                char['state']['events'][:0]=feedback
             social.buzon_notice(char)
             heartbeat(e,char,world);store.save_world(db,world);store.save(db,char)
             result=e.snapshot(char,world);result['social']=social.snapshot(db,world,char,e,e.clock());result.update(authenticated=True,csrf_token=csrf())
