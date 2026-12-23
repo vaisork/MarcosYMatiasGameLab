@@ -508,6 +508,7 @@ class Engine:
 
     def tick(self,character,world):
         state=character['state'];before=self.exploration_facts(state)
+        self.compact_quest_actions(state)
         result=self.tick_action(character,world)
         if before!=self.exploration_facts(state):self.reward_exploration(character,before)
         return result
@@ -2156,12 +2157,31 @@ class Engine:
             state['hp']=min(state['hp'],m.hp_max(state))
             self.sync_ranks(state)
 
+    @staticmethod
+    def compact_quest_action(instance, quest, performed):
+        for needed in quest.get('required_actions', []):
+            if all(performed.get(k) == v for k, v in needed.items()) and needed not in instance['actions']:
+                instance['actions'].append(dict(needed))
+
+    def compact_quest_actions(self, state):
+        if state.get('quest_actions_version'):
+            return
+        for qid, instance in state.get('quests', {}).items():
+            quest = self.content.quests.get(qid)
+            if quest and instance.get('actions'):
+                old, instance['actions'] = instance['actions'], []
+                for performed in old:
+                    self.compact_quest_action(instance, quest, performed)
+        state['quest_actions_version'] = 1
+
     def update_quests(self,state,world,intent,room=None):
         for qid,instance in state['quests'].items():
             if instance['status']!='accepted':continue
-            quest=self.content.quests[qid]
+            quest=self.content.quests.get(qid)
+            if not quest:continue
             performed={k:intent[k] for k in ('id','target','topic') if k in intent};performed['room']=room or state['location']
-            if performed not in instance.setdefault('actions',[]):instance['actions'].append(performed)
+            instance.setdefault('actions',[])
+            self.compact_quest_action(instance,quest,performed)
             if state['location'] in quest.get('required_rooms',[]) and state['location'] not in instance['visited']:instance['visited'].append(state['location'])
             if set(quest.get('required_rooms',[])).issubset(instance['visited']) and set(quest.get('required_flags',[])).issubset(flags_for(state,world)) and all(any(all(done.get(k)==v for k,v in needed.items()) for done in instance['actions']) for needed in quest.get('required_actions',[])):
                 instance['status']='ready';state['events'].append(event('discovery',quest.get('ready_text','El encargo ya puede entregarse.')))

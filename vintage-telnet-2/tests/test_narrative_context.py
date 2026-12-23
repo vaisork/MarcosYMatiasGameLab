@@ -66,7 +66,7 @@ class NarrativeContextTests(unittest.TestCase):
   self.content.rooms[self.road].setdefault('examine',{})['losa']='Una losa de otro sitio.'
   self.engine.apply(player,self.world,{'id':'aceptar','target':qid})
   self.engine.apply(player,self.world,{'id':'examinar','target':'losa'})
-  self.assertEqual(player['state']['quests'][qid]['actions'][-1]['room'],self.road)
+  self.assertEqual(player['state']['quests'][qid]['actions'],[])
   from collections import deque
   queue=deque([(self.road,[])]);seen={self.road}
   while queue:
