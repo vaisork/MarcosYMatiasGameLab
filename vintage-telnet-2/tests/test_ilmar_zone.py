@@ -58,7 +58,7 @@ class IlmarZoneTests(unittest.TestCase):
 
     def test_complete_route_entry_return_coordinates_and_rpg_parity(self):
         rooms = self.content.rooms
-        self.assertTrue(set(ROOM_IDS).issubset(rooms)); self.assertEqual(sum(rid.startswith('ilmar_') for rid in rooms), 80)
+        self.assertTrue(set(ROOM_IDS).issubset(rooms)); self.assertEqual(sum(rid.startswith('ilmar_') for rid in rooms), 120)
         self.assertEqual(rooms['lethra_muelle_vecinal']['exits']['sur'], 'ilmar_canal_salida')
         self.assertEqual(rooms['ilmar_canal_salida']['exits']['norte'], 'lethra_muelle_vecinal')
         self.now = 7 * 3600
@@ -157,10 +157,10 @@ class IlmarZoneTests(unittest.TestCase):
 
     def test_content_rejects_a_declared_zone_without_safe_settlement(self):
         self.content.validate_recovery_zones()
-        self.inject('ilmar_arr_poza', {}, recovery_zone='ilmar_arr')
-        with self.assertRaisesRegex(ValueError, 'ilmar_arr'):
+        self.inject('ilmar_zzz_poza', {}, recovery_zone='ilmar_zzz')
+        with self.assertRaisesRegex(ValueError, 'ilmar_zzz'):
             self.content.validate_recovery_zones()
-        self.inject('ilmar_arr_refugio', {}, kind='settlement', safe=True)
+        self.inject('ilmar_zzz_refugio', {}, kind='settlement', safe=True)
         self.content.validate_recovery_zones()
 
     def test_don_casco_shows_progress_on_fall_and_retry_until_victory(self):

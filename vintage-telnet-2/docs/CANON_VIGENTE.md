@@ -19,7 +19,7 @@ No hacer que toda habitación tenga mucha actividad. La lluvia o la noche cambia
 
 ## Ampliación autorizada: Forja del Primer Aliento (2026-12-10)
 
-Javier autorizó responder en Cumbres qué hacer con los materiales de dragón. La ruta nueva junto a la Residencia Pyrrok lleva a la antesala, el yunque, una galería de piezas y un mirador. Maestra Sarka Pyrrok enseña recetas para armas y armaduras de las cuatro clases, tres amuletos de clan y una Campana de Aliento. Las crónicas pertenecen a los objetos y se leen al examinarlos. La campana es un prototipo sin capacidad de respirar bajo el agua ni habilitar inmersiones.
+Javier autorizó responder en Cumbres qué hacer con los materiales de dragón. La ruta nueva junto a la Residencia Pyrrok lleva a la antesala, el yunque, una galería de piezas y un mirador. Maestra Sarka Pyrrok enseña recetas para armas y armaduras de las cuatro clases, tres amuletos de clan y una Campana de Aliento. Las crónicas pertenecen a los objetos y se leen al examinarlos. La campana sola es un prototipo; desde la Zona 3 de Ilmar (23/12/2026) Nácar le pone un badajo de nácar en el Borde del Arrecife y con eso permite la Inmersión en el Arrecife de los Pilares. Quien no la forjó recibe de Nácar una prestada, que es solo una marca de progreso.
 
 Los valores de equipo son de Jugabilidad. No alteran el escalado de Cumbres ni añaden capacidades acuáticas.
 

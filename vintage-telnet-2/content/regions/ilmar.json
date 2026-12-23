@@ -17,7 +17,7 @@
         "lluvia": "La lluvia dibuja anillos pequeños en el agua y moja las cuerdas.",
         "viento": "El viento llena las velas y empuja nubes claras sobre la bahía."
       },
-      "source": "Ampliación canónica Mar de Ilmar, zonas 1 y 2 (2026-12-11)",
+      "source": "Ampliación canónica Mar de Ilmar, zonas 1, 2 y 3 (2026-12-23)",
       "home": {
         "name": "Rincón del Nudo",
         "introduction": "Una cubierta seca entre barcas-casa, con una manta doblada y una lámpara protegida.",
@@ -67,6 +67,41 @@
           "Algo brilla a tus pies. Al acercarte, la burbuja revienta.",
           "Solo encuentras un caracol con la casa a cuestas. La está usando."
         ]
+      },
+      "search_zones": {
+        "ilmar_arr": {
+          "finds": [
+            {
+              "item": "nacar_pilares",
+              "weight": 6,
+              "text": "Pegado a la base de un pilar brilla un trocito de nácar que alguna concha dejó de recuerdo."
+            },
+            {
+              "item": "perla_marea",
+              "weight": 3,
+              "text": "Entre dos esponjas encuentras una perlita clara, redonda como una gota."
+            },
+            {
+              "item": "vidrio_verde_pulido",
+              "weight": 3,
+              "text": "En una grieta del pilar hay un vidrio verde, tan pulido por el mar que ya no corta."
+            },
+            {
+              "item": "cinta_azul_ilmar",
+              "weight": 2,
+              "text": "Una cinta azul se enredó en una cuerda vieja; la sueltas con cuidado y te la guardas."
+            }
+          ],
+          "traces": [
+            "Un moño de alga recién hecho adorna una roca donde no hay nada que amarrar.",
+            "Un cangrejo dejó sus huellas en la arena y luego se arrepintió y regresó por las mismas."
+          ],
+          "empty": [
+            "Revisas entre las esponjas y solo encuentras a un camarón que estaba muy a gusto.",
+            "Algo brilla junto al pilar. Era una burbuja, y ya se fue.",
+            "Buscas alrededor del pilar y das la vuelta completa. Sigue siendo redondo."
+          ]
+        }
       }
     }
   },
@@ -698,6 +733,21 @@
             "ilmar_mapa_marcado"
           ],
           "journal": "Oleana marca en su mapa el punto común, en el centro de la media luna."
+        },
+        {
+          "id": "ilmar_contar_pilares",
+          "label": "Contarle a Oleana de los Pilares",
+          "text": "Le cuentas del pueblo colgado, de las campanas y de las columnas en fila. Oleana moja la goma de su lápiz y borra, despacito, una línea de puntos de su mapa. Luego la repasa con trazo firme. «Ya son tres zonas con línea firme. Faltan dos, y esas no las borro con cualquier noticia.»",
+          "requires_flags": [
+            "ilmar_zona3_abierta"
+          ],
+          "forbids_flags": [
+            "ilmar_oleana_punto_pilares"
+          ],
+          "set_flags": [
+            "ilmar_oleana_punto_pilares"
+          ],
+          "journal": "Oleana borró una línea de puntos de su mapa: los Pilares ya tienen trazo firme."
         }
       ],
       "wildlife_pool": []
@@ -3945,11 +3995,142 @@
       },
       "exits": {
         "oeste": "ilmar_arch_errante_mirador",
-        "norte": "ilmar_arch_bajo_niebla"
+        "norte": "ilmar_arch_bajo_niebla",
+        "este": "ilmar_arr_primer_pilar"
       },
       "look": {
         "oeste": "Hacia el oeste una punta de madera se levanta sobre las olas.",
-        "norte": "Hacia el norte una tira de bruma roza el agua."
+        "norte": "Hacia el norte una tira de bruma roza el agua.",
+        "este": "Hacia el este se levanta una columna ancha con una balsa amarrada al pie."
+      },
+      "arrivals": {},
+      "npcs": [
+        "nacar"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_arr_ensenar_campana",
+          "label": "Enseñarle la campana a Nácar",
+          "text": "Nácar toma tu campana de basalto, la sacude junto a su oreja y se ríe sin burla. «Bonita. Pero no canta, y campana que no canta no guarda aire.» Saca de un pañuelo un badajo de nácar. «Me lo dio mi tío, el Maestro Burbuja. Hace uno para cada campana que llega; llegan pocas.» Lo monta con dos vueltas de hilo y da un toque: suena gordo y claro. «La primera de piedra. Mi bisabuela la estuvo esperando.» Luego se pone seria: «Antes de bajar, la regla. A tu campana casi no le quedan toques y justo ahora ves el pez más bonito de tu vida. ¿Qué haces?»",
+          "requires_items": {
+            "campana_aliento": 1
+          },
+          "forbids_flags": [
+            "ilmar_arr_badajo_propio"
+          ],
+          "set_flags": [
+            "ilmar_campana_afinada",
+            "ilmar_arr_badajo_propio"
+          ],
+          "journal": "Nácar le puso a tu Campana de Aliento un badajo de nácar. Ahora canta un toque por cada aliento."
+        },
+        {
+          "id": "ilmar_arr_pedir_campana",
+          "label": "Pedirle una campana prestada",
+          "text": "Nácar saca del cajón de la balsa una campana de aprendiz, de madera con aros, ya con su badajo. «Es de las de mi tío. Cuídala del frío, que se raja. Y si un día forjas una de piedra en las Cumbres, tráemela y le pongo su badajo.» Te la cuelga del cuello y se pone seria: «Antes de bajar, la regla. A tu campana casi no le quedan toques y justo ahora ves el pez más bonito de tu vida. ¿Qué haces?»",
+          "forbids_flags": [
+            "ilmar_campana_afinada"
+          ],
+          "set_flags": [
+            "ilmar_campana_afinada"
+          ],
+          "journal": "Nácar te prestó una campana de aprendiz, de madera con aros y badajo de nácar."
+        },
+        {
+          "id": "ilmar_arr_toques_quedarse",
+          "label": "Regla de los toques: «Me quedo un toque más»",
+          "text": "Nácar se ríe tanto que casi se cae de la balsa. «El pez va a seguir ahí. Tú sube, respira y baja. Otra vez: ¿qué haces?»",
+          "requires_flags": [
+            "ilmar_campana_afinada"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_regla_toques"
+          ]
+        },
+        {
+          "id": "ilmar_arr_toques_aventar",
+          "label": "Regla de los toques: «Le aviento la campana al pez»",
+          "text": "Nácar se tapa la cara con las dos manos y le tiemblan los hombros de la risa. «¡Pobre pez! No. El pez va a seguir ahí. Tú sube, respira y baja. Otra vez: ¿qué haces?»",
+          "requires_flags": [
+            "ilmar_campana_afinada"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_regla_toques"
+          ]
+        },
+        {
+          "id": "ilmar_arr_toques_subir",
+          "label": "Regla de los toques: «Subo a respirar y vuelvo a bajar»",
+          "text": "«¡Eso!» Nácar da un toque de fiesta a su campana. «Al último toque vas para arriba, aunque estés viendo lo más bonito del mundo. Lo más bonito del mundo va a seguir ahí después de respirar. Ya sabes la regla; ya puedes bajar conmigo.»",
+          "requires_flags": [
+            "ilmar_campana_afinada"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_regla_toques"
+          ],
+          "set_flags": [
+            "ilmar_arr_regla_toques"
+          ],
+          "journal": "Regla de los toques: al último toque de la campana se sube a respirar. Lo bonito sigue ahí después."
+        },
+        {
+          "id": "ilmar_arr_bajar_con_nacar",
+          "label": "Bajar con Nácar al primer pilar",
+          "text": "Bajan agarrados de la cuerda de la balsa. El agua se cierra sobre tu cabeza y, por un momento, todo es verde y silencio. Entonces tu campana canta su primer toque bajo el agua: gordo, lento, redondo. Un pez trompeta voltea a ver. Nácar levanta el pulgar, y los pilares, vistos desde aquí, son más de los que cabían arriba.",
+          "requires_flags": [
+            "ilmar_campana_afinada",
+            "ilmar_arr_regla_toques"
+          ],
+          "forbids_flags": [
+            "ilmar_zona3_abierta"
+          ],
+          "set_flags": [
+            "ilmar_zona3_abierta"
+          ],
+          "next": "ilmar_arr_primer_pilar",
+          "journal": "Bajaste con Nácar al primer pilar. El Arrecife de los Pilares queda abierto para ti."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Una corriente de regreso bordea el agua honda.",
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_zona3_abierta"
+          ],
+          "text": "El agua aquí es honda; hace falta una campana de aliento y una guía que conozca los pilares. Nácar espera en su balsa.",
+          "strict": true
+        }
+      },
+      "one_way_exits": []
+    },
+    "ilmar_arr_primer_pilar": {
+      "id": "ilmar_arr_primer_pilar",
+      "name": "Primer pilar",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Una columna ancha sale del agua como un dedo que señala el cielo. A su pie se mece la balsa de Nácar, amarrada con tres vueltas, y arriba cuelga una campana de aviso con la cuerda al alcance de un niño. Entre los pilares del norte se distingue un pueblo entero colgado sobre el mar.",
+      "dawn": "La piedra del pilar está tibia de un lado y fría del otro, como pan recién partido.",
+      "day": "Las gaviotas dan vueltas a la columna sin decidirse a aterrizar.",
+      "dusk": "La sombra del pilar cruza la balsa y sigue de largo sobre las olas.",
+      "night": "La campana de aviso se balancea sola y da un toque flojito cuando pasa el viento.",
+      "rain": "El agua escurre por la columna en hilos y gotea sobre la balsa con ruido de tambor chico.",
+      "clear": "Se pueden contar los pilares hasta que uno se cansa y vuelve a empezar.",
+      "return": "La balsa te reconoce el peso y apenas se ladea cuando pones el pie.",
+      "examine": {
+        "pilar": "Tiene collares de percebes hasta donde llega la marea. Más arriba alguien pintó una raya azul y, junto a ella, la altura de un niño que ya debe ser abuelo.",
+        "balsa": "Troncos claros atados con cuerda trenzada. En un cajón sin tapa viajan dos campanas de aprendiz, una toalla y un caldo que todavía humea.",
+        "cuerda de bajada": "Baja derechita hasta perderse en lo verde. Cada tanto lleva un trapo de color para que la mano sepa cuánto falta."
+      },
+      "exits": {
+        "este": "ilmar_arr_escala_cuerda",
+        "oeste": "ilmar_arch_borde_arrecife"
+      },
+      "look": {
+        "este": "Hacia el este cuelga una red enorme entre dos columnas.",
+        "oeste": "Hacia el oeste una última roca marca dónde el agua deja de ser honda."
       },
       "arrivals": {},
       "npcs": [],
@@ -3957,14 +4138,2284 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Una corriente de regreso bordea el agua honda.",
-      "blocked_exits": {
-        "este": {
-          "text": "El agua aquí es honda. Hace falta la campana de aliento y un guía que conozca los pilares."
+      "brief": "Una columna enorme, una balsa amarrada y una campana de aviso.",
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_zona3_abierta"
+          ],
+          "text": "El agua aquí es honda; hace falta una campana de aliento y una guía que conozca los pilares. Nácar espera en su balsa.",
+          "strict": true
         }
       },
+      "one_way_exits": []
+    },
+    "ilmar_arr_escala_cuerda": {
+      "id": "ilmar_arr_escala_cuerda",
+      "name": "Escala de cuerda",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Entre dos pilares cuelga una red de carga tan ancha que podrían subirla cuatro personas a la vez; por ella se llega al pueblo de arriba. Del otro lado, una cuerda con nudos gordos baja al agua clara. Los niños de la Plataforma suben por la red y se avientan por la cuerda, una y otra vez, sin cansarse.",
+      "dawn": "La red amanece mojada de rocío y rechina al primer peso del día.",
+      "day": "Un niño sube, otro baja y un tercero cuenta en voz alta quién va ganando.",
+      "dusk": "Las últimas zambullidas del día salpican de naranja el agua.",
+      "night": "La red vacía se mece despacio y sus sombras parecen una telaraña sobre el mar.",
+      "rain": "Con la lluvia la cuerda resbala; alguien dejó un letrero de trapo que significa «hoy con cuidado».",
+      "clear": "Desde aquí arriba se ve el fondo claro, con manchas de coral como alfombras.",
+      "return": "Tus manos encuentran los nudos sin que tengas que mirarlos.",
+      "examine": {
+        "red": "Está tejida con cuerda de tres hebras. En las orillas hay flecos de alga seca que nadie quita porque hacen cosquillas al subir.",
+        "nudos": "Cada nudo es del tamaño de un puño. Entre uno y otro cabe justo un pie descalzo.",
+        "clavados": "En una tabla hay rayitas de carbón: una por cada salto que salió bien. La fila más larga tiene un dibujo de panza colorada al final."
+      },
+      "exits": {
+        "norte": "ilmar_arr_plat_subida",
+        "este": "ilmar_arr_jardin_somero",
+        "oeste": "ilmar_arr_primer_pilar"
+      },
+      "look": {
+        "norte": "Hacia el norte una polea sube canastas hasta un tablado.",
+        "este": "Hacia el este el fondo sube hasta casi tocar la luz.",
+        "oeste": "Hacia el oeste se levanta una columna ancha con una balsa amarrada al pie."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Una red de carga sube al pueblo y una cuerda con nudos baja al agua.",
       "exit_requirements": {},
       "one_way_exits": []
+    },
+    "ilmar_arr_jardin_somero": {
+      "id": "ilmar_arr_jardin_somero",
+      "name": "Jardín somero",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El primer fondo queda tan cerca de la superficie que casi se toca desde la balsa. La arena es clara y fina, y sobre ella crecen abanicos de coral que se mecen sin prisa. Entre ellos pasan peces chicos, en fila y sin empujarse. Aquí el agua está quieta: asomas, respiras, vuelves a bajar, y nada te empuja.",
+      "dawn": "La primera luz entra de lado y pinta de color durazno toda la arena.",
+      "day": "Los rayos de sol bailan sobre el fondo y los peces chicos los persiguen.",
+      "dusk": "El agua se pone color miel y los abanicos se ven casi negros.",
+      "night": "La luna dibuja un círculo blanco en la arena y un cangrejo lo cruza de puntitas.",
+      "rain": "Vista desde abajo, la lluvia es un techo de puntitos que se encienden y se apagan.",
+      "clear": "El agua está tan limpia que tu sombra llega al fondo antes que tú.",
+      "return": "Ya sabes dónde poner los pies para no levantar arena.",
+      "examine": {
+        "abanicos": "Son corales planos, llenos de agujeritos como encaje. Un pez del tamaño de una uña vive en uno y sale a regañar a quien se acerca.",
+        "rayos de sol": "Metes la mano en uno y se te ve dorada. Lo sacas y vuelve a ser tu mano de siempre.",
+        "burbujas": "Las tuyas suben en fila hacia la balsa. Arriba, Nácar las cuenta sin darse cuenta."
+      },
+      "exits": {
+        "norte": "ilmar_arr_jardin_pisado",
+        "este": "ilmar_arr_bosque_columnas",
+        "oeste": "ilmar_arr_escala_cuerda"
+      },
+      "look": {
+        "norte": "Hacia el norte el fondo queda en sombra bajo un techo de tablas.",
+        "este": "Hacia el este bajan filas y filas de columnas hacia lo azul.",
+        "oeste": "Hacia el oeste cuelga una red enorme entre dos columnas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "El fondo más bajito del Arrecife, bueno para aprender.",
+      "wildlife_pool": [
+        {
+          "creature": "pez_trompeta_pilares",
+          "text": "Un pez largo y flaco se para de cabeza junto a una columna y jura que es parte de ella.",
+          "level": 36
+        },
+        {
+          "creature": "erizo_rodador",
+          "text": "Un erizo pasa rodando, choca con una esponja y sigue como si nada.",
+          "level": 36
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      }
+    },
+    "ilmar_arr_bosque_columnas": {
+      "id": "ilmar_arr_bosque_columnas",
+      "name": "Bosque de columnas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Desde abajo, los pilares son otra cosa. Decenas de columnas bajan en filas desde la superficie y se pierden en el azul, una tras otra, hasta donde alcanza la vista. Entre ellas el agua se mueve con suavidad, como quien camina por un pasillo. Los peces pasan de una sombra a otra sin torcer el rumbo.",
+      "dawn": "Las columnas del este se encienden primero, de arriba hacia abajo.",
+      "day": "Franjas de luz y de sombra cruzan el fondo como las teclas de un instrumento.",
+      "dusk": "Las sombras de los pilares se alargan hasta juntarse en una sola.",
+      "night": "De noche solo se adivinan las columnas más cercanas; las demás son una idea.",
+      "rain": "Las gotas golpean allá arriba y aquí abajo no se entera nadie.",
+      "clear": "Con el agua limpia se cuentan más filas de las que caben en los dedos.",
+      "return": "Reconoces la columna de la esponja amarilla y tuerces ahí.",
+      "examine": {
+        "columnas": {
+          "text": "Un bosque de columnas demasiado rectas bajo el agua; ningún árbol crece así.",
+          "flag": "ilmar_pista_columnas"
+        },
+        "filas": "Nadas entre ellas sin rozar ninguna. Hay tantas que pierdes la cuenta y vuelves a empezar.",
+        "sombras": "Un pez largo y flaco descansa de cabeza dentro de una sombra. Cuando pasas, la sombra parpadea."
+      },
+      "exits": {
+        "norte": "ilmar_arr_pradera_erizos",
+        "este": "ilmar_arr_paso_cortinas",
+        "oeste": "ilmar_arr_jardin_somero"
+      },
+      "look": {
+        "norte": "Hacia el norte un llano verde se mece bajo el agua.",
+        "este": "Hacia el este dos columnas iguales guardan un paso estrecho.",
+        "oeste": "Hacia el oeste el fondo sube hasta casi tocar la luz."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Filas de columnas que bajan y se pierden en el azul.",
+      "wildlife_pool": [
+        {
+          "creature": "pez_trompeta_pilares",
+          "text": "Uno de los pilares delgados acaba de parpadear.",
+          "level": 36
+        },
+        {
+          "creature": "erizo_rodador",
+          "text": "Una bola de púas romas da tumbos con la corriente, sin saber frenar.",
+          "level": 36
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 4
+      }
+    },
+    "ilmar_arr_paso_cortinas": {
+      "id": "ilmar_arr_paso_cortinas",
+      "name": "Paso de las cortinas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Dos pilares gemelos dejan entre ellos un paso del ancho de una barca. Una cortina de anémonas lo cierra de lado a lado, tupida y bien peinada, y la corriente la mece sin abrirla. Los buzos viejos juran que ayer no estaba. Desde que amarraron las familias nuevas, amanece cerrada todos los días.",
+      "dawn": "La cortina amanece más apretada que anoche, como una boca que guarda un secreto.",
+      "day": "Los tentáculos se mecen todos al mismo tiempo, igual que el trigo.",
+      "dusk": "Con la luz baja, la cortina brilla en naranja y ámbar.",
+      "night": "En lo oscuro se oye un roce blando, muy ordenado, al otro lado.",
+      "rain": "La lluvia de arriba revuelve la luz y la cortina parece respirar.",
+      "clear": "Entre dos tentáculos se alcanza a ver un color que de este lado no existe.",
+      "return": "Los dos peces rayados ya no se esconden cuando llegas; solo te vigilan.",
+      "examine": {
+        "cortina": {
+          "text": "Ayer se pasaba por aquí sin agachar la cabeza. Hoy una cortina de anémonas tapa el paso, cerrada con cuidado de orilla a orilla. Dos peces rayados se asoman, te miran muy serios y se esconden.",
+          "flag": "ilmar_arr_cortina"
+        },
+        "peces rayados": "Son naranjas con franjas blancas. Uno sale un poquito más que el otro, como el hermano valiente.",
+        "pilares gemelos": "Uno está cubierto de anémonas hasta arriba. El otro está pelón, y en su base alguien dejó un moño de alga recién hecho."
+      },
+      "exits": {
+        "norte": "ilmar_arr_poza_fria",
+        "este": "ilmar_arr_umbral_jardin",
+        "oeste": "ilmar_arr_bosque_columnas"
+      },
+      "look": {
+        "norte": "Hacia el norte el fondo se hunde en un hoyo redondo y oscuro.",
+        "este": "Hacia el este el agua se llena de colores tras una cortina.",
+        "oeste": "Hacia el oeste bajan filas y filas de columnas hacia lo azul."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_arr_esperar_cortina",
+          "label": "Esperar quieto junto a la cortina",
+          "text": "Te agarras a una roca y esperas, subiendo a respirar sin hacer ruido. Al rato, un tentáculo larguísimo baja por el pilar de las flores. Trae una cuerda de la Plataforma. La lleva al pilar pelón, la ata con un nudo perfecto, le hace su moño de alga y, de paso, endereza un brote aplastado y le arrima arena. No es un ladrón: es una jardinera cuidando su jardín. El tentáculo se detiene frente a ti, como pensándolo. Después la cortina se entreabre, y los dos peces rayados te hacen una seña para que pases.",
+          "requires_flags": [
+            "ilmar_arr_patron"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_misterio_cerrado"
+          ],
+          "set_flags": [
+            "ilmar_arr_misterio_cerrado",
+            "ilmar_arr_plataforma_confia"
+          ],
+          "journal": "Cierre: quien cambia los amarres es la jardinera del arrecife, que protege sus anémonas de las anclas. La cortina se abrió; la Plataforma confía en ti para hablar con ella."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un paso angosto tapado por anémonas.",
+      "wildlife_pool": [
+        {
+          "creature": "pez_trompeta_pilares",
+          "text": "Un pez largo y flaco se para de cabeza junto a una columna y jura que es parte de ella.",
+          "level": 36
+        },
+        {
+          "creature": "erizo_rodador",
+          "text": "Un erizo pasa rodando, choca con una esponja y sigue como si nada.",
+          "level": 36
+        }
+      ],
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_arr_misterio_cerrado"
+          ],
+          "text": "La cortina está cerrada. No se abre a empujones; las cortinas tienen dueña.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 3
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_arr_misterio_cerrado"
+          ],
+          "overrides": {
+            "description": "Dos pilares gemelos dejan entre ellos un paso del ancho de una barca. La cortina de anémonas que lo cerraba está entreabierta: quedó un hueco justo para una persona, y dos peces rayados lo vigilan. Del otro lado se asoma un jardín de colores. La corriente mece la cortina sin cerrarla.",
+            "brief": "Una cortina de anémonas entreabierta entre dos pilares gemelos.",
+            "examine": {
+              "cortina": "Se abrió lo justo para ti. Los tentáculos de la orilla se hacen a un lado cuando pasas, con mucha educación."
+            }
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_senora_derrotada"
+          ],
+          "overrides": {
+            "description": "Dos pilares gemelos dejan entre ellos un paso del ancho de una barca. La cortina de anémonas se abre sola cuando alguien se acerca, de par en par, y dos payasos hacen de porteros: uno saluda y el otro cuenta visitantes. Del otro lado se ve el Jardín de la Señora, que ahora es jardín de visita.",
+            "brief": "Una cortina que se abre sola, con dos payasos de porteros.",
+            "examine": {
+              "cortina": "Se recoge a los lados como un telón. Los porteros te escoltan unas brazadas y regresan a su puesto."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_arr_plat_subida": {
+      "id": "ilmar_arr_plat_subida",
+      "name": "Subida de redes",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "La red de carga termina en un tablado que cruje de bienvenida. Una polea de madera sube canastas de pescado, cántaros de agua y, cuando nadie mira, a algún niño que quiso ahorrarse la trepada. Desde aquí el pueblo se abre hacia el norte: tablas, cuerdas y casas colgadas entre las cabezas de los pilares.",
+      "dawn": "La polea da su primer chillido y medio pueblo se despierta con él.",
+      "day": "Las canastas suben llenas y bajan vacías, sin descansar.",
+      "dusk": "Alguien enrolla la cuerda de la polea y la cuelga de su clavo.",
+      "night": "Un farol de aceite alumbra el tablado para que nadie pise en falso.",
+      "rain": "Las tablas mojadas huelen a madera nueva y las canastas suben con sombrero de lona.",
+      "clear": "Desde el borde se ven, allá abajo, los niños de la cuerda con nudos.",
+      "return": "El tablado cruje en el mismo sitio de siempre y ya no te asusta.",
+      "examine": {
+        "polea": "La rueda tiene un surco pulido por la cuerda. Alguien le talló una carita que sonríe cuando sube y frunce la boca cuando baja.",
+        "canastas": "Cada familia marca la suya con un listón. Hay una con dos listones porque dos familias no se pusieron de acuerdo.",
+        "tablado": "Las tablas son de maderas distintas, traídas de barcas que ya no navegan. Una todavía conserva un nombre a medio borrar."
+      },
+      "exits": {
+        "norte": "ilmar_arr_plat_plaza",
+        "sur": "ilmar_arr_escala_cuerda"
+      },
+      "look": {
+        "norte": "Hacia el norte un pilar envuelto en cintas asoma entre tablas pulidas.",
+        "sur": "Hacia el sur cuelga una red enorme entre dos columnas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Un tablado con polea donde termina la red de carga.",
+      "exit_requirements": {},
+      "one_way_exits": []
+    },
+    "ilmar_arr_plat_plaza": {
+      "id": "ilmar_arr_plat_plaza",
+      "name": "Plaza de los Pilares",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "El centro del pueblo es una plaza de tablas pulidas por generaciones de pies descalzos. En medio asoma la cabeza de un pilar, envuelta en cintas de colores, y junto a ella hay un tablón de avisos. La patrona Marisma atiende aquí, de pie, con una cuerda enrollada al hombro como otros llevan un rebozo.",
+      "dawn": "Las cintas del pilar amanecen húmedas y pesadas, pegadas a la piedra.",
+      "day": "La plaza suena a pasos, a saludos y a una cuerda que alguien vuelve a tensar.",
+      "dusk": "Las familias sacan bancos y se sientan a ver cómo se apaga el mar.",
+      "night": "Las cintas se mueven a oscuras y hacen un ruido de hojas.",
+      "rain": "Los vecinos cruzan la plaza con una canasta volteada en la cabeza.",
+      "clear": "Cada cinta del pilar se distingue por su color y casi por su dueño.",
+      "return": "Los pies ya conocen la tabla floja y la brincan solos.",
+      "examine": {
+        "pilar de cintas": "Cada familia que llega amarra una cinta. Las de abajo están descoloridas; las de arriba, las de esta estación, todavía huelen a tinte.",
+        "tablón": "Un aviso dice «se busca cuerda gorda, desapareció de su pilar». Debajo, otra letra añadió: «apareció en otro pilar, con moño».",
+        "tablas": "Están tan lisas que brillan. En una esquina alguien grabó un juego de rayuela que termina en el borde, mirando al mar."
+      },
+      "exits": {
+        "norte": "ilmar_arr_plat_amarres",
+        "este": "ilmar_arr_plat_cocina",
+        "sur": "ilmar_arr_plat_subida",
+        "oeste": "ilmar_arr_plat_cuidados"
+      },
+      "look": {
+        "norte": "Hacia el norte unas cuerdas gordas abrazan las cabezas de los pilares.",
+        "este": "Hacia el este sale vapor de caldo por una puerta abierta.",
+        "sur": "Hacia el sur una polea sube canastas hasta un tablado.",
+        "oeste": "Hacia el oeste un toldo de vela da sombra a unas hamacas."
+      },
+      "arrivals": {},
+      "npcs": [
+        "marisma"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "La plaza del pueblo amarrado, con su pilar de cintas.",
+      "exit_requirements": {},
+      "one_way_exits": []
+    },
+    "ilmar_arr_plat_cocina": {
+      "id": "ilmar_arr_plat_cocina",
+      "name": "Cocina de Doña Percebe",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Una olla del tamaño de un barril hierve sobre brasas que nadie ha visto apagarse. Doña Percebe la menea con un cucharón más alto que un niño. En el piso hay un agujero redondo por donde caen al mar las sobras, y abajo siempre esperan peces, con mucha puntualidad. Huele a caldo, a cebolla de mar y a casa.",
+      "dawn": "El primer vapor de la olla sube derecho y avisa que ya hay desayuno.",
+      "day": "Los vecinos entran con su plato y salen soplándole.",
+      "dusk": "Doña Percebe prueba el caldo, pone cara seria y le echa otra pizca de algo.",
+      "night": "Las brasas alumbran la cocina y la olla ronronea bajito.",
+      "rain": "La lluvia entra por el agujero del piso al revés: sube en forma de fresco.",
+      "clear": "Por el agujero se ve el agua clara y un remolino de colas esperando.",
+      "return": "Apenas cruzas la puerta ya tienes un plato en las manos.",
+      "examine": {
+        "olla": "Tiene abolladuras con historia. Doña Percebe dice que el caldo de hoy lleva un poquito del de ayer, y el de ayer, del de antier, y así hasta su abuela.",
+        "agujero del piso": "Es redondo y tiene el borde gastado. Abajo, una mancha naranja y ámbar se mueve despacio y luego ya no está.",
+        "cucharón": "El mango tiene marcas de manos de tres tamaños. La más chica quedó casi en la punta."
+      },
+      "exits": {
+        "norte": "ilmar_arr_plat_campanario",
+        "oeste": "ilmar_arr_plat_plaza"
+      },
+      "look": {
+        "norte": "Hacia el norte cuelgan campanas de un techo bajo.",
+        "oeste": "Hacia el oeste un pilar envuelto en cintas asoma entre tablas pulidas."
+      },
+      "arrivals": {},
+      "npcs": [
+        "dona_percebe"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Una olla que nunca se apaga y un agujero en el piso.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_senora_derrotada"
+          ],
+          "overrides": {
+            "examine": {
+              "agujero del piso": "Por aquí baja ahora un plato amarrado a un cordel, bien servido y con moño. Sube siempre vacío, y a veces trae una conchita de regreso."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_arr_plat_campanario": {
+      "id": "ilmar_arr_plat_campanario",
+      "name": "Taller del campanero",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Campanas de todos los tamaños cuelgan boca abajo del techo: de madera con aros, de calabaza, de barro, y una muy vieja de las de niebla. El Maestro Burbuja trabaja con la cabeza metida en la más grande, porque dice que así se oye mejor. Sobre el banco hay limas, cera, cuerda fina y una fila de badajos blancos que brillan.",
+      "dawn": "Las campanas amanecen con una gota colgando de cada borde.",
+      "day": "Un golpecito de prueba hace sonar una campana, y las vecinas le contestan.",
+      "dusk": "El campanero cuenta sus badajos antes de cerrar y siempre le sobra uno.",
+      "night": "Con el vaivén del pueblo, las campanas se rozan y murmuran dormidas.",
+      "rain": "La lluvia toca todas las campanas a la vez y el taller suena a fiesta.",
+      "clear": "La luz entra por la ventana y enciende los badajos de uno en uno.",
+      "return": "Agachas la cabeza justo donde cuelga la campana más baja.",
+      "examine": {
+        "campanas": "Las de madera tienen aros como barriles chiquitos. Varias llevan una rajadura cosida con alambre, y un letrero: «para enseñar, no para bajar».",
+        "badajos de nácar": "Son del largo de un dedo y pesan menos de lo que parecen. Si soplas cerca de uno, canta tantito.",
+        "banco de trabajo": "Entre las limas hay un tazón viejo, boca abajo, con un grillo de cuerda pegado adentro. Nadie lo usa y nadie lo quita."
+      },
+      "exits": {
+        "norte": "ilmar_arr_plat_pesca",
+        "este": "ilmar_arr_plat_aprendices",
+        "sur": "ilmar_arr_plat_cocina",
+        "oeste": "ilmar_arr_plat_amarres"
+      },
+      "look": {
+        "norte": "Hacia el norte unas cañas largas asoman sobre el agua.",
+        "este": "Hacia el este un cuadro de agua tranquila queda cercado con tablas.",
+        "sur": "Hacia el sur sale vapor de caldo por una puerta abierta.",
+        "oeste": "Hacia el oeste unas cuerdas gordas abrazan las cabezas de los pilares."
+      },
+      "arrivals": {},
+      "npcs": [
+        "maestro_burbuja"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Un taller lleno de campanas colgadas boca abajo.",
+      "exit_requirements": {},
+      "one_way_exits": []
+    },
+    "ilmar_arr_plat_amarres": {
+      "id": "ilmar_arr_plat_amarres",
+      "name": "Amarres de la Plataforma",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Aquí se juntan las cuerdas gordas que sostienen el pueblo. Cada una abraza la cabeza de un pilar con varias vueltas y un nudo del tamaño de una sandía. Desde que llegaron las familias nuevas, cada mañana amanece alguna cambiada de pilar. Marisma ya se cansó de regresarlas.",
+      "dawn": "A esta hora se descubre cuál cuerda cambió de pilar durante la noche.",
+      "day": "Las cuerdas crujen cuando el pueblo se mece, cada una con su voz.",
+      "dusk": "Dos vecinos revisan los nudos uno por uno antes de irse a cenar.",
+      "night": "Las cuerdas se ven negras contra el agua, tirantes y quietas.",
+      "rain": "El agua corre a lo largo de cada cuerda y gotea desde el nudo.",
+      "clear": "Se nota bien cuáles pilares tienen flores abajo y cuáles no.",
+      "return": "Buscas con la mirada la cuerda del moño antes de saludar a nadie.",
+      "examine": {
+        "cuerdas": "Son tan gruesas como tu brazo. Las viejas están grises y suaves; las de esta estación siguen rubias y rasposas.",
+        "moño de alga": {
+          "text": "Una cuerda gorda de las familias nuevas amaneció desatada y vuelta a atar en otro pilar, con un nudo perfecto. Encima, alguien le puso un moño de alga fresca. Marisma lo mira y resopla: «Un ladrón no hace moños».",
+          "flag": "ilmar_arr_amarres"
+        },
+        "pilar pelón": "La cabeza de este pilar no tiene ni un percebe. Es donde apareció la cuerda. Abajo, en el agua, tampoco se ve ninguna flor."
+      },
+      "exits": {
+        "norte": "ilmar_arr_pilar_nidos",
+        "este": "ilmar_arr_plat_campanario",
+        "sur": "ilmar_arr_plat_plaza",
+        "oeste": "ilmar_arr_laguna_pilares"
+      },
+      "look": {
+        "norte": "Hacia el norte una columna de cabeza plana está llena de pájaros.",
+        "este": "Hacia el este cuelgan campanas de un techo bajo.",
+        "sur": "Hacia el sur un pilar envuelto en cintas asoma entre tablas pulidas.",
+        "oeste": "Hacia el oeste cuatro columnas encierran un agua muy quieta."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Aquí se amarra todo lo que flota en la Plataforma.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_senora_derrotada"
+          ],
+          "overrides": {
+            "description": "Aquí se juntan las cuerdas gordas que sostienen el pueblo. Cada una abraza la cabeza de un pilar pelón con varias vueltas y un nudo del tamaño de una sandía. Las cuerdas amanecen donde las dejaron, cada una con su moño de alga. Marisma pasa, las cuenta y sigue de largo, con las manos libres.",
+            "dawn": "Ninguna cuerda cambió de lugar esta noche; solo hay un moño nuevo, de regalo.",
+            "examine": {
+              "moño de alga": "Ahora hay uno en cada cuerda. La Plataforma los deja puestos: así se sabe en qué pilares dio permiso la Señora."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_arr_plat_aprendices": {
+      "id": "ilmar_arr_plat_aprendices",
+      "name": "Poza de los aprendices",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Un cuadro de agua cercado con tablas queda en medio del pueblo, como un patio mojado. Aquí los niños practican con campanas de calabaza: meten la cabeza, cuentan toques y salen con el pelo de punta. Timón, que tiene nueve inviernos y una lista para todo, anota quién aguantó más y quién se rio.",
+      "dawn": "El agua de la poza está fría y los primeros valientes entran gritando.",
+      "day": "Cabezas que se hunden, calabazas que suenan y un niño que lleva la cuenta.",
+      "dusk": "Las campanas de calabaza se escurren boca abajo sobre la cerca.",
+      "night": "La poza queda quieta y refleja un farol colgado de un palo.",
+      "rain": "Los aprendices practican igual: dicen que mojarse arriba y abajo es lo mismo.",
+      "clear": "El fondo de la poza se ve completo, con sus piedras de colores para rescatar.",
+      "return": "Un niño te hace un lugar en la cerca sin dejar de contar.",
+      "examine": {
+        "campanas de calabaza": "Están untadas de brea y pintadas por sus dueños. Una tiene ojos, otra bigotes y otra dice «NO PRESTAR» con letra chueca.",
+        "cerca": "Las tablas están llenas de marcas de estatura. La más alta lleva un nombre y la palabra «todavía».",
+        "lista de Timón": "Es una tabla con columnas: nombre, toques, risas. En la columna de risas casi todos tienen palomita."
+      },
+      "exits": {
+        "norte": "ilmar_arr_plat_mirador",
+        "sur": "ilmar_arr_gruta_eco",
+        "oeste": "ilmar_arr_plat_campanario"
+      },
+      "look": {
+        "norte": "Hacia el norte una escalera de mano sube a la tabla más alta.",
+        "sur": "Hacia el sur una boca de piedra se enrosca hacia adentro.",
+        "oeste": "Hacia el oeste cuelgan campanas de un techo bajo."
+      },
+      "arrivals": {},
+      "npcs": [
+        "timon"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "La escuela de campanas de los más chicos.",
+      "exit_requirements": {
+        "sur": {
+          "requires_flags": [
+            "ilmar_arr_tubo_voz"
+          ],
+          "text": "En el fondo de la poza hay una grieta que burbujea; no se ve a dónde lleva.",
+          "strict": true
+        }
+      },
+      "one_way_exits": []
+    },
+    "ilmar_arr_plat_cuidados": {
+      "id": "ilmar_arr_plat_cuidados",
+      "name": "Hamacas de cuidados",
+      "region": "ilmar",
+      "kind": "settlement",
+      "description": "Bajo un toldo de vela vieja cuelgan seis hamacas que se mecen solas con el vaivén del pueblo. Hay toallas dobladas, un brasero con caldo tibio y un banco para sentarse a contar lo que pasó allá abajo. Quien sube cansado del agua acaba aquí, envuelto y con un tazón entre las manos, mirando los pilares.",
+      "dawn": "Las hamacas amanecen ocupadas por dos gatos y una toalla olvidada.",
+      "day": "Siempre hay alguien recién salido del agua tomando caldo a sorbitos.",
+      "dusk": "El toldo se pinta de naranja y las hamacas dejan sombras largas.",
+      "night": "Un farolito azul queda encendido por si alguien sube tarde.",
+      "rain": "El toldo suena como tambor y debajo todo sigue seco y tibio.",
+      "clear": "Desde las hamacas se ve la laguna del norte, quieta como un plato.",
+      "return": "La hamaca de la orilla ya tiene la forma de tu espalda.",
+      "examine": {
+        "hamacas": "Están tejidas con red de pesca jubilada. Una tiene un parche con forma de pez para tapar el agujero de un pez.",
+        "caldo": "Es del de Doña Percebe. Llega cada mañana en un cántaro tapado con un plato y una piedra.",
+        "toallas": "Huelen a sol. Cada una lleva bordado un pilar distinto, con su nombre en letra de niño."
+      },
+      "exits": {
+        "norte": "ilmar_arr_laguna_pilares",
+        "este": "ilmar_arr_plat_plaza"
+      },
+      "look": {
+        "norte": "Hacia el norte cuatro columnas encierran un agua muy quieta.",
+        "este": "Hacia el este un pilar envuelto en cintas asoma entre tablas pulidas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Hamacas a la sombra, toallas y caldo tibio.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "recovery_service": true,
+      "recovery_text": "Nácar te sienta en la balsa y te da caldo. Despiertas en las Hamacas de cuidados, envuelto en una toalla que huele a sol. No perdiste nada: conservas tu progreso."
+    },
+    "ilmar_arr_plat_pesca": {
+      "id": "ilmar_arr_plat_pesca",
+      "name": "Balcón de las cañas",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Un balcón largo y sin barandal mira al norte. Aquí se pesca sentado, con los pies colgando sobre el agua y la caña apoyada en una horqueta. Los viejos dicen que el barandal estorba para platicar con el mar. Hay cubetas, carnada en hojas de alga y un silencio amable que nadie se atreve a romper.",
+      "dawn": "Las cañas ya están puestas cuando el sol apenas se asoma.",
+      "day": "De vez en cuando una caña se dobla y todos voltean sin decir nada.",
+      "dusk": "Los pescadores recogen el sedal despacio, como quien cierra un libro.",
+      "night": "Una sola caña sigue puesta, con un cascabel en la punta.",
+      "rain": "Con lluvia se pesca igual, bajo sombreros anchos de palma.",
+      "clear": "Se ve el sedal completo hasta la carnada, y al pez que la está pensando.",
+      "return": "Tu lugar en la orilla sigue tibio.",
+      "examine": {
+        "cañas": "Son de carrizo, livianas y largas. Cada horqueta tiene tallado el nombre de un pescador y, a veces, el de su caña.",
+        "cubeta": "En el fondo nada un pez angelito de rayas amarillas. Tiene cara de estar esperando que lo devuelvan.",
+        "pies colgando": "Las tablas de la orilla están gastadas en medias lunas, justo donde se apoyan los talones."
+      },
+      "exits": {
+        "este": "ilmar_arr_plat_mirador",
+        "sur": "ilmar_arr_plat_campanario",
+        "oeste": "ilmar_arr_pilar_nidos"
+      },
+      "look": {
+        "este": "Hacia el este una escalera de mano sube a la tabla más alta.",
+        "sur": "Hacia el sur cuelgan campanas de un techo bajo.",
+        "oeste": "Hacia el oeste una columna de cabeza plana está llena de pájaros."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Un balcón sin barandal para pescar con los pies colgando.",
+      "exit_requirements": {},
+      "one_way_exits": []
+    },
+    "ilmar_arr_plat_mirador": {
+      "id": "ilmar_arr_plat_mirador",
+      "name": "Mirador alto",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Es la tabla más alta del pueblo: una plataforma chica sobre el pilar más largo, a la que se sube por una escalera de mano. Desde aquí se ven todos los pilares, en filas, y el mar hasta donde se curva. Hacia el sureste el agua cambia de golpe a un azul muy oscuro. Alguien clavó un mapa en el poste.",
+      "dawn": "El sol sale del mar y enciende primero esta tabla.",
+      "day": "El viento empuja la espalda con suavidad, como invitando a mirar más lejos.",
+      "dusk": "El azul oscuro del sureste es lo último en apagarse.",
+      "night": "Las estrellas se reflejan entre los pilares y parece que hay dos cielos.",
+      "rain": "La lluvia llega caminando sobre el mar y se le ve venir desde lejos.",
+      "clear": "En días así se distingue una línea exacta donde el agua clara termina.",
+      "return": "Subes la escalera de mano sin contar los peldaños.",
+      "examine": {
+        "agua oscura": "Al sureste el mar no es azul sino casi negro, y ninguna gaviota vuela encima. Los de la Plataforma le dicen Ul y cambian de tema.",
+        "pilares contados": "Desde arriba parecen un bosque de piedra con sombrero de coral. Timón les puso nombre a todos y jura que ninguno se le repite.",
+        "mapa clavado": "Es un dibujo de los pilares hecho con carbón. Unos tienen una florecita al lado; otros, nada. Nadie recuerda quién empezó a marcarlos."
+      },
+      "exits": {
+        "este": "ilmar_arr_plat_puentes",
+        "sur": "ilmar_arr_plat_aprendices",
+        "oeste": "ilmar_arr_plat_pesca"
+      },
+      "look": {
+        "este": "Hacia el este unas cuerdas cruzan el aire de columna a columna.",
+        "sur": "Hacia el sur un cuadro de agua tranquila queda cercado con tablas.",
+        "oeste": "Hacia el oeste unas cañas largas asoman sobre el agua."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_arr_marcar_pilares",
+          "label": "Marcar los pilares con Timón",
+          "text": "Timón sube la escalera de mano detrás de ti, con su tabla bajo el brazo. Recita los pilares de donde quitaron cuerdas: Flaco, La Tía, Dos Gaviotas. Y los pilares donde aparecieron: Mordido, Cabezón, Don Derecho. Tú los vas marcando en el mapa clavado. Todos los primeros tienen florecita al lado; todos los segundos, nada. Timón abre mucho los ojos. «O sea que alguien cambia las cuerdas de los pilares con flores a los pilares sin flores. ¡Alguien está ordenando!»",
+          "requires_flags": [
+            "ilmar_arr_amarres",
+            "ilmar_arr_cortina",
+            "ilmar_arr_surcos"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_patron"
+          ],
+          "set_flags": [
+            "ilmar_arr_patron"
+          ],
+          "journal": "Con Timón: las cuerdas siempre pasan de pilares con anémonas a pilares pelones. Alguien está ordenando."
+        }
+      ],
+      "search": null,
+      "safe": true,
+      "brief": "La tabla más alta, con vista a todos los pilares.",
+      "exit_requirements": {},
+      "one_way_exits": []
+    },
+    "ilmar_arr_plat_puentes": {
+      "id": "ilmar_arr_plat_puentes",
+      "name": "Puentes de cuerda",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Del último tablado salen cuerdas tendidas de pilar a pilar: una para los pies y dos para las manos. Así se llega a los pilares de afuera sin mojarse. Kiru, la mensajera, las cruza corriendo con la cola de balancín y un recado en la boca. Los demás cruzan despacio y mirando al frente.",
+      "dawn": "Las cuerdas amanecen con gotas en fila, como cuentas de collar.",
+      "day": "Los puentes se mecen cuando alguien pasa y tardan un rato en calmarse.",
+      "dusk": "Una figura ligera cruza a contraluz sin tocar las cuerdas de las manos.",
+      "night": "Cascabeles amarrados a las cuerdas avisan si alguien anda cruzando.",
+      "rain": "Con las cuerdas mojadas, hasta la mensajera camina en vez de correr.",
+      "clear": "Abajo, entre tus pies, el agua es tan clara que da gusto mirar.",
+      "return": "Tus pies ya saben dónde está el nudo del medio.",
+      "examine": {
+        "cuerdas": "La de los pies está forrada de trapo donde más se pisa. Las de las manos tienen el brillo de mil palmas.",
+        "recados": "En un clavo cuelgan papelitos por entregar. Uno dice «dile que sí». Otro dice «dile que ya no, pero con cariño».",
+        "nudos de seguridad": "Cada tramo termina en un nudo doble con un trapo rojo. Los niños aprenden a hacerlo antes que a escribir su nombre."
+      },
+      "exits": {
+        "este": "ilmar_arr_pilar_medidas",
+        "oeste": "ilmar_arr_plat_mirador"
+      },
+      "look": {
+        "este": "Hacia el este unos cordeles con nudos rodean una columna.",
+        "oeste": "Hacia el oeste una escalera de mano sube a la tabla más alta."
+      },
+      "arrivals": {},
+      "npcs": [
+        "kiru"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Puentes colgantes que se mecen al pisarlos.",
+      "exit_requirements": {},
+      "one_way_exits": []
+    },
+    "ilmar_arr_laguna_pilares": {
+      "id": "ilmar_arr_laguna_pilares",
+      "name": "Laguna entre pilares",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Cuatro pilares hacen las esquinas de un cuadro de agua quieta, protegida del oleaje. Los lirios de mar flotan sin irse a ningún lado. El agua es verde y tan mansa que parece dormida, y guarda chispas que solo suelta cuando algo la toca. Los de la Plataforma vienen a pescar aquí con farol tapado, para no espantar la luz.",
+      "dawn": "Una neblina delgada se queda atrapada entre las cuatro columnas.",
+      "day": "El agua refleja los pilares tan bien que marea mirarla.",
+      "dusk": "Los lirios cierran sus flores una por una.",
+      "night": "Cada remo que entra al agua deja un remolino de chispas azules.",
+      "rain": "Las gotas encienden puntitos de luz donde caen.",
+      "clear": "Se ve cada lirio con su raíz colgando como un hilo.",
+      "return": "Metes la mano en el agua solo para verla brillar otra vez.",
+      "examine": {
+        "agua quieta": "No hay ola que entre aquí. Una hoja lleva toda la mañana en el mismo lugar, dando vueltas despacito.",
+        "brillo": "De noche, cada movimiento enciende el agua. Escribes tu nombre con un dedo y dura lo que tardas en leerlo.",
+        "lirios de mar": "Tienen hojas redondas y gordas. En una duerme un cangrejito que usa otra hoja más chica de cobija."
+      },
+      "exits": {
+        "norte": "ilmar_arr_embarcadero_norte",
+        "este": "ilmar_arr_plat_amarres",
+        "sur": "ilmar_arr_plat_cuidados"
+      },
+      "look": {
+        "norte": "Hacia el norte un muelle corto guarda una barca de muchos bancos.",
+        "este": "Hacia el este unas cuerdas gordas abrazan las cabezas de los pilares.",
+        "sur": "Hacia el sur un toldo de vela da sombra a unas hamacas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Agua mansa guardada por pilares en las esquinas.",
+      "wildlife_pool": [
+        {
+          "creature": "cangrejo_decorador",
+          "text": "Un cangrejo cargado de adornos te mira el sombrero con mucho interés.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": []
+    },
+    "ilmar_arr_embarcadero_norte": {
+      "id": "ilmar_arr_embarcadero_norte",
+      "name": "Embarcadero del norte",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Un muelle corto de tablones gruesos apunta hacia Narevia. Aquí amarra la barca larga del Capitán Remolino, con sus bancos en fila y su toldo remendado. Entre viaje y viaje el capitán duerme en una hamaca colgada del mismo poste donde se anotan los turnos. La barca espera, paciente, a que despierte.",
+      "dawn": "La barca larga amanece con rocío en los bancos y un gato en la proa.",
+      "day": "Los pasajeros se sientan a esperar y se entretienen viendo girar la hamaca.",
+      "dusk": "El capitán estira un brazo, mira el cielo y se da otra vuelta.",
+      "night": "Un farol en la proa marca dónde termina el muelle.",
+      "rain": "El toldo remendado gotea por tres lugares que todos conocen.",
+      "clear": "Hacia el norte se ve la raya verde donde empiezan los canales.",
+      "return": "El poste de turnos tiene tu marca de la vez pasada.",
+      "examine": {
+        "barca larga": "Caben veinte personas sentadas y un costal de cebollas. Los remos descansan cruzados, cada uno con el nombre de su remero.",
+        "hamaca del capitán": "Gira despacio aunque no haya viento. Debajo hay un sombrero, y debajo del sombrero, ronquidos.",
+        "poste de turnos": "Tiene muescas en fila y un letrero: «Salimos cuando despierte». Abajo, con otra letra: «Ya casi»."
+      },
+      "exits": {
+        "norte": "ilmar_arr_canal_este",
+        "este": "ilmar_arr_pilar_nidos",
+        "sur": "ilmar_arr_laguna_pilares"
+      },
+      "look": {
+        "norte": "Hacia el norte un canal ancho se aleja entre agua verde y agua azul.",
+        "este": "Hacia el este una columna de cabeza plana está llena de pájaros.",
+        "sur": "Hacia el sur cuatro columnas encierran un agua muy quieta."
+      },
+      "arrivals": {},
+      "npcs": [
+        "capitan_remolino"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "El muelle por donde llega quien viene de Narevia.",
+      "exit_requirements": {},
+      "one_way_exits": []
+    },
+    "ilmar_arr_canal_este": {
+      "id": "ilmar_arr_canal_este",
+      "name": "Canal largo del este",
+      "region": "ilmar",
+      "kind": "road",
+      "description": "El viaje entre Narevia y los Pilares se hace por este canal ancho, a remo parejo y sin prisa. El agua empieza verde, con hojas y olor a jardín, y poco a poco se vuelve azul y salada. Al fondo, las columnas crecen despacio en el horizonte, primero como palitos y luego como torres.",
+      "dawn": "La barca corta una niebla baja que se cierra detrás, sin ruido.",
+      "day": "Los remeros cantan bajito para llevar el mismo paso.",
+      "dusk": "El sol se pone a un lado de la barca y la luna sale del otro.",
+      "night": "Solo se oyen los remos y, muy lejos, una campana.",
+      "rain": "Los pasajeros se tapan con el toldo y siguen platicando.",
+      "clear": "Se ve el lugar exacto donde el agua verde le da la mano a la azul.",
+      "return": "Esta vez sabes en qué banco no salpica.",
+      "examine": {
+        "estela": "Detrás de la barca queda una raya de espuma que tarda en borrarse. Dos patos la siguen como si fuera un camino.",
+        "agua que cambia": "Metes una mano de cada lado. La de babor sale oliendo a hojas; la de estribor, a sal.",
+        "columnas lejanas": "Al principio las cuentas con una mano. Después necesitas las dos, y después dejas de contar."
+      },
+      "exits": {
+        "sur": "ilmar_arr_embarcadero_norte",
+        "oeste": "lethra_cuidado_barcas"
+      },
+      "look": {
+        "sur": "Hacia el sur un muelle corto guarda una barca de muchos bancos.",
+        "oeste": "Hacia el oeste el canal verde lleva a un patio de barcas puestas a escurrir."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un canal ancho donde el agua verde se vuelve azul.",
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_zona3_abierta"
+          ],
+          "text": "Sola señala la barca larga del Capitán Remolino: «Va a los Pilares, pero solo lleva a quien ya bajó con guía. Pregunta por Nácar en el Borde del Arrecife».",
+          "strict": true
+        }
+      },
+      "one_way_exits": []
+    },
+    "ilmar_arr_pilar_nidos": {
+      "id": "ilmar_arr_pilar_nidos",
+      "name": "Pilar de los nidos",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "La cabeza de este pilar es plana como una mesa y está cubierta de nidos. Los gaviotones discuten por cada ramita con graznidos de vecindad, y de vez en cuando uno le roba a otro una pluma bonita. Un cangrejo cargado de adornos camina de lado entre los nidos, muy quitado de la pena.",
+      "dawn": "Los nidos despiertan todos al mismo tiempo y nadie se pone de acuerdo.",
+      "day": "Hay más plumas en el aire que en los pájaros.",
+      "dusk": "Los gaviotones regresan uno por uno y cada cual revisa que su ramita siga ahí.",
+      "night": "Cabezas metidas bajo el ala y un solo vigía con cara de sueño.",
+      "rain": "Los pájaros se esponjan y el pilar entero parece un montón de almohadas.",
+      "clear": "Se alcanza a ver el brillo de las cosas que guardan en los nidos.",
+      "return": "El vigía te mira, te reconoce y sigue en lo suyo.",
+      "examine": {
+        "nidos": "Están hechos de alga seca, cuerda vieja y un calcetín. En uno hay una cuchara que alguien en la Plataforma lleva días buscando.",
+        "plumas": "Blancas con la punta gris. Las más bonitas no están en el suelo: alguien las junta.",
+        "ramitas": "Aquí no hay árboles, así que cada ramita vino flotando de lejos. Por eso valen tanto."
+      },
+      "exits": {
+        "este": "ilmar_arr_plat_pesca",
+        "sur": "ilmar_arr_plat_amarres",
+        "oeste": "ilmar_arr_embarcadero_norte"
+      },
+      "look": {
+        "este": "Hacia el este unas cañas largas asoman sobre el agua.",
+        "sur": "Hacia el sur unas cuerdas gordas abrazan las cabezas de los pilares.",
+        "oeste": "Hacia el oeste un muelle corto guarda una barca de muchos bancos."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un pilar de cabeza plana, lleno de nidos y discusiones.",
+      "wildlife_pool": [
+        {
+          "creature": "gavioton_palmas",
+          "text": "Un gaviotón camina hacia ti con el pecho inflado y una pluma de más.",
+          "level": 36
+        },
+        {
+          "creature": "cangrejo_decorador",
+          "text": "Un montoncito de adornos camina de lado.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": []
+    },
+    "ilmar_arr_pilar_medidas": {
+      "id": "ilmar_arr_pilar_medidas",
+      "name": "Pilar de las medidas",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Alrededor de este pilar cuelgan cordeles con nudos a distancias parejas, y a su pie hay un banquito de tres patas. Greda, una dravak de Brumak que vino por una estación y lleva seis, mide. Mide lo grueso, lo alto y lo que hay entre uno y otro, y lo apunta todo en un cuaderno forrado de piel de pez.",
+      "dawn": "Los cordeles amanecen tiesos de sal y hay que sobarlos para medir.",
+      "day": "Se oye una voz que dice un número, y luego el mismo número otra vez.",
+      "dusk": "El banquito queda guardado bajo una lona, con una piedra encima.",
+      "night": "Los nudos de los cordeles brillan con la luna como gotas en fila.",
+      "rain": "El cuaderno viaja a salvo dentro de una olla con tapa.",
+      "clear": "La sombra del pilar cae derechita, sin una sola panza.",
+      "return": "El banquito ya está puesto donde lo ibas a necesitar.",
+      "examine": {
+        "cordeles": "Cada nudo queda a un palmo del siguiente. Greda los revisa con su propio palmo, por si el cordel se estiró en la noche.",
+        "banquito": "Tres patas cortas y un asiento pulido. Sin él, Greda no alcanza la raya de arriba, y no le gusta que se lo recuerden.",
+        "cuaderno de medidas": "Hojas y hojas de rayitas. En el margen de la última dice, subrayado: «Otra vez igual»."
+      },
+      "exits": {
+        "este": "ilmar_arr_vivero_coral",
+        "sur": "ilmar_arr_pilar_marcas",
+        "oeste": "ilmar_arr_plat_puentes"
+      },
+      "look": {
+        "este": "Hacia el este unas cuerdas a flor de agua sostienen brotes de colores.",
+        "sur": "Hacia el sur una columna tiene rayas talladas a la altura de los ojos.",
+        "oeste": "Hacia el oeste unas cuerdas cruzan el aire de columna a columna."
+      },
+      "arrivals": {},
+      "npcs": [
+        "greda"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un pilar rodeado de cordeles, con un banquito al pie.",
+      "wildlife_pool": [
+        {
+          "creature": "cangrejo_decorador",
+          "text": "Unas conchas y una esponja avanzan solas; debajo asoman dos pinzas.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": []
+    },
+    "ilmar_arr_pilar_marcas": {
+      "id": "ilmar_arr_pilar_marcas",
+      "name": "Pilar de las marcas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Este pilar está tallado. A la altura de los ojos tiene filas de rayas y, más arriba, dibujos de nudos hechos con paciencia por marinos de antes. Una argolla de cuerda vieja cuelga de una grieta. El viento pasa por las marcas con un silbido corto, como si las leyera en voz baja.",
+      "dawn": "La luz rasante llena las rayas de sombra y se leen mejor que nunca.",
+      "day": "El sol aplana los dibujos y hay que tocarlos para encontrarlos.",
+      "dusk": "Las marcas se llenan de una luz color cobre.",
+      "night": "A oscuras se puede seguir cada raya con la yema del dedo.",
+      "rain": "El agua corre por los surcos y por un momento todo el pilar parece escrito con tinta.",
+      "clear": "Se ven hasta las rayitas más finas, las que alguien empezó y no terminó.",
+      "return": "Tu mano va sola a la raya más honda.",
+      "examine": {
+        "marcas": "Son rayas en grupos, con una más larga cada tanto. Alguien contaba algo que pasaba muchas veces.",
+        "dibujos de nudos": "Reconoces dos de los que enseñan en el Nudo. Los demás tienen vueltas que ya nadie hace.",
+        "argolla de cuerda": "Está tiesa de sal, pero aguanta tu peso. Cuelga justo encima de una grieta por la que sube olor a brea."
+      },
+      "exits": {
+        "norte": "ilmar_arr_pilar_medidas",
+        "este": "ilmar_arr_callejon_corriente",
+        "sur": "ilmar_arr_gruta_faroleras",
+        "oeste": "ilmar_arr_camara_campanas"
+      },
+      "look": {
+        "norte": "Hacia el norte unos cordeles con nudos rodean una columna.",
+        "este": "Hacia el este el agua corre deprisa entre dos filas de columnas.",
+        "sur": "Hacia el sur se abre una gruta oscura con puntos de luz adentro.",
+        "oeste": "Hacia el oeste una grieta sube hacia una cámara que huele a brea."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_arr_leer_signos",
+          "label": "Leer las marcas",
+          "text": "Las rayas son una cuenta de mareas, y los dibujos son nudos. Juntos dicen algo, igual que tu gente apunta las cargas en los almacenes: «cuerda larga, argolla, abajo hay aire». Jalas la argolla y la grieta deja ver una bajada con escalones de cuerda. La tallaron los primeros marinos de la flotilla, para quien supiera leer.",
+          "requires_species": [
+            "humano"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_signos_leidos"
+          ],
+          "set_flags": [
+            "ilmar_arr_signos_leidos"
+          ],
+          "journal": "Leíste las marcas de los antiguos marinos: junto a la argolla hay una bajada a la Cámara de las campanas viejas."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un pilar tallado con rayas y dibujos de nudos.",
+      "wildlife_pool": [
+        {
+          "creature": "cangrejo_decorador",
+          "text": "Un montoncito de adornos camina de lado.",
+          "level": 37
+        },
+        {
+          "creature": "gavioton_palmas",
+          "text": "Un gaviotón camina hacia ti con el pecho inflado y una pluma de más.",
+          "level": 36
+        }
+      ],
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_arr_hilo_tibio"
+          ],
+          "text": "El agua sube aquí pegada al pilar, pero no sabes de dónde viene.",
+          "strict": true
+        },
+        "sur": {
+          "requires_flags": [
+            "ilmar_arr_chimenea_vista"
+          ],
+          "text": "Hay un hueco oscuro que baja, sin un solo apoyo a la vista.",
+          "strict": true
+        },
+        "oeste": {
+          "requires_flags": [
+            "ilmar_arr_signos_leidos"
+          ],
+          "text": "Las marcas señalan algo junto a la argolla, pero no sabes leerlas.",
+          "strict": true
+        }
+      },
+      "one_way_exits": []
+    },
+    "ilmar_arr_vivero_coral": {
+      "id": "ilmar_arr_vivero_coral",
+      "name": "Vivero de coral",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Entre dos pilares hay cuerdas tendidas a flor de agua, y de ellas cuelgan pedacitos de coral amarrados con hilo, como ropa puesta a secar al revés. Es el vivero: aquí se cuidan los brotes hasta que pueden plantarse abajo. Una cubeta con cepillos y una tablilla de turnos esperan a quien le toque hoy.",
+      "dawn": "Los brotes se ven más gorditos que ayer, o eso dice quien los cuida.",
+      "day": "Peces chiquitos entran y salen entre las cuerdas como en un patio de escuela.",
+      "dusk": "Quien tuvo el turno enjuaga los cepillos y los cuelga.",
+      "night": "Algunos brotes dan una lucecita verde, apenas.",
+      "rain": "El agua dulce de la lluvia no les gusta; alguien tiende una lona encima.",
+      "clear": "Cada brote se ve entero, con sus puntitas blancas de estreno.",
+      "return": "Buscas tu brote favorito para ver cuánto creció.",
+      "examine": {
+        "cuerdas de coral": "Cada pedacito es del tamaño de un dedo y va amarrado con un nudo flojo, para que crezca sin apretarse.",
+        "brotes": "Los hay naranjas, ámbar y de un turquesa clarito. Uno ya abrió una ramita nueva y tiene un listón de premio.",
+        "cubeta de cuidar": "Adentro hay cepillos suaves para quitar el lodo. En el asa dice: «Tarda más en crecer que tú. Paciencia»."
+      },
+      "exits": {
+        "este": "ilmar_arr_balsa_buzos",
+        "sur": "ilmar_arr_callejon_corriente",
+        "oeste": "ilmar_arr_pilar_medidas"
+      },
+      "look": {
+        "este": "Hacia el este flota una balsa cargada de costales.",
+        "sur": "Hacia el sur el agua corre deprisa entre dos filas de columnas.",
+        "oeste": "Hacia el oeste unos cordeles con nudos rodean una columna."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "sorbo",
+          "level": 37,
+          "text": "Sorbo mira los brotes del vivero con el garfio escondido en la espalda y cara de duda.",
+          "persistent_trace": false,
+          "forbids_flags": [
+            "ilmar_sorbo_promesa"
+          ]
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Cuerdas con brotes de coral tendidos a flor de agua.",
+      "wildlife_pool": [
+        {
+          "creature": "cangrejo_decorador",
+          "text": "Un montoncito de adornos camina de lado.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_garfio_promesa",
+            "ilmar_cubeta_promesa",
+            "ilmar_sorbo_promesa"
+          ],
+          "overrides": {
+            "day": "Garfio, Cubeta y Sorbo amarran brotes a las cuerdas. Garfio cuenta los que pegan. Va ganando el coral.",
+            "examine": {
+              "brotes": "Hay una cuerda nueva, con nudos todavía torpes. Cada brote lleva un palito con una inicial: G, C o S."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_arr_balsa_buzos": {
+      "id": "ilmar_arr_balsa_buzos",
+      "name": "Balsa de los Buzos de la Bolsa Llena",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Una balsa grande y descuidada flota amarrada al último pilar. Va cargada de costales abultados de los que asoman ramas de coral, y lleva un letrero pintado de prisa: «Se vende recuerdo». Hay un garfio de mango largo, cubetas apiladas y tres buzos que cuentan su cosecha sin mirar lo que dejaron abajo.",
+      "dawn": "Los costales amanecen escurriendo y la balsa va más hundida que ayer.",
+      "day": "Se oye el garfio raspar la roca y luego un chapoteo de costal lleno.",
+      "dusk": "Bajo la última luz, la balsa cruje con el peso de los costales.",
+      "night": "La balsa cruje con cada ola por el peso que lleva.",
+      "rain": "El letrero se despinta con la lluvia y queda diciendo «se ende ecuerdo».",
+      "clear": "Desde aquí se nota el manchón blanco que quedó en el fondo.",
+      "return": "La balsa sigue donde la dejaste, un poco más ladeada.",
+      "examine": {
+        "costales": "Por la boca de uno asoma una rama de coral ya pálida. Fuera del agua pierde el color en lo que canta un gallo.",
+        "garfio": "Tiene el mango largo y la punta gastada de tanto raspar. Está recargado lejos del agua, como castigado.",
+        "letrero «se vende recuerdo»": "Las letras están chuecas y la «r» mira para el otro lado. Abajo hay un precio tachado y otro más bajo."
+      },
+      "exits": {
+        "sur": "ilmar_arr_nido_ballesta",
+        "oeste": "ilmar_arr_vivero_coral"
+      },
+      "look": {
+        "sur": "Hacia el sur un arenal claro está lleno de hoyos redondos.",
+        "oeste": "Hacia el oeste unas cuerdas a flor de agua sostienen brotes de colores."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "garfio",
+          "level": 37,
+          "text": "Garfio amarra un costal y te pregunta si vienes a comprar recuerdo. Puedes hablar, apartarte o responder al reto.",
+          "persistent_trace": false,
+          "forbids_flags": [
+            "ilmar_garfio_promesa"
+          ]
+        },
+        {
+          "creature": "cubeta",
+          "level": 37,
+          "text": "Cubeta carga dos costales a la vez y no ha preguntado para qué.",
+          "persistent_trace": false,
+          "forbids_flags": [
+            "ilmar_cubeta_promesa"
+          ]
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Una balsa repleta de costales con coral arrancado.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_garfio_promesa",
+            "ilmar_cubeta_promesa",
+            "ilmar_sorbo_promesa"
+          ],
+          "overrides": {
+            "description": "La balsa grande flota amarrada al último pilar, y por primera vez flota derecha: ya no lleva costales. El letrero nuevo dice «Se cuida coral», con todas las letras mirando para el mismo lado. Quedan las cubetas, llenas de cepillos, y el garfio, que ahora sirve para tender las cuerdas del vivero.",
+            "brief": "Una balsa vacía de costales, con un letrero nuevo.",
+            "examine": {
+              "costales": "Están vacíos y doblados. Lo que cargaban volvió al agua, amarrado a las cuerdas del vivero.",
+              "letrero «se vende recuerdo»": "Lo voltearon y lo pintaron otra vez: «Se cuida coral». La «r» por fin mira para donde debe."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_arr_jardin_pisado": {
+      "id": "ilmar_arr_jardin_pisado",
+      "name": "Jardín bajo la Plataforma",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Justo debajo del pueblo el fondo está en sombra. Se ve la panza de las tablas allá arriba y, colgando de ellas, las cadenas de las anclas. Donde caen, la arena tiene surcos hondos y hay un manchón de anémonas dobladas, como pasto donde alguien se sentó. El agua aquí no se mueve.",
+      "dawn": "Por las rendijas del pueblo bajan hilos de luz que tocan el fondo.",
+      "day": "La sombra de la Plataforma es fresca y los peces la usan de siesta.",
+      "dusk": "Las rendijas de arriba se apagan una por una.",
+      "night": "A veces se enciende una ventana en lo alto y su cuadro de luz cae hasta la arena.",
+      "rain": "El pueblo de arriba sirve de paraguas: aquí la lluvia no llega.",
+      "clear": "Se distingue cada eslabón de las cadenas y cada tabla del piso.",
+      "return": "Rodeas las anémonas dobladas sin pensarlo.",
+      "examine": {
+        "surcos": {
+          "text": "Justo donde caen las anclas del pueblo hay rayas hondas en la arena y anémonas dobladas a los lados. Los surcos apuntan, uno por uno, a los pilares de donde se desataron las cuerdas.",
+          "flag": "ilmar_arr_surcos"
+        },
+        "anémonas dobladas": "No están rotas: están agachadas. Una ya empezó a enderezarse, despacito, y alguien le acomodó arena alrededor.",
+        "sombra de la Plataforma": "Desde abajo, el pueblo es un techo oscuro con un agujero redondo de luz. Por ahí cae, de vez en cuando, una cáscara."
+      },
+      "exits": {
+        "este": "ilmar_arr_pradera_erizos",
+        "sur": "ilmar_arr_jardin_somero"
+      },
+      "look": {
+        "este": "Hacia el este un llano verde se mece bajo el agua.",
+        "sur": "Hacia el sur el fondo sube hasta casi tocar la luz."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "El fondo en sombra bajo el pueblo, con surcos de ancla.",
+      "wildlife_pool": [
+        {
+          "creature": "pez_trompeta_pilares",
+          "text": "Un pez largo y flaco se para de cabeza junto a una columna y jura que es parte de ella.",
+          "level": 36
+        },
+        {
+          "creature": "caballito_cabezon",
+          "text": "Algo cabezón asoma, resopla y se vuelve a esconder.",
+          "level": 37
+        },
+        {
+          "creature": "sepia_tintera",
+          "text": "El agua enfrente de ti se puso a rayas.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_senora_derrotada"
+          ],
+          "overrides": {
+            "description": "Justo debajo del pueblo el fondo está en sombra. Ya no cuelgan cadenas de ancla sobre las flores: las echan más allá, sobre arena limpia. Los brotes nuevos ya tapan los surcos, parejitos, cada uno con su montón de arena, y las anémonas dobladas se enderezaron. El agua aquí no se mueve.",
+            "day": "Dos peces payaso pasan revista a los brotes nuevos y parecen satisfechos.",
+            "examine": {
+              "surcos": "Casi no se notan. Donde había rayas de ancla crecen botones de anémona en fila, como puntadas que cierran un remiendo."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_arr_pradera_erizos": {
+      "id": "ilmar_arr_pradera_erizos",
+      "name": "Pradera de los erizos",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Un llano de pasto marino se extiende entre los pilares, largo y verde, peinado siempre hacia el mismo lado por el agua. Los erizos ruedan por él como canicas, sin saber frenar, y dejan caminitos aplastados que el pasto borra enseguida. Cada tanto la corriente junta fuerza y se lleva a todos unos pasos más allá.",
+      "dawn": "El pasto amanece acostado y se va levantando con la luz.",
+      "day": "Las canicas con púas van y vienen, muy ocupadas en no llegar a ningún lado.",
+      "dusk": "La pradera se oscurece por franjas, como cuando pasa una nube.",
+      "night": "El pasto roza las piernas en lo oscuro y da un poco de risa.",
+      "rain": "La lluvia de arriba no se nota; solo el pasto se mece un poquito más.",
+      "clear": "Se ve cada hoja de pasto y, entre ellas, caracoles del tamaño de un botón.",
+      "return": "Ya sabes hacerte a un lado cuando oyes venir a uno rodando.",
+      "examine": {
+        "pasto marino": "Las hojas son largas como cintas. Si pasas la mano, se acuestan y luego se levantan, sin rencor.",
+        "erizos": "Tienen las púas romas y cara de pedir disculpas. Uno choca con tu pie, se queda pensando y sigue.",
+        "huellas de rodada": "Son caminitos derechos que de pronto dan una curva, justo donde la corriente cambió de idea."
+      },
+      "exits": {
+        "norte": "ilmar_arr_gruta_eco",
+        "este": "ilmar_arr_poza_fria",
+        "sur": "ilmar_arr_bosque_columnas",
+        "oeste": "ilmar_arr_jardin_pisado"
+      },
+      "look": {
+        "norte": "Hacia el norte una boca de piedra se enrosca hacia adentro.",
+        "este": "Hacia el este el fondo se hunde en un hoyo redondo y oscuro.",
+        "sur": "Hacia el sur bajan filas y filas de columnas hacia lo azul.",
+        "oeste": "Hacia el oeste el fondo queda en sombra bajo un techo de tablas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un campo verde lleno de erizos que ruedan.",
+      "wildlife_pool": [
+        {
+          "creature": "erizo_rodador",
+          "text": "Un erizo pasa rodando, choca con una esponja y sigue como si nada.",
+          "level": 36
+        },
+        {
+          "creature": "pez_trompeta_pilares",
+          "text": "Uno de los pilares delgados acaba de parpadear.",
+          "level": 36
+        },
+        {
+          "creature": "caballito_cabezon",
+          "text": "Un caballito de mar del tamaño de un perro se amarra con la cola a un pilar.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 3
+      }
+    },
+    "ilmar_arr_poza_fria": {
+      "id": "ilmar_arr_poza_fria",
+      "name": "Poza fría",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El fondo se hunde aquí en un hoyo redondo, y al cruzar su borde el agua se pone helada de golpe, como cuando se abre una puerta en invierno. No hay corriente. Del fondo suben burbujas lentas que parecen vaho. En la pared hay una repisa de roca lisa donde nada crece, y casi nadie aguanta para mirarla bien.",
+      "dawn": "Sobre la poza flota una nubecita de agua turbia que se deshace con el sol.",
+      "day": "El frío marca un círculo exacto que se siente en la piel al cruzarlo.",
+      "dusk": "La poza se vuelve un ojo oscuro en medio del fondo dorado.",
+      "night": "El hoyo no se distingue; se sabe dónde está por el frío en los tobillos.",
+      "rain": "El agua de lluvia baja más fría todavía y la poza la recibe como a una prima.",
+      "clear": "Se ve el fondo del hoyo, limpio, con una sola piedra blanca.",
+      "return": "Entras de un jalón, que es como menos se siente.",
+      "examine": {
+        "agua helada": "El cambio es tan parejo que puedes tener una mano tibia y la otra fría. Los peces dan la vuelta en la orilla, muy educados.",
+        "repisa": "Es una tabla de roca pulida. Si pegas la oreja, del otro lado se oye un hueco.",
+        "vaho de burbujas": "Suben despacio y en fila. Algunas se quedan pegadas a la pared, pensándolo."
+      },
+      "exits": {
+        "norte": "ilmar_arr_raiz_pilar_mayor",
+        "sur": "ilmar_arr_paso_cortinas",
+        "oeste": "ilmar_arr_pradera_erizos"
+      },
+      "look": {
+        "norte": "Hacia el norte la base de una columna enorme llena el paso.",
+        "sur": "Hacia el sur dos columnas iguales guardan un paso estrecho.",
+        "oeste": "Hacia el oeste un llano verde se mece bajo el agua."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_arr_aguantar_frio",
+          "label": "Quedarse en el agua helada",
+          "text": "Donde otros se salen tiritando, tú te quedas lo que haga falta; el frío del fondo es primo del de tu montaña. Entonces lo sientes en las placas: una vibración pareja. Detrás de la repisa hay un hueco, y por el hueco pasa agua que viene del Pilar Mayor.",
+          "requires_species": [
+            "dravak"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_repisa_fria"
+          ],
+          "set_flags": [
+            "ilmar_arr_repisa_fria"
+          ],
+          "journal": "Aguantaste el frío de la Poza fría y hallaste, tras la repisa, un paso al Pie del Pilar Mayor."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un hoyo hondo donde el frío muerde.",
+      "wildlife_pool": [
+        {
+          "creature": "sepia_tintera",
+          "text": "El agua enfrente de ti se puso a rayas.",
+          "level": 37
+        },
+        {
+          "creature": "caballito_cabezon",
+          "text": "Un caballito de mar del tamaño de un perro se amarra con la cola a un pilar.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {
+        "norte": {
+          "requires_flags": [
+            "ilmar_arr_repisa_fria"
+          ],
+          "text": "La repisa suena hueca, pero el frío no te deja quedarte a buscar.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      }
+    },
+    "ilmar_arr_gruta_eco": {
+      "id": "ilmar_arr_gruta_eco",
+      "name": "Gruta del eco",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "La gruta se enrosca como un caracol y, al final de la vuelta, guarda aire: se puede salir del agua, sentarse en una piedra y respirar. Cada ola entra, da la vuelta y sale, y lo que suena afuera tarda en irse. Aquí pasa los días Velo, que vino de Velmora a escuchar y recibe a las visitas con un dedo en los labios.",
+      "dawn": "El primer oleaje del día trae a la gruta ruido de remos lejanos.",
+      "day": "Una gota cae cada tanto y la gruta la repite tres veces, cada vez más bajito.",
+      "dusk": "El agua entra tibia y con ella, voces de gente que ya va a cenar.",
+      "night": "Aquí siempre es un poco de noche; una lamparita de aceite hace de luna.",
+      "rain": "La lluvia de afuera llega como un aplauso que no se acaba.",
+      "clear": "Con el mar tranquilo los ecos viejos se oyen más claros.",
+      "return": "Bajas la voz antes de que te lo pidan.",
+      "examine": {
+        "caracol de piedra": "La pared da una vuelta completa y se angosta. Está lisa de tantas olas, y fría como una taza guardada.",
+        "goteo": "Cae del techo a un charquito. Velo dice que es el reloj de la gruta y que nunca se atrasa.",
+        "eco": "Dices «hola» y la gruta te lo devuelve. Un rato después lo devuelve otra vez, por si no lo habías oído."
+      },
+      "exits": {
+        "norte": "ilmar_arr_plat_aprendices",
+        "este": "ilmar_arr_raiz_pilar_mayor",
+        "sur": "ilmar_arr_pradera_erizos"
+      },
+      "look": {
+        "norte": "Hacia el norte un cuadro de agua tranquila queda cercado con tablas.",
+        "este": "Hacia el este la base de una columna enorme llena el paso.",
+        "sur": "Hacia el sur un llano verde se mece bajo el agua."
+      },
+      "arrivals": {},
+      "npcs": [
+        "velo_escucha"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_arr_cronica_eco",
+          "label": "Escuchar «Lo que el agua repite»",
+          "text": "Velo te hace sitio en la piedra seca y empieza a contar, muy bajito, mientras la gruta le hace segunda.",
+          "forbids_flags": [
+            "ilmar_cronica_eco_leida"
+          ],
+          "set_flags": [
+            "ilmar_cronica_eco_leida"
+          ],
+          "journal": "Baja la voz. No porque sea secreto: es que aquí el agua tiene buena memoria y repite lo que oye, y luego uno pasa años escuchándose a sí mismo decir tonterías.\n\nMe llamo Velo. Vengo de Velmora, donde la luz es poca y los oídos trabajan de más. Allá guardamos la memoria en recipientes y en cuentos dichos despacio. Un día pasó por mi casa un marino y dijo que conocía una gruta en el mar donde el agua repetía las cosas. Pensé que exageraba, como todos los marinos. Vine a comprobarlo. De eso hace catorce inviernos, y sigo comprobándolo.\n\nTe cuento cómo funciona, hasta donde entiendo. La gruta tiene forma de caracol. El agua entra con cada ola, da la vuelta y sale. Lo que suena afuera entra con ella, da la vuelta también y tarda en salir. Algunos sonidos tardan un momento. Otros tardan muchísimo. No sé por qué unos se quedan y otros no. Tengo una idea: se quedan los que se dijeron con ganas.\n\nEscucha. ¿Oyes ese golpecito, «toc… toc… toc»? Es un martillo de madera. Nadie martilla hoy. Ese martillo es de cuando amarraron la primera tabla de la Plataforma. Lo sé porque después del tercer golpe viene una voz que dice «¡ay!» y otra que se ríe. Se oye siempre igual. Alguien se pegó en un dedo hace más de cien inviernos y el mar todavía se acuerda. A mí me parece la mejor forma de pasar a la historia.\n\nCon los años fui juntando los pedazos, como quien arma una olla rota. Esto es lo que el agua cuenta, en el orden en que creo que pasó.\n\nPrimero se oyen remos. Muchos, cansados. Luego una niña que pregunta «¿ya llegamos?» y una mujer que contesta «no sé a dónde vamos, así que no sé si ya llegamos». Eran familias de flotilla, de las que nunca se quedan. Venían de una estación mala: tormentas, redes vacías, una barca perdida. La barca, no la gente; a la gente se le oye después, quejándose, que es buena señal.\n\nLuego se oye el silencio de cuando todos ven algo al mismo tiempo. Tú no sabías que el silencio se oía, pero aquí sí. Vieron los Pilares: parados en medio del agua, altos, derechos, con pájaros arriba y espuma abajo. Y una voz de viejo dice: «Aquí el mar no nos mueve».\n\nAhí empieza la discusión, que es mi parte favorita, porque nadie grita. Son dos hermanas. Una dice: «Si amarramos aquí, dejamos de ser de flotilla. ¿Qué somos entonces?». La otra dice: «Cansadas. Somos cansadas. Y aquí se descansa». La primera: «El mar se lleva a quien deja de moverse». La segunda: «Pues que venga por mí, que aquí lo espero sentada».\n\nEso último lo repite el agua tres veces. No sé si la hermana lo dijo tres veces o si al mar le hizo gracia.\n\nNo se pelearon. Hicieron lo que hace la gente del mar cuando no se pone de acuerdo: una mitad se fue y la otra se quedó, las dos mitades lloraron en la despedida y luego se mandaron pescado seco durante años. La hermana que se fue volvió de vieja. Se oye su bastón en las tablas, «tac, tac», y se oye que dice: «Bueno. No estaba tan mal tu idea». Y la otra: «Ya sé».\n\nLo que sigue lo he escuchado muchas veces, porque me preocupa un poco. Después del martillo y del «¡ay!» se oyen cuerdas. Cuerdas que se tensan alrededor de los Pilares, una tras otra. Y debajo, muy bajito, otro sonido: un roce blando, como una mano que se aparta. Sale cada vez que cae un ancla. No es de queja. Es más bien el de alguien muy educado a quien le pisaron el pie y no dijo nada.\n\nEsta estación llegaron familias nuevas y cayeron más anclas que en todos mis inviernos juntos. Desde entonces el roce ya no viene solo: después se oye una cuerda que se desata, despacito, y un nudo que se aprieta en otro lado.\n\nLos de la Plataforma no lo oyen. Ellos preguntaron a los Pilares si aguantaban, y los Pilares aguantaron. No se les ocurrió preguntar si abajo ya vivía alguien. No fue maldad. Uno no pregunta lo que no se imagina.\n\nYo no soy quién para decirles cómo amarrar su casa. Soy un invitado que come de su sopa y pasa las tardes en su gruta. Pero si tú andas de un lado a otro, como dicen, y oyes allá abajo algo que yo desde aquí no alcanzo, quizá puedas hacer la pregunta que falta.\n\nAntes de irte, escucha lo último. Es lo más viejo que guarda la gruta, más viejo que los remos. Tienes que cerrar los ojos; con los ojos abiertos uno oye peor, pregúntale a cualquiera de Velmora.\n\n¿Lo oyes? Es como un tarareo, sin palabras. Sube y baja despacio, igual que el agua. No sé quién canta. No es voz de marevyn ni de humano ni de nadie de mi gente. Timón dice que es el viento en los Pilares. El Maestro Burbuja dice que son sus campanas. Doña Percebe dice que es mi imaginación y que coma más.\n\nYo creo que el jardín de abajo tiene quien lo cuide, y que canta mientras trabaja, como cualquiera.\n\nLos marinos de aquí le pusieron letra hace mucho. Se la enseñan a los niños antes de su primera bajada:\n\n«Lo que se dice con ganas, el agua lo guarda;\nlo que se pisa sin ver, el agua lo cuenta.\nAmarra tu casa donde nadie duerma\ny pregunta al fondo antes de echar el ancla.»\n\nYa. Ahora sí puedes hablar fuerte. Pero di algo bonito, que se va a quedar."
+        },
+        {
+          "id": "ilmar_arr_decir_bonito",
+          "label": "Decirle algo bonito al agua",
+          "text": "Lo piensas un momento y lo dices con ganas. La gruta lo recibe, le da la vuelta y te lo devuelve. Un rato después lo devuelve otra vez, más bajito. Velo asiente sin abrir los ojos. «Ese se queda.»",
+          "requires_flags": [
+            "ilmar_cronica_eco_leida"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_dicho_bonito"
+          ],
+          "set_flags": [
+            "ilmar_arr_dicho_bonito"
+          ],
+          "journal": "En la Gruta del eco dejaste dicho algo bonito. El agua lo va a guardar."
+        },
+        {
+          "id": "ilmar_arr_oir_agua",
+          "label": "Escuchar con los ojos cerrados",
+          "text": "Cierras los ojos como en casa. Entre los ecos viejos oyes uno nuevo: niños contando burbujas, muy cerca. Viene de una grieta que sube derecha, por donde también baja aire fresco. Velo sonríe. «Yo tardé dos inviernos en encontrarla.»",
+          "requires_species": [
+            "vesperi"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_tubo_voz"
+          ],
+          "set_flags": [
+            "ilmar_arr_tubo_voz"
+          ],
+          "journal": "Tu oído vesperi encontró en la Gruta del eco una grieta que sube a la Poza de los aprendices."
+        }
+      ],
+      "search": null,
+      "safe": true,
+      "brief": "Una gruta en caracol con aire, donde el agua repite lo que oye.",
+      "exit_requirements": {
+        "norte": {
+          "requires_flags": [
+            "ilmar_arr_tubo_voz"
+          ],
+          "text": "Entre tantos ecos no distingues por dónde entra el aire fresco.",
+          "strict": true
+        }
+      },
+      "one_way_exits": []
+    },
+    "ilmar_arr_raiz_pilar_mayor": {
+      "id": "ilmar_arr_raiz_pilar_mayor",
+      "name": "Pie del Pilar Mayor",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El pilar más grueso de todos baja hasta aquí y se clava en el fondo. Harían falta muchos brazos para rodearlo. A su alrededor el agua da vueltas despacio, siempre para el mismo lado, y arrastra hojas, plumas y algún pez distraído. Las esponjas crecen en su base como cojines de colores. De aquí salen caminos a todos lados.",
+      "dawn": "El remolino lento amanece cargado de hojas que cayeron en la noche.",
+      "day": "Los peces usan la vuelta del agua para ir de un lado a otro sin aletear.",
+      "dusk": "La sombra del gran pilar tapa medio fondo.",
+      "night": "Se siente el giro del agua en la cara aunque no se vea nada.",
+      "rain": "La lluvia agrega gotas al remolino y este las acomoda en espiral.",
+      "clear": "Mirando hacia arriba se ve el pilar entero, hasta el redondel de luz.",
+      "return": "Te dejas dar media vuelta y sales justo donde querías.",
+      "examine": {
+        "base del pilar": "La piedra está lisa donde roza la corriente y áspera donde no. A la altura de tu hombro hay una línea que da toda la vuelta.",
+        "remolino lento": "Sueltas una hoja y da la vuelta completa. Cuando regresa, trae pegada una pluma.",
+        "esponjas": "Hay amarillas, moradas y una naranja con forma de oreja. Un camarón vive en la oreja."
+      },
+      "exits": {
+        "norte": "ilmar_arr_camara_campanas",
+        "este": "ilmar_arr_gruta_faroleras",
+        "sur": "ilmar_arr_poza_fria",
+        "oeste": "ilmar_arr_gruta_eco"
+      },
+      "look": {
+        "norte": "Hacia el norte una grieta sube hacia una cámara que huele a brea.",
+        "este": "Hacia el este se abre una gruta oscura con puntos de luz adentro.",
+        "sur": "Hacia el sur el fondo se hunde en un hoyo redondo y oscuro.",
+        "oeste": "Hacia el oeste una boca de piedra se enrosca hacia adentro."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "La base del pilar más grueso, con un remolino lento alrededor.",
+      "wildlife_pool": [
+        {
+          "creature": "pez_trompeta_pilares",
+          "text": "Un pez largo y flaco se para de cabeza junto a una columna y jura que es parte de ella.",
+          "level": 36
+        },
+        {
+          "creature": "caballito_cabezon",
+          "text": "Algo cabezón asoma, resopla y se vuelve a esconder.",
+          "level": 37
+        },
+        {
+          "creature": "sepia_tintera",
+          "text": "El agua enfrente de ti se puso a rayas.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {
+        "sur": {
+          "requires_flags": [
+            "ilmar_arr_repisa_fria"
+          ],
+          "text": "De una rendija sale agua helada; del otro lado debe haber algo, pero no cabe ni una mano.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 3
+      }
+    },
+    "ilmar_arr_gruta_faroleras": {
+      "id": "ilmar_arr_gruta_faroleras",
+      "name": "Gruta de las faroleras",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "La gruta es oscura hasta que alguien se queda quieto. Entonces, una por una, las babosas faroleras encienden las luces de su lomo, azules y verdes, y el techo se llena de puntos como una noche pequeña. El agua aquí no se mueve nada. Si haces un ruido brusco se apagan todas a la vez, y hay que esperar a que se les pase el susto.",
+      "dawn": "Afuera amanece, pero aquí adentro las luces no se enteran.",
+      "day": "Las faroleras se prenden y se apagan por turnos, como si platicaran.",
+      "dusk": "Las luces verdes se juntan en el techo para pasar la tarde.",
+      "night": "De noche brillan más, y la gruta entera parece respirar despacito.",
+      "rain": "Una gotera cae por algún lado y las luces parpadean a su ritmo.",
+      "clear": "Con el agua limpia, el brillo llega hasta la entrada.",
+      "return": "Te quedas quieto desde el principio y las luces te lo agradecen.",
+      "examine": {
+        "luces": "Cada babosa lleva dos hileras de farolitos. Cuando una pasa junto a otra, se apagan un instante, como quien se hace a un lado.",
+        "techo": "Está cubierto de caminitos brillantes que se cruzan. Si los sigues con la vista, todos acaban en el mismo rincón.",
+        "chimenea": "En el rincón más alto la roca sube en un hueco angosto. Las luces no alcanzan a mostrar dónde termina."
+      },
+      "exits": {
+        "norte": "ilmar_arr_pilar_marcas",
+        "oeste": "ilmar_arr_raiz_pilar_mayor"
+      },
+      "look": {
+        "norte": "Hacia el norte una columna tiene rayas talladas a la altura de los ojos.",
+        "oeste": "Hacia el oeste la base de una columna enorme llena el paso."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_arr_ver_oscuro",
+          "label": "Mirar en lo oscuro",
+          "text": "Te quedas quieto hasta que las faroleras se apagan del todo. Tus ojos siguen viendo. En el techo hay una chimenea con repisas, justas para saltar de una a otra, y arriba del todo un redondel de cielo.",
+          "requires_species": [
+            "felaryn"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_chimenea_vista"
+          ],
+          "set_flags": [
+            "ilmar_arr_chimenea_vista"
+          ],
+          "journal": "Tus ojos felaryn vieron en la Gruta de las faroleras una chimenea que sube al Pilar de las marcas."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Una gruta oscura que se enciende de luces azules y verdes.",
+      "wildlife_pool": [
+        {
+          "creature": "babosa_farolera",
+          "text": "Dos hileras de farolitos azules avanzan despacio por la pared.",
+          "level": 38
+        }
+      ],
+      "exit_requirements": {
+        "norte": {
+          "requires_flags": [
+            "ilmar_arr_chimenea_vista"
+          ],
+          "text": "El techo se pierde en lo oscuro; haría falta ver sin luz para hallar por dónde subir.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      }
+    },
+    "ilmar_arr_camara_campanas": {
+      "id": "ilmar_arr_camara_campanas",
+      "name": "Cámara de las campanas viejas",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Una cámara de roca guarda aire seco y quieto, con olor a brea. Del techo cuelgan en fila las campanas viejas de madera, todas rajadas, todas con un nombre tallado. Nadie las descolgó nunca. En un nicho, a la altura de una niña, hay un frasco sellado con cera. Se sube por una grieta desde el pie del Pilar Mayor.",
+      "dawn": "Por una rendija entra un hilo de luz que camina sobre las campanas.",
+      "day": "El aire está tan quieto que se oye el propio pelo escurrir.",
+      "dusk": "La rendija se apaga y las campanas se vuelven sombras con nombre.",
+      "night": "Una lamparita que alguien rellena de vez en cuando alumbra el nicho.",
+      "rain": "Afuera llueve; aquí solo cambia el olor, que se pone más a madera.",
+      "clear": "La rendija deja ver las vetas de cada campana.",
+      "return": "Saludas a las campanas por su nombre, bajito.",
+      "examine": {
+        "campanas viejas": "Son como barrilitos con aros. Cada una tiene una rajadura distinta: de lado, de arriba abajo, en forma de rayo.",
+        "frasco con cera": "El vidrio es grueso y verdoso. Adentro hay hojas enrolladas, y en la cera alguien apretó el pulgar para sellarlo.",
+        "nombres tallados": "Lenteja, Valiente, La Gorda, Otra Vez, Casi. La última no tiene nombre: solo una palomita."
+      },
+      "exits": {
+        "este": "ilmar_arr_pilar_marcas",
+        "sur": "ilmar_arr_raiz_pilar_mayor"
+      },
+      "look": {
+        "este": "Hacia el este una columna tiene rayas talladas a la altura de los ojos.",
+        "sur": "Hacia el sur la base de una columna enorme llena el paso."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_arr_cronica_liri",
+          "label": "Abrir el frasco y leer el cuaderno",
+          "text": "Rompes la cera con cuidado. Adentro hay un cuaderno enrollado, de letra redonda y apretada, que empieza muy chiquita y termina grande y firme.",
+          "forbids_flags": [
+            "ilmar_cronica_liri_leida"
+          ],
+          "set_flags": [
+            "ilmar_cronica_liri_leida"
+          ],
+          "journal": "Hoja uno. Me llamo Liri, tengo once inviernos y hoy me regañaron por jugar con los trastes. No estaba jugando. Estaba descubriendo algo, que es distinto, aunque desde afuera se vea igual.\n\nLo que descubrí fue esto: si metes un tazón boca abajo en la tina, derechito, sin ladearlo, el agua no entra. Adentro se queda un pedazo de aire, redondo y seco. Pegué con cera un grillo de cuerda al fondo del tazón (un juguete, no un grillo de verdad; no soy un monstruo), lo hundí hasta donde me dio el brazo y lo saqué. El grillo salió seco. Lo hice nueve veces. Mi mamá dijo que nueve veces eran ocho más de las necesarias para mojar todo el piso.\n\nHoja dos. Mi familia llegó a los Pilares cuando yo era de brazos. Dicen que veníamos buscando dónde amarrar y que los Pilares ya estaban aquí, parados en el agua como si esperaran a alguien. Nadie sabe quién los puso, o si alguien los puso. Mi abuelo dice que preguntar eso es como preguntar quién puso la luna, y luego se queda viéndolos un buen rato, así que yo creo que él también se lo pregunta.\n\nArriba vivimos bien. Pero abajo, entre los Pilares, hay un jardín. Lo veo desde la orilla de la plataforma cuando el agua está quieta: colores que se mueven, peces que entran y salen como vecinos. Los grandes bajan a mirarlo lo que dura un aliento y suben colorados. Un aliento no alcanza para nada. Yo quiero quedarme a mirar.\n\nHoja tres. Primera campana: la calabaza más grande del huerto de mi tía, cortada por abajo y untada de brea. Le amarré piedras para que se hundiera. Se hundió. También se volteó, soltó todo el aire en un solo eructo enorme y se fue al fondo. Mi tía preguntó por su calabaza. Dije la verdad: que estaba en el fondo del mar por el bien de todos. No le pareció suficiente bien.\n\nSegunda campana: una olla. Las ollas no se voltean si les cuelgas el peso parejo, de tres cuerdas. Metí la cabeza, bajé agarrada de la cuerda del ancla y respiré adentro. ¡Respiré adentro! Olía a frijoles. Conté cuatro alientos antes de que el aire se pusiera pesado y tonto, y subí.\n\nRegla uno, la escribo para no olvidarla: el aire de la campana se gasta aunque no lo veas. Cuando se pone pesado, se sube. Con el aire no se discute.\n\nHoja cuatro. Tercera campana: de madera, con aros, como un barril chiquito. La hizo mi abuelo, que dejó de decir que eran juegos el día que metió él la cabeza en la olla. Adentro le colgamos una campanita de las de niebla, rota de un lado, que ya nadie usaba. Mi abuelo dijo que una campana que no canta no es campana. Y resultó que sirve: si le doy un golpecito por cada aliento que gasto, los de arriba me oyen y saben que estoy bien. Abajo todo suena distinto. La campanita no hace «tin». Hace «tun», gordo y lento, y los peces voltean a ver.\n\nRegla dos: un toque por aliento. Así sabes cuánto llevas, y los de arriba también. Al último toque vas para arriba, aunque estés viendo lo más bonito del mundo. Lo más bonito del mundo va a seguir ahí después de respirar.\n\nHoja cinco. Hoy bajé hasta el jardín. Tengo que escribirlo despacio porque me tiembla la mano de contenta.\n\nHay flores que no son flores. Tienen dedos blandos de color naranja, ámbar y azul, y se mecen todas juntas aunque no haya viento, porque abajo el viento es el agua. Entre los dedos viven unos peces rayados que se asoman, te miran muy serios y se esconden, como niños detrás de una cortina.\n\nY en medio hay una grande. No grande como una sombrilla: grande como la plaza. Yo creí que era el suelo hasta que el suelo se movió. Me quedé quieta. Ella estiró un dedo larguísimo, despacito, y me tocó la planta del pie.\n\nHace cosquillas. Muchísimas cosquillas. Me reí, y al reírme solté todo el aire de la campana en una nube de burbujas, y subí pataleando y riéndome todavía. Arriba mi abuelo estaba blanco del susto y yo no podía explicarle nada, porque seguía con la risa.\n\nRegla tres: si te da risa, sube. La risa gasta el aire más rápido que nada.\n\nHoja seis. Los peces rayados me siguieron hasta medio camino. Creo que les caí bien, o que querían ver de qué me reía. A la grande le puse la Señora, porque así se porta: no persigue a nadie, pero todos le dan la vuelta con respeto. Mi abuelo dice que le pidamos permiso antes de bajar. No sé cómo se le pide permiso a una flor del tamaño de una plaza. Por lo pronto le dejo en una piedra las cabezas de pescado que sobran de la cocina. En la mañana ya no están. O le gustan, o hay un cangrejo muy feliz.\n\nHoja última (letra más grande y más firme). Ya no tengo once inviernos; tengo tantos que dejé de contarlos. Hice treinta y dos campanas y enseñé a bajar a más niños de los que caben en la plataforma. Cuelgo aquí las campanas viejas, en la cámara donde el aire se queda guardado solo, porque ninguna duró: la madera se hincha, los aros se aflojan y el frío del fondo las raja como a un huevo.\n\nAlgún día alguien va a traer una campana que no se raje. De piedra, a lo mejor, o de algo que haya conocido el fuego. Cuando llegue, pónganle un badajo de nácar, que canta más claro que cualquier otro, y enséñenle las tres reglas.\n\nY saluden a la Señora de mi parte. Díganle que la niña de las cosquillas se acuerda de ella."
+        }
+      ],
+      "search": null,
+      "safe": true,
+      "brief": "Una cámara con aire donde cuelgan campanas viejas y rajadas.",
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_arr_signos_leidos"
+          ],
+          "text": "Una grieta sube hacia la luz; desde aquí abajo no se ve cómo treparla.",
+          "strict": true
+        }
+      },
+      "one_way_exits": []
+    },
+    "ilmar_arr_callejon_corriente": {
+      "id": "ilmar_arr_callejon_corriente",
+      "name": "Callejón de la corriente",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Dos filas de pilares muy juntas hacen un pasillo largo, y por él el agua corre como río. Las mantas lo usan de tobogán: llegan por un extremo con las alas abiertas y salen por el otro dando una voltereta. Una cuerda guía, amarrada de pilar en pilar, ayuda a los buzos a no acabar donde acaban las mantas.",
+      "dawn": "La corriente amanece con prisa, cargada de burbujas chiquitas.",
+      "day": "Pasa una sombra ancha, luego otra, y el agua silba entre los pilares.",
+      "dusk": "El río de abajo se pone dorado y arrastra hojas encendidas.",
+      "night": "No se ve la corriente, pero la cuerda guía vibra en la mano.",
+      "rain": "Con lluvia el callejón corre todavía más, y las mantas hacen fila.",
+      "clear": "Se ve el pasillo completo, derechito, hasta el otro extremo.",
+      "return": "Agarras la cuerda guía antes de dar el primer paso.",
+      "examine": {
+        "corriente": "Sueltas una hoja y desaparece antes de que termines de soltarla.",
+        "mantas": "Vuelan sin mover las alas. Una pasa tan cerca que su sombra te tapa entero, y luego te mira de reojo, con curiosidad.",
+        "cuerda guía": "Tiene nudos cada brazada y está pulida donde todos se agarran. En un pilar alguien amarró un trapo que dice «aquí se suelta uno»."
+      },
+      "exits": {
+        "norte": "ilmar_arr_vivero_coral",
+        "este": "ilmar_arr_nido_ballesta",
+        "oeste": "ilmar_arr_pilar_marcas"
+      },
+      "look": {
+        "norte": "Hacia el norte unas cuerdas a flor de agua sostienen brotes de colores.",
+        "este": "Hacia el este un arenal claro está lleno de hoyos redondos.",
+        "oeste": "Hacia el oeste una columna tiene rayas talladas a la altura de los ojos."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_arr_sentir_corriente",
+          "label": "Sentir la corriente",
+          "text": "Abres las membranas de las manos. Entre toda el agua que corre notas un hilo tibio que va al revés que lo demás: sube pegado a un pilar, sin prisa, hasta la superficie. Quien lo sigue no tiene que nadar.",
+          "requires_species": [
+            "marevyn"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_hilo_tibio"
+          ],
+          "set_flags": [
+            "ilmar_arr_hilo_tibio"
+          ],
+          "journal": "Tus membranas marevyn hallaron en el Callejón un hilo tibio que sube al Pilar de las marcas."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un pasillo entre pilares donde la corriente manda.",
+      "wildlife_pool": [
+        {
+          "creature": "manta_corriente",
+          "text": "Una sombra ancha pasa por encima, sin prisa.",
+          "level": 38
+        },
+        {
+          "creature": "sepia_tintera",
+          "text": "Una sepia cambia de color tres veces mientras decide qué piensa de ti.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_arr_hilo_tibio"
+          ],
+          "text": "Entre el agua que corre hay un paso que solo nota quien sabe sentir corrientes.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 2
+      }
+    },
+    "ilmar_arr_nido_ballesta": {
+      "id": "ilmar_arr_nido_ballesta",
+      "name": "Nidos de arena",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El fondo es un arenal lleno de hoyos redondos, todos del mismo tamaño y barridos con esmero. Cada hoyo tiene alrededor una fila de piedritas acomodadas y, en el centro, un dueño que gruñe de verdad, como puerta vieja. Mientras no pises un nido, los peces ballesta siguen barriendo y te dejan pasar.",
+      "dawn": "Los dueños salen temprano a barrer la arena que cayó en la noche.",
+      "day": "Se oyen gruñidos de un hoyo a otro, como vecinos opinando.",
+      "dusk": "Cada pez da una última vuelta a su nido antes de quedarse quieto.",
+      "night": "Los hoyos se ven como lunas chiquitas en la arena pálida.",
+      "rain": "La lluvia de arriba no baja; aquí solo importa que no entre arena.",
+      "clear": "Se ven las piedritas una por una, ordenadas de chica a grande.",
+      "return": "Caminas por los bordes, como se debe.",
+      "examine": {
+        "hoyos": "Son redondos como platos hondos. Si cae un grano de arena, el dueño lo saca con la boca y lo escupe afuera, ofendido.",
+        "piedritas acomodadas": "Forman un círculo casi perfecto. Mueves una con el dedo y, cuando volteas, ya está otra vez en su lugar.",
+        "dueño": "Es un pez chato, de labios gruesos y ojos que giran por separado. Te sigue con uno mientras con el otro vigila su nido."
+      },
+      "exits": {
+        "norte": "ilmar_arr_balsa_buzos",
+        "sur": "ilmar_arr_arco_mero",
+        "oeste": "ilmar_arr_callejon_corriente"
+      },
+      "look": {
+        "norte": "Hacia el norte flota una balsa cargada de costales.",
+        "sur": "Hacia el sur un arco de coral cruza el fondo de lado a lado.",
+        "oeste": "Hacia el oeste el agua corre deprisa entre dos filas de columnas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un arenal de hoyos redondos, cada uno con su dueño.",
+      "wildlife_pool": [
+        {
+          "creature": "pez_ballesta_grunon",
+          "text": "Un pez chato barre su nido con las aletas y te mira de reojo.",
+          "level": 38
+        },
+        {
+          "creature": "pez_trompeta_pilares",
+          "text": "Una sombra muy derechita se despega tantito de su pilar y se vuelve a pegar.",
+          "level": 36
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 4
+      }
+    },
+    "ilmar_arr_arco_mero": {
+      "id": "ilmar_arr_arco_mero",
+      "name": "Arco del mero abuelo",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Un arco de coral viejo cruza el fondo de lado a lado, tan grande que por debajo pasaría una barca con todo y vela. A su sombra descansa un mero del tamaño de esa barca, con cara de recién despertado. Cuando bosteza, el agua se mueve. Hacia el sur, otra cortina de anémonas cierra el paso.",
+      "dawn": "El mero abre un ojo para ver si ya amaneció, y lo vuelve a cerrar.",
+      "day": "Pececitos limpiadores entran y salen de la boca del mero como de una tienda.",
+      "dusk": "El arco se pinta de ámbar y su sombra se alarga hasta la cortina.",
+      "night": "Se oye una respiración enorme y tranquila, y nada más.",
+      "rain": "El mero ni se entera de la lluvia; lleva muchos inviernos sin mojarse más.",
+      "clear": "Se ven los bigotes del arco, que resultan ser los del mero.",
+      "return": "Pasas de puntitas, por costumbre, aunque ya te conoce.",
+      "examine": {
+        "arco": "Está hecho de coral sobre coral, capa por capa. En lo más alto crece una anémona sola, muy bien plantada.",
+        "bostezo": "Empieza despacio y no se acaba. El agua entra, el agua sale, y tú te mueves un poquito con ella.",
+        "cortina del sur": "Es igual de tupida que la otra, y está igual de bien peinada. Tiene la misma dueña."
+      },
+      "exits": {
+        "norte": "ilmar_arr_nido_ballesta",
+        "sur": "ilmar_arr_casa_payasos"
+      },
+      "look": {
+        "norte": "Hacia el norte un arenal claro está lleno de hoyos redondos.",
+        "sur": "Hacia el sur una anémona grande bulle de peces rayados."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "mero_abuelo",
+          "level": 39,
+          "text": "El arco tiene bigotes.",
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un arco de coral y, debajo, un mero enorme que bosteza.",
+      "exit_requirements": {
+        "sur": {
+          "requires_flags": [
+            "ilmar_arr_misterio_cerrado"
+          ],
+          "text": "Otra cortina de anémonas tapa el paso del sur. Tiene la misma dueña que la primera.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_arr_misterio_cerrado"
+          ],
+          "overrides": {
+            "examine": {
+              "cortina del sur": "Está abierta, recogida a los lados. Por el hueco entran y salen peces rayados con mucha prisa."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_arr_umbral_jardin": {
+      "id": "ilmar_arr_umbral_jardin",
+      "name": "Umbral del Jardín",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Del otro lado de la cortina todo tiene más color. Las rocas están cubiertas de anémonas chicas, naranjas, ámbar, turquesa y violeta, plantadas en hileras como un huerto de fiesta. Un grupo de peces rayados sale a recibirte, da una vuelta a tu alrededor y se forma, muy serio. En cada pilar pelón hay un moño de alga.",
+      "dawn": "Las anémonas abren con la primera luz, todas hacia el mismo lado.",
+      "day": "El comité de peces rayados inspecciona a cada visitante de pies a cabeza.",
+      "dusk": "Los colores se guardan poco a poco, del violeta al naranja.",
+      "night": "Las anémonas cerradas parecen botones cosidos a la roca.",
+      "rain": "La luz revuelta de la lluvia hace bailar los colores.",
+      "clear": "Hay tanto color que el agua misma parece pintada.",
+      "return": "El comité te reconoce y esta vez solo manda a un pez.",
+      "examine": {
+        "colores": "Ninguna anémona está junto a otra de su mismo color. Alguien las acomodó así, con mucho gusto.",
+        "comité de payasos": "Son siete. El más chico se equivoca de lugar en la fila y los otros lo corrigen a empujoncitos.",
+        "moños de alga": "Cada pilar sin flores lleva uno, recién hecho. Son idénticos al que apareció arriba, en los amarres."
+      },
+      "exits": {
+        "norte": "ilmar_arr_avenida_anemonas",
+        "este": "ilmar_arr_balcon_fondo",
+        "oeste": "ilmar_arr_paso_cortinas"
+      },
+      "look": {
+        "norte": "Hacia el norte un camino de arena corre entre dos filas que se mecen.",
+        "este": "Hacia el este el suelo se corta en un escalón sobre lo azul.",
+        "oeste": "Hacia el oeste dos columnas iguales guardan un paso estrecho."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "La entrada del Jardín, llena de color y de peces rayados.",
+      "wildlife_pool": [
+        {
+          "creature": "pez_ballesta_grunon",
+          "text": "Un pez chato barre su nido con las aletas y te mira de reojo.",
+          "level": 38
+        },
+        {
+          "creature": "caballito_cabezon",
+          "text": "Algo cabezón asoma, resopla y se vuelve a esconder.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_arr_misterio_cerrado"
+          ],
+          "text": "La cortina está cerrada. No se abre a empujones; las cortinas tienen dueña.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 4
+      }
+    },
+    "ilmar_arr_avenida_anemonas": {
+      "id": "ilmar_arr_avenida_anemonas",
+      "name": "Avenida de anémonas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Dos filas de anémonas grandes bordean un camino de arena limpia. Se mecen a compás, primero las de un lado y luego las del otro, como si aplaudieran despacio a quien pasa. La corriente va y viene con ellas. Al fondo de la avenida, hacia el este, algo enorme y de muchos colores se mueve con calma.",
+      "dawn": "El aplauso lento de las anémonas empieza con la luz.",
+      "day": "Los tentáculos largos se estiran hacia el camino y lo vuelven a soltar.",
+      "dusk": "Las filas se mecen cada vez más despacio.",
+      "night": "Se oye el roce blando de las dos filas, como una canción de cuna sin letra.",
+      "rain": "La lluvia cambia el compás un momento y luego todo vuelve al paso.",
+      "clear": "El camino de arena se ve barrido, sin una sola hoja.",
+      "return": "Caminas al compás sin proponértelo.",
+      "examine": {
+        "filas": "Las anémonas están a la misma distancia una de otra. Entre dos de ellas hay un hueco, y en el hueco, un brote nuevo con su montoncito de arena.",
+        "compás": "Si te quedas quieto, sientes el vaivén en todo el cuerpo. Es el mismo ritmo de un tarareo que no sabes de dónde viene.",
+        "tentáculos largos": "Te rozan el brazo al pasar. No pican: hacen cosquillas y se pegan tantito, como miel."
+      },
+      "exits": {
+        "este": "ilmar_arr_glorieta",
+        "sur": "ilmar_arr_umbral_jardin"
+      },
+      "look": {
+        "este": "Hacia el este un claro redondo se mueve entero, con muchos colores.",
+        "sur": "Hacia el sur el agua se llena de colores tras una cortina."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "El camino florido que lleva al centro del Jardín.",
+      "wildlife_pool": [
+        {
+          "creature": "manta_corriente",
+          "text": "Una manta enorme viaja en la corriente como en tobogán.",
+          "level": 38
+        },
+        {
+          "creature": "sepia_tintera",
+          "text": "Una nubecita de tinta flota donde hace un momento había alguien.",
+          "level": 37
+        },
+        {
+          "creature": "caballito_cabezon",
+          "text": "Un resoplido de burbujas sale de detrás de una esponja.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 3
+      }
+    },
+    "ilmar_arr_glorieta": {
+      "id": "ilmar_arr_glorieta",
+      "name": "Glorieta de la Señora",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "La avenida termina en un claro redondo, y el claro entero es ella: una anémona anciana, grande como la plaza de un pueblo, con tentáculos naranja, ámbar, turquesa y violeta que se mueven sin prisa. No tiene cara, pero uno jura que te está mirando. En su centro viven dos peces payaso. Junto a ella hay una piedra plana.",
+      "dawn": "La Señora abre de afuera hacia adentro, como una flor que se despereza.",
+      "day": "Sus tentáculos peinan el agua y acomodan, de paso, un brote aquí y otro allá.",
+      "dusk": "Recoge los tentáculos más cortos y deja afuera los largos.",
+      "night": "Estira sus tentáculos más largos pilar arriba, como enredaderas.",
+      "rain": "Con lluvia tararea más fuerte, o eso parece.",
+      "clear": "Se distingue cada color de la Señora, y son más de los que tienen nombre.",
+      "return": "Los dos payasos del centro asoman a ver quién llegó, y te reconocen.",
+      "examine": {
+        "la Señora": "Lo que parecía el suelo se mueve. Cada tentáculo es más largo que una barca y más suave que una cinta. Huele a mar limpio.",
+        "piedra de las ofrendas": "Es plana y está muy limpia. Alrededor hay espinas de pescado bien acomodadas, de muchas comidas.",
+        "pétalos": "No son pétalos, pero se portan como si lo fueran: se abren con la luz y se inclinan hacia donde hay visita."
+      },
+      "exits": {
+        "norte": "ilmar_arr_semillero",
+        "este": "ilmar_arr_casa_payasos",
+        "oeste": "ilmar_arr_avenida_anemonas"
+      },
+      "look": {
+        "norte": "Hacia el norte unos brotes diminutos cubren la base de las columnas.",
+        "este": "Hacia el este una anémona grande bulle de peces rayados.",
+        "oeste": "Hacia el oeste un camino de arena corre entre dos filas que se mecen."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "senora_anemonas",
+          "level": 39,
+          "text": "El claro entero se inclina hacia ti. Dos peces payaso te miran desde su centro, como dos ojos.",
+          "persistent_trace": false,
+          "requires_flags": [
+            "ilmar_arr_misterio_cerrado"
+          ],
+          "forbids_flags": [
+            "victoria:ilmar_arr_glorieta:senora_anemonas"
+          ]
+        },
+        {
+          "creature": "senora_anemonas",
+          "level": 39,
+          "text": "Alguien está convenciendo a la Señora. Tú ya la conoces: hoy vienes a acompañar, sin llevarte nada.",
+          "persistent_trace": false,
+          "companion": true,
+          "requires_encounter": true,
+          "requires_flags": [
+            "victoria:ilmar_arr_glorieta:senora_anemonas"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "ilmar_arr_saludo_liri",
+          "label": "Saludar a la Señora de parte de Liri",
+          "text": "Te acercas a la piedra de las ofrendas y lo dices como lo pidió el cuaderno: que la niña de las cosquillas se acuerda de ella. La Señora se queda quieta. Luego estira un tentáculo larguísimo, despacito, y te toca la planta del pie. Hace cosquillas. Muchísimas cosquillas. Subes riéndote, y abajo los payasos dan vueltas de gusto.",
+          "requires_flags": [
+            "ilmar_cronica_liri_leida",
+            "ilmar_senora_derrotada"
+          ],
+          "forbids_flags": [
+            "ilmar_arr_saludo_liri"
+          ],
+          "set_flags": [
+            "ilmar_arr_saludo_liri"
+          ],
+          "journal": "Le diste a la Señora de las Anémonas el saludo de Liri, la niña de las cosquillas."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un claro redondo ocupado por una anémona del tamaño de una plaza.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_senora_derrotada"
+          ],
+          "overrides": {
+            "description": "La avenida termina en un claro redondo, y el claro entero es ella: la Señora de las Anémonas, grande como la plaza de un pueblo. Sus tentáculos naranja, ámbar, turquesa y violeta se mecen tranquilos y ya no te empujan: te saludan. Los dos payasos de su centro salen a dar la bienvenida. Sobre la piedra de las ofrendas hay un plato con moño.",
+            "examine": {
+              "piedra de las ofrendas": "Hay un plato de la cocina de arriba, vacío y muy limpio, y junto a él una trenza de alga y nácar a medio hacer."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_arr_semillero": {
+      "id": "ilmar_arr_semillero",
+      "name": "Semillero",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "En un rincón sin corriente, los pilares pelones están sembrados de anémonas bebé, del tamaño de un botón. Cada una tiene su montoncito de arena y su moñito de alga, y están tan parejas que se ve la mano de alguien muy ordenado. Aquí es donde iban a caer las anclas nuevas. Dos payasos jóvenes cuidan la siembra y toman muy en serio su trabajo.",
+      "dawn": "Los botones abren apenas, con miedo de equivocarse de hora.",
+      "day": "Un tentáculo larguísimo llega desde el sur, acomoda un brote y se retira.",
+      "dusk": "Los moñitos se ven oscuros contra la arena dorada.",
+      "night": "Los brotes dan un brillo chiquito, como brasas de colores.",
+      "rain": "El agua revuelta de la lluvia no llega a este rincón.",
+      "clear": "Se cuentan los brotes de un pilar sin perder la cuenta.",
+      "return": "Los dos payasos cuidadores te dejan pasar sin revisarte.",
+      "examine": {
+        "anémonas botón": "Son tan chicas que caben tres en la palma. Si acercas un dedo se cierran, y luego se asoman a ver si ya te fuiste.",
+        "pilares pelones": "Son los mismos pilares donde aparecieron las cuerdas cambiadas. Las cuerdas van arriba; los brotes, abajo. Cada cosa en su lugar.",
+        "moñitos": "Están hechos con el mismo nudo que los grandes, pero en chiquito. Quien los hace no se cansa."
+      },
+      "exits": {
+        "sur": "ilmar_arr_glorieta"
+      },
+      "look": {
+        "sur": "Hacia el sur un claro redondo se mueve entero, con muchos colores."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "La guardería de las anémonas chiquitas.",
+      "wildlife_pool": [
+        {
+          "creature": "caballito_cabezon",
+          "text": "Un resoplido de burbujas sale de detrás de una esponja.",
+          "level": 37
+        },
+        {
+          "creature": "sepia_tintera",
+          "text": "Una sepia cambia de color tres veces mientras decide qué piensa de ti.",
+          "level": 37
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      }
+    },
+    "ilmar_arr_casa_payasos": {
+      "id": "ilmar_arr_casa_payasos",
+      "name": "Casa de los payasos",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Una anémona grande, vecina de la Señora, tiene los tentáculos acomodados en cuartos. Los peces payaso entran y salen como de una vecindad: uno barre, otro regaña, otro se asoma a la ventana que no existe. En la entrada hay un portero gordito que no deja pasar a nadie sin mirarlo dos veces. El agua está quieta y tibia.",
+      "dawn": "La vecindad despierta por pisos: primero los de arriba.",
+      "day": "Hay un ir y venir de rayas naranjas con mucha prisa y poco rumbo.",
+      "dusk": "Los payasos se meten a sus cuartos y se oye, casi, cómo cierran.",
+      "night": "Un solo payaso hace guardia y bosteza burbujitas.",
+      "rain": "Con lluvia nadie sale; se asoman todos a ver llover desde abajo.",
+      "clear": "Se ve hasta el último cuarto, con su inquilino adentro.",
+      "return": "El portero te mira una sola vez y te deja pasar.",
+      "examine": {
+        "cuartos": "Cada hueco entre tentáculos tiene dueño. Uno está decorado con una concha; otro, con una piedrita verde muy pulida.",
+        "ropa imaginaria": "Un payaso se acomoda algo que no trae puesto antes de salir. Los demás hacen como que sí lo ven.",
+        "portero": "Es más ancho que los otros y tiene una raya chueca. Se planta en la entrada con las aletas en jarras."
+      },
+      "exits": {
+        "norte": "ilmar_arr_arco_mero",
+        "sur": "ilmar_arr_borde_ul",
+        "oeste": "ilmar_arr_glorieta"
+      },
+      "look": {
+        "norte": "Hacia el norte un arco de coral cruza el fondo de lado a lado.",
+        "sur": "Hacia el sur las flores se acaban en una línea y más allá no hay luz.",
+        "oeste": "Hacia el oeste un claro redondo se mueve entero, con muchos colores."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Una anémona con cuartos, llena de peces payaso.",
+      "exit_requirements": {
+        "norte": {
+          "requires_flags": [
+            "ilmar_arr_misterio_cerrado"
+          ],
+          "text": "Otra cortina de anémonas tapa el paso del sur. Tiene la misma dueña que la primera.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      }
+    },
+    "ilmar_arr_balcon_fondo": {
+      "id": "ilmar_arr_balcon_fondo",
+      "name": "Balcón del fondo",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El suelo del Jardín se acaba aquí en un escalón de roca cubierto de esponjas. Más allá no hay fondo que se vea: el azul se va oscureciendo hasta volverse negro. Una corriente suave sube desde abajo, fresca. Y muy lejos, muy abajo, hay una luz chiquita que no es del sol y que no parpadea.",
+      "dawn": "La luz del amanecer llega hasta el escalón y ahí se detiene.",
+      "day": "Los peces del Jardín se asoman al borde y se regresan.",
+      "dusk": "Lo negro de abajo sube un poco, como una marea de sombra.",
+      "night": "Arriba y abajo se ven igual de oscuros; solo la lucecita dice dónde es abajo.",
+      "rain": "La lluvia queda muy lejos de aquí.",
+      "clear": "En días claros la lucecita se ve un poco más grande, o eso quiere uno creer.",
+      "return": "Te sientas en el borde con los pies colgando sobre el azul.",
+      "examine": {
+        "borde": "La roca termina en una línea pareja. Pasas la mano y no encuentras ni un pico.",
+        "azul negro": "Sueltas una piedrita. La ves bajar, hacerse chica, y un rato después sigues sin oír nada.",
+        "luz lejana": "Es blanca y quieta. Las faroleras parpadean y el sol se mueve; esta no hace ninguna de las dos cosas."
+      },
+      "exits": {
+        "este": "ilmar_arr_borde_ul",
+        "oeste": "ilmar_arr_umbral_jardin"
+      },
+      "look": {
+        "este": "Hacia el este las flores se acaban en una línea y más allá no hay luz.",
+        "oeste": "Hacia el oeste el agua se llena de colores tras una cortina."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un escalón de roca donde el fondo se acaba.",
+      "wildlife_pool": [
+        {
+          "creature": "sepia_tintera",
+          "text": "El agua enfrente de ti se puso a rayas.",
+          "level": 37
+        },
+        {
+          "creature": "manta_corriente",
+          "text": "Una manta enorme viaja en la corriente como en tobogán.",
+          "level": 38
+        }
+      ],
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 4
+      }
+    },
+    "ilmar_arr_borde_ul": {
+      "id": "ilmar_arr_borde_ul",
+      "name": "Borde de Ul",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Es el último rincón del Jardín. Las anémonas se detienen en una línea, como si hubieran acordado no pasar. Más abajo el agua se queda sin luz y sin ruido: no se oye ni la propia campana. En el borde hay una piedra que el mar labró con paciencia, suave como jabón. Aquí hay que darse la vuelta, por ahora.",
+      "dawn": "El amanecer no baja hasta aquí; se queda arriba, mirando.",
+      "day": "Ni un pez cruza la línea donde acaban las flores.",
+      "dusk": "La oscuridad de abajo y la de la tarde se dan la mano.",
+      "night": "El silencio es tan parejo que oyes latir tu corazón, tranquilo.",
+      "rain": "De la lluvia no llega ni la noticia.",
+      "clear": "Con el agua más clara, lo oscuro empieza exactamente en el mismo lugar.",
+      "return": "Llegas hasta la línea de las flores y ahí te quedas.",
+      "examine": {
+        "agua sin luz": "Metes la mano y deja de verse. Para ir más allá hace falta una luz que no se apague y alguien que sepa escuchar.",
+        "silencio": "Das un toque a tu campana y no suena. Subes una brazada y vuelve a sonar, como si nada.",
+        "piedra labrada por el mar": "Está fría y cubierta de un verdín finito. Las anémonas crecen hasta tocarla y ni una se le sube."
+      },
+      "exits": {
+        "norte": "ilmar_arr_casa_payasos",
+        "oeste": "ilmar_arr_balcon_fondo"
+      },
+      "look": {
+        "norte": "Hacia el norte una anémona grande bulle de peces rayados.",
+        "oeste": "Hacia el oeste el suelo se corta en un escalón sobre lo azul."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Donde acaban las anémonas y empieza lo oscuro.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      }
     }
   },
   "npcs": {
@@ -4039,6 +6490,21 @@
       "portrait": "/client/art/residents/ilmar_oleana-anime-v1.webp",
       "guest_rooms": [
         "ilmar_arch_nudo_mapas"
+      ],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_oleana_punto_pilares"
+          ],
+          "overrides": {
+            "topics": {
+              "mapa": {
+                "label": "Preguntar por el mapa",
+                "text": "«Ya son tres zonas con línea firme. Faltan dos, y esas no las borro con cualquier noticia.» Oleana sopla las migajas de goma. «Cada punto que queda es una pregunta. Me gusta que todavía haya preguntas.»"
+              }
+            }
+          }
+        }
       ]
     },
     "ilmar_bren": {
@@ -4321,6 +6787,333 @@
       "requires_time": [
         "atardecer"
       ]
+    },
+    "nacar": {
+      "id": "nacar",
+      "name": "Nácar",
+      "species": "marevyn",
+      "role": "Guía de los pilares",
+      "home_room": "ilmar_arch_borde_arrecife",
+      "description": "Nácar es una marevyn joven, de brazos fuertes y trenza mojada. Espera en su balsa, amarrada a la última roca, y cuenta alientos en voz alta sin darse cuenta. Es bisnieta de Liri, la primera campanera.",
+      "day": "Nácar remienda una cuerda de bajada sentada en la orilla de su balsa. «Uno, dos… perdón, es la costumbre.»",
+      "night": "Nácar cuelga un farol tapado en la proa de la balsa y sigue contando bajito, por si alguien llega tarde.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "pilares": {
+          "label": "Preguntar por los pilares",
+          "text": "«Así estaban cuando llegó mi bisabuela.» Nácar los señala con la barbilla. «Yo nomás los cuento. Siempre me salen los mismos, y siempre me da gusto.»"
+        },
+        "campana": {
+          "label": "Preguntar por la campana",
+          "text": "«Campana que no canta no guarda aire.» Nácar da un golpecito a la suya y suena gordo y claro. «El badajo es de nácar; los hace mi tío, el Maestro Burbuja. Abajo das un toque por cada aliento. Al último toque, para arriba.»"
+        },
+        "regla": {
+          "label": "Preguntar por la regla de los toques",
+          "text": "«A tu campana casi no le quedan toques y justo ahora ves el pez más bonito de tu vida.» Nácar se cruza de brazos, muy seria, aguantando la risa. «¿Qué haces?»"
+        },
+        "corriente": {
+          "label": "Preguntar por las corrientes",
+          "text": "«Últimamente todas jalan tantito al sur, como si alguien estirara un mantel.» Nácar frunce la nariz. «Ama, la del Nudo, dice lo mismo de sus barcas. Yo por si acaso amarro con una vuelta de más.»"
+        },
+        "señora": {
+          "label": "Preguntar por la Señora",
+          "text": "«Mi bisabuela le llevaba cabezas de pescado. Yo le llevo respeto, que pesa menos.» Nácar baja la voz. «Es grande como una plaza y hace cosquillas. Si te da risa, sube. La risa gasta el aire más rápido que nada.»"
+        }
+      },
+      "portrait": "/client/art/residents/nacar-anime-v1.webp"
+    },
+    "maestro_burbuja": {
+      "id": "maestro_burbuja",
+      "name": "Maestro Burbuja",
+      "species": "marevyn",
+      "role": "Campanero de la Plataforma",
+      "home_room": "ilmar_arr_plat_campanario",
+      "description": "El Maestro Burbuja es un marevyn viejo, de bigotes largos y manos manchadas de brea. Habla con la cabeza metida en una campana y su voz sale redonda. Es tío de Nácar.",
+      "day": "El Maestro Burbuja lima un badajo y lo prueba junto a su oreja. «¡EEEco! Así me oigo mejor. Tú no; tú óyeme normal.»",
+      "night": "El Maestro Burbuja cuelga la última campana del día y le da las buenas noches con un golpecito.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "campanas": {
+          "label": "Preguntar por las campanas",
+          "text": "«De calabaza para aprender, de madera para bajar, y todas se rajan con el frío del fondo.» Saca la cabeza de la campana, despeinado. «La primera la hizo una niña con una olla. Olía a frijoles. Lo dejó escrito.»"
+        },
+        "badajo": {
+          "label": "Preguntar por el badajo de nácar",
+          "text": "«El nácar canta más claro que cualquier cosa. Hago uno para cada campana que llega; llegan pocas.» Te enseña uno, del largo de un dedo. «Sin badajo, una campana es una olla con ilusiones.»"
+        },
+        "campana rota": {
+          "label": "Preguntar por la campana rota de Don Casco",
+          "text": "«¿La de la bodega de Don Casco? Campana de niebla, de barca.» El Maestro se rasca el bigote. «De una así, rota de un lado, salió la primera idea. Déjasela; él la cuida mejor que yo.»",
+          "requires_flags": [
+            "ilmar_don_casco_derrotado"
+          ]
+        }
+      },
+      "portrait": "/client/art/residents/maestro_burbuja-anime-v1.webp"
+    },
+    "dona_percebe": {
+      "id": "dona_percebe",
+      "name": "Doña Percebe",
+      "species": "marevyn",
+      "role": "Cocinera de la Plataforma",
+      "home_room": "ilmar_arr_plat_cocina",
+      "description": "Doña Percebe es ancha, risueña y tiene los brazos de quien lleva toda la vida meneando una olla. Dice que se agarra a su lugar como percebe a la roca.",
+      "day": "Doña Percebe te pone un plato enfrente antes de que digas nada. «Siéntate. ¿Ya comiste? No importa, come.»",
+      "night": "Doña Percebe tapa la olla a medias para que el caldo no se enfríe ni se aburra.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "quedarse": {
+          "label": "Preguntar por qué se queda",
+          "text": "«Yo de aquí no me muevo ni con marea de fiesta.» Golpea la olla con el cucharón, que suena a campana. «Hay gente que nació para irse y gente que nació para que los que se van tengan a dónde volver.»"
+        },
+        "sobras": {
+          "label": "Preguntar por las sobras",
+          "text": "«Las echo por el agujero, para la de abajo.» Se encoge de hombros. «No sé quién es la de abajo. Mi mamá ya se las echaba y la mamá de mi mamá también. Nunca ha regresado un plato.»"
+        },
+        "caldo": {
+          "label": "Preguntar por el caldo",
+          "text": "«Lleva lo que haya y una pizca de lo de ayer. El secreto es no dejar que se acabe nunca.» Te sirve otro poco sin preguntar."
+        }
+      },
+      "portrait": "/client/art/residents/dona_percebe-anime-v1.webp",
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_senora_derrotada"
+          ],
+          "overrides": {
+            "topics": {
+              "sobras": {
+                "label": "Preguntar por las sobras",
+                "text": "«¡Con que una señora! ¡Y jardinera!» Doña Percebe se seca las manos, muy contenta. «Desde ahora le mando su plato bien servido y con moño, como ella los hace. Entre vecinas una se entiende.»"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "marisma": {
+      "id": "marisma",
+      "name": "Marisma",
+      "species": "marevyn",
+      "role": "Patrona de la Plataforma",
+      "home_room": "ilmar_arr_plat_plaza",
+      "description": "Marisma es alta, seria y justa. Encabeza a las familias que quieren amarrar para siempre y lleva una cuerda enrollada al hombro, porque últimamente siempre hay alguna que volver a atar.",
+      "day": "Marisma revisa un nudo con el pulgar. «Preguntamos a los pilares si aguantaban, y aguantaron. ¿A quién más había que preguntarle?»",
+      "night": "Marisma hace su última ronda por los amarres con un farol en la mano.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "cuerdas": {
+          "label": "Preguntar por las cuerdas cambiadas",
+          "text": "«Cada mañana una cuerda amanece en otro pilar. Bien atada, eso sí; mejor que como la dejamos.» Marisma suspira. «Ve a los Amarres y mira el moño. Luego asómate abajo, al paso entre los pilares gemelos y a la sombra del pueblo. Yo desde aquí no veo el fondo.»"
+        },
+        "quedarse": {
+          "label": "Preguntar por amarrar para siempre",
+          "text": "«Mi abuela era de flotilla y nunca tuvo una maceta. Yo quiero que mis nietos tengan una.» Aprieta la cuerda del hombro. «Esta estación llegaron familias nuevas. Hubo que poner más amarres y más anclas, y desde entonces no hay mañana tranquila.»"
+        },
+        "pilares": {
+          "label": "Preguntar por los pilares",
+          "text": "«Aguantan todo lo que les colgamos y no se quejan. Timón dice que tienen nombre. Yo digo que tienen paciencia.»"
+        }
+      },
+      "portrait": "/client/art/residents/marisma-anime-v1.webp",
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_confianza_dos_pueblos"
+          ],
+          "overrides": {
+            "day": "Marisma te mira dos veces. «Tú eres quien sentó a Mareo y a Coral en la misma arena. Entonces sabes escuchar a dos lados.»"
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_arr_misterio_cerrado"
+          ],
+          "overrides": {
+            "topics": {
+              "cuerdas": {
+                "label": "Preguntar por las cuerdas cambiadas",
+                "text": "«Una jardinera.» Marisma se queda mirando el agua. «Le tiramos anclas en las flores y ella, en vez de enojarse, nos cambió las cuerdas de lugar. Hay que ir a hablar con ella. O lo que se haga con una flor de ese tamaño.»"
+              }
+            }
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_senora_derrotada"
+          ],
+          "overrides": {
+            "topics": {
+              "cuerdas": {
+                "label": "Preguntar por las cuerdas",
+                "text": "«Ya no se mueven. Amarramos solo en los pilares con moño y las anclas se echan lejos del jardín.» Marisma casi sonríe. «Resulta que sí había a quién preguntarle.»"
+              },
+              "quedarse": {
+                "label": "Preguntar por amarrar para siempre",
+                "text": "«Amarrar para siempre era esto: pedir permiso todos los días.» Marisma se descuelga la cuerda del hombro por primera vez. «Se dice fácil. Cuesta lo mismo que un buen nudo.»"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "timon": {
+      "id": "timon",
+      "name": "Timón",
+      "species": "marevyn",
+      "role": "Aprendiz que lleva la cuenta",
+      "home_room": "ilmar_arr_plat_aprendices",
+      "description": "Timón tiene nueve inviernos, una tabla llena de listas y una opinión sobre todo. Les puso nombre a todos los pilares y los recita de corrido.",
+      "day": "Timón apunta algo sin dejar de hablar. «Ese es Flaco, ese Don Derecho, ese Mordido, y ese todavía no tiene nombre porque no me decido.»",
+      "night": "Timón repasa su lista con un farolito y bosteza entre nombre y nombre.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "pilares": {
+          "label": "Preguntar por los nombres de los pilares",
+          "text": "«Flaco, Don Derecho, Mordido, La Tía, Cabezón, Dos Gaviotas…» Timón toma aire. «Me los sé todos. Unos tienen flores abajo y otros están pelones. A los pelones les pongo nombres más chistosos, para compensar.»"
+        },
+        "ferro": {
+          "label": "Preguntar por el vendedor de mapas",
+          "text": "«Un señor vendía un mapa de los Pilares. Le faltaban once y le sobraban dos.» Timón levanta la barbilla. «Se lo corregí gratis.»"
+        },
+        "campanas": {
+          "label": "Preguntar por las prácticas",
+          "text": "«Yo ya aguanto muchos toques. No te digo cuántos porque luego Nácar dice que presumo.» Baja la voz. «Pero son muchos.»"
+        }
+      },
+      "portrait": "/client/art/residents/timon-anime-v1.webp"
+    },
+    "greda": {
+      "id": "greda",
+      "name": "Greda",
+      "species": "dravak",
+      "role": "Medidora de Brumak",
+      "home_room": "ilmar_arr_pilar_medidas",
+      "description": "Greda es una dravak chaparrita y compacta, con plaquitas de piedra en los hombros. Vino de Brumak por una estación y lleva seis. Usa un banquito y no soporta una medida sin apuntar.",
+      "day": "Greda tensa un cordel y entrecierra un ojo. «Todos miden lo mismo de gruesos. Lo medí tres veces. No sé qué pensar, y eso a mí casi nunca me pasa.»",
+      "night": "Greda mide la sombra de la luna sobre el pilar, por si de noche cambia. No cambia.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "medidas": {
+          "label": "Preguntar por las medidas",
+          "text": "«Grueso: igual. En Brumak ninguna piedra se parece a su vecina.» Greda cierra el cuaderno con cuidado. «Yo solo mido. Pensar qué quiere decir se lo dejo a quien venga después.»"
+        },
+        "brumak": {
+          "label": "Preguntar por Brumak",
+          "text": "«Allá todo sube y aquí todo flota. Extraño el eco de las canteras.» Se acomoda en el banquito. «Pero no me voy hasta terminar, y cada vez que termino encuentro otro pilar.»"
+        },
+        "banquito": {
+          "label": "Preguntar por el banquito",
+          "text": "«Es una herramienta de precisión.» Greda te mira fijo. «No es porque no alcance.»"
+        }
+      },
+      "portrait": "/client/art/residents/greda-anime-v1.webp"
+    },
+    "velo_escucha": {
+      "id": "velo_escucha",
+      "name": "Velo",
+      "species": "vesperi",
+      "role": "Escucha de la Gruta del eco",
+      "home_room": "ilmar_arr_gruta_eco",
+      "description": "Velo es un vesperi de ojos grandes y manos quietas que vino de Velmora a oír el agua y se quedó. Habla bajito y escucha con todo el cuerpo.",
+      "day": "Velo levanta un dedo. «Baja la voz. No es secreto: es que aquí el agua repite, y luego uno se oye años.»",
+      "night": "Velo está sentado con los ojos cerrados junto a su lamparita. Sonríe cuando el agua repite algo que le gusta.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "gruta": {
+          "label": "Preguntar por la gruta",
+          "text": "«Tiene forma de caracol. Lo que entra da la vuelta y tarda en salir.» Velo ladea la cabeza. «Tengo una idea: se quedan los sonidos que se dijeron con ganas.»"
+        },
+        "velmora": {
+          "label": "Preguntar por Velmora",
+          "text": "«Allá la luz es poca y los oídos trabajan de más. Guardamos la memoria en cuentos dichos despacio.» Se encoge de hombros. «Vine a comprobar una exageración de marino. Sigo comprobándola.»"
+        },
+        "tarareo": {
+          "label": "Preguntar por el tarareo",
+          "text": "«Cierra los ojos; con los ojos abiertos uno oye peor.» Velo espera. «¿Lo oyes? Sube y baja, igual que el agua. Yo creo que alguien canta mientras trabaja, como cualquiera.»"
+        }
+      },
+      "portrait": "/client/art/residents/velo_escucha-anime-v1.webp"
+    },
+    "kiru": {
+      "id": "kiru",
+      "name": "Kiru",
+      "species": "felaryn",
+      "role": "Mensajera de pilar a pilar",
+      "home_room": "ilmar_arr_plat_puentes",
+      "description": "Kiru es una felaryn delgada, de cola larga, que cruza los puentes de cuerda corriendo. Lleva los recados en la cabeza, y a veces en la boca.",
+      "day": "Kiru frena con las cuatro patas sobre la cuerda. «¿Recado? Dímelo corto: de aquí al otro pilar se me olvida la mitad y me invento el resto.»",
+      "night": "Kiru cruza a oscuras sin mirar, guiándose por los cascabeles de las cuerdas.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "recados": {
+          "label": "Preguntar por los recados",
+          "text": "«Hoy llevé un \"sí\", dos \"ya voy\" y un \"dile que me devuelva la cuchara\".» Kiru se lame una pata. «La cuchara no aparece. Yo sospecho de los gaviotones.»"
+        },
+        "cuerdas": {
+          "label": "Preguntar por los puentes",
+          "text": "«El truco es no pensar en los pies. Los pies saben.» Mueve la cola a un lado y al otro. «Y la cola avisa antes de que te caigas. Tú no tienes cola; tú agárrate.»"
+        },
+        "noche": {
+          "label": "Preguntar qué se ve de noche",
+          "text": "«De noche veo cosas que ustedes no. Tentáculos largos, largos, subiendo por los pilares como enredaderas.» Kiru baja las orejas. «No hacen nada malo. Acomodan.»"
+        }
+      },
+      "portrait": "/client/art/residents/kiru-anime-v1.webp"
+    },
+    "capitan_remolino": {
+      "id": "capitan_remolino",
+      "name": "Capitán Remolino",
+      "species": "marevyn",
+      "role": "Patrón de la barca larga de Narevia",
+      "home_room": "ilmar_arr_embarcadero_norte",
+      "description": "El Capitán Remolino es un marevyn viejo, de barba trenzada, que lleva la barca larga entre Narevia y los Pilares. Entre viaje y viaje duerme en su hamaca, y da vueltas.",
+      "day": "El Capitán Remolino abre un ojo desde la hamaca. «Salimos cuando despierte. Ya desperté. Salimos después de la siesta.»",
+      "night": "El Capitán Remolino ronca al compás del agua. Su sombrero sube y baja.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "barca": {
+          "label": "Preguntar por la barca larga",
+          "text": "«Veinte bancos, un toldo y ningún apuro.» El capitán se acomoda el sombrero sin levantarse. «Va por el canal del este hasta el Patio de las barcas de Narevia. Sola me guarda el lugar.»"
+        },
+        "viaje": {
+          "label": "Preguntar por el viaje",
+          "text": "«El agua empieza verde y acaba azul. A medio camino hay un punto donde es de los dos colores, y ahí siempre me dan ganas de cantar.» Bosteza. «Solo llevo a quien ya bajó con guía. No es regla mía: es de Nácar, y con ella no se discute.»"
+        },
+        "siesta": {
+          "label": "Preguntar por la siesta",
+          "text": "«Un capitán descansado no choca.» Da media vuelta en la hamaca. «Llevo cuarenta inviernos sin chocar. Haz la cuenta.»"
+        }
+      },
+      "portrait": "/client/art/residents/capitan_remolino-anime-v1.webp"
     }
   },
   "stories": {
@@ -4364,6 +7157,34 @@
         }
       ],
       "source": "Guion Zona 2 CM-87"
+    },
+    "ilmar_amarres_cambiados": {
+      "id": "ilmar_amarres_cambiados",
+      "title": "Los amarres cambiados",
+      "premise": "En la Plataforma de los Pilares, cada mañana una cuerda amanece atada en otro pilar, con un moño de alga.",
+      "steps": [
+        {
+          "flag": "ilmar_arr_amarres",
+          "text": "Una cuerda gorda cambió de pilar; quien la ató le puso un moño de alga."
+        },
+        {
+          "flag": "ilmar_arr_cortina",
+          "text": "Una cortina de anémonas cierra un paso que ayer estaba abierto."
+        },
+        {
+          "flag": "ilmar_arr_surcos",
+          "text": "Bajo el pueblo, las anclas dejaron surcos y anémonas dobladas."
+        },
+        {
+          "flag": "ilmar_arr_patron",
+          "text": "Con Timón: las cuerdas pasan de pilares con flores a pilares pelones."
+        },
+        {
+          "flag": "ilmar_arr_misterio_cerrado",
+          "text": "Una jardinera de tentáculos largos cuida su jardín y abre la cortina."
+        }
+      ],
+      "source": "Guion Zona 3 CM-87"
     }
   }
 }
