@@ -69,6 +69,8 @@ class ArchipelagoTests(unittest.TestCase):
     self.assertNotRegex(text,r'(?i)^observas\b',(rid,target))
     self.assertNotIn(text.casefold().rstrip('.'),room['description'].casefold(),(rid,target))
 
+ def test_archipelago_descriptions_are_at_least_160_characters(self):
+  for rid in IDS:self.assertGreaterEqual(len(self.content.rooms[rid]['description']),160,rid)
  def test_tide_command_shortcuts_push_and_exact_canto(self):
   self.state['location']=IDS[1];self.now=6*3600
   self.act('marea');self.assertIn('baja',self.state['events'][0]['text'])
