@@ -181,3 +181,12 @@ class QualityTests(unittest.TestCase):
         self.assertFalse({'explore_all','victory_250','level_40'} & earned)
         self.s['visited'].append(rooms[-1])
         self.assertEqual([a['id'] for a in update(self.s, self.content, self.w)], ['explore_all'])
+
+    def test_wrong_direction_does_not_guess_or_reveal_unknown_place(self):
+        self.command('salir')
+        missing = 'arriba'
+        with self.assertRaises(RuleError) as error:
+            self.command(missing)
+        self.assertIn('No hay camino', str(error.exception))
+        self.assertIn('hogar (Hogar)', str(error.exception))
+        self.assertNotIn('Quisiste', str(error.exception))

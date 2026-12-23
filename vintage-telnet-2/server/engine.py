@@ -1183,6 +1183,17 @@ class Engine:
         actions.sort(key=lambda action:0 if action['id'] in story_ids or action['id'] in ('cobrar','examinar_criatura','buscar','combatir','acercarse','retirarse','calmar') or action['id'] in numen_prio else 1)
         return actions
 
+    def exit_summary(self,character,state,choices):
+        learned=self.known_neighbors(character,state).get(state['location'],{})
+        labels=[]
+        for choice in choices:
+            if choice['id']!='mover':continue
+            direction=choice['target']
+            rid=learned.get(direction)
+            name='Hogar' if rid==state['home'] else self.content.rooms.get(rid,{}).get('name')
+            labels.append(direction+(f" ({name})" if name else ''))
+        return 'Salidas: '+(', '.join(labels) or 'ninguna disponible')+'.'
+
     def parse_intent(self,character,world,intent):
         if intent.get('id')=='decir':return intent
         if 'text' not in intent:return intent
@@ -1222,6 +1233,11 @@ class Engine:
         elif typed=='x':typed='examinar'
         elif typed.startswith('x '):typed='examinar '+typed[2:].strip()
         choices=self.actions(character,world)
+        direction=typed.removeprefix('ir ').removeprefix('mover ')
+        direction={'n':'norte','s':'sur','e':'este','o':'oeste','ar':'arriba','ab':'abajo'}.get(direction,direction)
+        if not state['combat'] and direction in ('norte','sur','este','oeste','arriba','abajo'):
+            if not any(a['id']=='mover' and a.get('target')==direction for a in choices):
+                raise RuleError(f"No hay camino al {direction}. "+self.exit_summary(character,state,choices),409)
         if typed.isdigit():
             idx=int(typed)-1
             if 0<=idx<len(choices):
