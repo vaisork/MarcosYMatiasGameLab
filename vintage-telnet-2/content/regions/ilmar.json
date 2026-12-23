@@ -17,7 +17,7 @@
         "lluvia": "La lluvia dibuja anillos pequeños en el agua y moja las cuerdas.",
         "viento": "El viento llena las velas y empuja nubes claras sobre la bahía."
       },
-      "source": "Ampliación canónica Mar de Ilmar, zonas 1, 2 y 3 (2026-12-23)",
+      "source": "Ampliación canónica Mar de Ilmar, zonas 1, 2, 3 y 4 (2026-12-23)",
       "home": {
         "name": "Rincón del Nudo",
         "introduction": "Una cubierta seca entre barcas-casa, con una manta doblada y una lámpara protegida.",
@@ -100,6 +100,35 @@
             "Revisas entre las esponjas y solo encuentras a un camarón que estaba muy a gusto.",
             "Algo brilla junto al pilar. Era una burbuja, y ya se fue.",
             "Buscas alrededor del pilar y das la vuelta completa. Sigue siendo redondo."
+          ]
+        },
+        "ilmar_ul": {
+          "finds": [
+            {
+              "item": "luz_medusa",
+              "weight": 4,
+              "text": "Detrás de una piedra hay una lucecita suelta, medio dormida. Se deja guardar."
+            },
+            {
+              "item": "perla_marea",
+              "weight": 3,
+              "text": "En el fondo de una tinaja sin tapa brilla una perlita. Vuelves a tapar la tinaja, por si acaso."
+            },
+            {
+              "item": "material_estrella_canasta",
+              "weight": 2,
+              "text": "Una ramita de estrella canasta, de las que se les caen solas, quedó enredada en una esponja."
+            }
+          ],
+          "traces": [
+            "Una franja lisa cruza el lodo fino. Algo ancho pasó por aquí, sin pies.",
+            "Un frasco caído. Alguien lo enderezó: la marca del lodo está de lado y el frasco no.",
+            "Puntitos redondos en fila, del tamaño de una yema de dedo."
+          ],
+          "empty": [
+            "Buscas con el farol pegado al piso. Todo está en su lugar, que en Ul es lo normal.",
+            "Nada suelto. Aquí hasta el polvo parece acomodado.",
+            "No encuentras nada, pero te quedas con la sensación de que alguien ya barrió."
           ]
         }
       }
@@ -391,7 +420,23 @@
         "ilmar_tiro"
       ],
       "signals": [],
-      "actions": [],
+      "actions": [
+        {
+          "id": "ilmar_contar_latido",
+          "label": "Contarle a Tiro lo que se oye en la Escalera",
+          "text": "Le cuentas del latido lento, muy abajo, hacia el suroeste. Tiro deja el martillo. «¿Late? ¿Entonces está vivo y está ahí?» Mira su barca a medio hacer, y luego el montón de tablas. «Necesito una barca que aguante tormenta. Necesito… muchas tablas.»",
+          "requires_flags": [
+            "ilmar_ul_latido_oido"
+          ],
+          "forbids_flags": [
+            "ilmar_tiro_sabe_latido"
+          ],
+          "set_flags": [
+            "ilmar_tiro_sabe_latido"
+          ],
+          "journal": "Tiro ya sabe que algo late hacia el suroeste. Va a necesitar muchas tablas."
+        }
+      ],
       "wildlife_pool": []
     },
     "ilmar_nudo_pasarela": {
@@ -748,6 +793,22 @@
             "ilmar_oleana_punto_pilares"
           ],
           "journal": "Oleana borró una línea de puntos de su mapa: los Pilares ya tienen trazo firme."
+        },
+        {
+          "id": "ilmar_contar_ul",
+          "label": "Contarle a Oleana de Ul",
+          "text": "Le cuentas de la ciudad dormida, de los faroles y del velador de la escalera. Oleana borra otra línea de puntos y, en su lugar, dibuja una escalerita. «Queda una. Esa no la borro yo: esa me la tienes que traer con todo y tormenta.»",
+          "requires_flags": [
+            "ilmar_guardian_derrotado",
+            "ilmar_oleana_punto_pilares"
+          ],
+          "forbids_flags": [
+            "ilmar_oleana_punto_ul"
+          ],
+          "set_flags": [
+            "ilmar_oleana_punto_ul"
+          ],
+          "journal": "Oleana borró otra línea de puntos de su mapa y dibujó una escalerita: Ul ya tiene trazo firme."
         }
       ],
       "wildlife_pool": []
@@ -1181,7 +1242,9 @@
       "description": "Una cornisa de piedra bordea la boca de la cueva por encima de la marca más alta del mar. Las paredes brillan mojadas y pequeñas conchas se pegan a ellas como botones. Sientes un aire fresco que viene de adentro, con olor a piedra y agua. Un goteo suave hace eco lejos.",
       "dawn": "La bajamar descubre una escalera de charcos. Por cada peldaño baja un cangrejo de lado.",
       "dusk": "En la arena que deja la bajamar reluce una hilera de conchas. La última se levanta y se va andando.",
-      "focus": ["activity"],
+      "focus": [
+        "activity"
+      ],
       "day": "La luz entra por la boca de la cueva y dibuja ondas doradas en el techo mojado.",
       "night": "La entrada es una mancha negra; solo se oye el goteo y el mar que sube despacito afuera.",
       "return": "Vuelves a la entrada de la cueva, con su aire fresco, su goteo y sus conchitas brillantes.",
@@ -4126,11 +4189,13 @@
       },
       "exits": {
         "este": "ilmar_arr_escala_cuerda",
-        "oeste": "ilmar_arch_borde_arrecife"
+        "oeste": "ilmar_arch_borde_arrecife",
+        "sur": "ilmar_ul_estela_pilares"
       },
       "look": {
         "este": "Hacia el este cuelga una red enorme entre dos columnas.",
-        "oeste": "Hacia el oeste una última roca marca dónde el agua deja de ser honda."
+        "oeste": "Hacia el oeste una última roca marca dónde el agua deja de ser honda.",
+        "sur": "Hacia el sur el mar pierde el turquesa y se pone serio."
       },
       "arrivals": {},
       "npcs": [],
@@ -4145,6 +4210,13 @@
             "ilmar_zona3_abierta"
           ],
           "text": "El agua aquí es honda; hace falta una campana de aliento y una guía que conozca los pilares. Nácar espera en su balsa.",
+          "strict": true
+        },
+        "sur": {
+          "requires_flags": [
+            "ilmar_zona4_abierta"
+          ],
+          "text": "Hacia el sur el agua se pone de un azul que casi es negro. Nácar niega con la cabeza: «Allá es Ul. Primero se baja con Pabilo, por el Borde. Luego ya vienes cuando quieras».",
           "strict": true
         }
       },
@@ -6382,7 +6454,7 @@
       "name": "Borde de Ul",
       "region": "ilmar",
       "kind": "wilderness",
-      "description": "Es el último rincón del Jardín. Las anémonas se detienen en una línea, como si hubieran acordado no pasar. Más abajo el agua se queda sin luz y sin ruido: no se oye ni la propia campana. En el borde hay una piedra que el mar labró con paciencia, suave como jabón. Aquí hay que darse la vuelta, por ahora.",
+      "description": "Es el último rincón del Jardín. Las anémonas se detienen en una línea, como si hubieran acordado no pasar. Más abajo el agua se queda sin luz y sin ruido: no se oye ni la propia campana. En el borde hay una piedra que el mar labró con paciencia, suave como jabón. Arriba, amarrada a la última piedra, flota una balsa con la vela recogida.",
       "dawn": "El amanecer no baja hasta aquí; se queda arriba, mirando.",
       "day": "Ni un pez cruza la línea donde acaban las flores.",
       "dusk": "La oscuridad de abajo y la de la tarde se dan la mano.",
@@ -6397,11 +6469,170 @@
       },
       "exits": {
         "norte": "ilmar_arr_casa_payasos",
-        "oeste": "ilmar_arr_balcon_fondo"
+        "oeste": "ilmar_arr_balcon_fondo",
+        "sur": "ilmar_ul_puerta_honda"
       },
       "look": {
         "norte": "Hacia el norte una anémona grande bulle de peces rayados.",
-        "oeste": "Hacia el oeste el suelo se corta en un escalón sobre lo azul."
+        "oeste": "Hacia el oeste el suelo se corta en un escalón sobre lo azul.",
+        "sur": "Hacia el sur el agua se queda sin color, y muy abajo algo alumbra que no es sol."
+      },
+      "arrivals": {},
+      "npcs": [
+        "pabilo",
+        "quedita"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_ensenar_luz",
+          "label": "Enseñarle a Pabilo tu luz de medusa",
+          "text": "Subes a la balsa de la vela recogida. Pabilo huele tu luz antes de mirarla. «De la Bahía. Se le nota en lo verdecito. Llevas cargando una lámpara desde el principio del mar y no sabías. Así pasa con casi todo.» Pabilo mete la luz en un frasco con agua de mar y una hebra de alga viva, y te lo cuelga de la cintura. Te da además tres luces sueltas, envueltas en un trapo mojado. «Suelta, la luz se cansa. Con su alga y agua limpia cada día, no se apaga. No es magia: es que alguien la cuida.»",
+          "requires_items": {
+            "luz_medusa": 1
+          },
+          "give_items": {
+            "farol_ul": 1,
+            "luz_medusa": 3
+          },
+          "forbids_flags": [
+            "ilmar_ul_farol"
+          ],
+          "set_flags": [
+            "ilmar_ul_farol"
+          ],
+          "journal": "Pabilo te armó un farol de Ul: una luz de medusa con su alga y agua limpia. No se apaga mientras alguien la cuide."
+        },
+        {
+          "id": "ilmar_ul_pedir_luz",
+          "label": "Pedirle una luz a Pabilo",
+          "text": "Subes a la balsa de la vela recogida. Pabilo te mira las manos vacías. «¿No traes? No importa. Yo tampoco traía la primera vez, y mírame: tampoco la necesito.» Saca una luz de su tina. Pabilo mete la luz en un frasco con agua de mar y una hebra de alga viva, y te lo cuelga de la cintura. Te da además tres luces sueltas, envueltas en un trapo mojado. «Suelta, la luz se cansa. Con su alga y agua limpia cada día, no se apaga. No es magia: es que alguien la cuida.»",
+          "give_items": {
+            "farol_ul": 1,
+            "luz_medusa": 3
+          },
+          "forbids_flags": [
+            "ilmar_ul_farol"
+          ],
+          "set_flags": [
+            "ilmar_ul_farol"
+          ],
+          "journal": "Pabilo te armó un farol de Ul: una luz de medusa con su alga y agua limpia. No se apaga mientras alguien la cuide."
+        },
+        {
+          "id": "ilmar_ul_leccion_oido",
+          "label": "Aprender a escuchar con Quedita",
+          "text": "Quedita te tapa los ojos con las manos, que huelen a sal. «Oyes \"plic\" a tu derecha. Otra vez \"plic\" a tu derecha, igualito. Y luego \"tic-tic-tic\" a tu izquierda. ¿Dónde hay alguien?»",
+          "forbids_flags": [
+            "ilmar_ul_leccion_empezada"
+          ],
+          "set_flags": [
+            "ilmar_ul_leccion_empezada"
+          ]
+        },
+        {
+          "id": "ilmar_ul_oido_derecha",
+          "label": "Lección de Quedita: «A la derecha»",
+          "text": "Quedita se ríe sin hacer ruido, que es su manera. «La gota siempre cae igual y en el mismo lugar: la gota es la casa. Otra vez: ¿dónde hay alguien?»",
+          "requires_flags": [
+            "ilmar_ul_leccion_empezada"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_sabe_escuchar"
+          ]
+        },
+        {
+          "id": "ilmar_ul_oido_gotas",
+          "label": "Lección de Quedita: «En ningún lado, son puras gotas»",
+          "text": "Quedita se ríe sin hacer ruido, que es su manera. «La gota siempre cae igual y en el mismo lugar: la gota es la casa. Otra vez: ¿dónde hay alguien?»",
+          "requires_flags": [
+            "ilmar_ul_leccion_empezada"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_sabe_escuchar"
+          ]
+        },
+        {
+          "id": "ilmar_ul_oido_izquierda",
+          "label": "Lección de Quedita: «A la izquierda»",
+          "text": "Quedita te destapa los ojos, contenta. «Lo que suena siempre igual es la casa. Lo que cambia es alguien.» Pabilo gruñe desde su rincón: «Adivinar con trámites». Desde ahora puedes escuchar en cualquier rincón del mar.",
+          "requires_flags": [
+            "ilmar_ul_leccion_empezada"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_sabe_escuchar"
+          ],
+          "set_flags": [
+            "ilmar_ul_sabe_escuchar"
+          ],
+          "journal": "Lección de Quedita: lo que suena siempre igual es la casa; lo que cambia es alguien. Ya sabes escuchar."
+        },
+        {
+          "id": "ilmar_ul_bajar_primera",
+          "label": "Bajar con Pabilo y Quedita hasta la Puerta Honda",
+          "text": "Bajan los tres agarrados de la cuerda. El sol se queda arriba como una moneda. Pabilo, que ve, no dice nada; Quedita, que oye, tampoco. Abajo, muy lejos, una luz que no es sol sube y baja despacio. Tu farol empieza a servir.",
+          "requires_flags": [
+            "ilmar_ul_farol",
+            "ilmar_ul_sabe_escuchar"
+          ],
+          "forbids_flags": [
+            "ilmar_zona4_abierta"
+          ],
+          "set_flags": [
+            "ilmar_zona4_abierta"
+          ],
+          "next": "ilmar_ul_puerta_honda",
+          "journal": "Bajaste a Ul con Pabilo y Quedita. Ya conoces el camino de la Puerta Honda."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Donde acaban las anémonas y empieza lo oscuro.",
+      "exit_requirements": {
+        "sur": {
+          "requires_flags": [
+            "ilmar_zona4_abierta"
+          ],
+          "text": "Más abajo el agua se queda sin luz; hace falta una luz que no se apague y alguien que sepa escuchar. Arriba, en la balsa de la vela recogida, hay quien sabe de las dos cosas.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      },
+      "listen": {
+        "text": "El agua contra la última piedra. Y arriba, en la balsa, dos que discuten bajito y se entienden."
+      }
+    },
+    "ilmar_ul_estela_pilares": {
+      "id": "ilmar_ul_estela_pilares",
+      "name": "Estela de los Pilares",
+      "region": "ilmar",
+      "kind": "road",
+      "description": "La balsa deja atrás la última columna y el mar cambia de color bajo los troncos: de turquesa a azul marino, y luego a un azul que ya casi no es azul. Los pilares se van haciendo chiquitos a la espalda. Adelante, sobre el agua oscura, flota un anillo de balsas amarradas, cada una con su poste.",
+      "dawn": "El agua está lisa como plato y la estela de la balsa dura mucho sin borrarse.",
+      "day": "Un gaviotón sigue la balsa a ver si se cae algo de comer.",
+      "dusk": "Los pilares se pintan de naranja por un lado y las balsas de adelante empiezan a encender frascos.",
+      "night": "El anillo de balsas es un puñado de luces chicas flotando en lo negro.",
+      "rain": "La lluvia pica el agua y borra la raya que dejaba la balsa.",
+      "clear": "Se alcanzan a contar los postes del Farolar, uno por uno.",
+      "return": "La cuerda de la balsa rechina igual que la otra vez, y eso da confianza.",
+      "examine": {
+        "estela": "Una raya de espuma que se abre detrás de la balsa. Sobre el agua clara se borra pronto; sobre la oscura se queda un rato, pensándolo.",
+        "pilares lejanos": "Desde aquí son palitos clavados en el horizonte. Cuesta creer que arriba de ellos cabe un pueblo entero con cocina y todo.",
+        "agua que oscurece": "No está sucia ni revuelta: es que abajo hay mucho fondo y nada de arena que devuelva la luz. Los de la Plataforma le dicen la hoya."
+      },
+      "exits": {
+        "este": "ilmar_ul_agua_negra",
+        "sur": "ilmar_ul_farolar_amarre",
+        "norte": "ilmar_arr_primer_pilar"
+      },
+      "look": {
+        "este": "Hacia el este el agua es tan oscura que parece que alguien derramó un tintero.",
+        "sur": "Hacia el sur hay postes con frascos y balsas atadas en rueda.",
+        "norte": "Hacia el norte se levanta la primera columna, con su campana de aviso."
       },
       "arrivals": {},
       "npcs": [],
@@ -6409,12 +6640,2558 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Donde acaban las anémonas y empieza lo oscuro.",
+      "brief": "Mar abierto entre los Pilares y un anillo de balsas.",
       "exit_requirements": {},
       "one_way_exits": [],
+      "listen": {
+        "text": "La cuerda de la balsa, que rechina, y un gaviotón discutiendo solo."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "gavioton_palmas",
+          "text": "Un gaviotón planea sobre la balsa y mira tu almuerzo con mucho interés.",
+          "level": 39
+        }
+      ]
+    },
+    "ilmar_ul_agua_negra": {
+      "id": "ilmar_ul_agua_negra",
+      "name": "Agua negra",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "El mar aquí es liso y oscuro como tinta, sin una sola ola que lo arrugue. Justo debajo está la ciudad, aunque desde la balsa no se adivina. A un brazo de hondo asoma una boca redonda de piedra, ancha como un pozo, forrada de percebes: es la punta de una torre.",
+      "dawn": "La claridad del cielo no entra al agua: se queda encima, como aceite.",
+      "day": "Dos balsas de visita cruzan despacio, y sus remeros se asoman por la borda a cada rato.",
+      "dusk": "El agua se vuelve morada un momento y luego ya no tiene color.",
+      "night": "Allá abajo caminan luces chiquitas, de una calle a otra, sin apuro.",
+      "rain": "Cada gota de lluvia deja un anillo perfecto en lo oscuro.",
+      "clear": "Asomándote mucho, crees ver una línea recta allá abajo. Quizá un techo.",
+      "return": "El agua de tinta sigue igual de quieta; es tu balsa la que la despeina.",
+      "examine": {
+        "agua de tinta": "Metes la mano y sale limpia. No mancha: es transparente, solo que abajo no hay nada claro que mirar.",
+        "luces de abajo": "Son medusas, dicen en el Farolar, que van de un patio a otro. Hace años, desde arriba, la gente juraba que eran la luna reflejada.",
+        "boca de la torre": "Un brocal de piedra con peldaños por dentro. Cuando pasa una ola le sopla como a una botella, y la torre contesta con una nota larga."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_estela_pilares",
+        "este": "ilmar_ul_torre_hueca",
+        "sur": "ilmar_ul_farolar_frascos"
+      },
+      "look": {
+        "oeste": "Hacia el oeste el mar recupera su azul y se ve la estela de las balsas.",
+        "este": "Hacia el este un brocal de piedra se asoma a ras de agua.",
+        "sur": "Hacia el sur una repisa llena de frascos brilla sobre una balsa."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Agua de tinta, lisa, justo encima de la ciudad.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Una nota grave, larguísima, cada vez que pasa una ola: la torre, que suena como flauta."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "gavioton_palmas",
+          "text": "Un gaviotón camina por el brocal de la torre como si fuera suyo.",
+          "level": 39
+        }
+      ]
+    },
+    "ilmar_ul_torre_hueca": {
+      "id": "ilmar_ul_torre_hueca",
+      "name": "Torre hueca",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Una torre vacía por dentro, redonda, con peldaños de piedra que salen de la pared en espiral. Su boca casi toca la superficie, y por ella se baja como por un pozo, agarrado de una cuerda con nudos. Abajo, el agua llega a la cintura y el aire guardado huele a piedra mojada.",
+      "dawn": "Por la boca entra un redondel de claridad que apenas alcanza los primeros peldaños.",
+      "day": "Baja un visitante de espaldas, contando escalones en voz alta para no marearse.",
+      "dusk": "El redondel de arriba se pone naranja y luego se cierra como un ojo.",
+      "night": "La boca de la torre no se distingue del resto de lo oscuro; solo la cuerda dice dónde está.",
+      "rain": "La lluvia entra derecha por la boca y cae hasta abajo, como en una regadera altísima.",
+      "clear": "Una columna de luz verde baja por el hueco y se queda a medio camino, flotando.",
+      "return": "Tu mano encuentra la cuerda de nudos sin buscarla.",
+      "examine": {
+        "boca de la torre": "Vista desde abajo es una moneda de cielo. Los percebes le hicieron un borde de encaje.",
+        "peldaños": "Cada uno sale de la pared como un diente y está gastado en medio, de tantos pies. Ninguno se mueve.",
+        "silbido": "Cuando arriba pasa una ola, el aire de la torre sube y baja un poquito, y con él una nota grave que se siente en la panza."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_agua_negra",
+        "este": "ilmar_ul_patio_columnas",
+        "sur": "ilmar_ul_sotano_frio"
+      },
+      "look": {
+        "oeste": "Hacia el oeste, por arriba, se cuela el brillo liso de la superficie.",
+        "este": "Hacia el este el piso se cubre de arena fina y de bultos largos.",
+        "sur": "Hacia el sur unos escalones bajan a un agua que se siente más fría."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Una torre hueca por la que se baja como por un pozo.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "La torre entera zumba cuando arriba pasa una ola, y el zumbido te hace cosquillas en los dientes."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "cangrejo_castanuela",
+          "text": "Unas castañuelas suben por los peldaños, tropezando.",
+          "level": 39
+        },
+        {
+          "creature": "pez_linterna_timido",
+          "text": "Una lucecita lejos, en un peldaño. Ya no. Sí. Ya no.",
+          "level": 39
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_patio_columnas": {
+      "id": "ilmar_ul_patio_columnas",
+      "name": "Patio de las columnas acostadas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Un patio techado con el piso de arena fina. Las columnas no están de pie: descansan tendidas, una junto a otra, enteras, como gente tomando la siesta en fila. Nadie sabe si así las dejaron o si así las guardaron. Entre columna y columna, la arena tiene hoyitos redondos.",
+      "dawn": "De los hoyitos de la arena asoman cabecitas, de a una, a ver qué tal está el día.",
+      "day": "Un visitante pasa de puntitas, y medio patio se esconde a su paso.",
+      "dusk": "Las cabecitas se asoman todas, mirando hacia el mismo lado.",
+      "night": "La arena está lisa; cada quien duerme en su hoyo.",
+      "rain": "El goteo cae en la arena sin ruido y deja lunares oscuros.",
+      "clear": "Hay tan poco goteo que la arena se alisa sola.",
+      "return": "Las columnas siguen acostadas en el mismo orden; ninguna se ha volteado.",
+      "examine": {
+        "columnas acostadas": "Tienen estrías finas de punta a punta y ni una rajadura. Están acomodadas sobre troncos de piedra, para que no rueden.",
+        "arena fina": "Clara y suave como harina. Si la pisas despacio no se levanta; si corres, tardas un rato en volver a ver tus pies.",
+        "cabecitas": "Del tamaño de un dedo, con dos ojos atentos. Son anguilas jardineras: viven con medio cuerpo enterrado y son muy chismosas."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_torre_hueca",
+        "este": "ilmar_ul_dormidero",
+        "sur": "ilmar_ul_gradas"
+      },
+      "look": {
+        "oeste": "Hacia el oeste una pared curva sube hasta perderse.",
+        "este": "Hacia el este late una claridad muy tenue, pareja.",
+        "sur": "Hacia el sur unos escalones anchos se abren en media luna."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Columnas tendidas en la arena, como en siesta.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Fsss. Fsss. Muchas cosas pequeñas metiéndose a su casa al mismo tiempo."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "anguila_jardinera",
+          "text": "El piso tiene pestañas.",
+          "level": 39
+        },
+        {
+          "creature": "cangrejo_castanuela",
+          "text": "Entre dos columnas alguien ensaya un compás y no le sale.",
+          "level": 39
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_dormidero": {
+      "id": "ilmar_ul_dormidero",
+      "name": "Dormidero de las medusas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Un patio hondo y sin techo, de paredes lisas. Aquí cuelgan las medusas en hileras, de arriba abajo, con los hilos recogidos, y laten despacio todas juntas. La claridad que dan es poca y pareja, como la de una lamparita de cuarto. Hay que bajar con la campana y nadar sin patalear.",
+      "dawn": "Algunas medusas se sueltan de su hilera y se van flotando rumbo a la plaza.",
+      "day": "Quedan pocas colgadas: las más viejas, que duermen hasta tarde.",
+      "dusk": "Regresan de una en una y cada cual busca su mismo lugar.",
+      "night": "Las hileras están completas, y el patio entero sube y baja de brillo, muy despacio.",
+      "rain": "La lluvia de arriba mece las hileras de más alto, y ninguna se despierta.",
+      "clear": "Se ven todas las filas hasta el fondo, parejitas, como ropa tendida.",
+      "return": "El latido de luz sigue con la misma calma que traía.",
+      "examine": {
+        "filas de medusas": "Están colgadas de las cornisas con un solo hilo cada una. Hay un hueco vacío en la tercera fila: alguien se quedó de fiesta.",
+        "pulso de luz": "Prende y apaga tan despacio que, si lo sigues con la respiración, te da sueño. Los del Farolar dicen que es mejor que contar ovejas.",
+        "medusa despierta": "Una sola, más grande y de color ámbar, da vueltas entre las filas como quien revisa que todos estén tapados."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_patio_columnas",
+        "este": "ilmar_ul_puente_susurros"
+      },
+      "look": {
+        "oeste": "Hacia el oeste se adivinan bultos largos tendidos en la arena.",
+        "este": "Hacia el este un puente techado cruza de pared a pared."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un patio donde las medusas cuelgan dormidas.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Nada. Pero la luz sube y baja como si la sala respirara."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "medusa_farola",
+          "text": "Una luz se desprende de las demás y viene derechito a saludar.",
+          "level": 41
+        },
+        {
+          "creature": "pez_linterna_timido",
+          "text": "Una chispa se prende entre las filas dormidas y se apaga de pena.",
+          "level": 39
+        }
+      ],
       "combat_context": {
         "immersion": true,
         "current_every": 0
+      }
+    },
+    "ilmar_ul_puente_susurros": {
+      "id": "ilmar_ul_puente_susurros",
+      "name": "Puente de los susurros",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Un puente techado cruza por encima de una calle inundada. El barandal es bajo, de piedra pulida por muchas manos, y un pilar grueso lo sostiene desde el fondo. Aquí la voz viaja sola: lo que dices en una punta llega a la otra antes que tú, y te espera.",
+      "dawn": "Dos aprendices del Farolar se mandan recados de punta a punta y se ríen quedito.",
+      "day": "Un visitante prueba a decir su nombre y se queda oyendo cómo cruza.",
+      "dusk": "El puente guarda las últimas palabras del turno un momento, y luego las suelta.",
+      "night": "Nadie habla. El puente repite el agua, que es lo único que le cuentan.",
+      "rain": "Las gotas caen seguidas en la calle de abajo, y el puente las cuenta dos veces.",
+      "clear": "Con tan poco goteo, hasta el roce de tu manga cruza completo.",
+      "return": "Dices «ya vine» y el otro extremo te contesta lo mismo.",
+      "examine": {
+        "barandal": "Está liso y tibio donde se apoya la gente. Alguien del Farolar le amarró un listón para marcar la mitad exacta.",
+        "calle de abajo": "Quedó toda bajo el agua, con sus puertas cerradas. Tu farol alcanza a tocar un escalón y una jardinera; lo demás se lo imagina uno.",
+        "pilar del puente": "Baja derecho hasta perderse. Pegado a él, el agua hace un murmullo distinto, como si repasara una lección."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_dormidero",
+        "este": "ilmar_ul_plaza_medusas",
+        "sur": "ilmar_ul_fuente_gotas"
+      },
+      "look": {
+        "oeste": "Hacia el oeste una claridad muy suave sube y baja, como si algo respirara.",
+        "este": "Hacia el este brillan tantas luces juntas que parece fiesta.",
+        "sur": "Hacia el sur, bajo el pilar, unos peldaños se hunden en lo oscuro."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_oir_gotas",
+          "label": "Escuchar lo que repite el agua",
+          "text": "Debajo del puente el agua repite algo que no es tuyo: siete notas, siempre las mismas, una un poquito tarde. Vienen de abajo del pilar, donde hay unos peldaños que nadie pisa. Abajo, alguien deja de afinar. «¿Me oíste desde el puente? Entonces sí está tarde la cuarta. Lo sabía.»",
+          "requires_species": [
+            "vesperi"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_escalera_puente"
+          ],
+          "set_flags": [
+            "ilmar_ul_escalera_puente"
+          ],
+          "journal": "Tu oído vesperi siguió siete notas bajo el Puente de los susurros hasta unos peldaños que bajan a la fuente."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un puente techado donde la voz llega antes que uno.",
+      "exit_requirements": {
+        "sur": {
+          "requires_flags": [
+            "ilmar_ul_escalera_puente"
+          ],
+          "text": "Debajo del puente el agua repite algo. No alcanzas a separar qué.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Tu respiración, que regresa del otro lado un momento después, como si alguien te remedara con cariño."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "cangrejo_castanuela",
+          "text": "El puente repite un clac-clac que alguien toca mal, allá abajo.",
+          "level": 39
+        },
+        {
+          "creature": "calamar_capa",
+          "text": "Una sábana oscura cruza bajo el barandal, sin viento que la lleve.",
+          "level": 41
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_plaza_medusas": {
+      "id": "ilmar_ul_plaza_medusas",
+      "name": "Plaza de las Medusas",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Una plaza redonda y sin techo se abre entre fachadas de piedra con las puertas cerradas. Miles de medusas la llenan de arriba abajo, cada una con su lucecita ámbar, turquesa o blanca, y flotan tan juntas que parecen faroles colgados para una fiesta que nadie canceló. En la orilla hay bancas labradas, cubiertas de coral bajito.",
+      "dawn": "Las medusas de más abajo empiezan a subir, perezosas, como quien se estira al despertar.",
+      "day": "Tres visitantes miran desde una banca, con la campana en las rodillas y la boca abierta.",
+      "dusk": "Las luces se van juntando en el centro, despacio, igual que la gente al final de un baile.",
+      "night": "Queda toda la plaza para ti. Las medusas suben, bajan y no hacen caso de nadie.",
+      "rain": "Arriba llueve: lo sabes porque las medusas de hasta arriba se hunden un poquito, todas a la vez.",
+      "clear": "En agua tan clara se alcanza a contar las fachadas de enfrente, con sus dinteles derechitos.",
+      "return": "La plaza te recibe igual que siempre: con todas las luces prendidas y sin preguntar nada.",
+      "examine": {
+        "medusas": "Cada una late a su ritmo. De cerca se les ve el borde rizado, como holán de vestido. Ninguna pica: te rozan el brazo y dejan un cosquilleo tibio.",
+        "plaza redonda": "El piso es de losas en anillos, del centro hacia afuera, como cuando cae una piedra al agua. Desde el Balcón del fondo esto se ve como una sola luz lejana.",
+        "bancas de piedra": "Tienen el respaldo gastado justo donde se recarga una espalda. El coral les creció alrededor y dejó libre el asiento, muy considerado."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_puente_susurros",
+        "este": "ilmar_ul_puerta_honda",
+        "sur": "ilmar_ul_casa_mosaico"
+      },
+      "look": {
+        "oeste": "Hacia el oeste un puente techado se pierde en lo oscuro.",
+        "este": "Hacia el este un arco altísimo deja ver el último azul.",
+        "sur": "Hacia el sur una puerta baja da a una casa donde el agua apenas cubre el piso."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Una plaza redonda llena de medusas encendidas.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Nada. Miles de luces y ni un ruido. Así suena la nieve, dicen los de las Cumbres."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "medusa_farola",
+          "text": "De entre miles, una medusa grande escoge tu farol y se viene para acá.",
+          "level": 41
+        }
+      ],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      }
+    },
+    "ilmar_ul_puerta_honda": {
+      "id": "ilmar_ul_puerta_honda",
+      "name": "Puerta Honda",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Un arco de piedra más alto que un mástil se abre en la pared de la hoya, forrado de esponjas gordas que lo redondean como cojines. De este lado todavía hay azul; del otro, el agua parece tinta, y el frasco que llevas colgado empieza por fin a servir de algo. Alguien talló el umbral con olas chiquitas, gastadas de tanto pasar el mar.",
+      "dawn": "Arriba amanece, pero aquí solo se nota en que las esponjas se ponen un poco más naranjas.",
+      "day": "Bajan dos visitantes agarrados de la cuerda, saludan con la mano y cruzan el arco en fila.",
+      "dusk": "Las últimas canastas del turno suben rozando la piedra clave.",
+      "night": "No baja nadie. El arco se queda solo con el reflejo de tu farol, que tiembla.",
+      "rain": "La lluvia de arriba llega convertida en un temblor finito de la cuerda de bajada.",
+      "clear": "Con el agua limpia se distingue el arco entero, desde el piso hasta la piedra de arriba.",
+      "return": "Pasas otra vez la mano por las olas del umbral, como quien toca madera.",
+      "examine": {
+        "arco": "Los bloques están tan bien ajustados que no cabe una uña entre ellos. Nadie del Farolar sabe decir quién los puso; lo cuentan tranquilos y siguen bajando.",
+        "esponjas": "Son amarillas, naranjas y moradas. Si aprietas una con el dedo te devuelve el empujón, despacito. En la más gorda vive un camarón que te mira con desconfianza.",
+        "último rayo de sol": "Un solo hilo de claridad alcanza a bajar hasta aquí y se acaba justo en el umbral, como si supiera que hasta ahí le toca. Del otro lado alumbra tu frasco."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_plaza_medusas",
+        "sur": "ilmar_ul_cupula_seca",
+        "norte": "ilmar_arr_borde_ul"
+      },
+      "look": {
+        "oeste": "Hacia el oeste miles de lucecitas suben y bajan sin prisa.",
+        "sur": "Hacia el sur una bóveda redonda guarda un resplandor quieto, de lámparas.",
+        "norte": "Hacia el norte el agua aclara y asoman las últimas anémonas del Jardín."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un arco enorme y mullido, donde el azul se vuelve tinta.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Tu campana, y detrás, nada. Una nada muy grande y muy tranquila."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "pez_linterna_timido",
+          "text": "Una lucecita se asoma por el arco, te ve y se apaga colorada.",
+          "level": 39
+        },
+        {
+          "creature": "medusa_farola",
+          "text": "Una medusa del tamaño de un sombrero viene del lado oscuro, a ver quién llegó.",
+          "level": 41
+        }
+      ],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      }
+    },
+    "ilmar_ul_farolar_amarre": {
+      "id": "ilmar_ul_farolar_amarre",
+      "name": "Amarre del Farolar",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Aquí empieza el anillo de balsas. Cada una va atada a la vecina con nudos flojos, de los que se deshacen de un jalón, y lleva su poste con un frasco colgado. En cada frasco hay un nombre pintado: el de quien vino a mirar la ciudad en este turno. Los de adentro dejan lugar para la balsa que llega.",
+      "dawn": "Los del turno nuevo amarran sus balsas hablando bajito, para no despertar a los del turno viejo.",
+      "day": "Hay balsas de los tres pueblos, atadas sin orden de pueblo: como fueron llegando.",
+      "dusk": "Alguien recorre los postes cambiando el agua de cada frasco.",
+      "night": "Los frascos alumbran sus nombres y el anillo entero se mece a un mismo compás.",
+      "rain": "La lluvia cae en las tablas, y cada frasco tiene su techito de hoja de palma.",
+      "clear": "Los postes se reflejan en el agua oscura, larguísimos.",
+      "return": "Tu balsa encuentra su hueco entre las otras, como si se lo hubieran guardado.",
+      "examine": {
+        "postes": "Son varas de caña gruesa, cada una clavada en su balsa. Algunas tienen rayitas: una por cada turno que su dueño ha venido.",
+        "frascos encendidos": "Dentro de cada uno flota una luz de medusa con su hebra de alga. Todos alumbran parecido, pero cada dueño jura que el suyo es más bonito.",
+        "nudos de visita": "Se llaman así porque no aprietan. Quien se va jala la punta y su balsa queda libre, sin desbaratar el anillo de los demás."
+      },
+      "exits": {
+        "este": "ilmar_ul_farolar_frascos",
+        "norte": "ilmar_ul_estela_pilares",
+        "sur": "ilmar_ul_farolar_plaza"
+      },
+      "look": {
+        "este": "Hacia el este una repisa larga está llena de frascos vacíos y tapados.",
+        "norte": "Hacia el norte el agua clarea y se ven los Pilares, lejos.",
+        "sur": "Hacia el sur cuelga un farol más grande que los demás, sobre unas bancas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "La entrada al anillo de balsas, con postes y frascos.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Tablas que crujen bajito. Aquí hasta las tablas hablan quedo."
+      }
+    },
+    "ilmar_ul_farolar_frascos": {
+      "id": "ilmar_ul_farolar_frascos",
+      "name": "Taller de frascos",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Una balsa con techo de palma y repisas por los cuatro lados. Aquí se arman los faroles de visita: frascos lavados, hebras de alga viva en un balde y una tina donde descansan las luces antes de entrar a su casa nueva. Media repisa tiene dueña: está llena de frascos tapados y vacíos, cada uno con su etiqueta.",
+      "dawn": "Alguien enjuaga frascos en una tina y los pone a escurrir boca abajo.",
+      "day": "Chispa ordena su media repisa y regaña a quien se acerca demasiado.",
+      "dusk": "Las luces de la tina se van prendiendo solas, una por una.",
+      "night": "El taller está recogido; solo brilla la tina, donde las luces duermen juntas.",
+      "rain": "El techo de palma gotea en tres lugares, y hay un frasco puesto debajo de cada gotera.",
+      "clear": "Los frascos limpios se secan sobre las tablas y cada uno hace un circulito de luz.",
+      "return": "Huele a alga fresca y a agua de mar recién cambiada, igual que siempre.",
+      "examine": {
+        "frascos vacíos": "Están boca abajo sobre una tabla con agujeros. Cada uno espera su luz, su alga y un nombre pintado.",
+        "hebras de alga": "Verdes y vivas, en un balde de agua limpia. Una hebra por frasco: la luz se entretiene con ella y no se cansa.",
+        "frascos de sonidos": "Media repisa de frascos tapados y, al parecer, vacíos. Las etiquetas dicen «plic», «plic más grande», «tabla que cruje» y «NO ABRIR: estornudo»."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_farolar_amarre",
+        "norte": "ilmar_ul_agua_negra",
+        "sur": "ilmar_ul_farolar_escucha"
+      },
+      "look": {
+        "oeste": "Hacia el oeste llegan y se van las balsas, junto a los postes de la entrada.",
+        "norte": "Hacia el norte el agua es lisa y de un negro limpio.",
+        "sur": "Hacia el sur una pértiga larguísima baja al agua desde una balsa quieta."
+      },
+      "arrivals": {},
+      "npcs": [
+        "chispa"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Una balsa techada llena de frascos, algas y luces en reposo.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Chispa, respirando por la boca de tanto concentrarse."
+      }
+    },
+    "ilmar_ul_sotano_frio": {
+      "id": "ilmar_ul_sotano_frio",
+      "name": "Sótano frío",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Unos escalones abajo de la torre el agua se pone helada de golpe, como si alguien hubiera dejado abierta una ventana al invierno. Es un cuarto bajo, de bóveda chata, con una costra blanca en las paredes. El muro del este vibra muy quedito: si pegas la oreja, zumba.",
+      "dawn": "El frío es el mismo que anoche; aquí el día no entra a opinar.",
+      "day": "Un visitante entra, dice «ay» muy bajito y se sale.",
+      "dusk": "Alguien del Farolar deja una cobija doblada en el escalón, por si acaso.",
+      "night": "En tanto silencio se nota mejor el zumbido de la pared.",
+      "rain": "El goteo se apura, y cada gota que cae en lo helado suena más aguda.",
+      "clear": "El agua está tan quieta que el frío se acomoda en capas: tibio arriba, hielo en los tobillos.",
+      "return": "Los tobillos te avisan dónde estás antes que los ojos.",
+      "examine": {
+        "agua helada": "Te sube por las piernas como calcetín mojado. No hace daño; nada más convence a casi todos de irse pronto.",
+        "muro que zumba": "Con la palma abierta se siente un temblorcito parejo, como cuando alguien tararea con la boca cerrada del otro lado de una puerta.",
+        "costra de sal": "Blanca y rasposa. Alguien dibujó en ella una carita tiritando, y otro le añadió una bufanda."
+      },
+      "exits": {
+        "este": "ilmar_ul_gradas",
+        "norte": "ilmar_ul_torre_hueca",
+        "sur": "ilmar_ul_pozo_cuerdas"
+      },
+      "look": {
+        "este": "Hacia el este solo hay muro, y el muro vibra.",
+        "norte": "Hacia el norte suben escalones hacia el hueco de una torre.",
+        "sur": "Hacia el sur el agua se aclara y cuelgan cuerdas desde muy arriba."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_aguantar_frio",
+          "label": "Quedarse en el agua helada",
+          "text": "Donde otros se salen tiritando, tú te quedas y pones la espalda en el muro que zumba. Tus placas lo entienden: no es agua, es voz. Del otro lado hay un lugar donde un suspiro viaja lejos, y entre dos piedras hay una rendija por la que cabe alguien bajo y compacto.",
+          "requires_species": [
+            "dravak"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_muro_gradas"
+          ],
+          "set_flags": [
+            "ilmar_ul_muro_gradas"
+          ],
+          "journal": "Aguantaste el frío del Sótano y hallaste, entre dos piedras, una rendija que da a las Gradas del silencio."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un cuarto bajo con agua helada y un muro que zumba.",
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_ul_muro_gradas"
+          ],
+          "text": "El muro zumba. El agua está tan fría que nadie se queda a averiguar por qué.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Tus dientes. Y debajo, un murmullo que no viene del agua sino de la piedra."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "cangrejo_castanuela",
+          "text": "Un clac-clac tirita en el rincón: hasta a él le da frío.",
+          "level": 39
+        },
+        {
+          "creature": "pez_linterna_timido",
+          "text": "Glup. Una lucecita se asoma al agua helada y se arrepiente.",
+          "level": 39
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_gradas": {
+      "id": "ilmar_ul_gradas",
+      "name": "Gradas del silencio",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Escalones anchos, en media luna, bajan hasta un piso redondo del tamaño de una era. El techo tiene forma de concha abierta y recoge todo lo que suena abajo. Lo que se dice en el centro, aunque sea un suspiro, se oye completo en la última grada. Nadie sabe qué se decía aquí; algo que valía la pena oír bien.",
+      "dawn": "Un aprendiz se para en el centro y dice «uno» muy quedito; arriba, otro levanta la mano.",
+      "day": "En las gradas hay visitantes sentados, esperando a que alguien se anime a pasar al centro.",
+      "dusk": "Alguien canta dos notas desde abajo, y las gradas completas se quedan sin moverse.",
+      "night": "El piso redondo está vacío, y aun así dan ganas de guardar compostura.",
+      "rain": "Cada gota que cae en el centro suena como si hubiera caído junto a tu oreja.",
+      "clear": "Hay tanta calma que se oye el roce de tu ropa desde el otro lado.",
+      "return": "Te sientas en la misma grada de la otra vez, que ya conoce tu peso.",
+      "examine": {
+        "gradas": "Lisas, con el filo redondeado. Cabe mucha gente. Entre dos piedras de la orilla oeste hay una rendija por donde sale aire frío.",
+        "centro": "Una losa redonda marca el lugar exacto. Si te paras ahí y hablas, sientes que la voz te sale más grande de lo que es.",
+        "techo en forma de concha": "Tiene costillas de piedra, como abanico. Junta los ruidos y los reparte parejo a todas las gradas, sin preferencias."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_sotano_frio",
+        "norte": "ilmar_ul_patio_columnas"
+      },
+      "look": {
+        "oeste": "Hacia el oeste solo hay piedra, y entre dos bloques, una rendija.",
+        "norte": "Hacia el norte la arena fina guarda bultos largos y acostados."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Gradas en media luna frente a un piso redondo.",
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_ul_muro_gradas"
+          ],
+          "text": "Entre dos piedras hay una rendija. Sale aire helado.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un suspiro tuyo, de hace rato, que apenas va llegando arriba."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "pulpo_imitador",
+          "text": "Desde la última grada alguien te remeda el paso, casi bien.",
+          "level": 40
+        },
+        {
+          "creature": "camaron_tronador",
+          "text": "Una pinza gorda se asoma por el filo de un escalón.",
+          "level": 40
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_cuarto_sereno": {
+      "id": "ilmar_ul_cuarto_sereno",
+      "name": "Cuarto del Sereno",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Un cuarto chico junto al salón de la escalera, con la puerta de la altura de un niño. Tiene una fuente del tamaño de un lavamanos, con su canalito de agua. En la pared hay rayas hechas con concha, una arriba de otra, cada vez más separadas. Todo está limpio, y no hay nada más: aquí no hace falta nada más.",
+      "dawn": "El cuarto huele a agua limpia; alguien pasó hace poco a ver su fuente.",
+      "day": "No entra casi nadie: a los grandes no les da la puerta y a los chicos les da pena.",
+      "dusk": "Una medusa chica se asoma a la puerta, mira la fuente y se va.",
+      "night": "La fuente gotea sola, sin prisa, como reloj que nadie tiene que oír.",
+      "rain": "El goteo de afuera se apura; el de la fuente chica sigue a su paso.",
+      "clear": "En tanta calma se oye cómo se llena, gota a gota, el hueco de la fuente.",
+      "return": "Te agachas para pasar, igual que la otra vez.",
+      "examine": {
+        "fuente chica": "De piedra clara, con el borde gastado. Del pico cae una gota cada tanto. El canalito que sale de ella corre hacia las calles.",
+        "hueco como taza": "En el fondo de la fuente hay un hueco redondo y liso, del tamaño de una taza. Algo vivió ahí hace muchísimo, y cabía.",
+        "rayas en la pared": "Cada raya queda un poco más arriba que la anterior. Las de abajo están a la altura de tu tobillo; la última, más alta que la puerta. Alguien fue creciendo aquí."
+      },
+      "exits": {
+        "sur": "ilmar_ul_escalera_honda"
+      },
+      "look": {
+        "sur": "Hacia el sur están las columnas del salón y la escalera."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Un cuartito con una fuente muy chica y rayas en la pared.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Una gota que cae en la fuente chica. Suena a casa."
+      },
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_fuente_gotas": {
+      "id": "ilmar_ul_fuente_gotas",
+      "name": "Fuente de las siete gotas",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Una fuente redonda ocupa el centro de un patio techado. Tiene siete picos de piedra, y de cada uno cae una gota sobre algo distinto: agua, laja, concha, barro. Cada gota da su nota. Alguien acomodó conchas bajo los picos, a distintas alturas, y las mueve un pelito cada día hasta que suenen bien.",
+      "dawn": "Gotera prueba las siete gotas una por una, con la oreja pegada al brocal.",
+      "day": "Los visitantes se sientan alrededor y siguen el compás con un dedo.",
+      "dusk": "Gotera mueve una concha apenas, y la nota cambia como quien se aclara la garganta.",
+      "night": "Las siete gotas siguen tocando para nadie, que es cuando mejor les sale.",
+      "rain": "El goteo del techo se mete en la música y Gotera pone los ojos en blanco.",
+      "clear": "Sin más ruido que el suyo, la fuente suena casi a canción.",
+      "return": "La fuente va por la misma parte donde la dejaste.",
+      "examine": {
+        "fuente": "Un brocal ancho de piedra clara, con el borde redondeado por tantos codos. El agua de adentro tiembla en siete lugares.",
+        "siete picos": "Tienen forma de cabeza de pez, con la boca abierta. Del cuarto pico la gota sale un instante después que las demás.",
+        "conchas afinadas": "Están calzadas con piedritas para quedar a la altura justa. Una tiene pintada una raya: «no tocar, ya quedó»."
+      },
+      "exits": {
+        "este": "ilmar_ul_casa_mosaico",
+        "norte": "ilmar_ul_puente_susurros"
+      },
+      "look": {
+        "este": "Hacia el este una puerta baja deja ver un piso que brilla bajo el agua.",
+        "norte": "Hacia el norte unos peldaños suben pegados a un pilar."
+      },
+      "arrivals": {},
+      "npcs": [
+        "gotera"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_gotas_pregunta",
+          "label": "Probar el oído con Gotera",
+          "text": "Gotera te sienta en el brocal. «Cierra los ojos. Tres de mis gotas: la que cae en agua hace \"plic\". La que cae en piedra hace \"toc\". La que cae en concha hace \"tin\". Ahora te las toco juntas y una se queda callada… \"plic\", \"tin\". \"Plic\", \"tin\". ¿Cuál se calló?»",
+          "forbids_flags": [
+            "ilmar_ul_gotas_empezado"
+          ],
+          "set_flags": [
+            "ilmar_ul_gotas_empezado"
+          ]
+        },
+        {
+          "id": "ilmar_ul_gotas_agua",
+          "label": "Acertijo de las gotas: «La del agua»",
+          "text": "Gotera hace \"toc\" con el nudillo en tu frente, suavecito. «Esta. Esta es la que faltaba. Otra vez.»",
+          "requires_flags": [
+            "ilmar_ul_gotas_empezado"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_oido_afinado"
+          ]
+        },
+        {
+          "id": "ilmar_ul_gotas_concha",
+          "label": "Acertijo de las gotas: «La de la concha»",
+          "text": "Gotera hace \"toc\" con el nudillo en tu frente, suavecito. «Esta. Esta es la que faltaba. Otra vez.»",
+          "requires_flags": [
+            "ilmar_ul_gotas_empezado"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_oido_afinado"
+          ]
+        },
+        {
+          "id": "ilmar_ul_gotas_piedra",
+          "label": "Acertijo de las gotas: «La de la piedra»",
+          "text": "«Esa.» Gotera abre los ojos, satisfecha. «Faltaba el \"toc\". Quien oye lo que falta ya oye de verdad.» Desde ahora, cuando escuches a una criatura en lo oscuro, sabrás también qué está preparando.",
+          "requires_flags": [
+            "ilmar_ul_gotas_empezado"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_oido_afinado"
+          ],
+          "set_flags": [
+            "ilmar_ul_oido_afinado"
+          ],
+          "journal": "Gotera te afinó el oído: al escuchar en lo oscuro, también sabes qué prepara la criatura."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Una fuente de siete picos que casi toca una canción.",
+      "exit_requirements": {
+        "norte": {
+          "requires_flags": [
+            "ilmar_ul_escalera_puente"
+          ],
+          "text": "Unos peldaños suben hacia lo oscuro. Nadie los pisa.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Plic, toc, tin, y cuatro más. Casi una canción; le falta decidirse."
+      },
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_casa_mosaico": {
+      "id": "ilmar_ul_casa_mosaico",
+      "name": "Casa del mosaico",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Una casa de techo bajo con un solo cuarto grande. El piso está hecho de piedritas de colores, miles, bajo un palmo de agua clara. Con el farol de los pies se adivinan formas que se mueven cuando tú te mueves, pero no alcanza para saber qué son. Las paredes no tienen adorno: aquí todo lo dijeron en el suelo.",
+      "dawn": "Un visitante recorre la orilla del cuarto con el farol pegado al suelo, sin pisar el centro.",
+      "day": "Hay tres personas en cuclillas discutiendo, en susurros, si aquello es una cola o una ola.",
+      "dusk": "El último del turno se despide del piso con una inclinación de cabeza.",
+      "night": "El agua del suelo no tiene ni una arruga, y las piedritas esperan.",
+      "rain": "Las gotas del techo hacen temblar el dibujo, que por un momento parece nadar.",
+      "clear": "Con el agua tan quieta, las piedritas de la orilla se ven de una en una.",
+      "return": "Entras pisando por la orilla, como se entra a una casa con el piso recién trapeado.",
+      "examine": {
+        "piso de piedritas": "Cada piedrita es del tamaño de una uña, cortada a mano. Hay azules, verdes y doradas. Las formas se alcanzan a medio ver; haría falta mucha más luz.",
+        "orilla del piso": "Una cenefa de olas blancas da la vuelta al cuarto. Está completa: no le falta ni una piedra.",
+        "agua clara": "Tan limpia que parece que no hay. Solo la notas porque tu farol se dobla al entrar en ella."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_fuente_gotas",
+        "este": "ilmar_ul_cupula_seca",
+        "norte": "ilmar_ul_plaza_medusas",
+        "sur": "ilmar_ul_umbral_losa"
+      },
+      "look": {
+        "oeste": "Hacia el oeste suena un goteo ordenado, casi con ritmo.",
+        "este": "Hacia el este hay luz de frascos y olor a caldo.",
+        "norte": "Hacia el norte la puerta da a un resplandor de muchas luces chicas.",
+        "sur": "Hacia el sur un muro termina en una losa más alta que tú."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_luz_mosaico",
+          "label": "Destapar una luz aquí",
+          "text": "La luz se riega por el piso y el piso despierta. Son peces. Cientos, hechos de piedritas azules, verdes y doradas, nadando todos hacia el mismo lado. En medio hay una espiral blanca, y los peces le dan la vuelta.",
+          "requires_items": {
+            "luz_medusa": 1
+          },
+          "consume_items": {
+            "luz_medusa": 1
+          },
+          "forbids_flags": [
+            "ilmar_ul_maravilla_mosaico"
+          ],
+          "set_flags": [
+            "ilmar_ul_maravilla_mosaico"
+          ],
+          "journal": "Maravilla a la luz: el piso de la Casa del mosaico es un cardumen de piedritas que da vueltas a una espiral blanca."
+        },
+        {
+          "id": "ilmar_ul_ver_mosaico",
+          "label": "Mirar sin luz",
+          "text": "Ves los peces, todos, y la espiral. Los colores no: los colores te los va a tener que contar alguien. Dicen que vale la pena gastar una luz, aunque a ti no te haga falta.",
+          "requires_species": [
+            "felaryn"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_maravilla_mosaico"
+          ],
+          "set_flags": [
+            "ilmar_ul_maravilla_mosaico"
+          ],
+          "journal": "Maravilla en gris: tus ojos felaryn vieron el cardumen de piedritas de la Casa del mosaico y su espiral."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Una casa con el piso de piedritas bajo agua clara.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "El agua, que aquí pisa suave, como en casa ajena."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "pulpo_imitador",
+          "text": "Oyes tu propia campana. Tú no la tocaste.",
+          "level": 40
+        },
+        {
+          "creature": "calamar_capa",
+          "text": "Un flap suave cruza sobre el piso de piedritas.",
+          "level": 41
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_cupula_seca": {
+      "id": "ilmar_ul_cupula_seca",
+      "name": "Cúpula Seca",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Una cúpula enorme guardó su aire, como un tazón puesto boca abajo. En la orilla el agua llega a la rodilla; al centro hay un tablado seco con bancas y frascos encendidos en fila. Aquí descansan las visitas: se come algo, se cambia el agua de los faroles y se dejan las cosas para la bajada siguiente. Nadie duerme aquí: al acabar el turno, todos suben.",
+      "dawn": "Los primeros en bajar dejan sus bultos en el tablado y se sacuden como perros mojados.",
+      "day": "Hay gente comiendo en las bancas, con los pies colgando y la voz bajita por puro respeto.",
+      "dusk": "Los del turno recogen sus campanas y se despiden de la cúpula con la mano.",
+      "night": "No hay nadie. Los frascos del tablado alumbran un montón de cosas que esperan a sus dueños.",
+      "rain": "La lluvia tamborilea muy arriba, del otro lado de la piedra, y la cúpula la convierte en arrullo.",
+      "clear": "La gota del techo cae lenta, y entre una y otra cabe un pensamiento completo.",
+      "return": "El tablado cruje bajo tus pies con el mismo crujido de la otra vez.",
+      "examine": {
+        "sandalias": {
+          "text": "Los visitantes dejan aquí sus cosas donde caen y suben a dormir al Farolar. Pero las sandalias están en parejas, alineadas por tamaño, y los frascos, tapados. La olla que alguien dejó destapada tiene encima una manta de alga. Nana Cobija lo dijo arriba: «Un ladrón se lleva las sandalias. Este las acomoda. Y me arropó la olla».",
+          "flag": "ilmar_ul_arropados"
+        },
+        "olla arropada": "Es la olla de Nana, la del caldo de ayer. Alguien la tapó con una manta de alga bien remetida por los lados, como se arropa a un niño que se destapa.",
+        "techo de la cúpula": "Sube tan alto que tu farol no lo alcanza. Lo adivinas por las gotas, que tardan en caer, y por tu voz, que regresa redonda."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_casa_mosaico",
+        "norte": "ilmar_ul_puerta_honda",
+        "sur": "ilmar_ul_calle_ventanas"
+      },
+      "look": {
+        "oeste": "Hacia el oeste un escalón baja a un cuarto con el piso lleno de piedritas.",
+        "norte": "Hacia el norte el agua se hace honda y, al fondo, se recorta un arco.",
+        "sur": "Hacia el sur empieza una calle larga con repisas a los lados."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Una cúpula con aire, un tablado seco y frascos encendidos.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Una gota que cae siempre en la misma olla. Y tu voz, que aquí suena más grande que tú."
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_guardian_derrotado"
+          ],
+          "overrides": {
+            "examine": {
+              "sandalias": {
+                "text": "Tus sandalias también amanecen en parejita, y junto a ellas alguien dejó una medusa chica, de guardia. Ya nadie pregunta quién fue: el Sereno incluye la Cúpula en su ronda, a la vista de todos.",
+                "flag": "ilmar_ul_arropados"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_ul_farolar_plaza": {
+      "id": "ilmar_ul_farolar_plaza",
+      "name": "Balsa mayor",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "La balsa más ancha del anillo tiene bancas en rueda y, en medio, un poste alto del que cuelga el Farol Mayor: un garrafón con muchas luces adentro. En un tablón clavado al poste están escritas las reglas del campamento, con letra derecha. Aquí se reparten los turnos y se cuenta lo que cada quien vio abajo.",
+      "dawn": "Los que bajan temprano oyen las reglas de pie, con la campana ya colgada.",
+      "day": "En las bancas hay gente de tres pueblos comparando lo que vio, sin alzar la voz.",
+      "dusk": "Se reparte el turno de mañana, y nadie pelea por bajar primero.",
+      "night": "El Farol Mayor alumbra las bancas vacías y un tazón que alguien olvidó.",
+      "rain": "La lluvia resbala por el garrafón y las luces de adentro se ven borrosas.",
+      "clear": "El Farol Mayor se refleja completo en el agua, como si hubiera otro colgado hacia abajo.",
+      "return": "Te hacen un lugar en la banca sin que lo pidas.",
+      "examine": {
+        "tablón de reglas": "Dice: «No se grita hacia abajo. Las ollas van tapadas. Lo que se abre se deja como estaba. Se baja, se mira y se sube». Abajo, con otra letra: «Y se saluda».",
+        "Farol Mayor": "Un garrafón con más luces de las que puedes contar. Cada visitante que se va deja la suya un rato aquí, para que alumbre a los que llegan.",
+        "bancas": "Tablas lisas puestas en rueda, para que nadie quede a la cabeza. Tienen marcas de tazones: aquí también se cena."
+      },
+      "exits": {
+        "este": "ilmar_ul_farolar_escucha",
+        "norte": "ilmar_ul_farolar_amarre",
+        "sur": "ilmar_ul_farolar_cocina"
+      },
+      "look": {
+        "este": "Hacia el este alguien sostiene una pértiga con la mano abierta, muy serio.",
+        "norte": "Hacia el norte están los postes de la entrada, cada uno con su luz.",
+        "sur": "Hacia el sur humea una olla tapada entre hamacas."
+      },
+      "arrivals": {},
+      "npcs": [
+        "quinque"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "La balsa más ancha, con bancas y el Farol Mayor.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Gente que platica en voz baja y se entiende perfectamente."
+      }
+    },
+    "ilmar_ul_farolar_escucha": {
+      "id": "ilmar_ul_farolar_escucha",
+      "name": "Balsa de la escucha",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "De esta balsa baja una pértiga larguísima, hecha de cañas empatadas, que descansa en un techo de la ciudad. Junto a ella hay un cojín aplastado y una tabla llena de piedritas acomodadas. Por un lado cuelgan las cuerdas y canastas que llevan y traen gente del Pozo.",
+      "dawn": "Tiento ya está en su cojín, con la palma en la pértiga y los ojos cerrados.",
+      "day": "Suben y bajan canastas por las cuerdas, con cuidado de no golpear la pértiga.",
+      "dusk": "Tiento mueve una piedrita en su tabla y asiente, conforme.",
+      "night": "La pértiga tiembla apenas. Tiento apunta algo sin abrir los ojos.",
+      "rain": "Llueve, y Tiento frunce el ceño: las gotas le llenan la pértiga de ruido.",
+      "clear": "Con el mar así de quieto, dicen que por la pértiga se oye hasta un cangrejo.",
+      "return": "La balsa casi no se mueve: la pértiga la tiene agarrada del fondo.",
+      "examine": {
+        "bastón de oír": "Así le dice Tiento a su pértiga. Arriba termina en un puño de cuero. Si pones la mano, sientes un cosquilleo que viene de muy abajo.",
+        "mapa de golpes": "Una tabla con piedritas: cada una es algo que Tiento sintió tres veces. Hay un caminito de piedras blancas que da vueltas hacia adentro.",
+        "cojín de Tiento": "Está aplastado con la forma exacta de un dravak sentado. Nadie más lo usa: no por regla, sino porque ya no le queda a nadie."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_farolar_plaza",
+        "este": "ilmar_ul_pozo_cuerdas",
+        "norte": "ilmar_ul_farolar_frascos",
+        "sur": "ilmar_ul_farolar_pesca"
+      },
+      "look": {
+        "oeste": "Hacia el oeste cuelga el farol grande sobre las bancas.",
+        "este": "Hacia el este las cuerdas se hunden en un cuadro de agua más clara.",
+        "norte": "Hacia el norte hay un techo de palma y repisas con frascos.",
+        "sur": "Hacia el sur flotan corchos en rueda, alrededor de lucecitas."
+      },
+      "arrivals": {},
+      "npcs": [
+        "tiento"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_juntar_noticias",
+          "label": "Juntar las tres noticias con Tiento",
+          "text": "Le cuentas a Tiento de las sandalias en parejas, de las ventanas que se apagan y del rastro sin pies. Él va poniendo piedritas en su mapa de golpes: los pasos empiezan en las calles de afuera, dan la vuelta entera a la ciudad, luego otra vuelta más adentro, y terminan siempre en el mismo punto. La escalera. Una vuelta por noche. Tiento retira la mano de la pértiga, cosa rara. «No se pasea. Hace la ronda. De afuera hacia adentro, como quien cierra una casa. En mi tierra a eso se le dice sereno.»",
+          "requires_flags": [
+            "ilmar_ul_arropados",
+            "ilmar_ul_ronda_oida",
+            "ilmar_ul_rastro"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_patron"
+          ],
+          "set_flags": [
+            "ilmar_ul_patron"
+          ],
+          "journal": "Con Tiento: los pasos sin pies hacen la ronda de la ciudad, de afuera hacia adentro, y acaban en la escalera. Alguien cierra Ul cada noche."
+        }
+      ],
+      "search": null,
+      "safe": true,
+      "brief": "Una balsa con una pértiga que toca la ciudad.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Nada, hasta que pones la mano en la pértiga. Entonces: pasitos, gotas, una ciudad entera en la palma."
+      }
+    },
+    "ilmar_ul_pozo_cuerdas": {
+      "id": "ilmar_ul_pozo_cuerdas",
+      "name": "Pozo de las cuerdas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Un pozo cuadrado, de paredes derechas, por donde el Farolar baja a su gente. Cuelgan cuatro cuerdas con nudos y una canasta grande de mimbre que sube y baja con polea. Unas medusas chicas viven pegadas a las paredes y lo alumbran todo de verde. Se nada con la campana; arriba, muy arriba, hay un cuadrito de cielo.",
+      "dawn": "Baja la primera canasta del día, con dos pasajeros muy derechos y muy callados.",
+      "day": "Las cuerdas no descansan: sube uno, bajan dos, y todos se ceden el paso.",
+      "dusk": "La canasta hace su último viaje cargada de campanas vacías.",
+      "night": "Las cuerdas cuelgan quietas y la canasta espera arriba, amarrada.",
+      "rain": "Por el cuadrito de arriba entra la lluvia, y las medusas de la pared se encogen un poco.",
+      "clear": "El cuadrito de cielo manda una luz verde que llega casi hasta el fondo.",
+      "return": "Te agarras del mismo nudo de la otra vez; ya tiene la forma de tu mano.",
+      "examine": {
+        "cuerdas": "Tienen un nudo cada brazada, y un trapo de color cada diez. El último trapo, el de abajo, es blanco y dice «ya llegaste».",
+        "canasta": "De mimbre doble, con un cojín adentro. La usan los que vienen cansados y los que suben dormidos de tanto mirar.",
+        "cuadrito de cielo": "Del tamaño de una estampilla. A veces se asoma una cabeza por ahí, saluda y se quita."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_farolar_escucha",
+        "norte": "ilmar_ul_sotano_frio",
+        "sur": "ilmar_ul_calle_tinajas"
+      },
+      "look": {
+        "oeste": "Hacia el oeste, arriba, se mece la sombra de una balsa con su pértiga.",
+        "norte": "Hacia el norte hay un cuarto bajo de donde sale agua fría.",
+        "sur": "Hacia el sur se alinean bultos altos y panzones, bajo techo."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un pozo cuadrado con cuerdas, canasta y un cuadrito de cielo.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "La canasta, que baja golpeando las paredes: toc, toc, perdón, toc."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "pez_linterna_timido",
+          "text": "Una lucecita sube por la cuerda, creyendo que nadie la ve.",
+          "level": 39
+        },
+        {
+          "creature": "medusa_farola",
+          "text": "Una medusa grande se despega de la pared y se acerca a tu frasco, encantada.",
+          "level": 41
+        }
+      ],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 0
+      }
+    },
+    "ilmar_ul_rellano": {
+      "id": "ilmar_ul_rellano",
+      "name": "Rellano de los que escuchan",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "El primer descanso de la escalera, unos pasos abajo del salón. Es una plataforma ancha con un barandal de piedra bajo, bueno para sentarse. Hasta aquí se baja. El Guardián se acomoda un escalón arriba, de lado, y deja que te sientes; lo demás lo tapa él con toda su concha.",
+      "dawn": "El Guardián ya terminó su ronda y descansa, con un ojo medio cerrado.",
+      "day": "Un visitante se sienta en el barandal, sin hablar, y se queda mucho más de lo que pensaba.",
+      "dusk": "El Guardián se despereza, brazo por brazo, y su fila de medusas se forma sola.",
+      "night": "El escalón de arriba está vacío: el Guardián anda de ronda, y aun así nadie baja más.",
+      "rain": "La lluvia de allá arriba no llega ni en noticia; aquí no gotea.",
+      "clear": "Con todo quieto, el agua de más abajo se ve lisa, sin una onda.",
+      "return": "El Guardián te reconoce y se hace a un lado lo justo, igual que la otra vez.",
+      "examine": {
+        "escalones de abajo": "El Guardián no te empuja. Nomás no se quita. Y la verdad, mirando para abajo, tampoco se antoja mucho. Todavía no.",
+        "barandal": "Bajo y ancho, pulido por arriba. Tiene la altura exacta de una banca.",
+        "negrura": "Tu farol alumbra tus pies y el escalón donde estás. Más abajo el agua no devuelve nada, y da lo mismo cerrar los ojos que abrirlos."
+      },
+      "exits": {
+        "este": "ilmar_ul_escalera_honda"
+      },
+      "look": {
+        "este": "Hacia el este, arriba, se ve el salón de las columnas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_intentar_bajar",
+          "label": "Intentar bajar un escalón más",
+          "text": "El Guardián no te empuja. Nomás no se quita. Y la verdad, mirando para abajo, tampoco se antoja mucho. Todavía no."
+        }
+      ],
+      "search": null,
+      "safe": true,
+      "brief": "Una plataforma con barandal; más abajo no pasa nadie.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Te sientas. El Guardián, un escalón arriba, deja de tararear. Y entonces lo oyes, o más bien lo sientes en el escalón: tum… … … tum. Lentísimo. Muy abajo y muy lejos, hacia el suroeste. No es un tambor: nadie tiene un tambor así. Algo de ese tamaño solo puede ser un corazón, o el mar dándose la vuelta. El Guardián vuelve a tararear, y ahora lo notas: lleva el mismo compás. Lo ha oído toda su vida.",
+        "set_flags": [
+          "ilmar_ul_latido_oido"
+        ],
+        "journal": "En el Rellano de los que escuchan oíste un latido lentísimo, muy abajo, hacia el suroeste. El Guardián tararea a ese compás."
+      },
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_escalera_honda": {
+      "id": "ilmar_ul_escalera_honda",
+      "name": "Escalera Honda",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Un salón grande de columnas gruesas. En el centro, una escalera de piedra ancha como calle entra al agua negra, escalón por escalón. Es la única puerta de Ul que no tiene puerta. Aquí termina la ronda del que cuida la ciudad: el primer peldaño está pulido, y junto a él hay un hueco del tamaño de una barca.",
+      "dawn": "El salón guarda un olor a agua removida, como de alguien que acaba de pasar.",
+      "day": "No baja ningún visitante hasta aquí sin que se le quite lo platicador.",
+      "dusk": "El tarareo llena el salón y las columnas lo sostienen, graves.",
+      "night": "Una fila de luces chicas espera junto a la escalera, muy formal.",
+      "rain": "El goteo cae en los escalones de arriba y escurre hacia abajo, sin hacer ruido.",
+      "clear": "En el agua quieta se reflejan las columnas, derechas, hasta donde llega tu farol.",
+      "return": "Vuelves al salón pisando quedito, como se entra al cuarto de alguien dormido.",
+      "examine": {
+        "escalera": {
+          "text": "Una escalera que baja al fondo y sigue bajando, más allá de donde llega la luz.",
+          "flag": "ilmar_pista_escalera"
+        },
+        "primer escalón": "Está pulido en el centro, liso como plato. Algo grande se sienta aquí todas las noches.",
+        "concha rayada": "Rayas crema y canela, en espiral. Es grande como una barca larga y tiene dos ojos enormes y tranquilos que no te pierden de vista."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_rellano",
+        "este": "ilmar_ul_antesala",
+        "norte": "ilmar_ul_cuarto_sereno"
+      },
+      "look": {
+        "oeste": "Hacia el oeste la escalera tiene un descanso, unos pasos abajo.",
+        "este": "Hacia el este hay un cuarto angosto con una repisa.",
+        "norte": "Hacia el norte se abre una puerta chica, de la altura de un niño."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "guardian_escalera_honda",
+          "text": "Una concha rayada del tamaño de una barca ocupa la escalera. Dos ojos enormes y tranquilos te miran el farol.",
+          "level": 42,
+          "persistent_trace": false,
+          "requires_flags": [
+            "ilmar_ul_misterio_cerrado"
+          ],
+          "forbids_flags": [
+            "victoria:ilmar_ul_escalera_honda:guardian_escalera_honda"
+          ]
+        },
+        {
+          "creature": "guardian_escalera_honda",
+          "text": "Alguien está convenciendo al Guardián. Tú ya lo conoces: hoy vienes a acompañar, sin llevarte nada.",
+          "level": 42,
+          "persistent_trace": false,
+          "companion": true,
+          "requires_encounter": true,
+          "requires_flags": [
+            "victoria:ilmar_ul_escalera_honda:guardian_escalera_honda"
+          ]
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un salón de columnas con una escalera ancha y honda.",
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_guardian_derrotado"
+          ],
+          "text": "El Guardián ocupa el escalón entero. No te empuja: nomás no se quita."
+        },
+        "norte": {
+          "requires_flags": [
+            "ilmar_guardian_derrotado"
+          ],
+          "text": "El Guardián ocupa el escalón entero. No te empuja: nomás no se quita."
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "El tarareo, aquí mismo. Y debajo, por la escalera, un silencio que tiene fondo."
+      },
+      "combat_context": {
+        "dark": true
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_guardian_derrotado"
+          ],
+          "overrides": {
+            "description": "Un salón grande de columnas gruesas. En el centro, una escalera de piedra ancha como calle entra al agua negra. El Guardián se sienta en el segundo escalón, con su fila de medusas alrededor, y te deja el primero: ya sabe que tú también cuidas una luz. Tararea bajito y lleva el compás con un brazo.",
+            "brief": "El salón de la escalera, con el Guardián sentado en el segundo escalón."
+          }
+        }
+      ]
+    },
+    "ilmar_ul_antesala": {
+      "id": "ilmar_ul_antesala",
+      "name": "Antesala de las cosas perdidas",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Un cuarto angosto con una repisa larga de piedra. Ahí está, acomodado de mayor a menor, todo lo que a los visitantes se les ha caído en Ul: sandalias sueltas, una cuchara, tres frascos, un sombrero de palma, un peine. Nada está roto ni revuelto. Parece el mostrador de alguien que espera que vengan a reclamar.",
+      "dawn": "Hay un objeto nuevo en la repisa, todavía mojado.",
+      "day": "Un visitante reconoce su cuchara, la toma, lo piensa y deja a cambio una concha.",
+      "dusk": "Las cosas de la repisa esperan otra noche, cada una en su lugar.",
+      "night": "El tarareo de junto se oye clarito, y la repisa vibra un poquitito.",
+      "rain": "El goteo no moja la repisa: alguien la puso justo donde no cae nada.",
+      "clear": "Con tanta calma, hasta el sombrero parece estar oyendo.",
+      "return": "La repisa tiene todo lo de antes y un hueco donde antes no.",
+      "examine": {
+        "repisa": "Lisa y sin polvo. Lo que hay encima está separado por montoncitos: lo de comer, lo de vestir, lo de alumbrar.",
+        "cosas perdidas": "Una sandalia izquierda, dos derechas, una cuchara de palo, un silbato. Todo limpio y derechito, como recién acomodado.",
+        "sombrero": "De palma, de ala ancha. Alguien le sacudió el lodo y lo puso boca arriba, para que no se aplaste."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_escalera_honda",
+        "este": "ilmar_ul_umbral_losa"
+      },
+      "look": {
+        "oeste": "Hacia el oeste el piso baja en escalones anchos.",
+        "este": "Hacia el este queda la losa, vista desde atrás."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Un cuarto con una repisa de cosas perdidas, bien ordenadas.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "El tarareo, más cerca. Y agua que respira."
+      },
+      "combat_context": {
+        "dark": true
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_guardian_derrotado"
+          ],
+          "overrides": {
+            "examine": {
+              "repisa": "Entre el sombrero y la cuchara hay un lugar vacío con tu nombre, rayado con concha: por si se te cae algo."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_ul_umbral_losa": {
+      "id": "ilmar_ul_umbral_losa",
+      "name": "Umbral de la losa",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Cuatro calles se asoman a este vestíbulo, y una está tapada: al oeste, una losa de piedra alta como puerta de bodega cierra el paso de lado a lado. Los del Farolar la han abierto con palancas más de una vez. Al otro día amanece cerrada, bien asentada en su quicio. En el lodo fino del piso hay marcas.",
+      "dawn": "La losa amanece cerrada. Las palancas de ayer están recargadas en la pared, en orden.",
+      "day": "Tres del Farolar la miran con los brazos cruzados y nadie propone nada.",
+      "dusk": "Alguien pega la oreja a la piedra y se queda así mucho rato.",
+      "night": "Detrás de la piedra algo tararea, muy bajo, y el lodo del piso tiembla apenas.",
+      "rain": "El goteo corre por la losa en hilitos y junta un charco en el quicio.",
+      "clear": "En la calma se distingue cada puntito marcado en el lodo.",
+      "return": "La losa sigue donde estaba, con toda su calma.",
+      "examine": {
+        "losa": "Es de una sola pieza y más alta que cualquier persona. Tiene las orillas pulidas, como de algo que la empuja seguido por el mismo lugar.",
+        "rastro": {
+          "text": "En el lodo fino hay una franja lisa y ancha, como si hubieran arrastrado una barca, y a los lados muchos puntitos redondos. El dintel está raspado muy arriba, más alto que cualquier persona.",
+          "flag": "ilmar_ul_rastro"
+        },
+        "dintel raspado": "Las raspaduras son parejas y viejas, unas encima de otras. Algo roza ahí cada vez que pasa, y pasa mucho."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_antesala",
+        "este": "ilmar_ul_calle_ventanas",
+        "norte": "ilmar_ul_casa_mosaico",
+        "sur": "ilmar_ul_mercado_nichos"
+      },
+      "look": {
+        "oeste": "Hacia el oeste la losa lo tapa todo.",
+        "este": "Hacia el este corre una calle de ventanas con repisa.",
+        "norte": "Hacia el norte una casa baja guarda un piso que brilla.",
+        "sur": "Hacia el sur las paredes están llenas de huecos cuadrados."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_esperar_losa",
+          "label": "Quedarte quieto junto a la losa, sin hacer ruido",
+          "text": "Te sientas contra la pared, con el farol prendido a tus pies. Primero llega el tarareo. Luego una fila de medusas, y detrás, flotando de reversa, una concha rayada del tamaño de una barca. Endereza con un brazo un frasco caído. Le da dos palmaditas a la pared, como a un caballo. Empuja la losa con la frente, sin prisa, y antes de cerrarla se detiene. Vio tu farol. Lo mira un rato, como quien revisa que una luz esté bien cuidada. No hace nada más: deja la losa a medio cerrar y se va a sentar a su escalera. No es un fantasma: es alguien haciendo su trabajo.",
+          "requires_flags": [
+            "ilmar_ul_patron"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_misterio_cerrado"
+          ],
+          "set_flags": [
+            "ilmar_ul_misterio_cerrado",
+            "ilmar_ul_farolar_confia"
+          ],
+          "journal": "Cierre: quien acomoda las cosas de Ul es su velador, un nautilo enorme que cada noche cierra la ciudad. Dejó la losa a medio cerrar; el Farolar confía en ti."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un vestíbulo con una losa enorme que cierra el oeste.",
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_ul_misterio_cerrado"
+          ],
+          "text": "La losa está cerrada. No está atrancada: está cerrada con cuidado, que es distinto."
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Detrás de la losa, un tarareo. Sube y baja. No tiene letra."
+      },
+      "combat_context": {
+        "dark": true
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_ul_misterio_cerrado"
+          ],
+          "overrides": {
+            "description": "Cuatro calles se asoman a este vestíbulo. Al oeste, la losa de piedra alta como puerta de bodega quedó a medio cerrar: quien la empuja cada noche vio tu farol y la dejó así. Por el hueco sale un tarareo grave y cabe una persona de lado. Las palancas del Farolar ya no hacen falta.",
+            "brief": "Un vestíbulo con una losa enorme, a medio cerrar.",
+            "examine": {
+              "losa": "Quedó detenida a medio camino, sin una calza. No está atorada: la dejaron así a propósito, que es distinto."
+            }
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_guardian_derrotado"
+          ],
+          "overrides": {
+            "description": "Cuatro calles se asoman a este vestíbulo. Al oeste, la losa está entreabierta, justo el ancho de una persona, y así amanece todos los días. El Farolar guardó sus palancas. Cuando se oye venir el tarareo, los visitantes se hacen a un lado y saludan con la cabeza.",
+            "brief": "Un vestíbulo con la losa entreabierta, del ancho de una persona.",
+            "examine": {
+              "losa": "Así amanece ya siempre, con su hueco de pasar. En la orilla, a la altura de tu hombro, alguien dejó una concha chica de adorno."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_ul_calle_ventanas": {
+      "id": "ilmar_ul_calle_ventanas",
+      "name": "Calle de las ventanas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Una calle larga corre bajo una bóveda de piedra, con el agua a la cintura y la cabeza en el aire guardado. A los dos lados hay ventanas en fila, todas del mismo tamaño, con su repisa. En algunos marcos descansa una medusa, quieta como lámpara, y entre una ventana y la siguiente crecen abanicos de coral.",
+      "dawn": "Casi todas las ventanas tienen ya su medusa; las rezagadas llegan flotando por la calle.",
+      "day": "Pasan visitantes en fila, contando ventanas en voz baja y perdiendo la cuenta.",
+      "dusk": "Alguien del Farolar camina hacia la salida y dice «buenas noches» a cada marco.",
+      "night": "La calle está sola y media hilera de ventanas ya se apagó.",
+      "rain": "El goteo de la bóveda se apura, y lejos se oye un tamborileo sobre alguna torre.",
+      "clear": "Caen pocas gotas. Se distingue hasta la última ventana de la hilera.",
+      "return": "Las ventanas siguen en su lugar, que en esta ciudad es una costumbre.",
+      "examine": {
+        "ventanas": "Dan a cuartos oscuros y ordenados. En uno alcanzas a ver una mesa de piedra con tres tazones boca abajo, bien puestos, como recién lavados.",
+        "medusas en los marcos": "Cada una ocupa su marco sin estorbar a la de junto. Si acercas el farol, la tuya se prende un poquito más, de pura cortesía.",
+        "bóveda": "Es un medio cañón de piedra sin una sola grieta. Las gotas le cuelgan en fila, esperando turno."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_umbral_losa",
+        "norte": "ilmar_ul_cupula_seca",
+        "sur": "ilmar_ul_casa_golpes"
+      },
+      "look": {
+        "oeste": "Hacia el oeste una losa alta como puerta ocupa todo un muro.",
+        "norte": "Hacia el norte la bóveda se ensancha y deja salir luz de frascos.",
+        "sur": "Hacia el sur se oyen golpes secos y una discusión en voz no muy baja."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Una calle techada con ventanas en fila y medusas en los marcos.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Tun… tun… Algo grande y lento, lejos. Con cada golpe una medusa deja su ventana y la ventana se apaga, en orden, de una punta de la calle a la otra. Alguien va apagando la ciudad como quien apaga su casa.",
+        "set_flags": [
+          "ilmar_ul_ronda_oida"
+        ],
+        "journal": "En la Calle de las ventanas: un «tun… tun…» lento, y las ventanas se apagan una por una, en orden."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "cangrejo_castanuela",
+          "text": "Un clac-clac camina de repisa en repisa, perdiendo el compás.",
+          "level": 39
+        },
+        {
+          "creature": "calamar_capa",
+          "text": "Algo se abrió allá, entre dos ventanas. Algo elegante.",
+          "level": 41
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_guardian_derrotado"
+          ],
+          "overrides": {
+            "night": "Las ventanas se apagan una por una, menos la última: esa se queda prendida hasta que pasas."
+          }
+        }
+      ]
+    },
+    "ilmar_ul_farolar_cocina": {
+      "id": "ilmar_ul_farolar_cocina",
+      "name": "Fogón y cobijas de Nana",
+      "region": "ilmar",
+      "kind": "settlement",
+      "description": "La balsa donde se cocina, se duerme y se cura. El fogón va sobre una laja, lejos de las cuerdas, y todas las ollas llevan su tapa amarrada para que no caiga nada a la ciudad. A la sombra de una vela vieja cuelgan las hamacas, y en un cajón esperan las cobijas, dobladas en cuatro.",
+      "dawn": "Nana sirve caldo a los que van a bajar y no deja ir a nadie con la panza vacía.",
+      "day": "En las hamacas descansan dos que subieron cansados; Nana les revisa los pies.",
+      "dusk": "El caldo de la cena hierve con la tapa puesta y la balsa entera huele a cebolla.",
+      "night": "Todos duermen. Nana ronca en la hamaca de la orilla, con un ojo medio abierto.",
+      "rain": "La vela vieja hace de techo, y la lluvia escurre por un solo lado, donde hay una tina.",
+      "clear": "Las cobijas se orean en una cuerda y la brisa las infla como velas chicas.",
+      "return": "Antes de que saludes ya tienes un tazón en las manos.",
+      "examine": {
+        "ollas tapadas": "Cada tapa va amarrada con un cordel a su asa. «Abajo no se tira ni una cáscara», dice Nana, y revisa los nudos ella misma.",
+        "hamacas": "Están tejidas con cuerda de barca, anchas, y huelen a sal y a caldo. La de la orilla tiene bordada una «N».",
+        "cobijas dobladas": "Son de lana de Valdren, traídas por mar. Hay grandes, medianas y una muy chiquita que nadie ha reclamado."
+      },
+      "exits": {
+        "este": "ilmar_ul_farolar_pesca",
+        "norte": "ilmar_ul_farolar_plaza",
+        "sur": "ilmar_ul_boya_ojo"
+      },
+      "look": {
+        "este": "Hacia el este un señor tararea junto a un cerco de corchos.",
+        "norte": "Hacia el norte se ven las bancas en rueda de la balsa grande.",
+        "sur": "Hacia el sur ya no hay balsas: una boya blanca y mar abierto."
+      },
+      "arrivals": {},
+      "npcs": [
+        "nana_cobija"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_cronica_casa",
+          "label": "Pedirle el cuento a Nana",
+          "text": "Nana Cobija te señala una hamaca, espera a que te acomodes y empieza, sin dejar de menear el caldo.",
+          "forbids_flags": [
+            "ilmar_cronica_casa_leida"
+          ],
+          "set_flags": [
+            "ilmar_cronica_casa_leida"
+          ],
+          "journal": "Acuéstate. No, con los pies para acá, que de aquel lado salpica.\n\nEste cuento no sé si pasó. Te aviso desde ahorita para que luego no me reclames. Lo cuento porque con él se duermen, y un cuento que duerme a la gente ya hizo su trabajo.\n\nHabía una casa muy grande. Tan grande que tenía calles. Tenía una plaza, y jardineras, y tantas ventanas que para contarlas había que llevar almuerzo.\n\n¿Quién vivía en la casa? El cuento no lo sabe. Yo digo «la gente de la casa» y tú te la imaginas como quieras: alta, chaparra, con cola, sin cola. A mí me gusta imaginármela con sueño, porque es de noche.\n\nEn la fuente más chica de la casa vivía un caracol de mar. Rayado, de los que flotan. Cabía en una taza. No tenía nombre, porque en ese entonces los caracoles no usaban.\n\nTodas las noches, alguien de la casa daba la vuelta antes de dormir. Tú sabes cuál vuelta. La que da tu mamá, la que doy yo. Se cierra la puerta. Se tapa la tinaja, para que no le caigan bichos al agua. Se apaga la luz. Y a la siguiente: puerta, tinaja, luz. Puerta, tinaja, luz. Y mientras, se tararea algo, bajito, que no es canción ni es nada, pero que sin eso la vuelta no sale.\n\nEl caracol seguía la vuelta por el canalito del agua. Todas las noches. No ayudaba, porque cabía en una taza. Nomás iba. Se aprendió el orden: puerta, tinaja, luz. Se aprendió el tarareo, aunque no tenía con qué tararear.\n\nUn día la casa amaneció con agua. El cuento no dice cómo llegó el agua, y yo no se lo pregunto: en este cuento nadie corre, porque es para dormir.\n\nY la gente de la casa ya no estaba.\n\n¿A dónde se fue? El cuento no dice. A lo mejor se fue de viaje. A lo mejor se mudó a una casa más seca. El cuento es chico y no alcanza a ver tan lejos. Lo que sí dice es que dejaron todo acomodado, y eso no lo hace quien sale corriendo.\n\nEsa noche, el caracol esperó junto a su fuente. Esperó la vuelta. Y nadie pasó.\n\nLas puertas, abiertas. Las tinajas, destapadas. Y las luces… las luces ahora eran medusas, que habían llegado con el agua y andaban por toda la casa, prendidas a deshoras.\n\nEl caracol no pudo dormir. ¿Tú puedes dormir con la puerta abierta? Yo tampoco.\n\nAsí que salió de su fuente y fue a la primera puerta. La empujó con la frente. Era un caracol del tamaño de una taza empujando una puerta del tamaño de una puerta. Se tardó toda la noche. Pero la cerró.\n\nA la noche siguiente cerró esa y media más.\n\nY así. Mira, los caracoles de esos tienen una cosa muy curiosa: su concha tiene cuartos. Cuando crecen, se hacen un cuarto nuevo, más grande, y se mudan al cuarto de adelante. Los cuartos de atrás se quedan vacíos. Pues este caracol fue creciendo, año con año, cuarto con cuarto. Y en los cuartos vacíos de su concha se le fue quedando guardado el tarareo. Por fin tuvo con qué.\n\nCreció como una olla. Creció como una mesa. Creció como una barca. Las puertas ya no le costaban nada. Las tinajas las tapaba con un brazo. Y las medusas, que al principio no le hacían caso, empezaron a seguirlo en fila, porque a todo mundo le gusta que alguien sepa a dónde va. Cuando él dice «ya», ellas se apagan.\n\nTodas las noches da la vuelta. De afuera hacia adentro, como se cierra una casa. Puerta, tinaja, luz.\n\nY al final de la vuelta llega a la escalera grande, la que baja. Esa es la única puerta de la casa que nunca pudo cerrar, porque no tiene puerta. Es puro hoyo y escalones. Y por una puerta abierta, tú sabes, se mete el frío y se salen los sueños.\n\nEntonces se sienta ahí. La tapa él.\n\n—Nana, ese cuento se parece al del cangrejo de la barca grande. Al que le dijeron «cuídala» y la cuidó.\n\nSe parece, sí. En el mar los cuentos son primos. A lo mejor es que aquí pasa mucho: algo chiquito se queda a cuidar algo grande, y de tanto cuidarlo, crece. Pero fíjate en la diferencia: al cangrejo se lo pidieron. A este nadie le pidió nada.\n\n—¿Y la gente de la casa volvió?\n\nEl cuento no dice. Pero fíjate en una cosa: la casa sigue tendida. Las tinajas, tapadas. Todo en su lugar. Si alguien volviera mañana, la encontraría lista. A mí eso ya me parece bastante final para un cuento.\n\n—¿Y no está triste, él solito?\n\nYo creo que no. Yo creo que está ocupado, que es otra cosa. La gente que está ocupada cuidando algo casi nunca está triste. Está cansada. Y la gente cansada duerme muy rico, que es justo lo que vas a hacer tú.\n\nLos que bajan aquí le pusieron letra al tarareo. Yo la canto mal, pero la canto:\n\n«Puerta cerrada, tinaja tapada,\nluz que se apaga sin hacer ruido;\nduerme la casa, duerme la calle,\nyo doy la vuelta y tú, dormido.»\n\nYa. Cierra los ojos.\n\nAh, y una cosa. Si mañana bajas y encuentras tus sandalias en parejita, no me des las gracias.\n\nNo fui yo. Yo las dejo donde caen. Y de noche, ronco."
+        }
+      ],
+      "search": null,
+      "safe": true,
+      "brief": "El fogón, las hamacas y las cobijas del Farolar.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un caldo que hierve con la tapa puesta, o sea, un caldo que murmura. Y alguien que ronca."
+      },
+      "recovery_service": true,
+      "recovery_npc": "nana_cobija",
+      "recovery_text": "Te sientas en el suelo, mareado. Alguien te pone en los hombros una manta de alga, tibia. Luego sientes la canasta del Pozo, que sube. Cuando abres los ojos estás arriba, en la balsa de Nana Cobija, y ella te sopla el caldo. No perdiste nada: conservas tu progreso."
+    },
+    "ilmar_ul_farolar_pesca": {
+      "id": "ilmar_ul_farolar_pesca",
+      "name": "Estanque de las luces",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Un cerco de corchos amarrado entre dos balsas hace un estanque redondo sobre el agua oscura. Por ahí suben las medusas chicas, del tamaño de una ciruela, a curiosear. No se pescan con anzuelo: se les pone un frasco abierto y se espera. En la borda hay frascos listos, cada uno con su cordel.",
+      "dawn": "El estanque está casi vacío; las luces todavía andan abajo, en sus patios.",
+      "day": "Tío Sedal tiene tres frascos en el agua y ninguna prisa.",
+      "dusk": "Las primeras lucecitas asoman entre los corchos, de una en una.",
+      "night": "El estanque hierve de luces chicas, y hasta los corchos brillan.",
+      "rain": "La lluvia hace brincar los corchos y las luces se quedan un poco más abajo.",
+      "clear": "Se ve subir a las medusas desde muy hondo, como chispas al revés.",
+      "return": "Tío Sedal te hace una seña con la barbilla: tu lugar de la otra vez sigue libre.",
+      "examine": {
+        "cerco de corchos": "Corchos ensartados en una cuerda. No encierran a nadie: las luces entran y salen por abajo cuando quieren.",
+        "frascos de pescar": "De boca ancha, con un cordel largo. Se bajan despacio y se dejan quietos; el que se desespera y jala, sube agua.",
+        "luces sueltas": "Chiquitas, de un verde clarito. Si una se mete a tu frasco, se queda dando vueltas, muy contenta de estrenar casa."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_farolar_cocina",
+        "norte": "ilmar_ul_farolar_escucha",
+        "sur": "ilmar_ul_farolar_vigia"
+      },
+      "look": {
+        "oeste": "Hacia el oeste hay hamacas y una olla que suelta vapor por la orilla de la tapa.",
+        "norte": "Hacia el norte una pértiga se clava derecha en el mar.",
+        "sur": "Hacia el sur queda la última balsa, con alguien mirando lejos."
+      },
+      "arrivals": {},
+      "npcs": [
+        "tio_sedal"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Un estanque de corchos donde se pescan luces con frasco.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Tío Sedal, tarareando una canción de una sola nota."
+      }
+    },
+    "ilmar_ul_calle_tinajas": {
+      "id": "ilmar_ul_calle_tinajas",
+      "name": "Calle de las tinajas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Dos hileras de tinajas de barro cocido, más altas que una persona, bordean una calle techada. Cada una lleva su tapa de piedra bien asentada, aunque nadie del Farolar las tapa. Al fondo hay una más grande que todas, pegada a la pared. El agua llega a la cintura y huele a barro limpio.",
+      "dawn": "Las tapas amanecen derechas, todas, incluso la que ayer alguien dejó ladeada.",
+      "day": "Un aprendiz mide una tinaja con los brazos y no le alcanzan.",
+      "dusk": "Un chasquido brinca de tinaja en tinaja y se pierde por la calle.",
+      "night": "Las tinajas hacen guardia en la penumbra de tu farol, panzonas y serias.",
+      "rain": "Las gotas pegan en las tapas de piedra y cada una suena distinto.",
+      "clear": "En la calma se oye que una tinaja tiene inquilino: algo se acomoda adentro.",
+      "return": "Cuentas las tinajas de pasada y te salen las mismas.",
+      "examine": {
+        "tinajas": "Barro grueso con un dibujo de olas en el cuello. Si les das un golpecito con el nudillo suenan llenas, pero de agua.",
+        "tapas": "Lajas redondas, cortadas a la medida de cada boca. Pesan lo suyo. Alguien las pone en su lugar todas las noches.",
+        "tinaja mayor": "Le sacas dos cabezas y aún le sobra. Está tan pegada a la pared que parece que la sostiene."
+      },
+      "exits": {
+        "este": "ilmar_ul_sala_quieta",
+        "norte": "ilmar_ul_pozo_cuerdas",
+        "sur": "ilmar_ul_canal_corriente"
+      },
+      "look": {
+        "este": "Hacia el este, tras la tinaja más grande, no se ve más que pared.",
+        "norte": "Hacia el norte bajan cuerdas por un pozo alumbrado de verde.",
+        "sur": "Hacia el sur se oye agua que corre, cosa rara en esta ciudad."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Una calle techada con tinajas enormes, todas tapadas.",
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_ul_puerta_baja"
+          ],
+          "text": "Detrás de la tinaja mayor hay pared. Parece.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "¡Pac! Algo truena adentro de una tinaja, y el trueno se pasea por todas las demás."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "camaron_tronador",
+          "text": "Algo carga una pinza dentro de una tinaja. Se oye el resorte.",
+          "level": 40
+        },
+        {
+          "creature": "cangrejo_castanuela",
+          "text": "Un clac-clac da la vuelta a una tinaja, y luego a otra.",
+          "level": 39
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_sala_quieta": {
+      "id": "ilmar_ul_sala_quieta",
+      "name": "Sala del agua quieta",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "La sala más oscura de Ul. No gotea, no pasa ninguna medusa, no entra corriente. El agua está tan quieta que parece piso, y uno camina con cuidado de no rayarla. Hay columnas, un escalón a la entrada y, contra el muro del oeste, una losa caída que quedó recargada. El farol alumbra tus pies, y de ahí para afuera, nada.",
+      "dawn": "Afuera empieza el día; aquí adentro nadie se lo ha contado al agua.",
+      "day": "Un visitante entra, da tres pasos, y regresa caminando hacia atrás, muy despacio.",
+      "dusk": "Alguien deja su farol en el escalón y se queda mirando cómo se alisa el agua.",
+      "night": "La quietud es tanta que escuchas tu propio parpadeo.",
+      "rain": "En toda la ciudad se apura el goteo, menos aquí: esta sala no tiene goteras.",
+      "clear": "El agua está igual de quieta que siempre, que es toda la que se puede.",
+      "return": "Entras despacio; el agua tarda un rato en perdonarte las ondas.",
+      "examine": {
+        "agua espejo": "Lisa de pared a pared. Tu farol se ve dos veces: el que cargas y el que cuelga hacia abajo.",
+        "losa caída": "Una laja grande, recargada contra el muro. No se rompió al caer. Con el brillo del farol en el agua, no se le ve qué tapa.",
+        "silencio": "No es que falte ruido: es que aquí el ruido no encuentra de dónde agarrarse. El piso del fondo está limpio, como barrido."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_calle_tinajas",
+        "este": "ilmar_ul_techo_conchas",
+        "sur": "ilmar_ul_muro_marinos"
+      },
+      "look": {
+        "oeste": "Hacia el oeste una losa recargada tapa el muro.",
+        "este": "Hacia el este la sala de junto sube mucho y parpadea.",
+        "sur": "Hacia el sur la pared es lisa, sin una sola marca."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_luz_espejo",
+          "label": "Destapar una luz aquí",
+          "text": "Destapas la luz y hay dos: una en tu mano y otra debajo de ti. El agua está tan quieta que repite la sala entera, columnas, techo y tú, de cabeza. Das un paso y la sala de abajo tiembla. Te quedas quieto para no despertarla.",
+          "requires_items": {
+            "luz_medusa": 1
+          },
+          "consume_items": {
+            "luz_medusa": 1
+          },
+          "forbids_flags": [
+            "ilmar_ul_maravilla_espejo"
+          ],
+          "set_flags": [
+            "ilmar_ul_maravilla_espejo"
+          ],
+          "journal": "Maravilla a la luz: en la Sala del agua quieta hay otra sala igual, de cabeza, debajo de tus pies."
+        },
+        {
+          "id": "ilmar_ul_ver_espejo",
+          "label": "Mirar sin luz hacia el fondo",
+          "text": "Sin luz no hay reflejo. Ves el fondo de verdad: liso, limpio, barrido. Alguien barre esta sala.",
+          "requires_species": [
+            "felaryn"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_maravilla_espejo"
+          ],
+          "set_flags": [
+            "ilmar_ul_maravilla_espejo"
+          ],
+          "journal": "Maravilla en gris: sin luz no hay reflejo, y el fondo de la Sala del agua quieta está barrido."
+        },
+        {
+          "id": "ilmar_ul_ver_oscuro",
+          "label": "Mirar sin luz",
+          "text": "Dejas el farol atrás de ti, en el escalón, donde no brille en el agua. Le das la espalda. Esperas. Y la sala va saliendo en gris, como dibujada con ceniza: las columnas, la losa caída, y detrás de la losa una puerta baja que con luz no se ve, porque la luz brilla en el agua y la tapa.",
+          "requires_species": [
+            "felaryn"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_puerta_baja"
+          ],
+          "set_flags": [
+            "ilmar_ul_puerta_baja"
+          ],
+          "journal": "Tus ojos felaryn hallaron en la Sala del agua quieta una puerta baja que sale detrás de la tinaja mayor."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "La sala más oscura, con el agua quieta como piso.",
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_ul_puerta_baja"
+          ],
+          "text": "La losa caída tapa ese lado. Con luz no se le ve por dónde.",
+          "strict": true
+        },
+        "sur": {
+          "requires_flags": [
+            "ilmar_ul_marcas_leidas"
+          ],
+          "text": "Por ese lado todo es oscuro y liso.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Nada de nada. Y luego tu corazón, que también cuenta."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "calamar_capa",
+          "text": "El agua quieta se arruga un momento: algo abrió una capa.",
+          "level": 41
+        },
+        {
+          "creature": "pulpo_imitador",
+          "text": "Tu corazón late dos veces. La segunda no fue tuya.",
+          "level": 40
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_techo_conchas": {
+      "id": "ilmar_ul_techo_conchas",
+      "name": "Sala del techo de conchas",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Una sala alta, mucho más alta que ancha. El farol de los pies alumbra el agua y un tramo de pared, y de ahí para arriba todo es oscuro. Pero cuando levantas el frasco, allá en lo alto contesta algo: puntitos de brillo, sueltos, que se prenden y se apagan según te muevas.",
+      "dawn": "Un visitante mira hacia arriba con la boca abierta, y le cae una gota justo ahí.",
+      "day": "Hay gente acostada de espaldas en el agua baja, flotando, nomás viendo.",
+      "dusk": "Los puntitos de arriba se van apagando conforme salen los faroles del turno.",
+      "night": "Con un solo farol, el tuyo, arriba se prenden muy pocos puntos, y muy lejos.",
+      "rain": "Las gotas tardan tanto en llegar que primero las oyes venir.",
+      "clear": "Sin goteo, el agua de abajo copia los puntitos y parece que hay dos techos.",
+      "return": "Levantas el frasco antes de saludar, por si hoy brilla más.",
+      "examine": {
+        "techo": "No se le ve la forma. Solo sabes que está porque algo allá arriba devuelve la luz, poquita y a pedacitos.",
+        "puntitos de brillo": "Son muchos más de los que alcanzas a prender con un farol de andar. Cambian de lugar cuando das un paso.",
+        "reflejo en el agua": "El agua repite los puntitos, y entre los de arriba y los de abajo quedas tú, de pie, en medio."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_sala_quieta",
+        "este": "ilmar_ul_taller_faroles",
+        "sur": "ilmar_ul_jardin_piedra"
+      },
+      "look": {
+        "oeste": "Hacia el oeste todo es quieto y negro, sin un brillo.",
+        "este": "Hacia el este un cuarto chico guarda una mesa y repisas.",
+        "sur": "Hacia el sur hay cajones de piedra con esponjas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_luz_techo",
+          "label": "Destapar una luz aquí",
+          "text": "Los puntitos de brillo no eran goteras. El techo entero está forrado de conchas de nácar, y con tu luz se encienden una por una hasta que tienes encima un cielo completo. Abajo, el agua lo copia. Estás parado entre dos noches.",
+          "requires_items": {
+            "luz_medusa": 1
+          },
+          "consume_items": {
+            "luz_medusa": 1
+          },
+          "forbids_flags": [
+            "ilmar_ul_maravilla_techo"
+          ],
+          "set_flags": [
+            "ilmar_ul_maravilla_techo"
+          ],
+          "journal": "Maravilla a la luz: el techo de la sala alta es un cielo entero de conchas de nácar."
+        },
+        {
+          "id": "ilmar_ul_ver_techo",
+          "label": "Mirar sin luz",
+          "text": "Para ti el techo nunca estuvo oscuro. Ves las conchas en gris perla, miles. Los demás necesitan una luz para ver este cielo; a ti te estorba.",
+          "requires_species": [
+            "felaryn"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_maravilla_techo"
+          ],
+          "set_flags": [
+            "ilmar_ul_maravilla_techo"
+          ],
+          "journal": "Maravilla en gris: tus ojos felaryn vieron el techo de conchas sin gastar una luz."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Una sala muy alta donde algo brilla allá arriba.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Una gota que tarda muchísimo en caer. El techo está lejos."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "estrella_canasta",
+          "text": "Allá arriba se despliega algo, como paraguas al revés, y tapa unos puntitos.",
+          "level": 40
+        },
+        {
+          "creature": "calamar_capa",
+          "text": "Una capa oscura cae despacio desde lo alto, luciéndose.",
+          "level": 41
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_taller_faroles": {
+      "id": "ilmar_ul_taller_faroles",
+      "name": "Taller de los faroles viejos",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Un cuarto chico con una mesa de piedra y repisas talladas en el muro. Aquí trabajó Pabilo cuando era joven y todavía no sabía hacer faroles. Quedan sus intentos: frascos rajados, una lámpara de barro toda ahumada, mechas que nunca prendieron. En la repisa más alta hay un frasco distinto, cerrado con cera.",
+      "dawn": "Un visitante lee, agachado, lo que Pabilo rayó en la mesa: una lista de cosas que no sirvieron.",
+      "day": "Dos aprendices del Farolar barren el taller sin mover nada de su lugar.",
+      "dusk": "Alguien deja una luz chica junto a la lámpara ahumada, de regalo.",
+      "night": "Los frascos rajados brillan apenas con tu farol, como si quisieran.",
+      "rain": "Las gotas llenan un frasco roto, que se vacía por la rajada y vuelve a empezar.",
+      "clear": "En la calma, un frasco rueda un poquito y regresa solo.",
+      "return": "Todo sigue donde Pabilo lo dejó, que es como le gusta.",
+      "examine": {
+        "frascos rajados": "El frío de abajo los fue rajando uno por uno. Pabilo los guardó todos, en fila, del primero al último: cada uno aguantó un poco más.",
+        "lámpara ahumada": "De barro, con el pico negro de hollín. A su lado, rayado en la mesa: «Donde hay poquito aire no se prende lumbre».",
+        "frasco sellado": "Tiene cera en la tapa y papeles enrollados adentro. En la cera, una huella de gato."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_techo_conchas",
+        "este": "ilmar_ul_mercado_nichos",
+        "sur": "ilmar_ul_calle_caracol"
+      },
+      "look": {
+        "oeste": "Hacia el oeste la sala crece hacia arriba y algo titila en lo alto.",
+        "este": "Hacia el este la pared está llena de huecos, como panal.",
+        "sur": "Hacia el sur la calle se dobla sobre sí misma."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_cronica_cartas",
+          "label": "Leer las cartas del frasco",
+          "text": "Rompes la cera con cuidado. Adentro hay seis cartas enrolladas, de letra chica y apurada, que nunca salieron de aquí.",
+          "forbids_flags": [
+            "ilmar_cronica_cartas_leida"
+          ],
+          "set_flags": [
+            "ilmar_cronica_cartas_leida"
+          ],
+          "journal": "Carta primera.\n\nYara: ya llegué al mar. Te lo explico para que te lo imagines: es como la terraza más alta de Khariel, pero acostada, sin orilla, y se mueve. Aquí nadie brinca. Todos nadan. Yo nado como gato, que es lo que soy, y los marevyn son tan amables que no se ríen. Bueno, uno se rió. Luego me enseñó a flotar.\n\nMe preguntaste por qué me iba. Te dije que por trabajo. Era mentira, perdón. Vine a ver si era cierto que el agua no se acaba. Es cierto. Ya puedo regresar. No voy a regresar todavía.\n\nCarta segunda.\n\nYara: cargo canastas en el Nudo, que es un pueblo hecho de barcas amarradas. Me pagan con pescado y con historias, y las historias valen más.\n\nMe contaron que al sur de unos pilares muy altos hay un pedazo de mar al que no va nadie. Le dicen el agua negra. Pregunté qué había. Me dijeron: «Nada. No se ve nada». Pregunté si alguien había mirado de noche. Me vieron como si hubiera preguntado si alguien había olido un color.\n\nFui. Me prestaron una balsa y me senté encima del agua negra a esperar que se acabara el día.\n\nTú sabes cómo vemos nosotros cuando se apaga la lumbre. No es ver bonito. Es ver gris, como dibujo de carbón. Pero es ver.\n\nYara: abajo hay techos.\n\nCarta tercera.\n\nSe lo dije a todos. «El gato vio casas en el agua.» Ya es mi apodo. No me enojo: yo tampoco me hubiera creído.\n\nPero una campanera de los pilares, una señora que no se ríe de nadie, me prestó una de sus campanas de madera, de esas que guardan aire para bajar. Me avisó: «Con el frío de allá se va a rajar. Te aguanta una bajada; dos, quién sabe». Y luego: «Si hay techos, cuéntalos. Si no hay, cuéntame qué viste en su lugar. Las dos cosas me sirven».\n\nBajé.\n\nNo sé escribirte esto bien. Lo intento.\n\nEs una ciudad. Tiene calles. Tiene una plaza redonda con bancas. Tiene ventanas, Yara, ventanas en fila, y jardineras, y una fuente. Y no está rota. Eso es lo que no me deja dormir. Yo creía que una ciudad en el fondo del mar tenía que estar caída, revuelta, triste. Esta no. Esta está como la casa cuando todos se fueron a la cosecha y dejaron la olla tapada. Las tinajas tienen su tapa. Las puertas están cerradas. Está dormida.\n\nY debajo de los techos quedó aire guardado, como en un tazón boca abajo. Metes la cabeza y respiras. Huele a piedra mojada y a nada más.\n\nConté los techos, como me pidieron. Me cansé en el ciento y tantos. La campana se rajó al subir, como dijo la señora. Ya me hizo otra.\n\nCarta cuarta.\n\nAhora todos quieren bajar. Y aquí empezó mi problema, que te va a dar risa: ellos no ven.\n\nYo camino por Ul como por la casa. Ellos bajan y chocan con todo. Un amigo mío, Remo, le pidió perdón a una columna. Dos veces. A la misma.\n\nAsí que me puse a inventar luz, yo, que nunca la necesité.\n\nPrimer intento: una antorcha. Yara, no hagas preguntas.\n\nSegundo intento: una lámpara de aceite, bien tapada, que prendí ya adentro, bajo un techo. Prendió. También llenó de humo el pedazo de aire que teníamos, y salimos los cinco tosiendo y con cara de pescado ahumado. Regla que apunté: donde hay poquito aire no se prende lumbre. El aire es para respirarlo.\n\nTercer intento: no fue mío.\n\nEn la plaza redonda viven medusas. Miles. Suben y bajan despacio y cada una trae su luz. Desde arriba la gente creía que ese resplandor era la luna, reflejada. No es la luna. Es una plaza llena de faroles que nadie prendió.\n\nUna se metió sola en mi frasco. Yo no la invité. Se quedó ahí, alumbrando, tan tranquila. Al rato se cansó y se fue apagando, y me dio una pena horrible. Le cambié el agua. Le puse una hebrita de alga viva, por si tenía hambre o se aburría. Prendió otra vez.\n\nLleva cuarenta días prendida. Todas las mañanas le cambio el agua.\n\nYa entendí qué es una luz que no se apaga, Yara. No es una luz especial. Es una luz que alguien cuida. Como todas, creo.\n\nCarta quinta.\n\nTe tengo que contar algo y no te lo voy a contar completo.\n\nAbajo no se duerme: se baja un rato y se sube. Pero dejamos las cosas en una cúpula grande que guardó su aire, para no cargarlas, y dormimos arriba, en las balsas. Y en las mañanas las cosas están acomodadas. Las sandalias en parejas. Los frascos tapados. Remo jura que es alguno de nosotros, que baja dormido. Nadie baja dormido a tapar frascos.\n\nAyer no subí con los demás. Me quedé un rato más en la cúpula, quieto, con los ojos abiertos, que es lo que mejor sé hacer.\n\nVi quién es.\n\nNo te lo escribo. Si esta carta se pierde, no quiero que nadie venga a buscarlo con redes. Te digo tres cosas y ya. Es grande. Anda de reversa. Y cuando pasó junto a mí se detuvo, me miró un rato, y me tapó con un alga hasta la barbilla, porque creyó que tenía frío.\n\nTenía frío. Luego subí.\n\nNo le voy a decir a nadie. Que cada quien lo vea cuando le toque. Hay cosas que se ven mejor solo.\n\nCarta sexta.\n\nYara: encontré todas estas cartas en una caja. Nunca te mandé ninguna. Primero porque no había barca a Khariel. Luego porque sí había, pero para mandártelas tenía que dejar de escribírtelas, y me gustaba más escribírtelas.\n\nYa soy viejo. Tengo los bigotes blancos y la punta de la cola pelona, de tanto mojarla. Hago faroles para la gente que baja a Ul: marevyn, humanos, dravak chaparritos que le pegan a todo, vesperi que con poquita luz ven, pero aquí ni poquita hay. Todos andan a ciegas y tan contentos. Yo les pongo su luz, su alga y su agua limpia, y les digo que la cuiden. Casi todos la cuidan.\n\nDejo estas cartas en mi taller viejo, en un frasco con cera. Si alguien las encuentra, que las lea; ya no son secreto, son nomás la vida de un gato que vio casas en el agua.\n\nY si un día vienes tú, no te voy a hacer farol. Tú y yo bajamos a oscuras, como en casa. Te voy a enseñar una ciudad entera que duerme con la olla tapada. Y si tienes suerte, y te quedas muy quieta, a lo mejor alguien cree que tienes frío.\n\nTu hermano, que te quiere desde el otro lado de toda el agua,\nPabilo."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "El primer taller de Pabilo, lleno de intentos.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un frasco que rueda un poquito con el agua y regresa a su lugar."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "pulpo_imitador",
+          "text": "Un frasco rueda solo. Luego otro frasco rueda igualito, pero no hay otro frasco.",
+          "level": 40
+        },
+        {
+          "creature": "estrella_canasta",
+          "text": "Algo con muchas ramitas barre debajo de la mesa.",
+          "level": 40
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_mercado_nichos": {
+      "id": "ilmar_ul_mercado_nichos",
+      "name": "Mercado de los nichos",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Las paredes de esta sala son puros nichos cuadrados, del piso al techo, como un panal. En cada uno hay conchas acomodadas por tamaño, de la más grande a la más chica. No se sabe si eran para vender, para contar o para presumir. El nicho mayor, a ras del agua, tiene algo adentro que sube y baja.",
+      "dawn": "El nicho mayor ronca con ganas; a esta hora nadie lo ha visto despierto.",
+      "day": "Los visitantes pasan de puntitas y se hacen señas de «shh» unos a otros.",
+      "dusk": "Alguien deja una concha nueva en un nicho vacío, del tamaño que tocaba.",
+      "night": "Solo se oye el ronquido, y cada tanto, un suspiro largo.",
+      "rain": "El goteo cae en las conchas y cada nicho responde con un tintineo chiquito.",
+      "clear": "En la quietud, el nicho mayor ronca más hondo.",
+      "return": "Las conchas siguen en su orden y el vecino sigue dormido.",
+      "examine": {
+        "nichos": "Cuadrados, iguales, con el borde liso. Hay tantos que la pared parece tejida.",
+        "conchas ordenadas": "De mayor a menor, sin una sola fuera de fila. Si mueves una y volteas, al rato te dan ganas de regresarla.",
+        "nicho mayor": "Adentro duerme un pez gordo y bigotón, con la panza para arriba. Cada ronquido le mueve los bigotes."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_taller_faroles",
+        "este": "ilmar_ul_casa_golpes",
+        "norte": "ilmar_ul_umbral_losa",
+        "sur": "ilmar_ul_arco_doble"
+      },
+      "look": {
+        "oeste": "Hacia el oeste hay repisas con frascos empolvados.",
+        "este": "Hacia el este alguien golpea y luego pregunta algo.",
+        "norte": "Hacia el norte se alza una losa del tamaño de una puerta grande.",
+        "sur": "Hacia el sur el paso cruza bajo dos arcos seguidos."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "pez_roncador",
+          "text": "El nicho más grande sube y baja.",
+          "level": 41,
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Una sala de nichos con conchas ordenadas y un ronquido.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Rrrrr… fiuuu. Rrrrr… fiuuu."
+      },
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_casa_golpes": {
+      "id": "ilmar_ul_casa_golpes",
+      "name": "Casa de los golpes",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "Una casa de un solo cuarto, de paredes gruesas. Alguien las llenó de cruces de gis, a la altura del hombro, una cada dos palmos. En el rincón seco hay tres mazos recargados, un costal doblado que nunca se ha llenado y una hamaca colgada de dos argollas de cuerda. Aquí acampan los Golpeadores.",
+      "dawn": "Los Golpeadores discuten por dónde empezar, y gana el que habla más fuerte.",
+      "day": "Suena un mazo contra la piedra, y luego alguien pregunta si sonó hueco.",
+      "dusk": "Recuentan las cruces del día; el costal sigue igual de flaco.",
+      "night": "Uno de los tres se quedó dormido de pie, recargado en su mazo.",
+      "rain": "Con el goteo apurado ya no saben qué golpe es mazo y cuál es gota.",
+      "clear": "En la calma, cada golpe se oye clarito y suena a pared, como todos.",
+      "return": "Hay cruces nuevas desde tu última visita. Tesoro, ninguno.",
+      "examine": {
+        "cruces de gis": "Cada cruz marca un lugar donde ya pegaron. Abajo de algunas dice «nada». Abajo de una dice «casi».",
+        "mazos": "Tres, de tres tamaños. El grande tiene el mango forrado de trapo; el chico lleva amarrada una campanita.",
+        "costal vacío": "Dice «TESOROS» con letras grandes. Adentro hay una concha común y un pan a medio comer."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_mercado_nichos",
+        "norte": "ilmar_ul_calle_ventanas",
+        "sur": "ilmar_ul_esquina_eco"
+      },
+      "look": {
+        "oeste": "Hacia el oeste hay nichos en la pared, y de alguno sale un ronquido.",
+        "norte": "Hacia el norte se alinean ventanas con repisa.",
+        "sur": "Hacia el sur los ruidos se juntan y se revuelven."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "mazo",
+          "text": "Mazo le da un golpecito a la pared, pega la oreja y niega con la cabeza. Puedes hablar, apartarte o responder al reto.",
+          "level": 40,
+          "persistent_trace": false,
+          "forbids_flags": [
+            "ilmar_mazo_promesa"
+          ]
+        },
+        {
+          "creature": "bostezo",
+          "text": "Bostezo duerme de pie, recargado en su mazo, con un ojo medio abierto por si acaso.",
+          "level": 40,
+          "persistent_trace": false,
+          "forbids_flags": [
+            "ilmar_bostezo_promesa"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "ilmar_ul_saludo_bostezo",
+          "label": "Saludar a Bostezo de felaryn a felaryn",
+          "text": "Bostezo abre un ojo y te mira las pupilas. «¿Tú sí ves? Entonces tú avísales, que yo ya me cansé.» Y lo cierra otra vez.",
+          "requires_species": [
+            "felaryn"
+          ],
+          "forbids_flags": [
+            "ilmar_bostezo_promesa"
+          ]
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Una casa con las paredes llenas de cruces de gis.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Pum. Pum. «¿Sonó hueco?» «Sonó a pared.» Pum."
+      },
+      "combat_context": {
+        "dark": true
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_mazo_promesa",
+            "ilmar_tintin_promesa",
+            "ilmar_bostezo_promesa"
+          ],
+          "overrides": {
+            "description": "Una casa de un solo cuarto, de paredes gruesas. Las cruces de gis están borradas, y en su lugar hay unas pocas rayitas a la altura del pie: avisan qué piedra está floja. Los mazos descansan forrados de trapo, las ollas de Tintín van envueltas y la hamaca, por fin, se usa cuando toca.",
+            "brief": "Una casa donde ya nadie busca tesoros.",
+            "night": "Bostezo duerme en la hamaca, de noche, como la gente.",
+            "examine": {
+              "cruces de gis": "Las borraron con un trapo mojado. Mazo toca ahora las paredes con un nudillo y marca solo las piedras flojas, para avisar a los visitantes.",
+              "costal vacío": "Ya no dice «TESOROS». Alguien tachó la palabra y escribió «GIS Y TRAPOS»."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_ul_boya_ojo": {
+      "id": "ilmar_ul_boya_ojo",
+      "name": "Boya del Ojo",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Una boya pintada de blanco marca hasta dónde llegan los mapas del Farolar. Está amarrada con cuerda doble y aun así tira hacia afuera, como si alguien la jalara de la manga. Más allá el mar hace algo raro: no va y viene, sino que camina de lado, despacio, hacia un mismo rumbo.",
+      "dawn": "La boya amanece mojada de rocío, apuntando al mismo lado que ayer.",
+      "day": "Una balsa de pesca se acerca, deja caer su hilo y se regresa pronto.",
+      "dusk": "El agua de afuera se pone cobriza y se nota mejor que da vuelta.",
+      "night": "La boya es un punto pálido, y más allá se adivinan relámpagos sin ruido.",
+      "rain": "La lluvia cae derecha aquí y ladeada del otro lado de la boya.",
+      "clear": "Se distingue una raya en el mar: de este lado quieto, del otro caminando.",
+      "return": "La boya te saluda con un cabeceo, que es lo único que sabe hacer.",
+      "examine": {
+        "boya": "Es un barril sellado con brea y pintado de cal. Tiene escrito «HASTA AQUÍ» y, más abajo, con letra de niño: «por ahora».",
+        "agua que gira": "Más allá de la boya el mar da la vuelta despacio alrededor de un ojo de agua quieta, y encima la tormenta no se quita nunca. Una balsa no pasa: hace falta una barca que aguante tormenta y saber qué es lo que late allá abajo.",
+        "horizonte": "Hacia el suroeste el cielo tiene un redondel de nubes. Todo lo que flota suelto por aquí acaba apuntando para allá."
+      },
+      "exits": {
+        "este": "ilmar_ul_farolar_vigia",
+        "norte": "ilmar_ul_farolar_cocina"
+      },
+      "look": {
+        "este": "Hacia el este alguien vigila sentado en la última balsa.",
+        "norte": "Hacia el norte sube el humo delgado de un fogón."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_intentar_ojo",
+          "label": "Intentar pasar la boya",
+          "text": "Remas tres brazadas más allá de la boya y la balsa se pone de lado sola, muy educada, y te regresa. Más allá el mar da la vuelta despacio alrededor de un ojo de agua quieta, y encima la tormenta no se quita nunca. Una balsa no pasa: hace falta una barca que aguante tormenta y saber qué es lo que late allá abajo."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Una boya blanca donde se acaba el mapa.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "El agua, que aquí no va y viene: da la vuelta."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "gavioton_palmas",
+          "text": "Un gaviotón se para en la boya y cabecea con ella, mareado y terco.",
+          "level": 39
+        }
+      ]
+    },
+    "ilmar_ul_farolar_vigia": {
+      "id": "ilmar_ul_farolar_vigia",
+      "name": "Balsa del vigía del sur",
+      "region": "ilmar",
+      "kind": "interior",
+      "description": "La última balsa del anillo no mira hacia la ciudad sino hacia afuera. Tiene una silla amarrada a las tablas, un catalejo hecho de caña y una cuerda con plomada que cuelga por la borda. Lejos, al suroeste, hay un anillo de nubes parado sobre el mar, tan redondo que parece dibujado con compás.",
+      "dawn": "El anillo de nubes se pone color durazno por arriba y sigue en su mismo lugar.",
+      "day": "Calma mira al suroeste, se sirve té y vuelve a mirar.",
+      "dusk": "Las nubes del anillo se encienden por dentro un momento, sin trueno.",
+      "night": "No se ven las nubes, pero a ratos un relámpago mudo dibuja el redondel completo.",
+      "rain": "Aquí llueve; allá, en el anillo, parece que llueve desde siempre.",
+      "clear": "En el horizonte limpio el anillo se ve entero, con su hueco de cielo en medio.",
+      "return": "La silla de Calma sigue amarrada mirando al mismo rumbo.",
+      "examine": {
+        "anillo de nubes": "Gris por fuera, blanco por dentro, y quieto. Las demás nubes pasan de largo; esas no se mueven nunca. En medio hay un redondel de cielo limpio.",
+        "catalejo de caña": "Tres cañas metidas una en otra. No acerca gran cosa, pero ayuda a mirar un solo pedazo de mar sin distraerse.",
+        "cuerda que jala al sur": "Una cuerda con plomada que debería colgar derecha y cuelga ladeada, siempre hacia el suroeste, como perro que quiere salir."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_boya_ojo",
+        "este": "ilmar_ul_canal_corriente",
+        "norte": "ilmar_ul_farolar_pesca"
+      },
+      "look": {
+        "oeste": "Hacia el oeste una boya blanca sube y baja con la ola.",
+        "este": "Hacia el este el agua oscura no enseña nada, por más que mires.",
+        "norte": "Hacia el norte brillan los corchos del estanque."
+      },
+      "arrivals": {},
+      "npcs": [
+        "calma"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "La última balsa, de cara a un anillo de nubes lejano.",
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_ul_hilo_agua"
+          ],
+          "text": "Desde la balsa se ve agua negra y nada más. Calma dice que por ahí a veces sale un hilo tibio.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Muy lejos, un trueno que no termina de decidirse."
+      }
+    },
+    "ilmar_ul_canal_corriente": {
+      "id": "ilmar_ul_canal_corriente",
+      "name": "Canal de la corriente",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "La única agua de Ul que camina. Un canal ancho y sin techo cruza entre dos muros lisos, y por él pasa una corriente suave, siempre para el mismo lado. Las medusas la aprovechan: viajan sentadas en ella, sin mover un hilo, como hojas en un río. Se baja con campana y conviene tener de dónde agarrarse.",
+      "dawn": "Pasan las primeras medusas del día, medio dormidas, dando vueltas despacio.",
+      "day": "El canal lleva tráfico: medusas, una hoja de alga y un pez con mucha prisa.",
+      "dusk": "La corriente trae luces de regreso, una tras otra, rumbo a sus patios.",
+      "night": "Pasa una medusa sola, tarde, y el canal vuelve a quedarse a oscuras un rato.",
+      "rain": "Con la lluvia de arriba la corriente trae burbujitas, y las medusas brincan entre ellas.",
+      "clear": "El agua corre tan limpia que se ven las losas del fondo, una por una.",
+      "return": "La corriente te jala la manga, como recordándote por dónde es.",
+      "examine": {
+        "corriente": "Empuja lo justo para llevarse un sombrero. Los marevyn dicen que tiene hilos, y que no todos van para el mismo lado.",
+        "medusas que pasan": "Van sentadas en el agua, sin esfuerzo. Una se te queda mirando al pasar y sigue de largo, muy digna.",
+        "boca del canal": "Por un arco bajo entra el agua y por otro igual se va. Nadie del Farolar ha encontrado de dónde viene."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_farolar_vigia",
+        "este": "ilmar_ul_muro_marinos",
+        "norte": "ilmar_ul_calle_tinajas"
+      },
+      "look": {
+        "oeste": "Hacia el oeste el canal se arrima a un muro y no enseña más.",
+        "este": "Hacia el este hay una pared entera llena de rayas y dibujos.",
+        "norte": "Hacia el norte se alzan tapas redondas sobre bocas de barro."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_corriente_sube",
+          "label": "Sentir la corriente",
+          "text": "Abres las membranas de las manos. El canal no solo corre de lado: un hilo de agua tibia sube derecho, pegado a la pared. Te dejas subir con él y sales junto a la última balsa del Farolar. Calma ni se inmuta. «Mira, por ahí nunca había salido nadie. Buenas tardes.»",
+          "requires_species": [
+            "marevyn"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_hilo_agua"
+          ],
+          "set_flags": [
+            "ilmar_ul_hilo_agua"
+          ],
+          "journal": "Tus membranas marevyn hallaron en el Canal un hilo tibio que sube hasta la Balsa del vigía del sur."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un canal sin techo por donde el agua sí se mueve.",
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_ul_hilo_agua"
+          ],
+          "text": "El canal se pega a la pared y sigue de largo.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un siseo parejo, de agua que sabe a dónde va."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "anguila_jardinera",
+          "text": "En la orilla del canal, un montón de cabecitas mira pasar la corriente.",
+          "level": 39
+        },
+        {
+          "creature": "medusa_farola",
+          "text": "Una luz ámbar deja la corriente y se queda dando vueltas a tu lado.",
+          "level": 41
+        }
+      ],
+      "combat_context": {
+        "immersion": true,
+        "current_every": 4
+      }
+    },
+    "ilmar_ul_muro_marinos": {
+      "id": "ilmar_ul_muro_marinos",
+      "name": "Muro de los marinos",
+      "region": "ilmar",
+      "kind": "landmark",
+      "description": "Una pared lisa, larga como tres barcas, cubierta de marcas talladas a punta de cuchillo. Hay flechas, rayas en montoncitos, nudos dibujados y, en medio, un ojo hecho de una sola línea que da vueltas. No las hizo la gente de la ciudad: las dejaron los primeros buzos de la flotilla, para no perderse.",
+      "dawn": "Un visitante copia las marcas en una tablilla, sacando la lengua.",
+      "day": "Dos del Farolar discuten, muy quedo, si una raya es raya o es rajada.",
+      "dusk": "La luz de los faroles que se van hace bailar las flechas.",
+      "night": "Las marcas se quedan solas con tu farol, que las va despertando de a pocas.",
+      "rain": "El goteo escurre por la pared y llena las marcas de agua, como tinta en un sello.",
+      "clear": "Con la pared seca arriba del agua, cada trazo se lee sin esfuerzo.",
+      "return": "Buscas con los dedos la primera flecha, que ya te sabes.",
+      "examine": {
+        "marcas": "Flechas, rayas y nudos, tallados con paciencia. Están ordenados en renglones, como quien apunta cargas en un almacén.",
+        "ojo en espiral": "Un ojo dibujado con una sola raya que da vueltas hacia adentro. Debajo, con la misma mano, un letrero: «Aquí oímos al Grande».",
+        "nudo tallado": "Es un ballestrinque, bien hecho. Quien lo dibujó sabía de cuerdas más que de dibujo: le quedó chueco, pero se entiende."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_canal_corriente",
+        "este": "ilmar_ul_jardin_piedra",
+        "norte": "ilmar_ul_sala_quieta"
+      },
+      "look": {
+        "oeste": "Hacia el oeste se oye correr un agua que no se detiene.",
+        "este": "Hacia el este hay cajones de piedra en hileras, llenos de bultos blandos.",
+        "norte": "Hacia el norte la pared sigue, lisa y sin puerta a la vista."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ul_leer_marcas",
+          "label": "Leer las marcas",
+          "text": "Las marcas son de los primeros buzos de la flotilla, que apuntaban como tu gente apunta las cargas: flecha arriba, tres rayas, un ojo cerrado. «Por aquí, tres pasos, a oscuras.» Cierras los ojos, das tres pasos hacia la pared y la pared no está: hay un paso que solo se encuentra sin mirar.",
+          "requires_species": [
+            "humano"
+          ],
+          "forbids_flags": [
+            "ilmar_ul_marcas_leidas"
+          ],
+          "set_flags": [
+            "ilmar_ul_marcas_leidas"
+          ],
+          "journal": "Leíste las marcas de los primeros buzos: tres pasos a oscuras llevan del Muro a la Sala del agua quieta."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Una pared llena de marcas de los primeros buzos.",
+      "exit_requirements": {
+        "norte": {
+          "requires_flags": [
+            "ilmar_ul_marcas_leidas"
+          ],
+          "text": "La pared está llena de marcas. Algo dicen.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Tu mano rozando las marcas. Suena a leer con los dedos."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "cangrejo_castanuela",
+          "text": "Unas pinzas huecas repasan las marcas del muro, una por una.",
+          "level": 39
+        },
+        {
+          "creature": "pez_linterna_timido",
+          "text": "Una lucecita alumbra una flecha tallada y se apaga, apenada.",
+          "level": 39
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_jardin_piedra": {
+      "id": "ilmar_ul_jardin_piedra",
+      "name": "Jardín de piedra",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Jardineras de piedra en hileras, con sus canalitos de riego todavía derechos. Ya no tienen plantas: las llenaron las esponjas, redondas y de colores, que crecen muy formales cada una en su cajón. Hay una banca, y el piso entre las jardineras está limpio, sin una hoja de alga fuera de lugar.",
+      "dawn": "En las jardineras hay bolitas apretadas del tamaño de un puño, durmiendo.",
+      "day": "Un visitante se sienta en la banca a descansar las piernas y a no hacer nada.",
+      "dusk": "Una de las bolitas se desenrolla y resulta que tenía muchos brazos.",
+      "night": "Entre las hileras algo barre el piso con mucha dedicación.",
+      "rain": "El goteo riega las esponjas, que se ponen gordas y relucientes.",
+      "clear": "Con el goteo lento, las esponjas se quedan muy quietas, como posando.",
+      "return": "Las esponjas siguen cada una en su cajón; ninguna se ha metido al de la vecina.",
+      "examine": {
+        "jardineras": "Cajones de piedra con un agujerito abajo, para que escurra. Quien las hizo sabía de plantas y de paciencia.",
+        "esponjas": "Hay una morada que parece coliflor y una amarilla con forma de oreja. Alguien les quita de encima las hojas caídas.",
+        "banca": "Mira hacia las jardineras, a la altura justa para verlas todas. Tiene un lado más gastado que el otro."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_muro_marinos",
+        "este": "ilmar_ul_calle_caracol",
+        "norte": "ilmar_ul_techo_conchas"
+      },
+      "look": {
+        "oeste": "Hacia el oeste un muro largo está cubierto de trazos.",
+        "este": "Hacia el este la calle empieza a torcer, como concha.",
+        "norte": "Hacia el norte se abre una sala muy alta con algo que brilla arriba."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Jardineras de piedra donde ahora crecen esponjas.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un roce de ramitas, como escoba sobre piedra. Alguien barre, o algo camina con muchos brazos."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "estrella_canasta",
+          "text": "Una escobita barre el piso, cada vez más cerca. Nadie la agarra.",
+          "level": 40
+        },
+        {
+          "creature": "anguila_jardinera",
+          "text": "De una jardinera asoman cabecitas en fila, como brotes que miran.",
+          "level": 39
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_calle_caracol": {
+      "id": "ilmar_ul_calle_caracol",
+      "name": "Calle del caracol",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "La calle no va derecha: tuerce hacia adentro, cada vez más cerrada, como el dibujo de una concha. En el piso hay un surco ancho y liso que sigue la curva completa, y la pared de adentro está pulida a la altura de la cintura. El agua queda a medio muslo, y la voz se va por delante de uno.",
+      "dawn": "El surco amanece limpio, sin una piedrita ni un grano de arena.",
+      "day": "Dos visitantes caminan por el surco con los brazos abiertos, como en riel.",
+      "dusk": "Alguien pasa la mano por la pared pulida y se queda pensando.",
+      "night": "El lodo fino del surco tiene una franja recién alisada.",
+      "rain": "El agua del goteo corre por el surco, dando la vuelta entera.",
+      "clear": "En el piso quieto se distingue bien la curva, de una punta a otra.",
+      "return": "Tus pies encuentran el surco solos, y ya no lo sueltan.",
+      "examine": {
+        "surco liso": "Ancho como una mesa y hondo como un plato. No lo hizo una herramienta: lo fue haciendo algo que pasa, y pasa, y pasa.",
+        "curva": "Si cierras los ojos y caminas, sientes que la calle te lleva del hombro hacia el centro de la ciudad.",
+        "pared pulida": "Brilla como si la hubieran frotado con un trapo todas las noches. El pulido queda más alto que la cabeza de un marevyn."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_jardin_piedra",
+        "este": "ilmar_ul_arco_doble",
+        "norte": "ilmar_ul_taller_faroles"
+      },
+      "look": {
+        "oeste": "Hacia el oeste asoman esponjas de colores en sus cajones.",
+        "este": "Hacia el este hay dos arcos, uno detrás del otro.",
+        "norte": "Hacia el norte una puerta deja ver repisas con frascos viejos."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Una calle enroscada como caracol, con un surco pulido.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Tus pasos, que la curva se lleva hacia el centro de la ciudad."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "cangrejo_castanuela",
+          "text": "Un clac-clac viene dando la curva completa, sin prisa.",
+          "level": 39
+        },
+        {
+          "creature": "pez_linterna_timido",
+          "text": "Una chispa aparece al fondo de la curva y se esconde detrás de ella.",
+          "level": 39
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_arco_doble": {
+      "id": "ilmar_ul_arco_doble",
+      "name": "Arco doble",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Dos arcos gemelos, uno detrás del otro, separados por cuatro pasos. Entre los dos queda un cuartito de aire donde todo lo que suena regresa dos veces: una pronto, y otra cuando ya se te había olvidado. Las piedras clave tienen tallada una concha, la misma en los dos.",
+      "dawn": "Un aprendiz dice «hola» y espera muy serio a que le contesten las dos.",
+      "day": "Hay fila para probar el eco; todos dicen su nombre y se ríen bajito.",
+      "dusk": "El último «adiós» del turno sigue dando vueltas un rato.",
+      "night": "Suena una pinza en algún lado, y luego suena otra vez, y otra.",
+      "rain": "El goteo se apura y los arcos lo devuelven tan revuelto que parece aplauso.",
+      "clear": "Con tan pocas gotas, cada una tiene tiempo de regresar sus dos veces.",
+      "return": "Chasqueas los dedos al pasar, nomás por saludar.",
+      "examine": {
+        "arcos": "Tan iguales que parecen uno solo y su reflejo. Hay que tocar el segundo para creer que está ahí.",
+        "piedra clave": "Tiene tallada una concha abierta. En el arco de atrás la concha es la misma, pero mira para el otro lado.",
+        "eco doble": "El primero regresa clarito. El segundo llega más bajo y más lento, como un hermano menor que viene corriendo atrás."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_calle_caracol",
+        "este": "ilmar_ul_esquina_eco",
+        "norte": "ilmar_ul_mercado_nichos"
+      },
+      "look": {
+        "oeste": "Hacia el oeste la calle se enrosca y se pierde en su propia curva.",
+        "este": "Hacia el este los ruidos se amontonan en un rincón.",
+        "norte": "Hacia el norte hay paredes llenas de huecos cuadrados."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un par de arcos seguidos donde el eco contesta dos veces.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Plic. Plic… plic. La misma gota, tres veces."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "camaron_tronador",
+          "text": "Un resorte se tensa bajo el primer arco, y el segundo lo repite.",
+          "level": 40
+        },
+        {
+          "creature": "cangrejo_castanuela",
+          "text": "Unas castañuelas suenan dos veces: una ahora y otra al rato.",
+          "level": 39
+        }
+      ],
+      "combat_context": {
+        "dark": true
+      }
+    },
+    "ilmar_ul_esquina_eco": {
+      "id": "ilmar_ul_esquina_eco",
+      "name": "Esquina del eco",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "description": "Dos calles techadas se juntan aquí en un rincón apretado. Los ruidos de las dos llegan al mismo tiempo y se hacen bola: gota con chasquido, chasquido con paso, paso con campana. En el piso hay un charco más hondo, y en la pared una grieta fina por donde se cuela un hilito de aire.",
+      "dawn": "Quedita trae aquí a los nuevos, a que aprendan a escoger un ruido y soltar los otros.",
+      "day": "Tres visitantes escuchan con los ojos cerrados y cada uno señala para un lado distinto.",
+      "dusk": "Los ruidos del turno se van yendo, y queda la gota, que es de la casa.",
+      "night": "Un clac-clac se pasea por el rincón sin que se sepa de dónde viene.",
+      "rain": "El goteo apurado lo enreda todo: hoy sí que cuesta separar.",
+      "clear": "Hay tan poco ruido que se distingue cada cosa en su sitio, casi con nombre.",
+      "return": "El rincón te recibe con la bola de ruidos de siempre.",
+      "examine": {
+        "esquina": "Las dos paredes se juntan en un ángulo muy cerrado. Si metes la cabeza ahí, oyes las dos calles a la vez, una en cada oreja.",
+        "charco": "Un hoyo en el piso donde el agua te llega al pecho. Las gotas que caen ahí suenan gordas: «plonc».",
+        "grieta": "Fina como un pelo. Deja pasar un silbidito cuando el aire guardado se acomoda."
+      },
+      "exits": {
+        "oeste": "ilmar_ul_arco_doble",
+        "norte": "ilmar_ul_casa_golpes"
+      },
+      "look": {
+        "oeste": "Hacia el oeste regresa un eco, y luego otro igualito.",
+        "norte": "Hacia el norte una casa tiene las paredes rayadas de blanco."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "tintin",
+          "text": "Tintín viene con todas sus ollas colgadas. Se le oye desde antes de verlo.",
+          "level": 40,
+          "persistent_trace": false,
+          "forbids_flags": [
+            "ilmar_tintin_promesa"
+          ]
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un rincón donde todos los ruidos se hacen bola.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Todo junto: gota, chasquido, tu campana, un clac-clac. Hay que escoger uno."
+      },
+      "wildlife_pool": [
+        {
+          "creature": "camaron_tronador",
+          "text": "En la bola de ruidos hay uno que se está cargando, como resorte.",
+          "level": 40
+        },
+        {
+          "creature": "cangrejo_castanuela",
+          "text": "Entre todos los ruidos, un clac-clac lleva la contraria.",
+          "level": 39
+        }
+      ],
+      "combat_context": {
+        "dark": true
       }
     }
   },
@@ -6461,7 +9238,22 @@
         }
       },
       "id": "ilmar_tiro",
-      "portrait": "/client/art/residents/ilmar_tiro-anime-v1.webp"
+      "portrait": "/client/art/residents/ilmar_tiro-anime-v1.webp",
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_tiro_sabe_latido"
+          ],
+          "overrides": {
+            "topics": {
+              "leviatan": {
+                "label": "Preguntar qué quiere ver",
+                "text": "«Late. Tú lo oíste.» Tiro mide una tabla dos veces antes de cortarla. «Antes quería ver al Leviatán. Ahora quiero llegar. Para eso la barca tiene que aguantar tormenta, y todavía no aguanta ni a mi hermano.»"
+              }
+            }
+          }
+        }
+      ]
     },
     "ilmar_oleana": {
       "name": "Oleana",
@@ -6501,6 +9293,19 @@
               "mapa": {
                 "label": "Preguntar por el mapa",
                 "text": "«Ya son tres zonas con línea firme. Faltan dos, y esas no las borro con cualquier noticia.» Oleana sopla las migajas de goma. «Cada punto que queda es una pregunta. Me gusta que todavía haya preguntas.»"
+              }
+            }
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_oleana_punto_ul"
+          ],
+          "overrides": {
+            "topics": {
+              "mapa": {
+                "label": "Preguntar por el mapa",
+                "text": "«Cuatro zonas con línea firme, y una escalerita donde antes había puntos.» Oleana le sopla al papel. «Queda una. Esa me la tienes que traer con todo y tormenta.»"
               }
             }
           }
@@ -7114,6 +9919,354 @@
         }
       },
       "portrait": "/client/art/residents/capitan_remolino-anime-v1.webp"
+    },
+    "pabilo": {
+      "id": "pabilo",
+      "name": "Pabilo",
+      "species": "felaryn",
+      "role": "Farolero de Ul",
+      "home_room": "ilmar_arr_borde_ul",
+      "description": "Pabilo es un felaryn viejo de Khariel, de bigotes blancos y con la punta de la cola pelona de tanto mojarla. Ve en lo oscuro, y por eso fue el primero en ver la ciudad. Habla corto y seco, con el cariño bien escondido.",
+      "day": "Pabilo cambia el agua de un frasco sin mirarlo. «Yo no necesito farol. Los hago para ustedes, que andan a ciegas y tan contentos.»",
+      "night": "Pabilo está sentado en la orilla de la balsa, mirando hacia abajo como quien lee. «De noche se ve mejor. Para mí, digo.»",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "ciudad": {
+          "label": "Preguntar por la ciudad",
+          "text": "«No está rota. Está dormida. Se le nota en que todo sigue en su lugar.» Pabilo se rasca una oreja. «Quién la hizo, no sé. A dónde se fue su gente, tampoco. Y mira que he buscado un letrero.»"
+        },
+        "farol": {
+          "label": "Preguntar por el farol",
+          "text": "«Suelta, la luz se cansa. Con su alga y agua limpia cada día, no se apaga.» Le da un golpecito al frasco con la uña. «No es magia: es que alguien la cuida. Alumbra los pies, no las esquinas. Para andar, sobra.»"
+        },
+        "ver": {
+          "label": "Preguntar cómo ve en lo oscuro",
+          "text": "«No es ver bonito. Es ver gris. Pero es ver.» Pabilo se encoge de hombros. «Por eso fui el primero en ver los techos. No es mérito: es que nadie más había mirado de noche.»"
+        },
+        "quién acomoda": {
+          "label": "Preguntar quién acomoda las sandalias",
+          "text": "«Yo sé quién es. No te lo voy a decir: hay cosas que se ven mejor solo.» Te mira muy serio. «Nomás te pido que no le des miedo tú a él.»",
+          "requires_flags": [
+            "ilmar_ul_arropados"
+          ]
+        },
+        "cartas": {
+          "label": "Contarle que leíste sus cartas",
+          "text": "Pabilo se queda quieto, con el frasco a medio enjuagar. «¿Las leíste? Entonces ya conoces a Yara.» Mira lejos, hacia donde quedaría Khariel. «El gato sigue viendo casas. Eso se lo voy a decir yo, un día de estos.»",
+          "requires_flags": [
+            "ilmar_cronica_cartas_leida"
+          ]
+        },
+        "escalera": {
+          "label": "Preguntarle por la escalera",
+          "text": "«¿La del fondo? Baja y baja.» Pabilo entrecierra los ojos, como si la tuviera enfrente. «No le veo el final. Y mira que yo veo.»",
+          "requires_flags": [
+            "ilmar_pista_escalera"
+          ]
+        }
+      },
+      "states": [
+        {
+          "requires_species": [
+            "felaryn"
+          ],
+          "overrides": {
+            "day": "Pabilo te mira las pupilas y medio sonríe. «Ah, uno de casa. Entonces el farol es para tus amigos. Tú y yo sabemos que es de adorno.»"
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_guardian_derrotado"
+          ],
+          "overrides": {
+            "topics": {
+              "quién acomoda": {
+                "label": "Contarle a quién viste",
+                "text": "«¿Ya lo viste?» Pabilo deja el frasco y, por una vez, se le nota el gusto. «Verdad que sí valía la pena verlo solo.»"
+              }
+            }
+          }
+        }
+      ],
+      "portrait": "/client/art/residents/pabilo-anime-v1.webp"
+    },
+    "quedita": {
+      "id": "quedita",
+      "name": "Quedita",
+      "species": "vesperi",
+      "role": "Escucha del Farolar",
+      "home_room": "ilmar_arr_borde_ul",
+      "description": "Quedita es una vesperi joven de Velmora, de ojos grandes y manos que huelen a sal. Habla tan bajo que uno se acerca sin darse cuenta. Discute todo con Pabilo, y a los dos les encanta.",
+      "day": "Quedita ladea la cabeza hacia el agua. «Ver es de flojos. Tú abres los ojos y ya. Oír hay que quererlo.» Pabilo resopla: «Oír es adivinar con trámites».",
+      "night": "Quedita tiene los ojos cerrados y un dedo en alto, pidiendo silencio a nadie.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "escuchar": {
+          "label": "Preguntar cómo se aprende a escuchar",
+          "text": "«Oigo fino, sí, como toda mi gente. Pero lo que cuenta no es oír fino: es oír despacio.» Quedita sonríe hacia Pabilo. «Eso lo aprende cualquiera, hasta el gato.»"
+        },
+        "ojos": {
+          "label": "Preguntar por sus ojos",
+          "text": "«En Velmora vemos con poquita luz. Aquí abajo no hay poquita: no hay.» Levanta su propio frasco. «Hasta yo cargo farol, y no me da pena.»"
+        },
+        "velo": {
+          "label": "Preguntar con quién aprendió",
+          "text": "«Aprendí con Velo, el de la Gruta del eco. Él oye lo viejo.» Quedita mueve los dedos como si tocara agua. «A mí me gusta lo que suena ahorita.»"
+        },
+        "ciudad": {
+          "label": "Preguntar qué se oye en Ul",
+          "text": "«Ul no está callada. Está hablando bajito para no despertarse.» Se lleva un dedo a los labios. «Lo que suena siempre igual es la casa. Lo que cambia es alguien.»"
+        }
+      },
+      "portrait": "/client/art/residents/quedita-anime-v1.webp"
+    },
+    "nana_cobija": {
+      "id": "nana_cobija",
+      "name": "Nana Cobija",
+      "species": "humano",
+      "role": "Cocinera y cuidadora del Farolar",
+      "home_room": "ilmar_ul_farolar_cocina",
+      "description": "Nana Cobija es una humana de Valdren, redonda y tibia, con una cobija siempre al hombro. Atiende desde su balsa a los que suben cansados de Ul: caldo, hamaca y cobija, en ese orden.",
+      "day": "Nana Cobija menea el caldo sin destaparlo del todo. «Abajo se mira. Arriba se duerme. No me los revuelvan.»",
+      "night": "Nana Cobija ronca en la hamaca de la orilla. Si te acercas, abre un ojo. «¿Comiste?»",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "sandalias": {
+          "label": "Preguntar por las sandalias acomodadas",
+          "text": "«Las dejan abajo, en la Cúpula, donde caen, para la bajada de mañana. Y en la mañana están en parejitas, por tamaño.» Nana baja la voz. «Ayer dejé mi olla destapada: amaneció con una cobija de alga encima. Me arroparon la olla. No fui yo: yo de noche estoy aquí arriba, roncando.»"
+        },
+        "caldo": {
+          "label": "Preguntar por el caldo",
+          "text": "«De pescado, con cebolla y tantita alga. Tapado, siempre.» Te sirve sin preguntar. «El que baja con hambre ve fantasmas, y aquí no hay. Aquí hay puro vecino.»"
+        },
+        "cuento": {
+          "label": "Preguntar por los cuentos",
+          "text": "«Me sé uno solo, pero es largo y sirve para dormir.» Nana acomoda una hamaca con el pie. «Cuando quieras te lo cuento. Nomás acuéstate primero.»"
+        }
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_guardian_derrotado"
+          ],
+          "overrides": {
+            "topics": {
+              "sandalias": {
+                "label": "Preguntar por las sandalias acomodadas",
+                "text": "«Ya sé quién es. Le dejé una cobija de su tamaño.» Nana se ríe con toda la panza. «No le queda, pero la intención la entendió.»"
+              }
+            }
+          }
+        }
+      ],
+      "portrait": "/client/art/residents/nana_cobija-anime-v1.webp"
+    },
+    "quinque": {
+      "id": "quinque",
+      "name": "Capitana Quinqué",
+      "species": "marevyn",
+      "role": "Capitana de turno del Farolar",
+      "home_room": "ilmar_ul_farolar_plaza",
+      "description": "La Capitana Quinqué es una marevyn derecha como poste, de voz pareja. Manda en el Farolar mientras dura su turno, y su turno ya lleva nueve estaciones porque nadie ha querido relevarla.",
+      "day": "La Capitana Quinqué repasa la lista de turnos. «Ul no es de nadie. Y a las casas ajenas se entra limpiándose los pies y sin gritar.»",
+      "night": "La Capitana Quinqué apaga los frascos de más y deja prendido el Farol Mayor. «Ese no. Ese es para el que llega tarde.»",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "reglas": {
+          "label": "Preguntar por las reglas",
+          "text": "«Están en el tablón: no se grita hacia abajo, las ollas van tapadas, lo que se abre se deja como estaba.» Quinqué cuenta con los dedos. «Y se saluda. Esa la añadió un niño, y tenía razón.»"
+        },
+        "visita": {
+          "label": "Preguntar por qué nadie se queda a vivir",
+          "text": "«Unos quieren moverse, otros anclar, otros amarrar. Aquí inventamos otra: venir, mirar e irse.» Se encoge de hombros. «No resuelve la discusión, pero descansa.»"
+        },
+        "golpeadores": {
+          "label": "Preguntar por los Golpeadores",
+          "text": "«Tres con mazo. Buscan lo que suena hueco.» Quinqué suspira sin enojo. «No son malos: nadie les explicó que la ciudad está dormida. Si tú se lo explicas mejor que yo, te lo voy a agradecer.»"
+        },
+        "jardín": {
+          "label": "Hablarle del Jardín de la Señora",
+          "text": "«Tú eres quien dejó el Jardín como jardín de visita.» Quinqué te mira de arriba abajo, aprobando. «Entonces ya sabes cómo se entra aquí.»",
+          "requires_flags": [
+            "ilmar_arr_visita_abierta"
+          ]
+        },
+        "turno": {
+          "label": "Preguntar por la lista de turnos",
+          "text": "Quinqué moja la pluma y apunta tu nombre al final de la lista, con letra derecha. «Ya eres de los que vienen. Te toca olla el día que quieras.»",
+          "requires_flags": [
+            "ilmar_ul_farolar_confia"
+          ]
+        }
+      },
+      "portrait": "/client/art/residents/quinque-anime-v1.webp"
+    },
+    "tiento": {
+      "id": "tiento",
+      "name": "Tiento",
+      "species": "dravak",
+      "role": "Hace el mapa de golpes",
+      "home_room": "ilmar_ul_farolar_escucha",
+      "description": "Tiento es un dravak de Brumak, bajo y compacto, con plaquitas de piedra en los nudillos. No oye mejor que nadie: siente en la palma lo que tiembla en la piedra. Es lento, exacto, y no afirma nada que no haya sentido tres veces.",
+      "day": "Tiento tiene la palma abierta sobre la pértiga. «Se oye con la mano abierta, no con el mazo. Eso díselo a mi paisano de allá abajo.»",
+      "night": "Tiento sigue en su cojín, con los ojos cerrados. Mueve una piedrita en la tabla y vuelve a quedarse quieto.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "bastón": {
+          "label": "Preguntar por el bastón de oír",
+          "text": "«Cañas empatadas, de aquí hasta un techo.» Tiento no suelta la pértiga para hablar. «La piedra tiembla con todo: una gota, un cangrejo, una puerta. Yo nomás apunto.»"
+        },
+        "mapa de golpes": {
+          "label": "Preguntar por el mapa de golpes",
+          "text": "«Cada piedrita es algo que sentí tres veces. Dos veces es casualidad.» Señala la tabla con la barbilla. «Las blancas son de noche. Fíjate cómo dan vuelta.»"
+        },
+        "pasos": {
+          "label": "Preguntar por los pasos",
+          "text": "«Hay unos pasos que no son pasos. Pesan como una barca y no tienen pies.» Tiento frunce todo el ceño que tiene. «Todas las noches. Lo apunto y no lo entiendo.»"
+        }
+      },
+      "portrait": "/client/art/residents/tiento-anime-v1.webp"
+    },
+    "chispa": {
+      "id": "chispa",
+      "name": "Chispa",
+      "species": "marevyn",
+      "role": "Coleccionista de sonidos",
+      "home_room": "ilmar_ul_farolar_frascos",
+      "description": "Chispa es una niña marevyn de diez inviernos, con las manos siempre mojadas y un frasco en cada una. Colecciona sonidos en frascos tapados y jura que siguen adentro.",
+      "day": "Chispa te enseña su repisa. «Este es un plic. Este es un plic más grande. Este no lo abras: es un estornudo de Tiento y sale con todo.»",
+      "night": "Chispa bosteza abrazada a un frasco. «Es que de noche hay sonidos que de día no. Tengo que estar lista.»",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "frascos": {
+          "label": "Preguntar por los frascos de sonidos",
+          "text": "«Tapas rápido y ya: el sonido se queda.» Chispa agita uno junto a tu oreja. No se oye nada. «¿Ves? Está dormido. Si lo destapas se va, y luego a ver quién lo alcanza.»"
+        },
+        "faroles": {
+          "label": "Preguntar cómo se arma un farol",
+          "text": "«Frasco limpio, agua de mar de hoy, una hebra de alga y la luz al final, sin apachurrarla.» Chispa lo recita de corrido. «Pabilo dice que lo difícil no es armarlo: es acordarse de cambiarle el agua.»"
+        },
+        "tun": {
+          "label": "Contarle del «tun… tun…»",
+          "text": "«¡Yo también lo oí!» Chispa brinca y la balsa se queja. «Lo quise guardar y no cupo en el frasco. Necesito un frasco del tamaño de una balsa.»",
+          "requires_flags": [
+            "ilmar_ul_ronda_oida"
+          ]
+        }
+      },
+      "portrait": "/client/art/residents/chispa-anime-v1.webp"
+    },
+    "tio_sedal": {
+      "id": "tio_sedal",
+      "name": "Tío Sedal",
+      "species": "marevyn",
+      "role": "Pescador de luces",
+      "home_room": "ilmar_ul_farolar_pesca",
+      "description": "Tío Sedal es un marevyn flaco, de sombrero ancho y paciencia infinita. Pesca luces con frasco y se sabe una sola canción, de una sola nota.",
+      "day": "Tío Sedal baja un frasco con dos dedos. «A la luz no se le jala. Se le pone el frasco y se le espera. Si quiere, entra.»",
+      "night": "Tío Sedal tararea su nota mientras el estanque se llena de lucecitas. No voltea, pero te hace lugar.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "pescar luces": {
+          "label": "Preguntar cómo se pescan las luces",
+          "text": "«Frasco abierto, cordel flojo y la boca cerrada.» Tío Sedal se toca el sombrero. «De noche sube un pez que brilla, el farolito. Ese sí es latoso: no deja dormir a nadie.»"
+        },
+        "hilo": {
+          "label": "Preguntar por su hilo",
+          "text": "«Suelto un hilo y siempre se va para el suroeste. Antes no.» Lo enseña: cuelga chueco, terco. «Ama, la del Nudo, me dijo que sus barcas hacen lo mismo.»"
+        },
+        "canción": {
+          "label": "Preguntar por su canción",
+          "text": "«Es de una nota porque así no se me olvida.» Tío Sedal la tararea otra vez, por si no la habías oído. «A las luces les gusta. O no les molesta, que para mí es lo mismo.»"
+        }
+      },
+      "portrait": "/client/art/residents/tio_sedal-anime-v1.webp"
+    },
+    "gotera": {
+      "id": "gotera",
+      "name": "Gotera",
+      "species": "marevyn",
+      "role": "Afinadora de la fuente",
+      "home_room": "ilmar_ul_fuente_gotas",
+      "description": "Gotera es una marevyn música, de dedos largos y orejas atentas. Afina la fuente con conchas, y una nota desafinada le molesta como a otros una piedra en la sandalia.",
+      "day": "Gotera levanta una mano sin voltear. «Shh. La cuarta gota está cayendo tarde. ¿La oyes? Yo no puedo no oírla.»",
+      "night": "Gotera está sentada en el brocal con los ojos cerrados, moviendo un pie al compás de las siete gotas.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "fuente": {
+          "label": "Preguntar por la fuente",
+          "text": "«Siete picos, siete notas. Quien la hizo sabía de música, o tuvo muchísima suerte.» Gotera acaricia el brocal. «Yo nomás la afino. Tocar, toca sola.»"
+        },
+        "cuarta gota": {
+          "label": "Preguntar por la cuarta gota",
+          "text": "«Cae un pelito tarde. Siempre.» Mueve una concha y escucha. «Ya probé con conchas grandes, chicas y medianas. Empiezo a creer que no está descompuesta: que así la quisieron.»"
+        },
+        "conchas": {
+          "label": "Preguntar por las conchas",
+          "text": "«La gota en agua hace \"plic\", en piedra \"toc\" y en concha \"tin\".» Te enseña una de cada una. «Con eso y paciencia se arma una canción. O un oído, que sirve más.»"
+        }
+      },
+      "portrait": "/client/art/residents/gotera-anime-v1.webp"
+    },
+    "calma": {
+      "id": "calma",
+      "name": "Calma",
+      "species": "marevyn",
+      "role": "Vigía del sur",
+      "home_room": "ilmar_ul_farolar_vigia",
+      "description": "Calma es una marevyn mayor, de trenza gris y taza siempre a la mano. Lleva años mirando el anillo de nubes del suroeste sin ponerse nerviosa.",
+      "day": "Calma sopla su té sin quitar la vista del horizonte. «Mira nomás qué tormenta tan educada: no se mueve de su lugar.»",
+      "night": "Calma mira lo oscuro del suroeste, donde a ratos parpadea un relámpago mudo. «Ahí sigue. Buenas noches a los dos.»",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "ojo": {
+          "label": "Preguntar por el anillo de nubes",
+          "text": "«Los viejos le dicen el Ojo de la Marea.» Calma dibuja un redondel en el aire. «Las nubes le dan la vuelta y en medio el agua está quieta, como pupila.»"
+        },
+        "grande": {
+          "label": "Preguntar qué vive ahí",
+          "text": "«Dicen que ahí abajo vive el Leviatán de Ilmar.» Calma baja la voz, divertida. «Yo le digo \"el Grande\", por si me oye.»"
+        },
+        "tiro": {
+          "label": "Preguntar si alguien quiere ir",
+          "text": "«Hay un muchacho en el astillero de la Bahía que quiere verlo. Cuando esté lista su barca, que pase por aquí.» Da un sorbo. «Yo le digo por dónde no.»"
+        },
+        "latido": {
+          "label": "Contarle lo que se oye en el rellano",
+          "text": "«¿Late?» Calma deja la taza, cosa que no hace nunca. «Mira, yo llevo años viendo esa tormenta y nunca se me ocurrió escucharla. Con razón no se mueve: está cuidando algo que duerme. Aquí todo mundo cuida el sueño de alguien.»",
+          "requires_flags": [
+            "ilmar_ul_latido_oido"
+          ]
+        }
+      },
+      "portrait": "/client/art/residents/calma-anime-v1.webp"
     }
   },
   "stories": {
@@ -7185,6 +10338,34 @@
         }
       ],
       "source": "Guion Zona 3 CM-87"
+    },
+    "ilmar_sereno_de_ul": {
+      "id": "ilmar_sereno_de_ul",
+      "title": "El sereno de Ul",
+      "premise": "En la Cúpula Seca, las cosas que los visitantes dejan tiradas amanecen acomodadas, y nadie del Farolar baja de noche.",
+      "steps": [
+        {
+          "flag": "ilmar_ul_arropados",
+          "text": "Las sandalias amanecen en parejas y la olla de Nana, arropada con alga."
+        },
+        {
+          "flag": "ilmar_ul_ronda_oida",
+          "text": "Un «tun… tun…» lento apaga las ventanas, una por una."
+        },
+        {
+          "flag": "ilmar_ul_rastro",
+          "text": "En el umbral hay un rastro ancho, sin pies, y un dintel raspado muy arriba."
+        },
+        {
+          "flag": "ilmar_ul_patron",
+          "text": "Con Tiento: los pasos hacen la ronda de la ciudad y acaban en la escalera."
+        },
+        {
+          "flag": "ilmar_ul_misterio_cerrado",
+          "text": "El velador de Ul cierra la ciudad cada noche; vio tu farol y dejó la losa a medio cerrar."
+        }
+      ],
+      "source": "Guion Zona 4 CM-87"
     }
   }
 }

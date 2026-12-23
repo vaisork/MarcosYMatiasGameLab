@@ -464,7 +464,16 @@ class Engine:
                 contribution=(chosen=='atacar' and has_weapon) or chosen=='capacidad' or chosen in class_action_ids or (player is primary and chosen in ('defender','esquivar','bloquear','resistir'))
                 if contribution and not combat.get('cooperation_counted'):
                     self.record_cooperative_activity(state);combat['cooperation_counted']=True
-                state['_class']=player['class_id'];state['_now']=now;lines,outcome=m.resolve_round(state,creature,self.rng,respond=False);state.pop('_class',None);state.pop('_now',None)
+                state['_class']=player['class_id'];state['_now']=now;state['_blanco']=player is primary;lit=combat.get('luz')
+                lines,outcome=m.resolve_round(state,creature,self.rng,respond=False)
+                for key in ('_class','_now','_blanco'):state.pop(key,None)
+                if combat.get('dark') and combat.get('luz')!=lit:
+                    # La luz es de la sala: alumbra a todos, y un Apagón la apaga para todos.
+                    for other in active:
+                        shared=other['state']['combat']
+                        if other is player or not shared:continue
+                        if combat.get('luz'):shared.update(luz=True,luz_usada=True,aviso_oculto=False,**({'se_va':combat['se_va']} if 'se_va' in combat else {}))
+                        else:shared.pop('luz',None)
                 if index_round == 0:state['events']=[]
                 state['events'].extend(lines)
                 state['last_active']=now;changed=True
@@ -520,10 +529,11 @@ class Engine:
                     shared=player['state']['combat'];shared['hp']=animal['hp']
                     if all_up:continue
                     shared['prepared']=False
-                    preps=m.preparations_for(shared['profile'],animal['hp'])
+                    preps=m.due_preparations(shared['profile'],animal['hp'],shared['round'])
                     if preps:
                         shared.update(prepared=True,prep_i=prep_i,prepared_action=preps[prep_i%len(preps)])
-                        player['state']['events'].append(event('danger',shared['prepared_action']['tell']))
+                        told=m.tell_event(shared,shared['prepared_action'],creature)
+                        if told:player['state']['events'].append(told)
             due+=4
         return changed
 
@@ -603,14 +613,16 @@ class Engine:
     def bored(self,players,world):
         """Inmersión: una criatura común se va tras tres subidas por jugador (sumadas). Sin botín y sin derrota."""
         fights=[p for p in players if p['state']['combat']]
-        if not fights or 'air' not in fights[0]['state']['combat'] or fights[0]['state']['combat']['creature'] in m.LEGEND_BOSSES:return False
-        if sum(p['state']['combat'].get('surfaces',0) for p in fights)<m.BORED_SURFACES*len(fights):return False
+        if not fights or fights[0]['state']['combat']['creature'] in m.LEGEND_BOSSES:return False
+        # Eco: la criatura tímida se va, para todos, a la ronda siguiente de destapar una luz.
+        shy=any(p['state']['combat'].get('se_va') is not None and p['state']['combat']['round']>p['state']['combat']['se_va'] for p in fights)
+        if not shy and ('air' not in fights[0]['state']['combat'] or sum(p['state']['combat'].get('surfaces',0) for p in fights)<m.BORED_SURFACES*len(fights)):return False
         for player in fights:
             state=player['state'];key=f"{state['location']}:{state['combat']['creature']}"
             self.clear_attention(player,world)
             # Otra persona no agrupada puede seguir con la misma criatura: su combate conserva dueño y vida.
             if world.get('encounters',{}).get(key) in (None,*(p['id'] for p in fights)):world.setdefault('encounters',{}).pop(key,None);world.setdefault('creature_states',{}).pop(key,None)
-            state['combat']=None;state['events'].append(event('world','Se cansa de esperarte y se va a sus asuntos.'))
+            state['combat']=None;state['events'].append(event('world','Con tanta luz le da pena: se esconde y ya no sale. Nadie ganó y nadie perdió.' if shy else 'Se cansa de esperarte y se va a sus asuntos.'))
         return True
 
     def flee(self,character,world):
@@ -675,10 +687,10 @@ class Engine:
             state['seals']+=amount
             state['ledger'].append({'kind':'combat_seals','creature':combat['creature'],'room':state['location'],'at':self.clock(),'amount':amount})
             state['events'].append(event('world',creature.get('defeat_text',f"{creature['name']} deja de impedirte el paso. El enfrentamiento ha terminado; ya puedes decidir por dónde seguir.")))
-            state['events'].append(event('reward',f"Vences a {creature.get('victory_name',creature['name'])}. Ganas {gain} XP y {amount} sellos."))
+            state['events'].append(event('reward',f"Vences a {creature.get('victory_name',creature['name'])}. Ganas {gain} XP y {amount} sellos.".replace('Vences a el ','Vences al ')))
         else:
             if creature.get('defeat_text'):state['events'].append(event('world',creature['defeat_text']))
-            state['events'].append(event('reward',f"Vences a {creature.get('victory_name',creature['name'])}. Ganas {gain} XP; este enfrentamiento no entrega sellos."))
+            state['events'].append(event('reward',f"Vences a {creature.get('victory_name',creature['name'])}. Ganas {gain} XP; este enfrentamiento no entrega sellos.".replace('Vences a el ','Vences al ')))
         stolen=combat.get('stolen_item')
         if stolen:
             self.add_item(state,stolen.get('catalog_id',stolen['id'].split(':')[0]))
@@ -703,7 +715,8 @@ class Engine:
         if combat['creature'] in m.LEGEND_BOSSES:self.record_legend(character,world,combat['creature'],creature)
         local_victory=f"victoria:{state['location']}:{combat['creature']}"
         if local_victory not in state['flags']:state['flags'].append(local_victory)
-        for flag in [*creature.get('victory_flags',[]),*(['ilmar_un_solo_aliento'] if 'air' in combat and not combat.get('surfaces') else [])]:
+        by_ear=combat.get('dark') and not combat.get('fijo') and combat.get('escucho') and not combat.get('luz_usada')
+        for flag in [*creature.get('victory_flags',[]),*(['ilmar_un_solo_aliento'] if 'air' in combat and not combat.get('surfaces') else []),*(['ilmar_ul_gano_a_oscuras'] if by_ear else [])]:
             if flag not in state['flags']:state['flags'].append(flag)
         self.sync_ranks(state)
         daily_errands.record_victory(self,character,combat['creature'],state['location'])
@@ -1017,6 +1030,18 @@ class Engine:
                     {'id':'agarrarse','label':'Agarrarse al pilar','reason':'No atacas esta ronda. La corriente no te mueve, conservas el ritmo y eres más difícil de alcanzar.'},
                     {'id':'dejarse_llevar','label':'Dejarse llevar','reason':'Solo sirve cuando la corriente empuja: pasas por detrás del rival, lo esquivas y quedas cerca para tu siguiente golpe.'},
                 ])
+            if combat.get('dark'):
+                lights=sum(i.get('quantity',1) for i in state['inventory'] if i.get('catalog_id',i['id'])=='luz_medusa')
+                rang=combat.get('campana_ronda')==combat['round']-1;tuned='ilmar_campana_afinada' in state['flags']
+                actions.extend([
+                    {'id':'escuchar','label':'Escuchar','reason':'No atacas esta ronda: te quedas quieto y ubicas a tu rival por el oído. Mientras lo tengas ubicado ves sus avisos y atinas mejor.'},
+                    {'id':'alumbrar','label':'Destapar una luz de medusa','disabled':bool(combat.get('luz')) or not lights,
+                     'reason':'Ya hay luz. Guarda esa para después.' if combat.get('luz') else 'Gastas una luz de medusa: hay luz hasta el final del combate y cada criatura reacciona a su modo.' if lights else 'Buscas en la bolsa. No queda ni una luz. Toca escuchar.'},
+                    {'id':'tocar_campana','label':'Dar un toque de campana','disabled':rang or not tuned,
+                     'reason':'La campana sigue temblando; espera a que se calle.' if rang else 'La ciudad repite el toque y tu rival no sabe dónde estás; tú también pierdes de dónde venía.' if tuned else 'Hace falta una campana afinada en los Pilares.'},
+                ])
+            if combat.get('dormido'):
+                for available in actions:available['disabled']=True;available['reason']='El arrullo te ganó: esta ronda se te va en cabecear.'
             if combat.get('air',1)<=0:
                 for available in actions:
                     if available['id']!='respirar':available['disabled']=True;available['reason']='Primero sube a respirar.'
@@ -1033,7 +1058,7 @@ class Engine:
             if state.get('pa',0)>=cost:actions.append({'id':'atributo','target':attribute,'label':f'Mejorar {attribute} · {cost} PA','confirmation':f'Aumentar {attribute} de {value} a {value+1} por {cost} PA. No podrás deshacerlo.'})
         actions += [{'id':'examinar','target':key,'label':f"Examinar {key.replace('_', ' ')}"} for key,value in room.get('examine',{}).items() if not isinstance(value,dict) or self.allowed(value,state,world)]
         actions += [{'id':'mirar_direccion','target':direction,'label':f'Mirar hacia el {direction}'} for direction in room.get('look',{}) if direction in room.get('exits',{})]
-        if room['region']=='ilmar':actions.append({'id':'marea','label':'Consultar marea'})
+        if room['region']=='ilmar':actions.extend([{'id':'marea','label':'Consultar marea'},{'id':'escuchar','label':'Escuchar'}])
         for direction,destination in room.get('exits',{}).items():
             gate=room.get('exit_requirements',{}).get(direction,{})
             tide_closed=bool(gate.get('requires_tide') and not self.allowed(gate,state,world))
@@ -1313,6 +1338,7 @@ class Engine:
         if typed in ('estado','diario','mapa','encargos'):return {'id':typed}
         if typed.startswith('enfrentarte a '):typed='combatir '+typed.removeprefix('enfrentarte a ')
         if typed in ('marea','mirar marea'):return {'id':'marea'}
+        if typed in ('escuchar','oir'):return {'id':'escuchar'}
         if typed in ('recetas','lista de recetas','listar recetas'):
             return {'id':'recetas'}
         if typed in ('mira','mirar','l') or strip_articles(typed) in ('mira','mirar'):typed='mirar'
@@ -1709,7 +1735,7 @@ class Engine:
                     if pick<0:choice=entry;break
                 self.add_item(state,choice['item']);world['fishing_stock'][room['id']]=now+900
                 name=self.content.items[choice['item']]['name']
-                state['events']=[event('discovery',f"Entre el agua ves un {name}."),event('action',f"Guardas {name} en la mochila.")]
+                state['events']=[event('discovery',choice.get('text') or f"Entre el agua ves un {name}."),event('action',f"Guardas {name} en la mochila.")]
             elif roll<0.85:
                 state['events']=[event('world','El sedal se mueve un instante; el pez se suelta y vuelve al agua.')]
             else:
@@ -1859,7 +1885,14 @@ class Engine:
                 intervention['eco']={'id':target,'name':self.content.creatures[target]['name'],'power':eco['power']}
             combat['intervention']=intervention;state['events']=[event('action','Tu decisión queda preparada para la próxima respuesta de tu rival.')]
             return
-        if action=='marea':
+        if action=='escuchar':
+            listen=room.get('listen')
+            if 'ilmar_ul_sabe_escuchar' not in state['flags']:
+                state['events']=[event('world','Oyes agua. Mucha. Toda revuelta. Hace falta que alguien te enseñe a separar un ruido de otro.')]
+            elif listen:
+                state['events']=[event('world',listen['text'])];self.effects(state,world,{key:listen[key] for key in ('set_flags','journal') if key in listen})
+            else:state['events']=[event('world','Agua, madera y viento. Nada que no conozcas.')]
+        elif action=='marea':
             phase=self.ambient(room,world)['time_of_day'];low=phase in ('Amanecer','Atardecer')
             tide='baja' if low else 'alta'
             next_low='al atardecer' if phase in ('Amanecer','Día') else 'al amanecer' if phase in ('Atardecer','Noche') else 'al amanecer'
@@ -1983,12 +2016,14 @@ class Engine:
             world.setdefault('encounters',{}).setdefault(ckey,character['id'])
             saved_hp=world.get('creature_states',{}).get(ckey,{}).get('hp')
             start_hp=min(saved_hp,profile['hp']) if (saved_hp is not None and saved_hp>0) else profile['hp']
-            preps=m.preparations_for(profile,start_hp)
-            prep_action=preps[0] if preps else profile.get('prepared_action')
+            preps=m.due_preparations(profile,start_hp,0)
+            prep_action=preps[0] if preps else None if profile.get('prep_every') else profile.get('prepared_action')
             state['combat']={'creature':target,'profile':profile,'hp':start_hp,'round':0,'next_round':self.clock()+4,'prepared':bool(prep_action),'prepared_action':prep_action,'cooldown':0,
                              **({'boarding':True} if room.get('combat_context',{}).get('in_boat') else {}),
                              **({'companion':True} if any(i.get('companion') and i['creature']==target and self.allowed(i,state,world) for i in room.get('signals',[])) else {}),
                              **({'air':m.AIR_MAX,'ritmo':0,'current':room['combat_context'].get('current_every',0)} if room.get('combat_context',{}).get('immersion') else {}),
+                             # Eco: en sala oscura la criatura empieza sin ubicar; los rivales suenan solos.
+                             **({'dark':True,**({'fijo':True} if creature.get('combatant_kind')=='human' else {})} if room.get('combat_context',{}).get('dark') else {}),
                              **({'illustration':creature['illustration']} if creature.get('combatant_kind')=='human' and creature.get('illustration') else {})}
             if target=='gaviota_ladrona':
                 common=next((i for i in state['inventory'] if i.get('kind') in ('material','consumable') and i.get('id') not in ('bocado_numen',)),None)
@@ -2006,8 +2041,9 @@ class Engine:
                 state['events'].append(event('info',f"Fatiga {state['fatigue']:.0f}/100. "+self.FATIGUE_HELP))
             if state['combat'].get('stolen_item'):
                 state['events'].append(event('danger','La Gaviota ladrona toma un objeto común de tu mochila. Si la vences, lo dejará caer.'))
-            prepared=m.preparation(state['combat'])
-            if prepared and prepared.get('tell'):state['events'].append(event('danger',prepared['tell']))
+            if state['combat'].get('dark') and not state['combat'].get('fijo'):state['events'].append(event('info','Está oscuro: tu farol alumbra tus pies, no a tu rival. Puedes pelear a tientas o escuchar para ubicarlo.'))
+            told=m.tell_event(state['combat'],m.preparation(state['combat']),creature)
+            if told:state['events'].append(told)
             if falls:state['events'].append(event('info',f"{creature['name']} aún arrastra las marcas de tus intentos anteriores: pelea con {10*falls}% menos de vida y de fuerza. Observa su preparación y responde a tiempo."))
             active=m.get_active_numen(state)
             if active:state['events'].append(event('info',m.pick_numen_reaction(active,'combate_inicio',now=now_clock,rng=self.rng)))
@@ -2507,8 +2543,9 @@ class Engine:
         combat=state['combat'];safe_combat=None
         if combat:
             creature=self.creature_prose(self.room(character,world),combat['creature'])
-            safe_combat={'creature':combat['creature'],'combatant_kind':creature.get('combatant_kind','animal'),'name':creature['name']+(f" · nivel {combat['profile']['level']}" if combat['profile'].get('category') in m.SCALED_CATEGORIES and combat['profile']['level']>1 else ''),'round':combat['round'],'next_round':combat['next_round'],'prepared':combat['prepared'],'prepared_action':m.preparation(combat),'hp':combat['hp'],'hp_max':combat['profile']['hp'],'cooldown':combat['cooldown'],'intervention_pending':bool(combat.get('intervention')),
-                         **({'bell':m.bell(combat),'air':combat['air'],'air_max':m.AIR_MAX,'ritmo':combat.get('ritmo',0)} if 'air' in combat else {})}
+            safe_combat={'creature':combat['creature'],'combatant_kind':creature.get('combatant_kind','animal'),'name':creature['name']+(f" · nivel {combat['profile']['level']}" if combat['profile'].get('category') in m.SCALED_CATEGORIES and combat['profile']['level']>1 else ''),'round':combat['round'],'next_round':combat['next_round'],'prepared':combat['prepared'],'prepared_action':m.visible_preparation(combat),'hp':combat['hp'],'hp_max':combat['profile']['hp'],'cooldown':combat['cooldown'],'intervention_pending':bool(combat.get('intervention')),
+                         **({'bell':m.bell(combat),'air':combat['air'],'air_max':m.AIR_MAX,'ritmo':combat.get('ritmo',0)} if 'air' in combat else {}),
+                         **({'eco':m.eco_line(combat)} if combat.get('dark') else {})}
             if creature.get('combatant_kind')=='human':
                 illustration=combat.get('illustration') or creature.get('illustration')
                 if isinstance(illustration,str) and illustration.startswith('/client/art/rivals/'):safe_combat['illustration']=illustration

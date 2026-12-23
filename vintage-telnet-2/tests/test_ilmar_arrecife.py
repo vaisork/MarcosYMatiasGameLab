@@ -60,7 +60,7 @@ class ArrecifeTests(unittest.TestCase):
   self.assertEqual(positions[P+'canal_este'],[34,35])
   self.assertTrue(all(34<=positions[rid][0]<=41 and 40<=positions[rid][1]<=44 for rid in rooms if rid!=P+'canal_este'))
   self.assertNotIn([34,43],[positions[rid] for rid in rooms])
-  self.assertNotIn('sur',rooms[P+'borde_ul']['exits']);self.assertNotIn('sur',rooms[P+'primer_pilar']['exits'])
+  self.assertEqual(rooms[P+'borde_ul']['exits']['sur'],'ilmar_ul_puerta_honda');self.assertEqual(rooms[P+'primer_pilar']['exits']['sur'],'ilmar_ul_estela_pilares')
   opposite={'norte':'sur','sur':'norte','este':'oeste','oeste':'este'}
   for rid,room in rooms.items():
    self.assertIn(room['kind'],('wilderness','interior','settlement','landmark','road'),rid)
@@ -355,7 +355,7 @@ class ArrecifeTests(unittest.TestCase):
   self.go('paso_cortinas');self.assertIn('dos payasos hacen de porteros',self.engine.room(self.char,self.world)['description'])
   marisma=next(p for p in self.engine.people(self.content.rooms[P+'plat_plaza'],self.state,self.world,{'time_of_day':'Día'}) if p['id']=='marisma')
   self.assertIn('pedir permiso todos los días',marisma['topics']['quedarse']['text'])
-  self.assertEqual(metrics(self.state,self.content,self.world)['ilmar_senora_abre_jardin'],1);self.assertEqual(len(ACHIEVEMENTS),83)
+  self.assertEqual(metrics(self.state,self.content,self.world)['ilmar_senora_abre_jardin'],1);self.assertEqual(len(ACHIEVEMENTS),87)
 
  def boss_fight(self,char):
   state=char['state'];self.open_zone(state);state['flags'].append('ilmar_arr_misterio_cerrado');self.go('glorieta',char)
@@ -432,7 +432,7 @@ class ArrecifeTests(unittest.TestCase):
  # ── habitantes, rivales, pesca, hallazgos
  def test_residents_rivals_fishing_and_finds(self):
   ilmar=[npc for npc in self.content.npcs.values() if self.content.rooms[npc['home_room']]['region']=='ilmar']
-  self.assertEqual(len(ilmar),23)
+  self.assertEqual(len(ilmar),32)
   for npc_id in ('nacar','maestro_burbuja','dona_percebe','marisma','timon','greda','velo_escucha','kiru','capitan_remolino'):
    self.assertGreaterEqual(len(self.content.npcs[npc_id]['topics']),3,npc_id)
   self.assertEqual(self.content.npcs['nacar']['home_room'],BORDE)

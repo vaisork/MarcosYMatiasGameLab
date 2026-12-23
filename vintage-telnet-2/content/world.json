@@ -2355,6 +2355,331 @@
           "max": 1
         }
       ]
+    },
+    "cangrejo_castanuela": {
+      "id": "cangrejo_castanuela",
+      "name": "Cangrejo castañuela",
+      "region": "ilmar",
+      "description": "Cangrejo de pinzas huecas que suenan a madera. Las toca todo el tiempo y con muy poco ritmo. Es el vecino más fácil de encontrar en lo oscuro: se anuncia solo.",
+      "presagio": "Un clac-clac que se acerca, se equivoca y vuelve a empezar.",
+      "warning": "El cangrejo levanta las dos pinzas y ensaya un compás. Todavía puedes dejarlo practicar en paz.",
+      "habitat": "Anda por las calles de afuera de Ul, de pared en pared.",
+      "combat_intro": "El cangrejo castañuela se planta frente a ti y arranca con su música, que no es mucha.",
+      "defeat_text": "El cangrejo se va de lado, tocando, cada vez más lejos.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "illustration": "/client/art/bestiary/cangrejo_castanuela-anime-v1.webp",
+      "sound": "Clac-clac, clac. Alguien toca castañuelas y no le sale.",
+      "light": "encandilada",
+      "material": "material_cangrejo_castanuela",
+      "loot": [
+        {
+          "item": "material_cangrejo_castanuela",
+          "chance": 0.5
+        }
+      ]
+    },
+    "anguila_jardinera": {
+      "id": "anguila_jardinera",
+      "name": "Anguila jardinera",
+      "region": "ilmar",
+      "description": "Vive con medio cuerpo enterrado en la arena, en grupo, como pasto que mira. Si te acercas, todas se meten a su hoyo a la vez.",
+      "presagio": "El piso tiene pestañas.",
+      "warning": "Un montón de cabecitas voltea hacia ti al mismo tiempo. Si te quedas quieto, vuelven a lo suyo.",
+      "habitat": "Vive en la arena del patio, en el jardín y a la orilla del canal.",
+      "combat_intro": "Las anguilas jardineras se estiran todas juntas, muy valientes entre tantas.",
+      "defeat_text": "Queda un hoyito, y al rato una cabecita que se asoma a ver si ya te fuiste.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "illustration": "/client/art/bestiary/anguila_jardinera-anime-v1.webp",
+      "sound": "Fsss. Un montón de cabecitas se asoman y se vuelven a meter.",
+      "light": "timida",
+      "material": "material_anguila_jardinera",
+      "loot": [
+        {
+          "item": "material_anguila_jardinera",
+          "chance": 0.5
+        }
+      ]
+    },
+    "pez_linterna_timido": {
+      "id": "pez_linterna_timido",
+      "name": "Pez linterna tímido",
+      "region": "ilmar",
+      "description": "Lleva su propia lucecita en la frente y la apaga justo cuando volteas, por pena. Es redondo, lento y muy curioso.",
+      "presagio": "Una lucecita lejos. Ya no. Sí. Ya no.",
+      "warning": "El pez prende su luz, te ve, y la apaga colorado. Puedes dejarlo ir sin decir nada.",
+      "habitat": "Ronda las calles de afuera, la puerta y el pozo de Ul.",
+      "combat_intro": "El pez linterna se arma de valor y deja su luz prendida un momento entero.",
+      "defeat_text": "El pez prende su luz, saluda con ella y se va.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "illustration": "/client/art/bestiary/pez_linterna_timido-anime-v1.webp",
+      "sound": "Glup. Y una chispa que se apaga cuando miras.",
+      "light": "curiosa",
+      "material": "material_pez_linterna_timido",
+      "loot": [
+        {
+          "item": "material_pez_linterna_timido",
+          "chance": 0.5
+        }
+      ]
+    },
+    "camaron_tronador": {
+      "id": "camaron_tronador",
+      "name": "Camarón tronador",
+      "region": "ilmar",
+      "description": "Camarón del tamaño de una mano con una pinza gorda que truena como cuete. Su trueno rebota en todo y no deja oír nada más.",
+      "presagio": "Algo carga una pinza. Se oye el resorte.",
+      "warning": "El camarón enseña su pinza gorda, muy orgulloso. Todavía puedes pasar de largo.",
+      "habitat": "Vive en las tinajas, bajo los arcos y en los rincones de Ul.",
+      "combat_intro": "El camarón tronador sale de su tinaja con la pinza lista.",
+      "defeat_text": "El camarón truena una vez más, de puro orgullo, y se mete a su tinaja.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "illustration": "/client/art/bestiary/camaron_tronador-anime-v1.webp",
+      "sound": "¡Pac! Un chasquido que se pasea por todas las paredes.",
+      "light": "encandilada",
+      "material": "material_camaron_tronador",
+      "loot": [
+        {
+          "item": "material_camaron_tronador",
+          "chance": 0.5
+        }
+      ]
+    },
+    "estrella_canasta": {
+      "id": "estrella_canasta",
+      "name": "Estrella canasta",
+      "region": "ilmar",
+      "description": "Estrella de mar con brazos que se abren en ramitas, como canasta sin fondo. Con luz se hace bolita; en lo oscuro se despliega y barre el agua.",
+      "presagio": "Una escobita barre el piso, cada vez más cerca. Nadie la agarra.",
+      "warning": "La estrella abre todos sus brazos, que son muchísimos. Si no la estorbas, sigue barriendo.",
+      "habitat": "Barre el jardín, la sala del techo y los nichos del mercado.",
+      "combat_intro": "La estrella canasta se despliega entera, como paraguas al revés.",
+      "defeat_text": "La estrella se enrolla y rueda un poco, hasta su jardinera.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "illustration": "/client/art/bestiary/estrella_canasta-anime-v1.webp",
+      "sound": "Un roce de muchas ramitas, como escoba sobre piedra.",
+      "light": "timida",
+      "material": "material_estrella_canasta",
+      "loot": [
+        {
+          "item": "material_estrella_canasta",
+          "chance": 0.5
+        }
+      ]
+    },
+    "pulpo_imitador": {
+      "id": "pulpo_imitador",
+      "name": "Pulpo imitador",
+      "region": "ilmar",
+      "description": "Imita lo que oye, casi bien. Puede sonar a gota, a cangrejo o a tu propia campana, y siempre le sale un poquito chueco.",
+      "presagio": "Oyes tu propia campana. Tú no la tocaste.",
+      "warning": "Algo te remeda la respiración desde un rincón. Puedes hacerte el que no oyó.",
+      "habitat": "Se esconde en las casas de adentro, donde hay más ecos que copiar.",
+      "combat_intro": "El pulpo imitador deja de esconderse y prueba a sonar como tú.",
+      "defeat_text": "El pulpo imita tus pasos alejándose, y es él quien se aleja.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "illustration": "/client/art/bestiary/pulpo_imitador-anime-v1.webp",
+      "sound": "…pero sonó chueco. Es el pulpo.",
+      "light": "curiosa",
+      "material": "material_pulpo_imitador",
+      "loot": [
+        {
+          "item": "material_pulpo_imitador",
+          "chance": 0.5
+        }
+      ],
+      "imita": [
+        "Clac-clac, clac. Alguien toca castañuelas y no le sale.",
+        "¡Pac! Un chasquido que se pasea por todas las paredes.",
+        "Un roce de muchas ramitas, como escoba sobre piedra.",
+        "Un flap suave, como sábana al viento."
+      ]
+    },
+    "calamar_capa": {
+      "id": "calamar_capa",
+      "name": "Calamar de capa",
+      "region": "ilmar",
+      "description": "Calamar oscuro con una membrana entre los brazos, como capa. Se envuelve en ella para desaparecer y la abre de golpe para lucirse. Tiene puntitas azules.",
+      "presagio": "Algo se abrió allá. Algo elegante.",
+      "warning": "El calamar abre su capa de par en par y espera el aplauso. Puedes dárselo e irte.",
+      "habitat": "Pasea por las casas de adentro y por la calle de las ventanas.",
+      "combat_intro": "El calamar de capa se envuelve, gira y aparece más cerca, muy teatral.",
+      "defeat_text": "El calamar hace una reverencia, y atrás, atrás, atrás.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "illustration": "/client/art/bestiary/calamar_capa-anime-v1.webp",
+      "sound": "Un flap suave, como sábana al viento.",
+      "light": "encandilada",
+      "material": "material_calamar_capa",
+      "loot": [
+        {
+          "item": "material_calamar_capa",
+          "chance": 0.5
+        }
+      ]
+    },
+    "medusa_farola": {
+      "id": "medusa_farola",
+      "name": "Medusa farola",
+      "region": "ilmar",
+      "description": "Medusa grande como un sombrero, de luz ámbar. No pelea: se te viene encima porque cree que tu farol es una prima.",
+      "presagio": "Una luz se desprende de las demás y viene derechito a saludar.",
+      "warning": "La medusa se acerca a tu frasco, encantada. Si lo tapas con la mano, se desanima y se va.",
+      "habitat": "Vive en las plazas y canales sin techo de Ul.",
+      "combat_intro": "La medusa farola te rodea el farol con todos sus hilos, a puro abrazo.",
+      "defeat_text": "La medusa te da una vuelta alrededor y regresa a su fila.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "illustration": "/client/art/bestiary/medusa_farola-anime-v1.webp",
+      "sound": "Nada: es pura luz, y viene para acá.",
+      "material": "material_medusa_farola",
+      "loot": [
+        {
+          "item": "material_medusa_farola",
+          "chance": 0.5
+        },
+        {
+          "item": "luz_medusa",
+          "chance": 0.6,
+          "text": "La medusa farola deja una lucecita suelta a tu lado. La guardas con cuidado."
+        }
+      ]
+    },
+    "pez_roncador": {
+      "id": "pez_roncador",
+      "name": "Pez roncador",
+      "region": "ilmar",
+      "description": "Pez gordo y bigotón que duerme en el nicho mayor del mercado y ronca con todo el cuerpo. No es leyenda: es el que mejor duerme de la ciudad dormida.",
+      "presagio": "El nicho más grande sube y baja.",
+      "warning": "El pez abre un ojo, uno solo, y te mira sin ganas. Si lo dejas, vuelve a roncar.",
+      "habitat": "Duerme en el nicho mayor del Mercado de los nichos.",
+      "combat_intro": "El pez roncador se despierta de malas y sale del nicho arrastrando el sueño.",
+      "defeat_text": "El pez gruñe, se da la vuelta y vuelve a roncar antes de acomodarse.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "illustration": "/client/art/bestiary/pez_roncador-anime-v1.webp",
+      "sound": "Rrrrr… fiuuu. No hace falta escuchar mucho.",
+      "light": "encandilada",
+      "material": "material_pez_roncador",
+      "loot": [
+        {
+          "item": "material_pez_roncador",
+          "chance": 0.5
+        }
+      ]
+    },
+    "guardian_escalera_honda": {
+      "id": "guardian_escalera_honda",
+      "name": "Guardián de la Escalera Honda",
+      "region": "ilmar",
+      "description": "Un nautilo anciano, grande como una barca larga, de concha en espiral con rayas crema y canela. Nada de reversa, a chorritos, y choca con las cosas de espaldas y con mucha dignidad. Tiene muchos brazos cortos y dos ojos enormes y tranquilos. Las medusas lo siguen en fila, como pollitos. Es el velador de la ciudad: cada noche cierra puertas, tapa tinajas y apaga luces.",
+      "presagio": "Un tarareo grave sube y baja, sin letra.",
+      "warning": "El Guardián se acomoda en la escalera y te mira el farol. Cree que vienes a bajar con ruido y con luz; todavía puedes retirarte de puntitas.",
+      "habitat": "Termina su ronda en la Escalera Honda, la única puerta de Ul que no puede cerrar.",
+      "combat_intro": "El Guardián de la Escalera Honda se despega del escalón, despacio. Quiere regresarte para arriba a empujoncitos, sin lastimarte.",
+      "defeat_text": "El Guardián se mete a su concha, despacio, y se queda así un momento, con un ojo asomado. Luego saca un brazo, toma tu farol y lo revisa por todos lados: el agua, la hebra de alga, la tapa. Te lo devuelve. Está bien cuidado. Se hace a un lado lo justo para que puedas sentarte en el primer escalón, y se sienta él en el segundo. De su concha se desprende una espiral chiquita, del tamaño de una moneda, y te la deja en la mano. El Farolar acepta su trato: a Ul se baja de visita corta, se mira y se sube; cuando se oye el tarareo, todos se hacen a un lado. A cambio, la losa queda entreabierta y el Sereno ya no acomoda a escondidas.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "illustration": "/client/art/bestiary/guardian_escalera_honda-anime-v1.webp",
+      "sound": "Un tarareo grave y un chorrito de agua. Luego un golpe sordo y un «mmh» de disculpa: chocó con algo.",
+      "light": "apaga",
+      "loot": [
+        {
+          "item": "espiral_sereno",
+          "chance": 1.0
+        }
+      ],
+      "victory_flags": [
+        "ilmar_guardian_derrotado",
+        "ilmar_ul_ciudad_visita"
+      ],
+      "victory_name": "el Guardián de la Escalera Honda",
+      "final_blow": "Tu último golpe llega justo a tiempo: el Guardián recoge todos sus brazos y se queda quieto, mirándote el farol. {d} de daño."
+    },
+    "mazo": {
+      "id": "mazo",
+      "name": "Mazo",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Mazo es un dravak de Brumak y el de la idea: buscar tesoros pegándole a las paredes, porque «tesoro es lo que suena hueco». No es malo: nadie le explicó que la ciudad está dormida.",
+      "warning": "Mazo recarga el mazo en el hombro y te mira de lado; todavía puedes explicarle con calma lo de las paredes.",
+      "combat_intro": "Mazo acepta el reto y deja el mazo en el suelo: esto es a manos limpias.",
+      "defeat_text": "Mazo se rinde, resoplando. Toca la pared con un nudillo, por costumbre, y se queda oyendo. Promete guardar el mazo y marcar las piedras flojas para avisar a los visitantes.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/mazo-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_mazo_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Soy Mazo, de Brumak. Tesoro es lo que suena hueco; lo demás es pared.",
+        "rendirse": "Me rindo. Ahora busco lo que se va a caer. Paga peor, pero me saludan.",
+        "retirarse": "Está bien. Hoy no pego. Voy a oír con la mano abierta, a ver qué tal."
+      },
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "sound": "Mazo suena solo: no hace falta escuchar.",
+      "loot": [
+        {
+          "item": "perla_marea",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "tintin": {
+      "id": "tintin",
+      "name": "Tintín",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Tintín es un marevyn que carga ollas y campanitas colgadas «para no perderse». Se le oye venir desde tres calles antes.",
+      "warning": "Tintín se acomoda las ollas, que suenan todas; todavía puedes pedirle, por favor, que no haga tanto ruido.",
+      "combat_intro": "Tintín acepta el reto entre un escándalo de tapas.",
+      "defeat_text": "Tintín se rinde y, por primera vez, se queda quieto. Descubre que en silencio también sabe dónde está. Promete envolver sus ollas en trapos.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/tintin-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_tintin_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Soy Tintín. Si sueno, no me pierdo. Si no me pierdo, llego. Es lógica.",
+        "rendirse": "Me rindo. Las envuelvo en trapos, pues. Pero una campanita chica me la quedo.",
+        "retirarse": "Bueno, bueno. Me voy despacito, que es como menos sueno."
+      },
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "sound": "Tintín suena solo: no hace falta escuchar.",
+      "loot": [
+        {
+          "item": "perla_marea",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "bostezo": {
+      "id": "bostezo",
+      "name": "Bostezo",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Bostezo es un felaryn joven con ojeras, el único de los tres que ve en lo oscuro y el que debería avisar. Pero trabaja de noche y se duerme parado.",
+      "warning": "Bostezo abre un ojo y lo vuelve a cerrar; todavía puedes dejarlo dormir.",
+      "combat_intro": "Bostezo acepta el reto a medio bostezo.",
+      "defeat_text": "Bostezo se rinde y se sienta en el suelo, aliviado. Promete dormir de noche, como la gente, y avisar de día dónde hay escalón.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/bostezo-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_bostezo_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Soy Bostezo. Veo todo, pero con sueño, que es como no ver.",
+        "rendirse": "Me rindo. Qué bueno. ¿Ya me puedo dormir?",
+        "retirarse": "Mjm. Luego seguimos. O no."
+      },
+      "source": "Ampliación canónica Mar de Ilmar, zona 4 (2026-12-23)",
+      "sound": "Bostezo suena solo: no hace falta escuchar.",
+      "loot": [
+        {
+          "item": "perla_marea",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
     }
   },
   "items": {
@@ -4136,6 +4461,122 @@
       "bonus": {
         "precision": 1
       }
+    },
+    "farol_ul": {
+      "id": "farol_ul",
+      "name": "Farol de Ul",
+      "kind": "quest",
+      "description": "Un frasco con una luz de medusa en agua de mar y una hebra de alga viva. No se apaga mientras alguien la cuide. Alumbra los pies, no las esquinas: sirve para andar, no para pelear.",
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "espiral_sereno": {
+      "id": "espiral_sereno",
+      "name": "Espiral del Sereno",
+      "kind": "accessory",
+      "slot": "amuleto",
+      "description": "Una espiral de nácar del tamaño de una moneda. Si te la pones en la oreja no se oye el mar: se oye un tarareo.",
+      "price": 0,
+      "sell_price": 8,
+      "activated": true,
+      "bonus": {
+        "precision": 1
+      }
+    },
+    "material_cangrejo_castanuela": {
+      "id": "material_cangrejo_castanuela",
+      "name": "Pinza hueca de castañuela",
+      "kind": "material",
+      "description": "Una pinza que el cangrejo mudó. Suena a madera, y a ti tampoco te sale el ritmo.",
+      "sell_price": 7,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "material_anguila_jardinera": {
+      "id": "material_anguila_jardinera",
+      "name": "Arena de jardinera",
+      "kind": "material",
+      "description": "Un puñito de arena finísima, de la que las anguilas cuelan todo el día.",
+      "sell_price": 6,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "material_pez_linterna_timido": {
+      "id": "material_pez_linterna_timido",
+      "name": "Escama de linterna",
+      "kind": "material",
+      "description": "Una escama que guarda un brillo muy leve cuando nadie la mira.",
+      "sell_price": 7,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "material_camaron_tronador": {
+      "id": "material_camaron_tronador",
+      "name": "Resorte de tronador",
+      "kind": "material",
+      "description": "La pinza gorda de una muda. Si la cierras rápido hace «pac», en chiquito.",
+      "sell_price": 7,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "material_estrella_canasta": {
+      "id": "material_estrella_canasta",
+      "name": "Ramita de estrella canasta",
+      "kind": "material",
+      "description": "Una ramita de las que se les caen solas, enroscada como helecho.",
+      "sell_price": 7,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "material_pulpo_imitador": {
+      "id": "material_pulpo_imitador",
+      "name": "Ventosa de imitador",
+      "kind": "material",
+      "description": "Una ventosa suelta. Pegada a la oreja, repite lo último que dijiste, más o menos.",
+      "sell_price": 8,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "material_calamar_capa": {
+      "id": "material_calamar_capa",
+      "name": "Puntita azul de capa",
+      "kind": "material",
+      "description": "Un fleco de la capa de un calamar, con un punto azul que todavía presume.",
+      "sell_price": 8,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "material_medusa_farola": {
+      "id": "material_medusa_farola",
+      "name": "Hilo de farola",
+      "kind": "material",
+      "description": "Un hilo ámbar que se le quedó a la medusa en tu frasco. Entibia los dedos.",
+      "sell_price": 8,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "material_pez_roncador": {
+      "id": "material_pez_roncador",
+      "name": "Bigote de roncador",
+      "kind": "material",
+      "description": "Un bigote largo y tieso. Si lo soplas, zumba como ronquido chico.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "pez_farolito": {
+      "id": "pez_farolito",
+      "name": "Pez farolito",
+      "kind": "material",
+      "description": "Brilla en la cubeta. Hay que soltarlo o venderlo pronto, porque no deja dormir.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "sardina_honda": {
+      "id": "sardina_honda",
+      "name": "Sardina honda",
+      "kind": "material",
+      "description": "Sardina de agua profunda, plateada y de ojos grandes.",
+      "sell_price": 5,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "pez_volador_ojo": {
+      "id": "pez_volador_ojo",
+      "name": "Pez volador del sur",
+      "kind": "material",
+      "description": "Salta fuera del agua, siempre hacia el suroeste.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 4 (2026-12-23)"
     }
   },
   "quests": {
@@ -4943,6 +5384,44 @@
         {
           "item": "jurel_corriente",
           "rarity": "comun"
+        }
+      ]
+    },
+    "ilmar_ul_farolar_pesca": {
+      "id": "ilmar_ul_farolar_pesca",
+      "fish": [
+        {
+          "item": "pez_farolito",
+          "rarity": "raro",
+          "requires_time": [
+            "noche"
+          ],
+          "text": "Algo brilla en tu frasco y no es medusa: un pez farolito. Brilla en la cubeta; hay que soltarlo o venderlo pronto, porque no deja dormir."
+        },
+        {
+          "item": "luz_medusa",
+          "rarity": "comun",
+          "text": "Pones el frasco y esperas. Entra sola. Tío Sedal asiente."
+        }
+      ]
+    },
+    "ilmar_ul_boya_ojo": {
+      "id": "ilmar_ul_boya_ojo",
+      "fish": [
+        {
+          "item": "pez_volador_ojo",
+          "rarity": "raro",
+          "requires_time": [
+            "amanecer",
+            "día",
+            "atardecer"
+          ],
+          "text": "Un pez volador cae en tu balsa a media maroma. Saltaba fuera del agua, hacia el suroeste, como todos los de su clase."
+        },
+        {
+          "item": "sardina_honda",
+          "rarity": "comun",
+          "text": "El hilo se va chueco, como todos aquí, y aun así sube una sardina honda."
         }
       ]
     }

@@ -245,3 +245,20 @@ Pruebas: `tests/test_ilmar_zone.py` (sala sin `recovery_zone`, zona sin refugio,
 - Con el aire en 0 todas las acciones salvo `respirar` salen deshabilitadas con «Primero sube a respirar.».
 
 Pruebas: `tests/test_ilmar_arrecife.py`.
+
+## Eco y Ciudad Ahogada de Ul (Zona 4 de Ilmar) · 23/12/2026
+
+- `rooms.<id>.combat_context.dark: true` hace el combate a oscuras: el combate lleva `dark` y la criatura empieza sin ubicar. Sin ubicarla se pelea normal; solo no se ven sus avisos. Ninguna regla del Eco quita vida ni sube daño.
+- `escuchar` (gratis, no ataca) ubica a la criatura `mechanics.UBICADO_ROUNDS` rondas (una más con `PROFILES[...]['oido_facil']` o tras un Chorro de reversa) y da +`ECO_AIM` de precisión; la criatura pierde `ECO_QUIET` de precisión solo la ronda en que pasa de no ubicada a ubicada, nunca dos rondas seguidas. Con la flag `ilmar_ul_oido_afinado` enseña además lo que prepara.
+- `alumbrar` gasta una `luz_medusa`: hay luz hasta el final del combate, para todo el grupo. Con luz, o sin luces en la bolsa, sale deshabilitada con motivo y no gasta. `creatures.<id>.light` da la reacción: `timida` (se va a la ronda siguiente, sin premio ni castigo), `curiosa` (se acerca), `encandilada` (pierde precisión esa ronda).
+- `tocar_campana` (pide `ilmar_campana_afinada`, 3 de aguante): la criatura pierde `ECO_BELL` de precisión, el golpe frontal de la fauna común falla y tú pierdes el oído salvo que haya luz. No se toca dos rondas seguidas. Contra un jefe solo resta precisión.
+- Mientras la criatura no esté ubicada, el servidor sustituye el aviso por `creatures.<id>.sound` y manda `combat.prepared_action: null`: lo oculto al jugador no viaja en la respuesta. `creatures.<id>.imita` (lista de sonidos) hace que al escuchar suene a otra cosa.
+- `PROFILES[...]['prep_every']: n` hace que la fauna prepare una ronda de cada `n`; los jefes preparan siempre. Un golpe que acierta interrumpe una preparación `interruptible` aunque sea a ciegas.
+- Mañas de Ul (`tronido`, `chorro_reversa`, `arrullo`, `apagon`): quitan oído, luz destapada o una acción; nunca vida. Tras un Arrullo todas las acciones salen deshabilitadas con motivo durante una ronda.
+- Los rivales humanos suenan solos (`combat.fijo`): siempre ubicados, sin bono, y no cuentan para la hazaña «Oído fino» (`ilmar_ul_gano_a_oscuras`: ganar habiendo escuchado y sin destapar luz).
+- `combat.eco` es la línea de estado («Oscuridad: no sabes dónde está» / «La oyes: …» / «Hay luz»); MUD y RPG la muestran junto a la de la campana.
+- `rooms.<id>.listen` (`text`, opcionales `set_flags` y `journal`) responde al comando `escuchar` fuera de combate (alias «oír»), que pide la flag `ilmar_ul_sabe_escuchar`.
+- `fishing.<sala>.fish[].text` reemplaza el texto genérico de la captura.
+- Mapa: las 40 salas de Ul ocupan `x=34..41, y=45..49`, debajo de la pintura actual (42×45). La cuadrícula de los clientes no se alarga hasta que llegue la pintura de esa franja.
+
+Pruebas: `tests/test_ilmar_ul.py`.

@@ -850,8 +850,54 @@ def dive_round_end(combat, events, surfaced=False):
  if every and combat['round']%every==every-1:
   combat['push']=True;events.append({'kind':'danger','text':'La corriente se junta detrás del pilar.'})
 
+# Eco (Ciudad Ahogada de Ul): en sala oscura se pelea de oído. Sin ubicar se pelea normal; solo no se ven los avisos.
+# Ninguna de estas reglas quita vida ni sube el daño de nadie.
+UBICADO_ROUNDS = 2   # rondas que dura «ubicada» después de escuchar
+ECO_QUIET = 20       # precisión que pierde la criatura la ronda en que te quedas quieto (igual que cavar)
+ECO_BELL = 40        # precisión que pierde con el toque de campana (igual que remar para esquivar)
+ECO_AIM = 10         # precisión propia con la criatura ubicada (igual que «acercado»)
+ECO_PLACES = ('a tu izquierda','a tu derecha','detrás de ti','arriba, en el techo')
+
+def located(combat):
+ return not combat.get('dark') or bool(combat.get('luz') or combat.get('fijo') or combat.get('ubicado',0)>0)
+
+def eco_line(combat):
+ """Línea de estado del Eco, igual en MUD y RPG; None fuera de las salas oscuras."""
+ if not combat.get('dark'):return None
+ if combat.get('luz'):return 'Hay luz'
+ if combat.get('fijo'):return 'Lo oyes: suena solo'
+ if combat.get('ubicado',0)>0:return f"La oyes: {combat.get('donde',ECO_PLACES[0])}"
+ return 'Oscuridad: no sabes dónde está'
+
+def tell_event(combat, prep, creature):
+ """Aviso de una preparación: el verdadero si la criatura está ubicada; si no, solo su sonido."""
+ if not prep:return None
+ hidden=not located(combat);combat['aviso_oculto']=hidden
+ if hidden:return {'kind':'danger','text':f"{creature.get('sound','Algo se mueve.')} Viene de algún lado: algo prepara."}
+ return {'kind':'danger','text':prep['tell']} if prep.get('tell') else None
+
+def visible_preparation(combat):
+ """Lo que el servidor deja ver de la preparación: nada mientras su aviso siga oculto en lo oscuro."""
+ return None if combat.get('dark') and combat.get('aviso_oculto') else preparation(combat)
+
+def due_preparations(profile, hp, round_number):
+ """Preparaciones que tocan esta ronda: los jefes preparan siempre; la fauna con `prep_every`, una ronda de cada tantas."""
+ every=profile.get('prep_every')
+ return preparations_for(profile,hp) if not every or round_number%every==every-1 else []
+
+def lose_ear(combat):
+ """Quita «ubicado» si lo había; con luz o con rival que suena solo no quita nada."""
+ if combat.get('luz') or combat.get('fijo') or combat.get('ubicado',0)<=0:return False
+ combat['ubicado']=0;return True
+
+def eco_round_end(combat, events, action):
+ if not combat.get('dark') or combat.get('fijo') or action=='escuchar' or combat.get('ubicado',0)<=0:return
+ combat['ubicado']-=1
+ if not combat['ubicado'] and not combat.get('luz'):events.append({'kind':'info','text':'La pierdes: sus pasos se mezclan con el goteo.'})
+
 def resolve_round(state, creature, rng, respond=True):
  combat=state['combat']; profile=combat['profile']; intervention=combat.pop('intervention',None) or {'id':'atacar'}
+ if combat.pop('dormido',False):intervention={'id':'dormido'}   # el Arrullo se lleva una sola acción
  previous_creature_hp=combat['hp']
  action=intervention['id']; target=intervention.get('target'); a=state['attributes']; penalty,power=penalties(state)
  cls=state.get('_class') or state.get('class_id','juramentado')
@@ -898,7 +944,46 @@ def resolve_round(state, creature, rng, respond=True):
    combat['ritmo']=0 if fan else max(0,combat.get('ritmo',0)-1);combat.pop('acercado',None)
    events.append({'kind':'action','text':'La corriente te da media vuelta como a un calcetín.'})
   accuracy=clamp(accuracy+RITMO_ACCURACY*combat.get('ritmo',0)-(DIVE_BLUR if combat.pop('deslumbrado',False) else 0)-(DIVE_BLUR if combat.get('payasos') else 0),25,90)
+ dark=bool(combat.get('dark'));was_located=located(combat);target_here=state.get('_blanco',True);curious=False
+ if dark:
+  name=creature['name']
+  if action=='dormido':events.append({'kind':'action','text':'Cabeceas, calientito. Esta ronda se te va en un bostezo.'})
+  elif action=='escuchar':
+   again=combat.get('escucho_ronda')==combat['round']-1;bump=combat.pop('choco',False)
+   combat.update(escucho=True,escucho_ronda=combat['round'])
+   if combat.get('luz') or combat.get('fijo'):events.append({'kind':'action','text':'Te quedas quieto y escuchas, aunque no hacía falta: ya sabes dónde está.'})
+   else:
+    combat['ubicado']=UBICADO_ROUNDS+(1 if bump or profile.get('oido_facil') else 0)
+    combat['donde']=ECO_PLACES[min(len(ECO_PLACES)-1,int(rng.random()*len(ECO_PLACES)))]
+    if not was_located and not again:enemy_accuracy-=ECO_QUIET
+    copies=creature.get('imita') or []
+    sound=(copies[min(len(copies)-1,int(rng.random()*len(copies)))]+' ' if copies else '')+creature.get('sound','Algo se mueve.')
+    events.append({'kind':'action','text':('Bum. Chocó con una columna. Ahí está. ' if bump else 'Te quedas quieto y escuchas. ')+f"{sound} Está {combat['donde']}."})
+   if 'ilmar_ul_oido_afinado' in state.get('flags',[]) and prepared and combat.get('aviso_oculto'):
+    combat['aviso_oculto']=False
+    if prepared.get('tell'):events.append({'kind':'danger','text':prepared['tell']})
+  elif action=='alumbrar':
+   light=next((i for i in state['inventory'] if i.get('catalog_id',i['id'])=='luz_medusa'),None)
+   if combat.get('luz'):events.append({'kind':'action','text':'Ya hay luz. Guarda esa para después.'})
+   elif not light:events.append({'kind':'action','text':'Buscas en la bolsa. No queda ni una luz. Toca escuchar.'})
+   else:
+    light['quantity']=light.get('quantity',1)-1
+    if light['quantity']<=0:state['inventory'].remove(light)
+    combat.update(luz=True,luz_usada=True,aviso_oculto=False);reaction=creature.get('light')
+    text=f"Destapas una luz de medusa y la sala entera se enseña. Ahí está {name}."
+    if reaction=='timida':combat['se_va']=combat['round']+1;text+=' Con tanta luz le da pena: empieza a esconderse.'
+    elif reaction=='curiosa':curious=True;text+=' Se acerca muy contento, a ver tu frasco de cerca.'
+    elif reaction=='encandilada':enemy_accuracy-=ECO_QUIET;text+=' Parpadea, encandilado, y no atina.'
+    events.append({'kind':'action','text':text})
+    if prepared and prepared.get('tell'):events.append({'kind':'danger','text':prepared['tell']})
+  elif action=='tocar_campana':
+   enemy_accuracy-=ECO_BELL;combat['campana_ronda']=combat['round'];lose_ear(combat)
+   events.append({'kind':'action','text':'Das un toque. La ciudad entera lo repite. Nadie sabe dónde está nadie, tú incluido.'})
+   if prepared and prepared.get('frontal') and profile.get('category')!='abrumador':
+    skip=True;events.append({'kind':'combat','text':f"{name} embiste hacia donde sonó la campana, que fue en todos lados. No te encuentra."})
+  elif located(combat) and not combat.get('fijo'):accuracy=min(90,accuracy+ECO_AIM)
  if action not in ('remar','dejarse_llevar') and combat.pop('acercado',False):accuracy=min(90,accuracy+10)
+ if curious:combat['acercado']=True   # el curioso se arrima: tu siguiente golpe atina mejor
  costs={'atacar':4,'esquivar':6,'bloquear':5,'resistir':3,'huir':8,'capacidad':5,'usar':2,
         'remar':3,
         'guardia_comprometida':4,'paso_ruptura':5,
@@ -906,7 +991,8 @@ def resolve_round(state, creature, rng, respond=True):
         'borrar_foco':5,'golpe_apertura':5,'distraccion':4,
         'tiro_interrupcion':5,'traba_campo':5,'balsamo_campo':2,
         'apoyo_numen':0,'invocar_eco':6,'velo_espectral':5,'inspirar_valentia':4,'subir_a_roca':0,'cavar':0,
-        'respirar':0,'agarrarse':0,'dejarse_llevar':3}
+        'respirar':0,'agarrarse':0,'dejarse_llevar':3,
+        'escuchar':0,'alumbrar':0,'tocar_campana':3,'dormido':0}
  if action=='defender':action=target
  if action=='subir_a_roca':
   combat['rock_guard']=True;enemy_accuracy=profile['accuracy'];events.append({'kind':'action','text':'Subes a una roca firme; el agua pasa por debajo sin alcanzarte.'})
@@ -1139,6 +1225,32 @@ def resolve_round(state, creature, rng, respond=True):
    else:
     combat.pop('acercado',None)
     events.append({'kind':'combat','text':f"{name} bosteza, y el bostezo jala el agua: te aleja unas brazadas sin tocarte."})
+ if dark:
+  # Golpear a ciegas sí interrumpe; las mañas de Ul quitan oído, luz o una acción, nunca vida.
+  move=prepared if prepared and combat.get('prepared') else None
+  if move and move.get('interruptible') and combat['hp']<previous_creature_hp:
+   combat['prepared']=False;skip=True;move=None
+   events.append({'kind':'combat','text':f"Tu golpe llega a tiempo: {name} pierde el hilo de lo que preparaba." if was_located else 'Le diste a algo. Algo dijo «uf».'})
+  move=move.get('id') if move else None
+  lands=lambda:rng.random()*100<clamp(enemy_accuracy,20,90)
+  if move=='tronido':
+   skip=True
+   events.append({'kind':'combat','text':'¡PAC! El tronido rebota por todas las paredes y ya no sabes de dónde venía.' if lands() and target_here and lose_ear(combat) else '¡PAC! El tronido se pasea por la sala. No te hace nada.'})
+  elif move=='chorro_reversa':
+   skip=True;combat['choco']=True;combat.pop('acercado',None)
+   if target_here:lose_ear(combat)
+   events.append({'kind':'combat','text':f"{name} sale disparado de reversa y cambia de lugar. Lo pierdes un momento; por allá se oye un golpe sordo."})
+  elif move=='arrullo':
+   skip=True
+   if action=='tocar_campana':events.append({'kind':'combat','text':'El tarareo se pone tibio, pero tu campana te despabila a tiempo.'})
+   elif target_here and lands():combat['dormido']=True;events.append({'kind':'combat','text':'El arrullo te envuelve. Te gana un sueño riquísimo: tu siguiente acción se te va en cabecear.'})
+   else:events.append({'kind':'combat','text':'El arrullo pasa de largo. Te tallas los ojos y sigues despierto.'})
+  elif move=='apagon':
+   skip=True
+   if lands():
+    had=combat.pop('luz',None);lost=target_here and lose_ear(combat)
+    events.append({'kind':'combat','text':('Todas las medusas se encogen a la vez. '+('Tu luz destapada se apaga. ' if had else '')+('Pierdes de dónde venía el tarareo. ' if lost else '') if had or lost else 'El Guardián infla el manto, pero no había nada que apagar. ')+'Tu farol de los pies ni lo toca: ese te lo deja. Es luz de andar.'})
+   else:events.append({'kind':'combat','text':'El Guardián infla el manto y las medusas dudan. No se apaga nada.'})
  if action in DEFENSE_PROSE:events.append({'kind':'action','text':defense_prose(action,creature['name'],combat['round'])})
  if action=='esquivar':enemy_accuracy-=.48*(a['agilidad']-10)+.12*(a['percepcion']-10)-penalty
  elif action=='bloquear':
@@ -1153,7 +1265,7 @@ def resolve_round(state, creature, rng, respond=True):
  if profile.get('preparations_fase2') and combat['hp']>0 and previous_creature_hp>profile['hp']*profile.get('fase2_umbral',.5)>=combat['hp']:
   events.append({'kind':'danger','text':profile.get('aviso_fase2','El rival cambia de ritmo y prepara respuestas más intensas.')})
  if not respond:
-  combat['round']+=1;combat['cooldown']=max(0,combat.get('cooldown',0)-1);tick_effects(combat);dive_round_end(combat,events)
+  combat['round']+=1;combat['cooldown']=max(0,combat.get('cooldown',0)-1);tick_effects(combat);dive_round_end(combat,events);eco_round_end(combat,events,action)
   if 'cooldowns' in combat:combat['cooldowns']={k:max(0,v-1) for k,v in combat['cooldowns'].items() if v>1}
   return events,'ongoing'
  connected=not skip and rng.random()*100<clamp(enemy_accuracy,20,90)
@@ -1181,14 +1293,15 @@ def resolve_round(state, creature, rng, respond=True):
    combat['opening']=True
    prose='finta_vacio' if action=='finta_vacio' else 'borrar_foco'
    events.append({'kind':'combat','text':ACTION_PROSE[prose]['opening'].format(c=creature['name'])})
- combat['round']+=1;combat['cooldown']=max(0,combat.get('cooldown',0)-1);tick_effects(combat);dive_round_end(combat,events)
- preps=preparations_for(profile,combat['hp'])
+ combat['round']+=1;combat['cooldown']=max(0,combat.get('cooldown',0)-1);tick_effects(combat);dive_round_end(combat,events);eco_round_end(combat,events,action)
+ preps=due_preparations(profile,combat['hp'],combat['round'])
  if preps and state['hp']>0 and combat['hp']>0:
   combat['prepared']=True
   # Avanza por la última preparación resuelta, no por la ronda: subir a respirar no se salta ninguna.
   combat['prep_i']=combat.get('prep_i',0)+1;next_prep=preps[combat['prep_i']%len(preps)]
   combat['prepared_action']=next_prep
-  if next_prep.get('tell'):events.append({'kind':'danger','text':next_prep['tell']})
+  told=tell_event(combat,next_prep,creature)
+  if told:events.append(told)
  else:
   combat['prepared']=False
  if 'cooldowns' in combat:combat['cooldowns']={k:max(0,v-1) for k,v in combat['cooldowns'].items() if v>1}
@@ -1648,6 +1761,71 @@ for _cid,_spec in {'bruma':(72,58,10),'trueno':(80,60,11),'gota':(68,56,9)}.item
  THREAT_OBSERVATIONS[_cid]='Los Pescadores de Bruma esperan una respuesta clara y pueden rendirse sin lastimarse.'
  PEACEFUL_WITHDRAWALS[_cid]='Te apartas con calma. Los hermanos recogen sus redes y dejan libre el paso.'
  CREATURE_PROSE[_cid]={'hit':['{n} te toca con una vara acolchada.','{n} marca el ritmo del reto sin apurarse.'],'miss':['Tu movimiento pasa junto a {n}.','{n} esquiva y espera tu siguiente decisión.']}
+
+# Ciudad Ahogada de Ul (Zona 4, niveles 39-42): un paso sobre el Arrecife. La fauna con aviso prepara una ronda de cada tres.
+_UL_PREPARATIONS = {
+ 'cangrejo_castanuela': {'id':'pellizco','name':'Pellizco doble','interruptible':False,'frontal':True,'tell':'El cangrejo junta las dos pinzas, muy concentrado: va a pellizcar de frente.'},
+ 'camaron_tronador': {'id':'tronido','name':'Tronido','interruptible':True,'frontal':False,'tell':'El camarón echa hacia atrás su pinza gorda, como resorte. Un golpe a tiempo se la baja.'},
+ 'estrella_canasta': {'id':'barrida','name':'Barrida de ramitas','interruptible':False,'frontal':True,'tell':'La estrella recoge todas sus ramitas de un lado: va a barrer de frente.'},
+ 'calamar_capa': {'id':'capa_abierta','name':'Capa abierta','interruptible':False,'frontal':True,'tell':'El calamar se envuelve en su capa. La va a abrir de golpe, de frente, para lucirse.'},
+}
+_UL_PROFILES = {
+ 'cangrejo_castanuela': (104, 58, 14, .15, 39), 'anguila_jardinera': (96, 58, 13, .03, 39), 'pez_linterna_timido': (98, 60, 14, .05, 39),
+ 'camaron_tronador': (106, 60, 15, .10, 40), 'estrella_canasta': (112, 57, 15, .12, 40), 'pulpo_imitador': (110, 61, 15, .08, 40),
+ 'calamar_capa': (116, 62, 16, .06, 41), 'medusa_farola': (108, 58, 15, .05, 41), 'pez_roncador': (140, 60, 16, .12, 41),
+}
+_UL_PROSE = {
+ 'cangrejo_castanuela': (['{n} te pellizca la manga a destiempo.','{n} te da un pinzazo hueco, de pura casualidad.'],['{n} pellizca el agua y se felicita.','{n} pierde el compás y también el golpe.'],
+  'El cangrejo suena todo el tiempo: escucharlo es fácil y dura más. Avisa juntando las dos pinzas.','Lo dejas con su música. El cangrejo sigue ensayando, de pared en pared.'),
+ 'anguila_jardinera': (['{n} te da un coletazo desde su hoyo.','Varias cabecitas de {n} te topan el tobillo a la vez.'],['{n} se mete a su hoyo antes de alcanzarte.','{n} se estira y se queda corta.'],
+  'Las anguilas pelean desde su hoyo. Con una luz destapada se esconden todas y ya no salen.','Te quedas quieto. Las cabecitas vuelven a salir, una por una, a mirar.'),
+ 'pez_linterna_timido': (['{n} te da un tope redondo, casi una disculpa.','{n} te empuja con la frente, que es donde lleva la luz.'],['{n} apaga su luz y se pierde solo.','{n} pasa a tu lado sin atreverse.'],
+  'El pez linterna se delata con su chispa. Con una luz destapada se acerca, creyendo que tu frasco es pariente.','Le das la espalda con educación. El pez prende su luz, saluda y se va.'),
+ 'camaron_tronador': (['{n} te da un pinzazo que truena.','{n} te alcanza con la pinza gorda.'],['{n} truena al aire.','{n} dispara su pinza contra una tinaja.'],
+  'El camarón carga su pinza antes de tronar: su trueno no lastima, pero te hace perder de dónde venía. Un golpe a tiempo lo interrumpe.','Te alejas de su tinaja. El camarón truena una vez, de puro orgullo, y se mete.'),
+ 'estrella_canasta': (['{n} te barre los pies con muchas ramitas.','{n} te envuelve un brazo y te suelta.'],['{n} barre el piso junto a ti.','{n} se enreda sola y falla.'],
+  'La estrella barre de frente y avisa recogiendo sus ramitas. Con una luz destapada se hace bolita y se acabó.','La dejas barrer. La estrella sigue con su piso, muy aplicada.'),
+ 'pulpo_imitador': (['{n} te da un manotazo de ventosas.','{n} te jala la manga y suena a ti quejándote.'],['{n} le pega a su propio eco.','{n} imita tu esquive y se va para el otro lado.'],
+  'El pulpo suena a otra cosa, casi bien. Lo que oyes es mentira; el lugar de donde viene, no.','Te vas sin hacerle segunda. El pulpo imita tus pasos, y es él quien se aleja.'),
+ 'calamar_capa': (['{n} abre la capa de golpe y te empuja.','{n} te da un capotazo elegante.'],['{n} se envuelve tanto que se pierde.','{n} hace su entrada donde no estabas.'],
+  'El calamar se envuelve antes de abrir la capa de frente. Con una luz destapada se tapa la cara y falla.','Le aplaudes bajito. El calamar hace una reverencia y se va de espaldas.'),
+ 'medusa_farola': (['{n} te abraza el farol y de paso a ti.','{n} te roza con sus hilos tibios.'],['{n} abraza el agua.','{n} se distrae con otra luz.'],
+  'La medusa farola no pelea: quiere saludar a tu farol. Es grande y lenta, y se cansa pronto.','Tapas el frasco con la mano. La medusa se desanima y regresa con las demás.'),
+ 'pez_roncador': (['{n} te da un panzazo adormilado.','{n} te empuja con todo su sueño.'],['{n} bosteza a medio golpe.','{n} embiste a su propio nicho.'],
+  'El pez roncador es gordo, lento y está de malas porque lo despertaron. No hace falta escucharlo: se oye solo.','Pasas de puntitas. El pez sigue roncando con toda la panza.'),
+}
+for _cid, (_hp, _accuracy, _damage, _reduction, _level) in _UL_PROFILES.items():
+ PROFILES[_cid] = {'hp':_hp,'accuracy':_accuracy,'damage':_damage,'reduction':_reduction,'evasion':6,'level':_level,'category':'comparable','family':_cid}
+ if _cid in _UL_PREPARATIONS:PROFILES[_cid].update(preparations=[dict(_UL_PREPARATIONS[_cid],accuracy=_accuracy)],prep_every=3)
+ _hit,_miss,THREAT_OBSERVATIONS[_cid],PEACEFUL_WITHDRAWALS[_cid] = _UL_PROSE[_cid]
+ CREATURE_PROSE[_cid] = {'hit':_hit,'miss':_miss}
+PROFILES['cangrejo_castanuela']['oido_facil']=True   # la criatura para aprender: queda ubicada una ronda más
+for _cid,(_hp,_accuracy,_damage) in {'mazo':(124,62,15),'tintin':(112,60,14),'bostezo':(104,62,14)}.items():
+ PROFILES[_cid]={'hp':_hp,'accuracy':_accuracy,'damage':_damage,'reduction':0,'evasion':6,'level':40,'category':'comparable','family':'golpeadores_ul'}
+ THREAT_OBSERVATIONS[_cid]='Los Golpeadores no son malos: aceptan un reto limpio y saben rendirse. Suenan solos; con ellos no hace falta escuchar.'
+ PEACEFUL_WITHDRAWALS[_cid]='Te apartas con calma. El golpeador se rasca la cabeza y vuelve a mirar la pared.'
+ CREATURE_PROSE[_cid]={'hit':['{n} te da un empujón de hombro.','{n} te alcanza con el antebrazo.'],'miss':['{n} le pega a la pared, por costumbre.','{n} tropieza con su propio costal.']}
+
+# Guardián de la Escalera Honda («el Sereno»): jefe de leyenda de Ul. Solo la Vuelta de caracol quita vida; lo demás quita oído, luz o una acción.
+_GUARDIAN_PREPARATIONS = [
+ {'id':'chorro_reversa','name':'Chorro de reversa','accuracy':70,'interruptible':False,'frontal':False,'tell':'Junta todos los brazos en un manojo y apunta para el otro lado.'},
+ {'id':'vuelta_caracol','name':'Vuelta de caracol','accuracy':78,'interruptible':False,'frontal':True,'tell':'Su concha rechina contra el escalón. Va a dar la vuelta entera.'},
+ {'id':'arrullo','name':'Arrullo','accuracy':72,'interruptible':True,'frontal':False,'tell':'El tarareo baja de tono y se pone tibio. Se te antoja sentarte.'},
+ {'id':'apagon','name':'Apagón','accuracy':72,'interruptible':True,'frontal':False,'tell':'El Guardián infla el manto. Todas las medusas de su fila se encogen a la vez.'},
+]
+_GUARDIAN_WEAR = [
+ 'El Guardián ya no te empuja con la concha: te empuja con un solo brazo, como a un niño que no se quiere acostar.',
+ 'Sus medusas se le desordenan. Dos se te quedan mirando.',
+ 'El tarareo se le corta a ratos, como a quien se le olvida la letra.',
+ 'El Guardián se queda quieto. Con un ojo te mira a ti; con el otro, tu farol.',
+]
+PROFILES['guardian_escalera_honda']={'hp':420,'accuracy':67,'damage':23,'reduction':.22,'evasion':6,'level':42,'category':'abrumador','family':'guardian_escalera_honda',
+                                     'prepared':True,'preparations':_GUARDIAN_PREPARATIONS,'prepared_action':_GUARDIAN_PREPARATIONS[0],'escala_jugador':True,'desgaste':_GUARDIAN_WEAR}
+PARTY_HP['guardian_escalera_honda']=2.9
+LEGEND_BOSSES=tuple(dict.fromkeys((*LEGEND_BOSSES,'guardian_escalera_honda')))
+THREAT_OBSERVATIONS['guardian_escalera_honda']='El Guardián avisa cada movimiento, pero en lo oscuro solo ves sus avisos si lo tienes ubicado o hay luz. Un golpe a tiempo corta su arrullo y su apagón; la campana le estorba la vuelta de caracol.'
+PEACEFUL_WITHDRAWALS['guardian_escalera_honda']='Te retiras de puntitas, sin darle la espalda. El Guardián vuelve a acomodarse en su escalón y sigue tarareando.'
+CREATURE_PROSE['guardian_escalera_honda']={'hit':['{n} da la vuelta entera y su concha te empuja escalón arriba.','{n} te aparta con tres brazos a la vez, firme y sin enojo.'],'miss':['{n} da su vuelta y solo mueve agua.','{n} choca de espaldas con una columna y murmura una disculpa.']}
 
 # Fronda Honda fauna: un paso sobre Ilmar (36) y bajo Cumbres; Marcos nivel 38 gana ~2 de 3 (crítica 12/12).
 # Arrecife de los Pilares (Zona 3, niveles 36-39): un paso sobre el Archipiélago y a la par de Fronda Honda.
