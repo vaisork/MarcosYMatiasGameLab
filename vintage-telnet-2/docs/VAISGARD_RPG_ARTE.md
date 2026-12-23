@@ -376,3 +376,55 @@ Pintura anime panorámica original generada con imagegen. El borde sur continúa
 | `map/mundo-cumbres-v1-thumb.webp` | 480×329 | 88316 | `59a47c9fcab47440711d8475185408350278f5facac71ab4ec6e969c7c92e2e0` |
 
 El cliente clásico y el RPG cargan el asset regional con la misma cuadrícula y máscara de niebla que el mapa principal. `test_cumbres_map_art` valida existencia y dimensiones WebP. La unión se revisó en un recorte compuesto con el borde norte de `mundo-anime-v1.webp`.
+
+
+## Ilmar 03 — Arrecife de los Pilares · 2026-12-23
+
+Arte anime luminoso para la Zona 3. Se generaron 40 lugares (1200×800 y miniatura 360×240), 40 fondos RPG (1280×960, cada uno con sidecar), diez criaturas de bestiario (1536×1024 y miniatura 384×256), nueve residentes (1024² y miniatura 256²), tres rivales (1024² y miniatura 384×256), y el mapa ampliado a 42×45 celdas. Las escenas `ilmar_arr_*` y sus manifiestos Tiled enlazan cada fondo; las miniaturas del bestiario quedan registradas en `client/art/bestiary-thumbnails.json`.
+
+El mapa conserva la pintura existente arriba a la izquierda, añade el corredor de agua desde Narevia y el arrecife al este. Los dos clientes usan 42×45 celdas con la niebla y alineación actuales. Las hojas de contacto de lugares, fondos, bestiario, habitantes y rivales se revisaron; se corrigieron la Glorieta, Borde de Ul y Greda. La Señora muestra dos peces payaso.
+
+| Sala | Fondo | Bytes | SHA-256 |
+|---|---|---:|---|
+| `ilmar_arr_arco_mero` | `backgrounds/ilmar_arr_arco_mero.webp` | 174760 | `605362e63890576b8b6f10aa732bb82c87b348f267ac323da94e9233ce051345` |
+| `ilmar_arr_avenida_anemonas` | `backgrounds/ilmar_arr_avenida_anemonas.webp` | 200984 | `acc5fa9e6691e710973f062b17e715ffd11aa64a074e63d301dfdda74eb4500d` |
+| `ilmar_arr_balcon_fondo` | `backgrounds/ilmar_arr_balcon_fondo.webp` | 127152 | `f5ef9d3b22f42443a0294440126ab0e923bc2898cf83211fd4d56461b603e283` |
+| `ilmar_arr_balsa_buzos` | `backgrounds/ilmar_arr_balsa_buzos.webp` | 218096 | `b015860316448a63b1db8d523f797dcbdf78c5819d22ec2e657007d5f605f791` |
+| `ilmar_arr_borde_ul` | `backgrounds/ilmar_arr_borde_ul.webp` | 126062 | `84e906eff1e981ee6f81b914a1aaa891fd68756099d1f23ba347a8edd551226e` |
+| `ilmar_arr_bosque_columnas` | `backgrounds/ilmar_arr_bosque_columnas.webp` | 193844 | `d03b9eaec91aa3e0f85eac16ae68c4c63072aab4bbed4efc4bd33eb85b811a22` |
+| `ilmar_arr_callejon_corriente` | `backgrounds/ilmar_arr_callejon_corriente.webp` | 212028 | `bea23260881d99498407d8e60f2a3ef6986a3e5881676931c3689d35bc864916` |
+| `ilmar_arr_camara_campanas` | `backgrounds/ilmar_arr_camara_campanas.webp` | 200000 | `0ceb84fe02e70286d7cd6df97d479ce44da00e57efd84b53fd51c8171eb6483e` |
+| `ilmar_arr_canal_este` | `backgrounds/ilmar_arr_canal_este.webp` | 205178 | `33ac26b52c207c4ddf5a7b8695cc6ab5389d34ab3c97c446bddc961aab61a58f` |
+| `ilmar_arr_casa_payasos` | `backgrounds/ilmar_arr_casa_payasos.webp` | 159978 | `3cb8b304770b116a77a8bef2a683e39c4b3357d21839a5e2f8ea179cfc8ca53a` |
+| `ilmar_arr_embarcadero_norte` | `backgrounds/ilmar_arr_embarcadero_norte.webp` | 202124 | `dbeb8fd413f97de444d64ac29cf998f497ad7b3cb1ed0dab5e8c19bac707d9a1` |
+| `ilmar_arr_escala_cuerda` | `backgrounds/ilmar_arr_escala_cuerda.webp` | 214328 | `94059a2e0f8f0255c887b7a8a2332b4fe896e7a9a3c1c78c0eea497c61c712d9` |
+| `ilmar_arr_glorieta` | `backgrounds/ilmar_arr_glorieta.webp` | 196444 | `b7b9803d6ca0a078e6cbc1adf37fdb2adca9335087885fcf87e492a251719ce3` |
+| `ilmar_arr_gruta_eco` | `backgrounds/ilmar_arr_gruta_eco.webp` | 167972 | `e9d814dcca5726d2d850d665907fc9ea3aba62f78a485cb6b35e731355ce49f5` |
+| `ilmar_arr_gruta_faroleras` | `backgrounds/ilmar_arr_gruta_faroleras.webp` | 172104 | `09b3b78d70ad227404436eaaacc7417da19c2a2074e699e97594a420ad458bd3` |
+| `ilmar_arr_jardin_pisado` | `backgrounds/ilmar_arr_jardin_pisado.webp` | 213138 | `facd3a723728097f14e93a9e1f9a1e4525ab2ad22707280359297e236923398a` |
+| `ilmar_arr_jardin_somero` | `backgrounds/ilmar_arr_jardin_somero.webp` | 181984 | `ba4b05d9b804ff4c7df879df916913de483224495813b36e22554aef48e07e3d` |
+| `ilmar_arr_laguna_pilares` | `backgrounds/ilmar_arr_laguna_pilares.webp` | 216164 | `c715d4b839e8b4e339551831e4521b8adab4ad8909b27a22656f7ce7b68a74cf` |
+| `ilmar_arr_nido_ballesta` | `backgrounds/ilmar_arr_nido_ballesta.webp` | 167194 | `a585e5b5f43575e197df4e4eb0f6b1c3e24fbaed28117904d661b531beabffbc` |
+| `ilmar_arr_paso_cortinas` | `backgrounds/ilmar_arr_paso_cortinas.webp` | 216858 | `35de2ff473e3d1c5691853addeeb93c84f89e6ec211c4f674faa6a079d1642ee` |
+| `ilmar_arr_pilar_marcas` | `backgrounds/ilmar_arr_pilar_marcas.webp` | 219884 | `d7ec928dc8bf33c225ef16d52c5b60e4a23f4c25c2c87e4712f3362443b3ad1b` |
+| `ilmar_arr_pilar_medidas` | `backgrounds/ilmar_arr_pilar_medidas.webp` | 215162 | `bd52f135377272b505ade636fd1dc3142b7ac28b93d7d97110d7c841828bad28` |
+| `ilmar_arr_pilar_nidos` | `backgrounds/ilmar_arr_pilar_nidos.webp` | 205144 | `287eda4b0cc8cd6bf91d1f5d209df43a3a9700fd56e05e11e491f3987f4d8620` |
+| `ilmar_arr_plat_amarres` | `backgrounds/ilmar_arr_plat_amarres.webp` | 249442 | `f4f118b9bf42b55bd5bd5727f8c5079e5dbd669408743d589de094397f152b43` |
+| `ilmar_arr_plat_aprendices` | `backgrounds/ilmar_arr_plat_aprendices.webp` | 232014 | `0158c03da139f1322c139e59e0c2760595a643a589f204ac69ad4a580f68936f` |
+| `ilmar_arr_plat_campanario` | `backgrounds/ilmar_arr_plat_campanario.webp` | 235672 | `916ca4ffc04d1f7412c4c0eac8df46188683480091bbda10bfeb9b60579ac119` |
+| `ilmar_arr_plat_cocina` | `backgrounds/ilmar_arr_plat_cocina.webp` | 216870 | `da3fa4e8f9906efeb9f522410e25fec875d1273636b07875b6c8e2bb714848d2` |
+| `ilmar_arr_plat_cuidados` | `backgrounds/ilmar_arr_plat_cuidados.webp` | 231952 | `92dd2a399dd665e60f02ea6c93378a15fae5c10d7b3fac9ebb2b81f7d0c0fa66` |
+| `ilmar_arr_plat_mirador` | `backgrounds/ilmar_arr_plat_mirador.webp` | 221832 | `e6cf2b3c37dd9341b5d466f452aaa66395987c3ede751bf13acce755b6ac9a50` |
+| `ilmar_arr_plat_pesca` | `backgrounds/ilmar_arr_plat_pesca.webp` | 242568 | `ab5dbe13eb7dcedcce604b6d85d4792f3261b1ce68a53bed37aeb42c444eb834` |
+| `ilmar_arr_plat_plaza` | `backgrounds/ilmar_arr_plat_plaza.webp` | 196932 | `b2aee461149254f4708a0d450f41a3ce891c4e54899420fd392d80f12af827e9` |
+| `ilmar_arr_plat_puentes` | `backgrounds/ilmar_arr_plat_puentes.webp` | 209320 | `31d24221781fa58852346f3558f1ec76e4b340b78f55cc4f6a405b2ae1971c75` |
+| `ilmar_arr_plat_subida` | `backgrounds/ilmar_arr_plat_subida.webp` | 225024 | `62d699397ab481b0fb21d50bbf619dc1ad47a2a0efed244d58a5874cc7844df4` |
+| `ilmar_arr_poza_fria` | `backgrounds/ilmar_arr_poza_fria.webp` | 158166 | `22ba3eed8c41a05b3b7370f63548cd9e6faac30edb4f6b37f91785b4254a9359` |
+| `ilmar_arr_pradera_erizos` | `backgrounds/ilmar_arr_pradera_erizos.webp` | 182240 | `9d33094d791b4910e89428abb339cf5ef918bf9f7da8a4f213d7f3a9c197bac4` |
+| `ilmar_arr_primer_pilar` | `backgrounds/ilmar_arr_primer_pilar.webp` | 228014 | `a125d0575148bb6cc03f857275279a5ab481c7822851d1bc9bf4e1d25a4726c2` |
+| `ilmar_arr_raiz_pilar_mayor` | `backgrounds/ilmar_arr_raiz_pilar_mayor.webp` | 158914 | `f3254626a1199dfd3cf203e4bf58a4ed9b65c251e0504dc24c8ebcf120d042eb` |
+| `ilmar_arr_semillero` | `backgrounds/ilmar_arr_semillero.webp` | 161946 | `6411c68d1dc872132d5f18bcccd4e2bb8a553c7d6791e821b487b690fc7c05e9` |
+| `ilmar_arr_umbral_jardin` | `backgrounds/ilmar_arr_umbral_jardin.webp` | 162758 | `178a9005165b07ae19666c07eeaf4119c234aa9ad37b4a32fa94d0f0ae76207c` |
+| `ilmar_arr_vivero_coral` | `backgrounds/ilmar_arr_vivero_coral.webp` | 214988 | `3a496df47b5506685630376eb04eb08bd8379511f703a8fe70a27c5a4687b8a5` |
+
+Los prompts y metadatos se conservan junto a cada WebP en `.webp.json`; las miniaturas del bestiario incluyen SHA-256 y hash de su ilustración padre. Sin commit ni publicación.

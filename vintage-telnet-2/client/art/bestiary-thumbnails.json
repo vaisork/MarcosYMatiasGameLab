@@ -928,5 +928,155 @@
     "sha256": "0c9269e0e98b0c2fff5f2c5712f1f9c849ea7b5801dc7ca33fa1abab9115947b",
     "parent_sha256": "f15e393f9f860b35bc83fcffcb1080fc6f93d44387daeaeea19b854e384e8824",
     "parent_bytes": 249242
+  },
+  {
+    "target": "client/art/bestiary/pez_trompeta_pilares-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/pez_trompeta_pilares-anime-v1.webp",
+    "creatures": [
+      "pez_trompeta_pilares"
+    ],
+    "bytes": 31072,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "7d96481f1210832549c2acb3de0c05ce1563d052238cf8925499be6e85ef354d",
+    "parent_sha256": "4d7aededb9093d613320285c103bb7a42d151811739ba20d73b49da514f3fd89",
+    "parent_bytes": 316158
+  },
+  {
+    "target": "client/art/bestiary/erizo_rodador-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/erizo_rodador-anime-v1.webp",
+    "creatures": [
+      "erizo_rodador"
+    ],
+    "bytes": 30870,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "4599f8929440d587fe357006aa4bae033f860356c9ee237a3c05c38d9865eeb6",
+    "parent_sha256": "a4175fee836e724821bcfc95c648ccfee9453937b63d7ee86368bc52fee1e2ab",
+    "parent_bytes": 241522
+  },
+  {
+    "target": "client/art/bestiary/cangrejo_decorador-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/cangrejo_decorador-anime-v1.webp",
+    "creatures": [
+      "cangrejo_decorador"
+    ],
+    "bytes": 37172,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "ee4a88281ec333d0619ec5f1ab4cb764c7c45af4723c54993e0ea1634f5c5361",
+    "parent_sha256": "66e067ac817311f342c446092d501e0bcbece622841ea30930a52e76eae947f4",
+    "parent_bytes": 323718
+  },
+  {
+    "target": "client/art/bestiary/caballito_cabezon-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/caballito_cabezon-anime-v1.webp",
+    "creatures": [
+      "caballito_cabezon"
+    ],
+    "bytes": 33926,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "190c874d1a3be37f6a6fb01a958cc60f5bfdcc7f048b7455bcbb3323dfde1b3a",
+    "parent_sha256": "ecba6b27f0b989235ce847bc022c68fecbd972ce8d5d46e499ffa4c6666fbfe6",
+    "parent_bytes": 281006
+  },
+  {
+    "target": "client/art/bestiary/sepia_tintera-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/sepia_tintera-anime-v1.webp",
+    "creatures": [
+      "sepia_tintera"
+    ],
+    "bytes": 37802,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "998987b7dc42cac41f3b39d081fc4e780d7e890f82c9e543e3e2ffe60c7869fc",
+    "parent_sha256": "986254f31d530a04c584e5fd6a85205a6ffabf11db65b1e44bc27ff90b104f1a",
+    "parent_bytes": 402678
+  },
+  {
+    "target": "client/art/bestiary/manta_corriente-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/manta_corriente-anime-v1.webp",
+    "creatures": [
+      "manta_corriente"
+    ],
+    "bytes": 35830,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "618c65cc833319e593cadca01351c30cd4947990f24262537a7859e0a4d85beb",
+    "parent_sha256": "24d07a7f065f62553287311de84a0e6c517e4afd94ffcfa043e608310b1c5f53",
+    "parent_bytes": 378800
+  },
+  {
+    "target": "client/art/bestiary/pez_ballesta_grunon-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/pez_ballesta_grunon-anime-v1.webp",
+    "creatures": [
+      "pez_ballesta_grunon"
+    ],
+    "bytes": 37362,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "6562321d03a6739e84f795b24db883b7b285d378f3825b3d7621da22bcfdba7d",
+    "parent_sha256": "f30cfbfc1151e2effbe792f664b884caf95a5b134f715cf6f94015b5b3475ce6",
+    "parent_bytes": 391934
+  },
+  {
+    "target": "client/art/bestiary/babosa_farolera-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/babosa_farolera-anime-v1.webp",
+    "creatures": [
+      "babosa_farolera"
+    ],
+    "bytes": 32102,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "e80c61dcdf26e71dfb53e9d265036c9f19dbe8960fb63bcd74520ee9e3d50e40",
+    "parent_sha256": "98d8e41eb9682559f2db90de31581dbdc7bb01774bf24a4b1e48a6cf2f3fa313",
+    "parent_bytes": 351560
+  },
+  {
+    "target": "client/art/bestiary/mero_abuelo-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/mero_abuelo-anime-v1.webp",
+    "creatures": [
+      "mero_abuelo"
+    ],
+    "bytes": 38346,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "164163140cab6ec0f6a6600bbf72895fbd61607c1c756e9543760e4203e9796d",
+    "parent_sha256": "f60e01f6d24bd30b1a61c92ee4a4798d03072c6555b3b60214413500bdb4951e",
+    "parent_bytes": 483798
+  },
+  {
+    "target": "client/art/bestiary/senora_anemonas-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/senora_anemonas-anime-v1.webp",
+    "creatures": [
+      "senora_anemonas"
+    ],
+    "bytes": 37840,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "3c7291ee445e50b1a45436f83dfd694ff0e1ea2daa0c16c4d9720abfb83a6292",
+    "parent_sha256": "a4eeffd0f85a2678b19bf26e4c823475891d55e49394739f5865ce457b2db65a",
+    "parent_bytes": 392208
   }
 ]

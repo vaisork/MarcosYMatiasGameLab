@@ -883,6 +883,11 @@
       "value": "edran"
     },
     {
+      "name": "background",
+      "type": "string",
+      "value": "backgrounds/ilmar_arr_raiz_pilar_mayor.webp"
+    },
+    {
       "name": "battle_background",
       "type": "string",
       "value": "backgrounds/ilmar_battle.webp"

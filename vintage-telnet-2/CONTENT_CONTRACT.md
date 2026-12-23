@@ -238,6 +238,6 @@ Pruebas: `tests/test_ilmar_zone.py` (sala sin `recovery_zone`, zona sin refugio,
 - `rooms.<id>.recovery_text` reemplaza el texto de despertar del refugio de una zona.
 - `regions.<id>.search_zones.<zona>` reemplaza la tabla `search` de la región dentro de esa zona de recuperación.
 - `fishing.<sala>.fish[].requires_time` filtra el pez por franja horaria igual que `requires_tide` por marea.
-- Mapa: la pintura actual cubre 35×42 celdas. Cuando llegue la pintura ampliada (42×45 celdas, 2880×3086 px, misma escala) hay que cambiar `35`/`42` por `42`/`45` en `client/app.js` (world-art) y `client-rpg/rpg.js` (`art`). Hasta entonces las salas `ilmar_arr_*` se ven sin pintura debajo y sus escenas RPG no declaran `background`.
+- Mapa: la pintura `mundo-anime-v1.webp` cubre 42×45 celdas (2880×3086 px); `client/app.js` y `client-rpg/rpg.js` aplican la misma escala, alineación y niebla. Las escenas RPG nuevas declaran `background` y cada fondo tiene sidecar con hash, bytes, dimensiones y prompt.
 
 Pruebas: `tests/test_ilmar_arrecife.py`.

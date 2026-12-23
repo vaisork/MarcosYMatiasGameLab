@@ -804,6 +804,11 @@
       "value": "edran"
     },
     {
+      "name": "background",
+      "type": "string",
+      "value": "backgrounds/ilmar_arr_balcon_fondo.webp"
+    },
+    {
       "name": "battle_background",
       "type": "string",
       "value": "backgrounds/ilmar_battle.webp"
