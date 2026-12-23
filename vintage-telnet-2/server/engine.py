@@ -1428,7 +1428,7 @@ class Engine:
             if possible and all(choice==possible[0] for choice in possible):
                 if possible[0]['id'] in ('mirar','observar','examinar','examinar_objeto','examinar_criatura','evaluar','buscar','descansar'):
                     matches=[possible[0]]
-        if len(matches)>1 and not partial and len({(m['id'],str(m.get('target','')).split(':')[0]) for m in matches})==1 and matches[0]['id'] in ('vender','fusionar'):
+        if len(matches)>1 and len({(m['id'],str(m.get('target','')).split(':')[0]) for m in matches})==1 and matches[0]['id'] in ('vender','fusionar'):
             matches=[matches[0]]
         if len(matches)!=1:
             priority={'cobrar':0,'forjar':1,'acercarse':3,'examinar_criatura':3,'saludar':4,'hablar':4,'combatir':4,'examinar':5,'mover':6}
