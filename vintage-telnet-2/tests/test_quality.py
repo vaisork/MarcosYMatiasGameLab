@@ -160,3 +160,12 @@ class QualityTests(unittest.TestCase):
         self.now += 86400
         self.command('1salir')
         self.assertIn('Recados de hoy', str(self.s['events']))
+
+    def test_bestiary_can_be_finished_without_rivals(self):
+        self.s['bestiary'] = {cid: dict(id=cid) for cid in self.content.creatures}
+        snap = self.e.snapshot(self.c, self.w)
+        self.assertLess(snap['bestiary_total'], len(self.content.creatures))
+        self.assertEqual(len(snap['bestiary']), snap['bestiary_total'])
+        self.assertTrue(all(self.content.creatures[x['id']].get('combatant_kind') != 'human'
+                            for x in snap['bestiary']))
+        self.assertIn('Ya conoces', snap['character']['goals'][1]['text'])

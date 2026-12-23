@@ -1659,6 +1659,7 @@ function render(){
   sInfo.append(node('p',`Salud: ${c.hp} / ${c.hp_max} · Experiencia: ${c.xp} / ${c.xp_next}`));
   if(c.seals!==undefined)sInfo.append(node('p',`Sellos: ${c.seals}`));
   if(c.fatigue!==undefined)sInfo.append(node('p',`Fatiga: ${Math.round(c.fatigue)} / 100. ${c.fatigue_help||''}`));
+  if(snapshot.bestiary_total)sInfo.append(node('p',`Bestiario · ${snapshot.bestiary.length} de ${snapshot.bestiary_total} criaturas`));
   const specialization=c.especializacion;
   if(specialization?.name||specialization?.id)sInfo.append(node('p',`Especialización: ${specialization.name||({'arcano_ecos':'Arcano de los Ecos','juramentado_heroico':'Juramentado Heroico'}[specialization.id]||specialization.id)}`));
   const ranks=(c.rangos||[]).map(rank=>rank.name).filter(Boolean);

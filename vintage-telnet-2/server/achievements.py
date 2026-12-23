@@ -72,6 +72,10 @@ ACHIEVEMENTS = [
 assert len(ACHIEVEMENTS) == 65
 
 
+def fauna_ids(content):
+    return {cid for cid, creature in content.creatures.items() if creature.get('combatant_kind') != 'human'}
+
+
 def metrics(state, content, world):
     rooms = getattr(content, "rooms", {})
     visited = set(state.get("visited", []))
@@ -79,7 +83,8 @@ def metrics(state, content, world):
     secrets = sum(1 for entry in getattr(content, "secrets", {}).values()
                   if entry.get("flag") in state.get("flags", []) or
                   "participated:" + str(entry.get("flag")) in state.get("flags", []))
-    behaviors = sum(len(entry.get("behavior", [])) for entry in state.get("bestiary", {}).values())
+    known = fauna_ids(content).intersection(state.get("bestiary", {}))
+    behaviors = sum(len(state["bestiary"][cid].get("behavior", [])) for cid in known)
     paid = sum(1 for quest in state.get("quests", {}).values() if quest.get("status") == "paid")
     closed_stories = sum(1 for story in getattr(content, "stories", {}).values()
                          if story.get("steps") and all(step in state.get("flags", [])
@@ -91,7 +96,7 @@ def metrics(state, content, world):
     world_flags = set(world.get("flags", []))
     return {
         "explore": len(visited), "regions": len(regions), "secrets": secrets,
-        "bestiary": len(state.get("bestiary", {})), "behavior": behaviors,
+        "bestiary": len(known), "behavior": behaviors,
         "quests": paid, "stories": closed_stories, "numenes": len(bonded),
         "active_numen": int(bool(numenes.get("active"))),
         "numen_models": len({entry.get("model") for entry in bonded}),
@@ -166,14 +171,15 @@ def goals(state, content, world):
             visited_by_region[region] = visited_by_region.get(region, 0) + 1
     current_region = content.rooms.get(state.get("location"), {}).get("region")
     here = min(room_counts.get(current_region, 0), visited_by_region.get(current_region, 0))
-    candidates = [entry for entry in content.creatures if entry not in state.get("bestiary", {})]
+    fauna = fauna_ids(content)
+    candidates = fauna.difference(state.get("bestiary", {}))
     active = m.get_active_numen(state)
     unfinished = [story for story in content.stories.values()
                   if story.get("steps") and not all(step in state.get("flags", [])
                                                      for step in story["steps"])]
     now = ({"title": next_quest["name"], "text": next_quest.get("accept_text", "Continúa tu encargo.")}
            if next_quest else {"title": "Explora este lugar", "text": "Observa las señales y descubre qué puedes hacer aquí."})
-    week = {"title": "Completa tu colección", "text": f"Bestiario: {len(state.get('bestiary', {}))} criaturas conocidas."
+    week = {"title": "Completa tu colección", "text": f"Bestiario: {len(fauna)-len(candidates)} de {len(fauna)} criaturas conocidas."
             if candidates else "Ya conoces todas las criaturas observadas disponibles."}
     if active:
         week = {"title": f"Acompaña a {active['name']}", "text": "Puedes cuidar de tu compañero cuando quieras."}
