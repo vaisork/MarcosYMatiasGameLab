@@ -6,6 +6,10 @@ ACHIEVEMENTS = [
     ("explore_15", "Rastreador", "Visita 15 lugares", "explore", 15),
     ("explore_30", "Gran caminante", "Visita 30 lugares", "explore", 30),
     ("explore_60", "Viajero de Vaisgard", "Visita 60 lugares", "explore", 60),
+    ("explore_100", "Cien caminos", "Visita 100 lugares", "explore", 100),
+    ("explore_200", "De plaza en plaza", "Visita 200 lugares", "explore", 200),
+    ("explore_300", "Horizontes lejanos", "Visita 300 lugares", "explore", 300),
+    ("explore_all", "Cartógrafo de Vaisgard", "Visita todos los lugares del mapa", "all_rooms", 1),
     ("regions_2", "Dos horizontes", "Explora 2 regiones", "regions", 2),
     ("regions_4", "Mapa en expansión", "Explora 4 regiones", "regions", 4),
     ("regions_6", "Conoce Vaisgard", "Explora 6 regiones", "regions", 6),
@@ -15,6 +19,9 @@ ACHIEVEMENTS = [
     ("beast_5", "Observador", "Descubre 5 criaturas", "bestiary", 5),
     ("beast_10", "Naturalista", "Descubre 10 criaturas", "bestiary", 10),
     ("beast_20", "Gran naturalista", "Descubre 20 criaturas", "bestiary", 20),
+    ("beast_40", "Cuaderno de campo", "Descubre 40 criaturas", "bestiary", 40),
+    ("beast_60", "Entre alas y escamas", "Descubre 60 criaturas", "bestiary", 60),
+    ("beast_all", "Un libro lleno de huellas", "Completa el bestiario de Vaisgard", "all_beasts", 1),
     ("behavior_1", "Aprendiz de rastreador", "Aprende una conducta del bestiario", "behavior", 1),
     ("behavior_10", "Lector de huellas", "Aprende 10 conductas", "behavior", 10),
     ("behavior_30", "Experto en criaturas", "Aprende 30 conductas", "behavior", 30),
@@ -38,9 +45,16 @@ ACHIEVEMENTS = [
     ("victory_1", "Primer triunfo", "Gana un combate", "victories", 1),
     ("victory_5", "Valor sereno", "Gana 5 combates", "victories", 5),
     ("victory_20", "Defensor de caminos", "Gana 20 combates", "victories", 20),
+    ("victory_50", "Paso firme", "Gana 50 combates", "victories", 50),
+    ("victory_100", "Cien encuentros", "Gana 100 combates", "victories", 100),
+    ("victory_250", "Maestría en combate", "Gana 250 combates", "victories", 250),
     ("victory_types_3", "Conoce a sus rivales", "Vence 3 tipos de adversario", "victory_types", 3),
     ("level_5", "Aventurero en marcha", "Alcanza el nivel 5", "level", 5),
     ("level_10", "Aventurero experto", "Alcanza el nivel 10", "level", 10),
+    ("level_20", "Rumbo propio", "Alcanza el nivel 20", "level", 20),
+    ("level_30", "Guía de caminos", "Alcanza el nivel 30", "level", 30),
+    ("level_40", "Maestro de viajes", "Alcanza el nivel 40", "level", 40),
+    ("level_50", "Leyenda de Vaisgard", "Alcanza el nivel 50", "level", 50),
     ("dragon", "Valor de leyenda", "Participa en la historia del Dragón", "dragon", 1),
     ("sierpe", "Corazón de la Grieta", "Vence a la Sierpe de la Veta Madre", "sierpe", 1),
     ("tejecristal", "Rompehilos", "Vence a Tejecristal", "tejecristal", 1),
@@ -69,11 +83,11 @@ ACHIEVEMENTS = [
     ("fronda_copa_mundo", "Copa del mundo", "Contempla Vaisgard, Khariel, Velmora y el mar de Ilmar desde el Árbol Madre", "fronda_copa_mundo", 1),
 ]
 
-assert len(ACHIEVEMENTS) == 65
+assert len(ACHIEVEMENTS) == 79
 
 
 def fauna_ids(content):
-    return {cid for cid, creature in content.creatures.items() if creature.get('combatant_kind') != 'human'}
+    return {cid for cid, creature in getattr(content, 'creatures', {}).items() if creature.get('combatant_kind') != 'human'}
 
 
 def metrics(state, content, world):
@@ -83,7 +97,8 @@ def metrics(state, content, world):
     secrets = sum(1 for entry in getattr(content, "secrets", {}).values()
                   if entry.get("flag") in state.get("flags", []) or
                   "participated:" + str(entry.get("flag")) in state.get("flags", []))
-    known = fauna_ids(content).intersection(state.get("bestiary", {}))
+    fauna = fauna_ids(content)
+    known = fauna.intersection(state.get("bestiary", {}))
     behaviors = sum(len(state["bestiary"][cid].get("behavior", [])) for cid in known)
     paid = sum(1 for quest in state.get("quests", {}).values() if quest.get("status") == "paid")
     closed_stories = sum(1 for story in getattr(content, "stories", {}).values()
@@ -95,6 +110,8 @@ def metrics(state, content, world):
     victories = [flag for flag in state.get("flags", []) if flag.startswith("victoria:")]
     world_flags = set(world.get("flags", []))
     return {
+        "all_rooms": int(bool(rooms) and visited.issuperset(rooms)),
+        "all_beasts": int(bool(fauna) and known == fauna),
         "explore": len(visited), "regions": len(regions), "secrets": secrets,
         "bestiary": len(known), "behavior": behaviors,
         "quests": paid, "stories": closed_stories, "numenes": len(bonded),

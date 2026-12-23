@@ -169,3 +169,15 @@ class QualityTests(unittest.TestCase):
         self.assertTrue(all(self.content.creatures[x['id']].get('combatant_kind') != 'human'
                             for x in snap['bestiary']))
         self.assertIn('Ya conoces', snap['character']['goals'][1]['text'])
+
+    def test_veteran_milestones_and_full_map_without_home_shortcut(self):
+        from server.achievements import update
+        rooms = list(self.content.rooms)
+        self.s.update(level=31, visited=[self.s['home']] + rooms[:-1],
+                      flags=[f'victoria:lugar{i}:criatura' for i in range(137)],
+                      bestiary={cid: {} for cid in self.content.creatures})
+        earned = {a['id'] for a in update(self.s, self.content, self.w)}
+        self.assertTrue({'explore_300','level_30','victory_100','beast_60','beast_all'} <= earned)
+        self.assertFalse({'explore_all','victory_250','level_40'} & earned)
+        self.s['visited'].append(rooms[-1])
+        self.assertEqual([a['id'] for a in update(self.s, self.content, self.w)], ['explore_all'])
