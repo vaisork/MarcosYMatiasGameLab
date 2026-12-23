@@ -841,13 +841,14 @@ vm.runInContext(`(()=>{
  for(const id of ['hp-bar-fill','hp-bar-text'])$(id).style={};
  viewMode='game';menuGroup='Personaje';scene={npcs:[],creatures:[],exits:[]};focus=null;outcome=null;
  snapshot={authenticated:true,character:{id:1,status:'approved',hp:90,hp_max:100,level:31,fatigue:76,fatigue_help:'Descansar en casa'},
-  room:{id:'town',npcs:[]},journal:['Noticias de Vaisgard'],quests:[{id:'toldo',name:'Toldo',status:'ready',steps:[{label:'Ver a Seli',done:false}]}],
+  room:{id:'town',npcs:[]},journal:[...Array.from({length:31},(_,i)=>'Entrada vieja '+i),'Noticias de Vaisgard'],quests:[{id:'toldo',name:'Toldo',status:'ready',steps:[{label:'Ver a Seli',done:false}]}],
   actions:[{id:'traer_numen',label:'Llamar a Luna',menu:'companion'},{id:'cobrar',target:'toldo',label:'Entregar toldo'}]};
  entryRender();
  document.createElement=create;document.querySelector=query;
 })()`,context);
 const drawer=JSON.stringify(nodes.get('contexts').children);
 for(const expected of ['○ Ver a Seli','Entregar toldo','Noticias de Vaisgard','Descansar en casa','Llamar a Luna'])assert.ok(drawer.includes(expected),expected);
+assert.ok(drawer.includes('Entrada vieja 2')&&!drawer.includes('Entrada vieja 1"')&&!drawer.includes('Entrada vieja 0'),'El diario muestra solo las últimas 30 entradas');
 assert.match(nodes.get('identity').textContent,/Fatiga 76/);
 console.log('RPG hero drawer, remote paths and repeated hits OK');
 // World map style contract: names ≥14px, tool buttons and places ≥44px, gold HUD frame.

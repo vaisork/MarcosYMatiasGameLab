@@ -1694,7 +1694,8 @@ function render(){
 
   const diary=node('details','');diary.className='rpg-panel-section';diary.dataset.section='journal';diary.open=openPanelSections.has('journal');
   diary.append(node('summary','Diario y noticias'));
-  for(const text of [...(snapshot.journal||[])].reverse())diary.append(node('p',text));
+  // Solo las últimas 30 entradas: el diario completo crece sin tope.
+  for(const text of (snapshot.journal||[]).slice(-30).reverse())diary.append(node('p',text));
   if(!snapshot.journal?.length)diary.append(node('p','Tu diario aún está en blanco.'));
   $('contexts').append(diary);
 
