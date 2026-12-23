@@ -773,11 +773,18 @@ class Engine:
             target=neighbors.get(cursor,{}).get(direction)
             if not target:raise RuleError('El recorrido incluye un paso que todavía no conoces; no te has movido.')
             cursor=target
-        moved=0;stopped=''
+        moved=0;stopped='';notices=[]
         for direction in steps:
-            self.apply_action(character,world,{'id':'mover','target':direction});moved+=1
+            step={'id':'mover','target':direction}
+            region=daily_errands.region_for(self,character)
+            self.apply_action(character,world,step);moved+=1
+            offset=len(state['events'])
+            daily_errands.record_action(self,character,step,region)
+            notices.extend(state['events'][offset:])
+            del state['events'][offset:]
             if state.get('combat') or any(item.get('kind')=='danger' for item in state.get('events',[])):
                 stopped=f' El camino se detuvo en {self.room(character,world)["name"]} al aparecer una señal de peligro.';break
+        state['events'].extend(notices)
         total=len(steps);state['events'].insert(0,event('info',f'Recorriste {moved} de {total} {"sala" if total==1 else "salas"}.{stopped}'))
 
     def add_item(self,state,item_id):

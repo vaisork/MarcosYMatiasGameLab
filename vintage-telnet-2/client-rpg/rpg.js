@@ -1694,7 +1694,7 @@ function render(){
   const completed=errands.filter(errand=>errand.completed).length;
   const errandsDetails=node('details','');errandsDetails.className='rpg-panel-section';errandsDetails.dataset.section='errands';errandsDetails.open=openPanelSections.has('errands');
   errandsDetails.append(node('summary',`Recados de hoy · ${completed}/${errands.length}`));
-  for(const errand of errands)errandsDetails.append(node('p',`${errand.completed?'✓':'○'} ${errand.title} · ${errand.completed?'Completado':`Recompensa: ${errand.reward} XP`}`));
+  for(const errand of errands)errandsDetails.append(node('p',`${errand.completed?'✓':'○'} ${errand.title} · ${errand.instruction||''} ${errand.completed?'Completado':`${errand.reward} XP`+(errand.seals?` y ${errand.seals} sellos`:'')}`));
   if(daily.streak)errandsDetails.append(node('p',`Racha: ${daily.streak} días`));
   $('contexts').append(errandsDetails);
 

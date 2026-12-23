@@ -150,3 +150,13 @@ class QualityTests(unittest.TestCase):
         hint = self.e.snapshot(self.c, self.w)['character']['fatigue_help']
         self.assertIn('Descansar', hint)
         self.assertIn(hint, str(self.s['events']))
+
+    def test_daily_notice_once_per_day_including_travel(self):
+        self.command('salir')
+        for errand in self.e.snapshot(self.c, self.w)['daily_errands']['errands']:
+            self.assertIn(errand['title'], str(self.s['events']))
+        self.command('hogar')
+        self.assertNotIn('Recados de hoy', str(self.s['events']))
+        self.now += 86400
+        self.command('1salir')
+        self.assertIn('Recados de hoy', str(self.s['events']))

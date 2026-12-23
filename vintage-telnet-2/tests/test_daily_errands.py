@@ -60,6 +60,7 @@ class DailyErrandsTests(unittest.TestCase):
             daily_errands.record_action(self.engine, self.character, intent, self.region)
             if creature:
                 daily_errands.record_victory(self.engine, self.character, creature, state['location'])
+            self.assertTrue(any(errand['title'] in line['text'] and line['kind']=='reward' for line in state['events']))
             total_reward += next(entry['reward'] for entry in daily_errands.snapshot(self.engine,self.character)['errands'] if entry['id']==errand['id'])
         self.assertEqual(state['xp'], total_reward)
         self.assertEqual(len(state['daily_errands']['completed']), 3)
