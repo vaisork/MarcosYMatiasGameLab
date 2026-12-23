@@ -168,7 +168,7 @@ class Engine:
         state=character['state'];room=self.room(character,world);now=self.clock()
         region=self.content.regions[room['region']]
         # A zone inside a shared region may bring its own finds (underwater pillars do not hide sardine baskets).
-        search=(region.get('search_zones',{}).get(self.content.recovery_zone(room['id'])) or region.get('search')) if room['kind'] in ('road','wilderness','landmark') and not room.get('safe',False) else None
+        search=(('search_zones' in region and region['search_zones'].get(self.content.recovery_zone(room['id']))) or region.get('search')) if room['kind'] in ('road','wilderness','landmark') and not room.get('safe',False) else None
         state.setdefault('searches',{})[room['id']]=now
         searched='buscado:'+room['id']
         if searched not in state['flags']:state['flags'].append(searched)
