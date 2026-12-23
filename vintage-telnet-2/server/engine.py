@@ -50,6 +50,9 @@ class Engine:
     FATIGUE_HELP = ('Desde 70 de fatiga tus golpes pierden fuerza y precisión. '
                     'Para bajarla, elige «Descansar» en tu hogar o en un lugar seguro, o usa una provisión.')
     HELP_TOPICS = {
+        'forja': ('Forja del Primer Aliento', 'Desde la Residencia Pyrrok ve al oeste por el arco.', 'Con la maestra Sarka, usa «recetas» para ver los materiales. «forjar vara» crea la pieza y gasta los materiales y sellos indicados.'),
+        'mapa': ('Mapa', '«mapa» muestra salidas y vecinos conocidos. La estrella marca caminos por explorar.', 'Usa «ir a Narevia» si ya conoces el camino hasta la plaza.'),
+        'descansar': ('Descansar', FATIGUE_HELP, 'Prueba «estado» para ver cuánto has recuperado.'),
         'moverse': ('Moverse', 'Usa norte, sur, este u oeste para salir de una sala.', 'En el mapa, elige un lugar conocido y toca «Ir a».', 'Escribe «n n e» para seguir pasos que ya conoces.'),
         'hablar': ('Hablar', 'Elige un tema disponible junto al personaje.', 'Puedes escribir «hablar con nombre tema».', 'Para conversar con otro jugador, usa «decir» si está aquí.'),
         'combatir': ('Combatir', 'Observa la señal y revisa las opciones antes de acercarte.', 'Elige una respuesta disponible en cada ronda.', 'Puedes huir cuando el combate lo permita.'),
@@ -1219,7 +1222,7 @@ class Engine:
             if topic:
                 aliases={'movimiento':'moverse','mover':'moverse','viajar':'moverse','numenes':'numen','compañero':'numen','companero':'numen','encargo':'encargos','hermano':'hermano','social':'hermano'}
                 topic=aliases.get(topic,topic)
-                if topic!='*' and topic not in self.HELP_TOPICS:raise RuleError('Temas de ayuda: moverse, hablar, combatir, Númen, encargos, hermano.')
+                if topic!='*' and topic not in self.HELP_TOPICS:raise RuleError('Temas de ayuda: moverse, hablar, combatir, Númen, encargos, hermano, forja, mapa, descansar.')
             return {'id':'ayuda','target':topic}
         elif typed.startswith('ir a '):
             return {'id':'speedwalk','target':typed[5:].strip()}
@@ -1515,7 +1518,15 @@ class Engine:
             return
         if action in ('ayuda','inventario'):
             if action=='ayuda':
-                if not target:text='Comandos básicos: mirar, observar, examinar <objeto>, ir <salida>, hablar con <nombre>, inventario.'+('\nBuzón de quejas y mejoras: escribe «buzón» y tu duda, queja o lo que quieras pedir para Vintage Telnet, Senku 2 o Senku VR; Claudi te contesta aquí. «buzón» solo muestra las respuestas.' if social.buzon_open(character) else '')
+                if not target:text='\n'.join((
+                    '«mirar» describe el lugar. Prueba «examinar cuerdas» en el muelle.',
+                    '«buscar» rastrea objetos y huellas a tu alrededor.',
+                    '«mapa» muestra las salidas. Usa «ir a Narevia» por rutas conocidas.',
+                    '«hablar con Daro» muestra temas de conversación.',
+                    '«encargos» muestra los pasos. «diario» recuerda tus últimas pistas.',
+                    '«recetas» indica lo que necesitas para «forjar vara» con Sarka.',
+                    '«estado» muestra tu fatiga. Prueba «descansar» en casa.',
+                    '«evaluar sapo» te prepara. Consulta Rivales para conocer a tus adversarios humanos.'))+('\nBuzón de quejas y mejoras: escribe «buzón» y tu duda, queja o lo que quieras pedir para Vintage Telnet, Senku 2 o Senku VR; Claudi te contesta aquí. «buzón» solo muestra las respuestas.' if social.buzon_open(character) else '')
                 else:
                     fichas=list(self.HELP_TOPICS.values()) if target=='*' else [self.HELP_TOPICS[target]]
                     text='\n\n'.join('\n'.join(ficha) for ficha in fichas)

@@ -228,3 +228,10 @@ class QualityTests(unittest.TestCase):
                                ('diario','4\n5\n6\n7\n8')]:
             self.command(command)
             self.assertIn(token,self.s['events'][0]['text'])
+
+    def test_help_has_examples_and_topics(self):
+        self.command('ayuda')
+        for term in ('buscar','ir a','forjar','recetas','encargos','descansar','Rivales'):
+            self.assertIn(term, self.s['events'][0]['text'])
+        for topic in ('forja','mapa','descansar'):
+            self.assertEqual(self.command('ayuda '+topic)['target'], topic)
