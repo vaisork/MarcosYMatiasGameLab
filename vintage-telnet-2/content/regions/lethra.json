@@ -1884,7 +1884,8 @@
         }
       },
       "exits": {
-        "oeste": "lethra_patio_ventanas"
+        "oeste": "lethra_patio_ventanas",
+        "este": "ilmar_arr_canal_este"
       },
       "arrivals": {},
       "npcs": [
@@ -1994,7 +1995,16 @@
           "chance": 0.5
         }
       ],
-      "wildlife_pool": []
+      "wildlife_pool": [],
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_zona3_abierta"
+          ],
+          "text": "Sola señala la barca larga del Capitán Remolino: «Va a los Pilares, pero solo lleva a quien ya bajó con guía. Pregunta por Nácar en el Borde del Arrecife».",
+          "strict": true
+        }
+      }
     },
     "lethra_banco_barro": {
       "id": "lethra_banco_barro",

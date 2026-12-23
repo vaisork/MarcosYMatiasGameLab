@@ -2063,6 +2063,296 @@
         "Penca baja de la rama y deja espacio para pasar.",
         "Penca es una rival Felaryn que cuida los puentes y propone practicar equilibrio."
       ]
+    },
+    "pez_trompeta_pilares": {
+      "id": "pez_trompeta_pilares",
+      "name": "Pez trompeta de los pilares",
+      "region": "ilmar",
+      "description": "Pez largo y flaco que se para de cabeza junto a una columna y jura que es parte de ella. Cuando lo descubren embiste derechito, más por pena que por coraje.",
+      "presagio": "Uno de los pilares delgados acaba de parpadear.",
+      "warning": "El pez trompeta se estira todo lo que da, tieso como una vara. Todavía puedes hacerte a un lado.",
+      "habitat": "Se esconde a la sombra de las columnas, en el fondo somero y entre los pilares.",
+      "combat_intro": "El pilar flaco se despega del pilar gordo.",
+      "defeat_text": "El pez trompeta se va tieso, de lado, fingiendo que nunca se movió.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "illustration": "/client/art/bestiary/pez_trompeta_pilares-anime-v1.webp",
+      "material": "material_pez_trompeta_pilares",
+      "loot": [
+        {
+          "item": "material_pez_trompeta_pilares",
+          "chance": 0.5
+        }
+      ]
+    },
+    "erizo_rodador": {
+      "id": "erizo_rodador",
+      "name": "Erizo rodador",
+      "region": "ilmar",
+      "description": "Bola de púas romas que rueda con la corriente y no sabe frenar. No pica: empuja, y luego se queda viendo qué pasó.",
+      "presagio": "Algo viene rodando y pidiendo perdón con los ojos.",
+      "warning": "El erizo toma vuelo cuesta abajo. Si te apartas del caminito, pasa de largo.",
+      "habitat": "Rueda por la pradera de pasto marino y por los fondos donde hay corriente.",
+      "combat_intro": "El erizo rodador ya viene, y trae cara de «con permiso».",
+      "defeat_text": "El erizo sigue rodando hasta perderse entre el pasto, sin voltear.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "illustration": "/client/art/bestiary/erizo_rodador-anime-v1.webp",
+      "material": "material_erizo_rodador",
+      "loot": [
+        {
+          "item": "material_erizo_rodador",
+          "chance": 0.5
+        }
+      ]
+    },
+    "cangrejo_decorador": {
+      "id": "cangrejo_decorador",
+      "name": "Cangrejo decorador",
+      "region": "ilmar",
+      "description": "Cangrejo que se pega en el lomo esponjas, conchas y lo que encuentre. Tiene buen gusto y malas mañas: le encantan los sombreros ajenos.",
+      "presagio": "Un montoncito de adornos camina de lado.",
+      "warning": "El cangrejo te mira la cabeza y abre una pinza, calculando. Aún puedes guardar el sombrero.",
+      "habitat": "Anda por las cabezas de los pilares, el vivero y la laguna, donde haya cosas que juntar.",
+      "combat_intro": "El montoncito de adornos saca dos pinzas y se te planta enfrente.",
+      "defeat_text": "El cangrejo suelta uno de sus adornos como disculpa y se va de lado, muy digno.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "illustration": "/client/art/bestiary/cangrejo_decorador-anime-v1.webp",
+      "material": "material_cangrejo_decorador",
+      "loot": [
+        {
+          "item": "material_cangrejo_decorador",
+          "chance": 0.5
+        }
+      ]
+    },
+    "caballito_cabezon": {
+      "id": "caballito_cabezon",
+      "name": "Caballito cabezón",
+      "region": "ilmar",
+      "description": "Caballito de mar del tamaño de un perro. Se amarra con la cola a un pilar y da cabezazos de carnero. Como va agarrado, la corriente no lo mueve.",
+      "presagio": "Un resoplido de burbujas detrás de una esponja.",
+      "warning": "El caballito aprieta la cola en su pilar y baja la cabeza. Todavía puedes rodearlo.",
+      "habitat": "Se agarra a los pilares del fondo y a las anémonas del Jardín.",
+      "combat_intro": "El caballito cabezón resopla burbujas y agacha la frente.",
+      "defeat_text": "El caballito se suelta de su pilar y se deja llevar por el agua, muy digno.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "illustration": "/client/art/bestiary/caballito_cabezon-anime-v1.webp",
+      "material": "material_caballito_cabezon",
+      "loot": [
+        {
+          "item": "material_caballito_cabezon",
+          "chance": 0.5
+        }
+      ]
+    },
+    "sepia_tintera": {
+      "id": "sepia_tintera",
+      "name": "Sepia tintera",
+      "region": "ilmar",
+      "description": "Sepia que cambia de color según su humor: rayas si está nerviosa, lunares si está contenta. Su tinta huele a tinta de escribir y no hace daño; solo despista.",
+      "presagio": "El agua enfrente de ti se puso a rayas.",
+      "warning": "La sepia se pone toda a rayas y retrocede un poquito. Si no la apuras, se calma.",
+      "habitat": "Flota entre los pilares del fondo y en el Jardín, cerca de donde pueda esconderse.",
+      "combat_intro": "La sepia tintera se pinta de rayas de la cabeza a los tentáculos.",
+      "defeat_text": "La sepia se llena de lunares y se va flotando, contenta.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "illustration": "/client/art/bestiary/sepia_tintera-anime-v1.webp",
+      "material": "material_sepia_tintera",
+      "loot": [
+        {
+          "item": "material_sepia_tintera",
+          "chance": 0.5
+        }
+      ]
+    },
+    "manta_corriente": {
+      "id": "manta_corriente",
+      "name": "Manta de la corriente",
+      "region": "ilmar",
+      "description": "Manta enorme, lenta y elegante que viaja en la corriente como en tobogán. Cuando el agua empuja, ella llega con vuelo; quien se agarra o se deja llevar ni la siente pasar.",
+      "presagio": "Una sombra ancha pasa por encima, sin prisa.",
+      "warning": "La manta da una vuelta amplia y se alinea con la corriente. Aún puedes arrimarte a un pilar.",
+      "habitat": "Recorre el Callejón de la corriente y la Avenida de anémonas.",
+      "combat_intro": "La manta de la corriente abre las alas y baja a tu altura.",
+      "defeat_text": "La manta da una vuelta completa, como despedida, y se aleja planeando.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "illustration": "/client/art/bestiary/manta_corriente-anime-v1.webp",
+      "material": "material_manta_corriente",
+      "loot": [
+        {
+          "item": "material_manta_corriente",
+          "chance": 0.5
+        }
+      ]
+    },
+    "pez_ballesta_grunon": {
+      "id": "pez_ballesta_grunon",
+      "name": "Pez ballesta gruñón",
+      "region": "ilmar",
+      "description": "Pez chato que barre su nido de arena con las aletas y gruñe de verdad, como puerta vieja. Solo pelea cerca de su hoyo; lejos de él es un vecino más.",
+      "presagio": "Alguien gruñe. Bajo el agua. A ti.",
+      "warning": "El pez ballesta se planta entre tú y su nido y gruñe más fuerte. Si te alejas del hoyo, te deja ir.",
+      "habitat": "Cuida su hoyo en los Nidos de arena y a la entrada del Jardín.",
+      "combat_intro": "El pez ballesta gruñón deja de barrer y viene a ver quién pisa.",
+      "defeat_text": "El pez ballesta te ve alejarte del nido, gruñe una última vez y sigue barriendo.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "illustration": "/client/art/bestiary/pez_ballesta_grunon-anime-v1.webp",
+      "material": "material_pez_ballesta_grunon",
+      "loot": [
+        {
+          "item": "material_pez_ballesta_grunon",
+          "chance": 0.5
+        }
+      ]
+    },
+    "babosa_farolera": {
+      "id": "babosa_farolera",
+      "name": "Babosa farolera",
+      "region": "ilmar",
+      "description": "Babosa de mar con dos hileras de luces azules y verdes en el lomo. Se apaga cuando se asusta, y su destello deja viendo lucecitas un momento, nada más.",
+      "presagio": "Una lucecita se prende, se apaga y se vuelve a prender, como quien pregunta.",
+      "warning": "La babosa sube el brillo de golpe, como farol recién llenado. Si te quedas quieto, lo baja.",
+      "habitat": "Vive en el techo y las paredes de la Gruta de las faroleras.",
+      "combat_intro": "La babosa farolera enciende todas sus luces a la vez.",
+      "defeat_text": "La babosa se prende entera y se queda de lámpara, tranquila, alumbrando la gruta.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "illustration": "/client/art/bestiary/babosa_farolera-anime-v1.webp",
+      "material": "material_babosa_farolera",
+      "loot": [
+        {
+          "item": "material_babosa_farolera",
+          "chance": 0.5
+        }
+      ]
+    },
+    "mero_abuelo": {
+      "id": "mero_abuelo",
+      "name": "Mero abuelo",
+      "region": "ilmar",
+      "description": "Pez del tamaño de una barca, con cara de recién despertado. No es leyenda: es el vecino más viejo del arrecife. Su bostezo jala el agua y aleja a quien tenía cerca.",
+      "presagio": "El arco tiene bigotes.",
+      "warning": "El mero abre un ojo del tamaño de un plato. Si no lo molestas, bosteza y se vuelve a dormir.",
+      "habitat": "Descansa bajo el arco de coral, al este de los pilares.",
+      "combat_intro": "El mero abuelo se despereza y medio arco se mueve con él.",
+      "defeat_text": "El mero bosteza larguísimo, se acomoda bajo su arco y se queda dormido.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "illustration": "/client/art/bestiary/mero_abuelo-anime-v1.webp",
+      "material": "material_mero_abuelo",
+      "loot": [
+        {
+          "item": "material_mero_abuelo",
+          "chance": 0.5
+        }
+      ]
+    },
+    "senora_anemonas": {
+      "id": "senora_anemonas",
+      "name": "Señora de las Anémonas",
+      "region": "ilmar",
+      "description": "Anémona anciana, grande como la plaza de un pueblo, de tentáculos naranja, ámbar, turquesa y violeta. Es la jardinera del arrecife: planta anémonas en los pilares y no soporta que le pisen los brotes. No tiene cara, pero uno jura que frunce el ceño. Sus tentáculos no pican: hacen cosquillas y pegan como miel.",
+      "presagio": "Un tarareo sin palabras sube y baja con el agua.",
+      "warning": "La Señora inclina todos sus pétalos hacia ti. Cree que vienes a tirar anclas; todavía puedes retirarte con respeto.",
+      "habitat": "Ocupa la Glorieta, en el centro de su Jardín, desde antes de que hubiera Plataforma.",
+      "combat_intro": "La Señora de las Anémonas se alza despacio. Quiere sacarte de su jardín a cosquillas y corrientes, sin lastimarte.",
+      "defeat_text": "La Señora se cierra entera, como flor al atardecer. Luego abre un solo pétalo y deja sobre la piedra de las ofrendas un anillo trenzado de alga y nácar: entendió que tú no tiras anclas. La Plataforma acepta su trato: los amarres van solo en los pilares pelones que ella marca con moños, y las anclas ya no se echan sobre el jardín. A cambio, las cortinas quedan abiertas, los payasos escoltan a los buzos y el Jardín es desde hoy jardín de visita.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "illustration": "/client/art/bestiary/senora_anemonas-anime-v1.webp",
+      "loot": [
+        {
+          "item": "anillo_anemona",
+          "chance": 1.0
+        }
+      ],
+      "victory_flags": [
+        "ilmar_senora_derrotada",
+        "ilmar_arr_visita_abierta"
+      ]
+    },
+    "garfio": {
+      "id": "garfio",
+      "name": "Garfio",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Garfio es un humano de Valdren y el jefe de los Buzos de la Bolsa Llena. Tuvo la idea de vender coral de recuerdo. No es malo: nadie le explicó que el coral tarda más en crecer que él.",
+      "warning": "Garfio deja el costal y se arremanga; todavía puedes explicarle con calma lo del coral.",
+      "combat_intro": "Garfio acepta el reto y aparta el garfio de mango largo: esto es a manos limpias.",
+      "defeat_text": "Garfio se rinde, resoplando. Mira el manchón blanco del fondo y luego sus costales. Promete no arrancar ni una rama más y ayudar en el vivero hasta que el coral le gane la cuenta.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/garfio-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_garfio_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Soy Garfio, de Valdren. Allá un recuerdo bonito se vende solo. ¿Qué tiene de malo llevarse una ramita?",
+        "rendirse": "Me rindo. No sabía que tardaba tanto en crecer. Si me enseñan a amarrar brotes, amarro brotes.",
+        "retirarse": "Está bien. Hoy no bajo. Voy a pensarlo, que no se me da, pero lo intento."
+      },
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "loot": [
+        {
+          "item": "nacar_pilares",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "cubeta": {
+      "id": "cubeta",
+      "name": "Cubeta",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Cubeta es una marevyn grandota que carga todo y pregunta poco. Es de los Buzos de la Bolsa Llena porque alguien le dijo «carga esto» y ella cargó.",
+      "warning": "Cubeta apila sus cubetas con calma y te mira, esperando a ver qué quieres.",
+      "combat_intro": "Cubeta se encoge de hombros, deja las cubetas en fila y acepta el reto amistoso.",
+      "defeat_text": "Cubeta se rinde sin enojarse. Pregunta, por primera vez, para qué era todo ese coral. Cuando se entera, promete cargar solo cepillos y brotes para el vivero.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/cubeta-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_cubeta_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Cubeta. Yo cargo. Garfio dice qué, y yo cargo.",
+        "rendirse": "Me rindo. ¿Y esto para qué era? ¿Para venderlo? Ah. No, pues no.",
+        "retirarse": "Bueno. Dejo los costales aquí. Pesaban."
+      },
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "loot": [
+        {
+          "item": "nacar_pilares",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "sorbo": {
+      "id": "sorbo",
+      "name": "Sorbo",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Sorbo es el más joven de los Buzos de la Bolsa Llena, un marevyn flaco que traga agua cuando se pone nervioso. Ya sospechaba que arrancar coral estaba mal.",
+      "warning": "Sorbo esconde el garfio en la espalda y traga saliva; se nota que preferiría platicar.",
+      "combat_intro": "Sorbo acepta el reto con cara de alivio, como quien por fin tiene pretexto para parar.",
+      "defeat_text": "Sorbo se rinde enseguida y hasta sonríe. Confiesa que ya sospechaba que estaba mal. Promete cuidar los brotes del vivero y avisar si Garfio se distrae.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/sorbo-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_sorbo_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Soy Sorbo. Yo… yo nomás iba a ver los brotes. De lejos.",
+        "rendirse": "Me rindo. La verdad ya lo sospechaba: el fondo se quedaba blanco donde pasábamos.",
+        "retirarse": "Sí, sí, ya me voy. Gracias por decirlo bonito."
+      },
+      "source": "Ampliación canónica Mar de Ilmar, zona 3 (2026-12-23)",
+      "loot": [
+        {
+          "item": "nacar_pilares",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
     }
   },
   "items": {
@@ -3504,7 +3794,7 @@
       "id": "campana_aliento",
       "name": "Campana de Aliento",
       "kind": "quest",
-      "description": "Campana pequeña de basalto hueco, con una boquilla ancha y una tira de cuero. La Maestra dice que es un prototipo y que todavía no permite bucear.",
+      "description": "Campana pequeña de basalto hueco, con boquilla ancha y tira de cuero. Salió de la Forja como prototipo: sola no guarda aire. Con el badajo de nácar que le ponen en los Pilares guarda el aire de una inmersión corta y canta un toque por cada aliento.",
       "chronicle": "La Campana de Aliento empezó como una pregunta de un viajero: cómo podría escuchar bajo el agua sin confundir el ruido con una voz. Sarka no tenía una respuesta. Pidió ayuda a los archivistas Quellor, que trajeron dibujos de cámaras vacías y conductos por donde el vapor subía desde la roca.\n\nEl objeto se hizo de basalto hueco, pero todavía no guarda aire ni protege a quien se sumerge. La boquilla solo deja pasar el sonido de manera distinta cuando se prueba en seco. Sarka la marcó como prototipo para que nadie la confunda con equipo terminado ni intente usarla donde no puede respirar.\n\nEn la galería, una nota acompaña la campana: «Primero entender qué necesita una persona; luego construir algo que de verdad la ayude». Cuando el mundo de las aguas largas esté listo, otras manos tendrán que probarla, corregirla y decidir qué hace. Por ahora es una pieza forjada y una promesa de trabajo futuro.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado."
     },
     "luz_medusa": {
@@ -3740,6 +4030,110 @@
       "name": "Cinta del reto amistoso",
       "kind": "quest",
       "description": "Una cinta sencilla que recuerda el circuito de bastones acolchados de Fronda Honda."
+    },
+    "material_pez_trompeta_pilares": {
+      "id": "material_pez_trompeta_pilares",
+      "name": "Escama de pez trompeta",
+      "kind": "material",
+      "description": "Escama larga y angosta, del color de la sombra de un pilar.",
+      "sell_price": 5
+    },
+    "material_erizo_rodador": {
+      "id": "material_erizo_rodador",
+      "name": "Púa roma de erizo",
+      "kind": "material",
+      "description": "Una púa sin punta que el erizo perdió al rodar. No pica; hace cosquillas.",
+      "sell_price": 5
+    },
+    "material_cangrejo_decorador": {
+      "id": "material_cangrejo_decorador",
+      "name": "Adorno de cangrejo decorador",
+      "kind": "material",
+      "description": "Una conchita con esponja pegada: el cangrejo la soltó como disculpa.",
+      "sell_price": 5
+    },
+    "material_caballito_cabezon": {
+      "id": "material_caballito_cabezon",
+      "name": "Aro de cola de caballito",
+      "kind": "material",
+      "description": "Un anillo de alga dura con la forma de la cola que lo apretaba.",
+      "sell_price": 5
+    },
+    "material_sepia_tintera": {
+      "id": "material_sepia_tintera",
+      "name": "Gota de tinta de sepia",
+      "kind": "material",
+      "description": "Tinta espesa guardada en un caracol. Huele a tinta de escribir.",
+      "sell_price": 6
+    },
+    "material_manta_corriente": {
+      "id": "material_manta_corriente",
+      "name": "Escamita de manta",
+      "kind": "material",
+      "description": "Una escamita lisa que brilla al moverla, como el agua que corre.",
+      "sell_price": 6
+    },
+    "material_pez_ballesta_grunon": {
+      "id": "material_pez_ballesta_grunon",
+      "name": "Piedrita de nido",
+      "kind": "material",
+      "description": "Una piedrita redonda que un pez ballesta tenía muy bien acomodada.",
+      "sell_price": 6
+    },
+    "material_babosa_farolera": {
+      "id": "material_babosa_farolera",
+      "name": "Polvo de farolera",
+      "kind": "material",
+      "description": "Polvito que guarda un rato de brillo azul y verde.",
+      "sell_price": 6
+    },
+    "material_mero_abuelo": {
+      "id": "material_mero_abuelo",
+      "name": "Escama de mero abuelo",
+      "kind": "material",
+      "description": "Una escama del tamaño de un plato, con anillos como los de un árbol.",
+      "sell_price": 7
+    },
+    "nacar_pilares": {
+      "id": "nacar_pilares",
+      "name": "Trocito de nácar",
+      "kind": "material",
+      "description": "Un pedazo de nácar pulido por el mar. Con uno así se hace un badajo.",
+      "sell_price": 5
+    },
+    "pez_angel_pilares": {
+      "id": "pez_angel_pilares",
+      "name": "Pez ángel de los pilares",
+      "kind": "material",
+      "description": "Pez de rayas amarillas que solo sale a la luz del día.",
+      "sell_price": 7
+    },
+    "jurel_corriente": {
+      "id": "jurel_corriente",
+      "name": "Jurel de corriente",
+      "kind": "material",
+      "description": "Pez plateado y veloz que viaja con el agua que corre.",
+      "sell_price": 3
+    },
+    "calamar_farol": {
+      "id": "calamar_farol",
+      "name": "Calamar farol",
+      "kind": "material",
+      "description": "Calamar pequeño que brilla en la cubeta. Solo se deja ver de noche.",
+      "sell_price": 7
+    },
+    "anillo_anemona": {
+      "id": "anillo_anemona",
+      "name": "Anillo de la Señora",
+      "kind": "accessory",
+      "slot": "anillo",
+      "description": "Anillo trenzado de alga y nácar. La Señora de las Anémonas lo deja a quien no tira anclas.",
+      "price": 0,
+      "sell_price": 8,
+      "activated": true,
+      "bonus": {
+        "precision": 1
+      }
     }
   },
   "quests": {
@@ -4513,6 +4907,40 @@
         {
           "item": "almeja_labios_azules",
           "rarity": "común"
+        }
+      ]
+    },
+    "ilmar_arr_plat_pesca": {
+      "id": "ilmar_arr_plat_pesca",
+      "fish": [
+        {
+          "item": "pez_angel_pilares",
+          "rarity": "raro",
+          "requires_time": [
+            "amanecer",
+            "día",
+            "atardecer"
+          ]
+        },
+        {
+          "item": "jurel_corriente",
+          "rarity": "comun"
+        }
+      ]
+    },
+    "ilmar_arr_laguna_pilares": {
+      "id": "ilmar_arr_laguna_pilares",
+      "fish": [
+        {
+          "item": "calamar_farol",
+          "rarity": "raro",
+          "requires_time": [
+            "noche"
+          ]
+        },
+        {
+          "item": "jurel_corriente",
+          "rarity": "comun"
         }
       ]
     }

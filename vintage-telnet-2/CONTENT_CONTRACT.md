@@ -228,3 +228,16 @@ El mapa añade `new_paths` para salidas de lugares visitados hacia lugares desco
 - **Validación.** `Content.validate_recovery_zones` rechaza al cargar («Recovery zone without a safe settlement») toda zona declarada que no tenga al menos una sala `settlement` + `safe` cuya zona, declarada o derivada, sea esa misma.
 
 Pruebas: `tests/test_ilmar_zone.py` (sala sin `recovery_zone`, zona sin refugio, caída sin excepción y rechazo de zona sin refugio).
+
+## Inmersión y Arrecife de los Pilares (Zona 3 de Ilmar) · 23/12/2026
+
+- `rooms.<id>.combat_context.immersion: true` hace el combate bajo el agua: el combate lleva `air` (6 toques, `mechanics.AIR_MAX`) y `ritmo` (tope 3, +4 de precisión por punto). Cada ronda gasta un toque; con 0 la ronda siguiente es una subida obligada (aire lleno, ritmo 0, nadie golpea, nunca quita vida). Acciones extra: `respirar` (subir antes; no con la campana llena ni dos veces seguidas), `agarrarse` y `dejarse_llevar`. `combat_context.current_every: N` anuncia un empuje de corriente cada N rondas (0 = sin corriente). El cliente recibe `combat.bell`, `air`, `air_max` y `ritmo`.
+- Una criatura común se va sin premio ni castigo a la tercera subida por jugador (`mechanics.BORED_SURFACES`); los jefes de `LEGEND_BOSSES` esperan y conservan su preparación. En grupo la criatura solo golpea a quien está abajo.
+- `PROFILES[...]['efecto']` (`rueda`, `vuelo`, `anclado`, `tinta`, `destello`, `bostezo`) da la maña de inmersión de cada criatura; ninguna quita vida de más.
+- `exit_requirements.<dir>.strict: true` impide que la puerta se abra solo por conocer ya el destino (atajos de especie y puertas de historia entre salas alcanzables por otro lado).
+- `rooms.<id>.recovery_text` reemplaza el texto de despertar del refugio de una zona.
+- `regions.<id>.search_zones.<zona>` reemplaza la tabla `search` de la región dentro de esa zona de recuperación.
+- `fishing.<sala>.fish[].requires_time` filtra el pez por franja horaria igual que `requires_tide` por marea.
+- Mapa: la pintura actual cubre 35×42 celdas. Cuando llegue la pintura ampliada (42×45 celdas, 2880×3086 px, misma escala) hay que cambiar `35`/`42` por `42`/`45` en `client/app.js` (world-art) y `client-rpg/rpg.js` (`art`). Hasta entonces las salas `ilmar_arr_*` se ven sin pintura debajo y sus escenas RPG no declaran `background`.
+
+Pruebas: `tests/test_ilmar_arrecife.py`.

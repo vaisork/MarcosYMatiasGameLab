@@ -95,7 +95,7 @@ class Content:
             self.spatial_roads[target,source]=list(reversed(points))
         if positions and {frozenset(pair) for pair in self.spatial_roads}!=expected:raise ValueError('Spatial roads must cover every existing connection')
         for region_id,region in self.regions.items():
-            for found in region.get('search',{}).get('finds',[]):
+            for found in [f for table in (region.get('search',{}),*region.get('search_zones',{}).values()) for f in table.get('finds',[])]:
                 if found.get('item') not in self.items:raise ValueError(f'Unknown search item for {region_id}')
         for quest_id,quest in self.quests.items():
             if quest.get('accept_room') not in self.rooms or not set(quest.get('required_rooms',[])).issubset(self.rooms):raise ValueError(f'Invalid quest rooms {quest_id}')

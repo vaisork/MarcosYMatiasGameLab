@@ -829,11 +829,46 @@ def creature_prose(creature, kind, damage, combat_round):
 def is_vaisork(state):
  return bool(isinstance(state,dict) and (state.get('vaisork') or 'vaisork' in state.get('flags',[])))
 
+# Inmersión (Arrecife de los Pilares): la campana canta un toque por ronda bajo el agua.
+# Ninguna de estas reglas quita vida ni sube el daño de nadie; solo cambian ritmo, aire y posición.
+AIR_MAX = 6          # toques de una campana llena
+RITMO_MAX = 3        # rondas seguidas atacando que cuentan
+RITMO_ACCURACY = 4   # precisión propia por punto de ritmo
+BORED_SURFACES = 3   # subidas por jugador antes de que una criatura común se vaya
+DIVE_BLUR = 10       # precisión que quitan el destello de la farolera o los payasos
+
+def bell(combat):
+ """«Campana: ●●●●○○» para MUD y RPG; None fuera de la inmersión."""
+ if 'air' not in combat:return None
+ return 'Campana: '+'●'*combat['air']+'○'*(AIR_MAX-combat['air'])+(f" · ritmo {combat['ritmo']}" if combat.get('ritmo') else '')
+
+def dive_round_end(combat, events, surfaced=False):
+ if 'air' not in combat:return
+ if not surfaced:
+  combat['air']=max(0,combat['air']-1);combat.pop('surfaced',None)
+ every=combat.get('current',0)
+ if every and combat['round']%every==every-1:
+  combat['push']=True;events.append({'kind':'danger','text':'La corriente se junta detrás del pilar.'})
+
 def resolve_round(state, creature, rng, respond=True):
  combat=state['combat']; profile=combat['profile']; intervention=combat.pop('intervention',None) or {'id':'atacar'}
  previous_creature_hp=combat['hp']
  action=intervention['id']; target=intervention.get('target'); a=state['attributes']; penalty,power=penalties(state)
  cls=state.get('_class') or state.get('class_id','juramentado')
+ dive='air' in combat
+ if dive and (combat['air']<=0 or action=='respirar'):
+  # Subida a respirar: nadie golpea a nadie; la preparación pendiente espera y repite su aviso.
+  chosen=action=='respirar' and combat['air']>0
+  combat.update(air=AIR_MAX,ritmo=0,surfaces=combat.get('surfaces',0)+1,surfaced=True)
+  for key in ('acercado','push','payasos','deslumbrado'):combat.pop(key,None)
+  events=[{'kind':'action','text':'Subes a respirar por tu cuenta, llenas la campana y bajas otra vez; el agua ya te cambió de lugar.' if chosen else 'La campana da su último toque. Subes, respiras hondo y bajas otra vez; el agua ya te cambió de lugar.'}]
+  waiting=preparation(combat)
+  if waiting and waiting.get('tell'):events.append({'kind':'danger','text':waiting['tell']})
+  combat['_response']={'skip':True,'surfaced':True,'action':'respirar'}
+  combat['round']+=1;combat['cooldown']=max(0,combat.get('cooldown',0)-1);tick_effects(combat)
+  if 'cooldowns' in combat:combat['cooldowns']={k:max(0,v-1) for k,v in combat['cooldowns'].items() if v>1}
+  dive_round_end(combat,events,surfaced=True)
+  return events,'ongoing'
  if action=='capacidad':
   action=CLASSES[cls].get('signature_id','guardia_comprometida')
  weapon=next((i for i in state['inventory'] if i['id']==state['equipment']['weapon']),None)
@@ -847,15 +882,31 @@ def resolve_round(state, creature, rng, respond=True):
  raw=(weapon['damage'] if weapon else 0)+stat_bonus+.25*cg(state)+gear_bonus(state,'dano')+(weapon.get('fusion',0)*2 if weapon else 0)
  prepared=preparation(combat)
  enemy_accuracy=prepared.get('accuracy',60) if prepared else profile['accuracy']
- if action!='remar' and combat.pop('acercado',False):accuracy=min(90,accuracy+10)
  reduction=0; guard=0; barrier=0; events=[]; signature=action in (CLASSES[cls].get('signature_id'),'capacidad')
+ skip=False  # la criatura no golpea esta ronda
+ fan=dive and bool(prepared) and prepared.get('id')=='abanico_corriente'
+ push=dive and (combat.pop('push',False) or fan)
+ if dive:
+  if action=='agarrarse':
+   enemy_accuracy-=20;events.append({'kind':'action','text':'Te abrazas al pilar. La corriente pasa de largo y tú sigues en tu sitio.' if push else 'Te agarras al pilar y esperas con calma; desde ahí eres más difícil de alcanzar.'})
+  elif action=='dejarse_llevar':
+   if push:
+    enemy_accuracy-=40;combat['acercado']=True
+    events.append({'kind':'action','text':f"Te sueltas y la corriente te pasa por detrás de {creature['name']}. Quedas justo a su lado."})
+   else:events.append({'kind':'action','text':'Te sueltas… y no pasa nada. Un pez te mira raro.'})
+  elif push:
+   combat['ritmo']=0 if fan else max(0,combat.get('ritmo',0)-1);combat.pop('acercado',None)
+   events.append({'kind':'action','text':'La corriente te da media vuelta como a un calcetín.'})
+  accuracy=clamp(accuracy+RITMO_ACCURACY*combat.get('ritmo',0)-(DIVE_BLUR if combat.pop('deslumbrado',False) else 0)-(DIVE_BLUR if combat.get('payasos') else 0),25,90)
+ if action not in ('remar','dejarse_llevar') and combat.pop('acercado',False):accuracy=min(90,accuracy+10)
  costs={'atacar':4,'esquivar':6,'bloquear':5,'resistir':3,'huir':8,'capacidad':5,'usar':2,
         'remar':3,
         'guardia_comprometida':4,'paso_ruptura':5,
         'impulso_arcano':4,'velo_contencion':5,'destello_frio':4,
         'borrar_foco':5,'golpe_apertura':5,'distraccion':4,
         'tiro_interrupcion':5,'traba_campo':5,'balsamo_campo':2,
-        'apoyo_numen':0,'invocar_eco':6,'velo_espectral':5,'inspirar_valentia':4,'subir_a_roca':0,'cavar':0}
+        'apoyo_numen':0,'invocar_eco':6,'velo_espectral':5,'inspirar_valentia':4,'subir_a_roca':0,'cavar':0,
+        'respirar':0,'agarrarse':0,'dejarse_llevar':3}
  if action=='defender':action=target
  if action=='subir_a_roca':
   combat['rock_guard']=True;enemy_accuracy=profile['accuracy'];events.append({'kind':'action','text':'Subes a una roca firme; el agua pasa por debajo sin alcanzarte.'})
@@ -1045,6 +1096,49 @@ def resolve_round(state, creature, rng, respond=True):
  spent=fatigue_cost(state,costs.get(action,4))*(ECO_FATIGUE if eco else 1)*(1-(inspired or {}).get('fat',0))
  state['fatigue']=min(100,state['fatigue']+spent)
  if combat['hp']<=0:return events,'victory'
+ if dive:
+  landed=combat['hp']<previous_creature_hp;name=creature['name'];held=action=='agarrarse'
+  if attack:
+   combat['ritmo']=min(RITMO_MAX,combat.get('ritmo',0)+1)
+   if combat['ritmo']==RITMO_MAX and not combat.get('ritmo_dicho'):
+    combat['ritmo_dicho']=True;events.append({'kind':'info','text':'Llevas el ritmo del agua.'})
+  move=prepared.get('id') if prepared and combat.get('prepared') else None
+  efecto=profile.get('efecto')
+  if move in ('cosquillas','llamar_payasos') and landed:
+   combat['prepared']=False;skip=True;move=None
+   events.append({'kind':'combat','text':f"Tu golpe llega a tiempo: {name} encoge el tentáculo y se le olvida lo que iba a hacer."})
+  if move=='cortina_tentaculos':
+   if held:skip=True;events.append({'kind':'combat','text':'Te cubres detrás del pilar y la cortina de tentáculos pasa de largo, haciendo cosquillas al agua.'})
+  elif move=='cosquillas':
+   skip=True
+   if rng.random()*100<clamp(enemy_accuracy,20,90):
+    combat['air']=max(0,combat['air']-(1 if held else 2))
+    events.append({'kind':'combat','text':'El tentáculo te encuentra la planta del pie. Te da tanta risa que sueltas burbujas'+(', pero agarrado al pilar se te escapan pocas.' if held else ' a montones.')})
+   else:events.append({'kind':'combat','text':'El tentáculo busca tu pie y solo encuentra agua.'})
+  elif move=='abanico_corriente':
+   skip=True
+   if combat.pop('payasos',None):events.append({'kind':'combat','text':'El abanico se lleva a los payasos dando maromas.'})
+   if action not in ('agarrarse','dejarse_llevar'):events.append({'kind':'combat','text':f"El abanico de {name} te aparta sin lastimarte. Pierdes el ritmo que llevabas."})
+  elif move=='llamar_payasos':
+   skip=True;combat['payasos']=True
+   events.append({'kind':'combat','text':'Los peces payaso te rodean y te tapan la vista. Se irán cuando subas a respirar o cuando la Señora abra su abanico.'})
+  elif push and not fan:
+   if efecto=='rueda':skip=True;events.append({'kind':'combat','text':f"La corriente también se lleva a {name}, que pasa rodando y pierde su turno."})
+   elif efecto=='vuelo':
+    if held or action=='dejarse_llevar':skip=True;events.append({'kind':'combat','text':f"{name} llega con el vuelo de la corriente y pasa de largo sin tocarte."})
+    else:enemy_accuracy=90;events.append({'kind':'danger','text':f"{name} llega montada en la corriente."})
+   elif efecto!='anclado':enemy_accuracy-=10
+  elif efecto in ('tinta','destello','bostezo') and combat['round']%3==2:
+   skip=True
+   if efecto=='tinta':
+    combat['ritmo']=max(0,combat.get('ritmo',0)-1)
+    events.append({'kind':'combat','text':f"{name} suelta una nube de tinta que huele a tinta de escribir. No te hace nada, pero pierdes un poco el ritmo."})
+   elif efecto=='destello':
+    combat['deslumbrado']=True
+    events.append({'kind':'combat','text':f"{name} da un destello azul y verde. Ves lucecitas un momento; tu próximo golpe será menos certero."})
+   else:
+    combat.pop('acercado',None)
+    events.append({'kind':'combat','text':f"{name} bosteza, y el bostezo jala el agua: te aleja unas brazadas sin tocarte."})
  if action in DEFENSE_PROSE:events.append({'kind':'action','text':defense_prose(action,creature['name'],combat['round'])})
  if action=='esquivar':enemy_accuracy-=.48*(a['agilidad']-10)+.12*(a['percepcion']-10)-penalty
  elif action=='bloquear':
@@ -1055,16 +1149,17 @@ def resolve_round(state, creature, rng, respond=True):
  enemy_accuracy-=gear_bonus(state,'esquiva')
  if inspired:reduction+=inspired['red']
  phase=combat.get('velo',0)>0
- combat['_response']={'accuracy':enemy_accuracy,'reduction':reduction,'guard':guard,'signature':signature,'action':action,'phase':phase}
+ combat['_response']={'accuracy':enemy_accuracy,'reduction':reduction,'guard':guard,'signature':signature,'action':action,'phase':phase,'skip':skip}
  if profile.get('preparations_fase2') and combat['hp']>0 and previous_creature_hp>profile['hp']*profile.get('fase2_umbral',.5)>=combat['hp']:
   events.append({'kind':'danger','text':profile.get('aviso_fase2','El rival cambia de ritmo y prepara respuestas más intensas.')})
  if not respond:
-  combat['round']+=1;combat['cooldown']=max(0,combat.get('cooldown',0)-1);tick_effects(combat)
+  combat['round']+=1;combat['cooldown']=max(0,combat.get('cooldown',0)-1);tick_effects(combat);dive_round_end(combat,events)
   if 'cooldowns' in combat:combat['cooldowns']={k:max(0,v-1) for k,v in combat['cooldowns'].items() if v>1}
   return events,'ongoing'
- connected=rng.random()*100<clamp(enemy_accuracy,20,90)
+ connected=not skip and rng.random()*100<clamp(enemy_accuracy,20,90)
  barrier=combat.pop('barrier',0)
- if connected:
+ if skip:pass
+ elif connected:
   damage=max(1,rounded(profile['damage']*(1-reduction)*(1-state.get('armor_reduction',0))*(1-guard)))
   if barrier>0:
    absorbed=min(damage,barrier);damage-=absorbed
@@ -1086,7 +1181,7 @@ def resolve_round(state, creature, rng, respond=True):
    combat['opening']=True
    prose='finta_vacio' if action=='finta_vacio' else 'borrar_foco'
    events.append({'kind':'combat','text':ACTION_PROSE[prose]['opening'].format(c=creature['name'])})
- combat['round']+=1;combat['cooldown']=max(0,combat.get('cooldown',0)-1);tick_effects(combat)
+ combat['round']+=1;combat['cooldown']=max(0,combat.get('cooldown',0)-1);tick_effects(combat);dive_round_end(combat,events)
  preps=preparations_for(profile,combat['hp'])
  if preps and state['hp']>0 and combat['hp']>0:
   combat['prepared']=True
@@ -1554,6 +1649,71 @@ for _cid,_spec in {'bruma':(72,58,10),'trueno':(80,60,11),'gota':(68,56,9)}.item
  CREATURE_PROSE[_cid]={'hit':['{n} te toca con una vara acolchada.','{n} marca el ritmo del reto sin apurarse.'],'miss':['Tu movimiento pasa junto a {n}.','{n} esquiva y espera tu siguiente decisión.']}
 
 # Fronda Honda fauna: un paso sobre Ilmar (36) y bajo Cumbres; Marcos nivel 38 gana ~2 de 3 (crítica 12/12).
+# Arrecife de los Pilares (Zona 3, niveles 36-39): un paso sobre el Archipiélago y a la par de Fronda Honda.
+# 'efecto' da a cada criatura su maña de inmersión; ninguna quita vida de más (ver resolve_round).
+_ARRECIFE_PROFILES = {
+ 'pez_trompeta_pilares': (92, 58, 12, .05, 36, None),
+ 'erizo_rodador': (96, 55, 12, .15, 36, 'rueda'),          # en la ronda de empuje rueda él también y pierde su turno
+ 'cangrejo_decorador': (98, 58, 13, .12, 37, None),
+ 'caballito_cabezon': (100, 60, 13, .08, 37, 'anclado'),   # la corriente no le mueve la puntería
+ 'sepia_tintera': (94, 60, 13, .03, 37, 'tinta'),          # cada tercera ronda: tinta, -1 de ritmo, sin daño
+ 'manta_corriente': (112, 52, 14, .05, 38, 'vuelo'),       # su golpe seguro llega con el empuje; agarrarse o dejarse llevar lo evitan
+ 'pez_ballesta_grunon': (104, 62, 14, .10, 38, None),
+ 'babosa_farolera': (90, 58, 13, .05, 38, 'destello'),     # cada tercera ronda: destello, tu próximo golpe pierde precisión
+ 'mero_abuelo': (130, 60, 15, .12, 39, 'bostezo'),         # cada tercera ronda: bostezo, te quita «acercado»
+}
+_ARRECIFE_PROSE = {
+ 'pez_trompeta_pilares': (['{n} embiste derechito y te da con la trompa.','{n} se estira de golpe y te alcanza.'],['{n} pasa de largo, tieso como una vara.','{n} embiste a una sombra que no eras tú.'],
+  'El pez trompeta se estira antes de embestir; mira cuál sombra parpadea.','Te apartas despacio. El pez trompeta se pega a su pilar y jura que nunca se movió.'),
+ 'erizo_rodador': (['{n} rueda contra ti y te empuja con sus púas romas.','{n} choca contigo y se queda pensando.'],['{n} pasa rodando a tu lado sin frenar.','{n} toma mal la curva y acaba en el pasto.'],
+  'El erizo no sabe frenar: cuando la corriente empuja, se lo lleva a él también.','Te haces a un lado. El erizo sigue rodando hasta perderse.'),
+ 'cangrejo_decorador': (['{n} te pellizca la manga con una pinza.','{n} te da un tirón buscando tu sombrero.'],['{n} cierra la pinza en el aire.','{n} se distrae acomodándose una concha.'],
+  'El cangrejo mira más tu sombrero que a ti; sus pinzas avisan antes de cerrarse.','Te alejas con el sombrero bien puesto. El cangrejo vuelve a sus adornos.'),
+ 'caballito_cabezon': (['{n} te da un cabezazo de carnero.','{n} se impulsa con la cola y te topa con la frente.'],['{n} cabecea el agua.','{n} se queda corto: la cola no da para más.'],
+  'El caballito va amarrado a su pilar: la corriente no lo mueve, pero tampoco te alcanza lejos de ahí.','Te apartas del pilar. El caballito resopla y se queda agarrado.'),
+ 'sepia_tintera': (['{n} te da un coletazo de tentáculos.','{n} cambia de color y te empuja.'],['{n} se pone de lunares y se le olvida atacar.','{n} retrocede a rayas.'],
+  'La sepia avisa con sus colores: a rayas está nerviosa. Su tinta despista, no lastima.','Te quedas quieto. La sepia se llena de lunares y se va.'),
+ 'manta_corriente': (['{n} te roza con un ala al pasar.','{n} te da un aletazo ancho y suave.'],['{n} pasa por encima sin tocarte.','{n} planea lejos de ti.'],
+  'La manta llega con el empuje de la corriente; agarrarte al pilar o dejarte llevar la deja pasar de largo.','Te arrimas a un pilar. La manta da una vuelta completa y se aleja.'),
+ 'pez_ballesta_grunon': (['{n} te da un tope y gruñe.','{n} te empuja lejos de su hoyo.'],['{n} gruñe mucho y no te alcanza.','{n} vuelve a su nido a medio ataque, por si acaso.'],
+  'El pez ballesta solo pelea cerca de su hoyo; gruñe antes de cada tope.','Te alejas del nido. El pez ballesta te deja ir y sigue barriendo.'),
+ 'babosa_farolera': (['{n} te roza con su lomo tibio.','{n} te da un empujoncito luminoso.'],['{n} se apaga del susto y te pierde.','{n} alumbra para otro lado.'],
+  'La farolera sube el brillo antes de su destello; deslumbra un momento, nada más.','Te quedas quieto. La farolera se prende entera y se queda de lámpara.'),
+ 'mero_abuelo': (['{n} te da un empujón con la cabezota.','{n} te aparta de un coletazo lento.'],['{n} bosteza a media embestida.','{n} se acomoda y te pierde de vista.'],
+  'El mero abuelo es lento y avisa con todo el cuerpo; su bostezo jala el agua y te aleja.','No lo molestas. El mero bosteza y se vuelve a dormir bajo su arco.'),
+}
+for _cid, (_hp, _accuracy, _damage, _reduction, _level, _efecto) in _ARRECIFE_PROFILES.items():
+ PROFILES[_cid] = {'hp':_hp,'accuracy':_accuracy,'damage':_damage,'reduction':_reduction,'evasion':6,'level':_level,
+                   'category':'comparable','family':_cid,**({'efecto':_efecto} if _efecto else {})}
+ _hit,_miss,THREAT_OBSERVATIONS[_cid],PEACEFUL_WITHDRAWALS[_cid] = _ARRECIFE_PROSE[_cid]
+ CREATURE_PROSE[_cid] = {'hit':_hit,'miss':_miss}
+for _cid,(_hp,_accuracy,_damage) in {'garfio':(110,62,14),'cubeta':(120,60,14),'sorbo':(96,60,13)}.items():
+ PROFILES[_cid]={'hp':_hp,'accuracy':_accuracy,'damage':_damage,'reduction':0,'evasion':6,'level':37,'category':'comparable','family':'buzos_bolsa_llena'}
+ THREAT_OBSERVATIONS[_cid]='Los Buzos de la Bolsa Llena no son malos: aceptan un reto limpio y saben rendirse.'
+ PEACEFUL_WITHDRAWALS[_cid]='Te apartas con calma. El buzo vuelve a sus costales, un poco pensativo.'
+ CREATURE_PROSE[_cid]={'hit':['{n} te da un empujón de costal mojado.','{n} te alcanza con el hombro.'],'miss':['{n} resbala en la balsa y falla.','Tu paso a un lado deja a {n} abrazando el aire.']}
+
+# Señora de las Anémonas: jefa de leyenda del Arrecife. Solo la Cortina quita vida; lo demás quita aire, ritmo o vista.
+_SENORA_PREPARATIONS = [
+ {'id':'cortina_tentaculos','name':'Cortina de tentáculos','accuracy':78,'interruptible':False,'frontal':True,'tell':'La Señora recoge todos sus tentáculos, como quien toma aire para soplar un pastel. Agarrarte al pilar te cubre.'},
+ {'id':'cosquillas','name':'Ataque de cosquillas','accuracy':75,'interruptible':True,'frontal':False,'tell':'Un tentáculo larguísimo se acerca despacito a la planta de tu pie. Un golpe a tiempo lo espanta.'},
+ {'id':'abanico_corriente','name':'Abanico de corriente','accuracy':70,'interruptible':False,'frontal':False,'tell':'Todos sus pétalos se inclinan hacia el mismo lado. Viene un empujón de agua: agárrate o déjate llevar.'},
+ {'id':'llamar_payasos','name':'Llama a los payasos','accuracy':70,'interruptible':True,'frontal':False,'tell':'Los dos peces de su centro silban, y de todos los cuartos salen más. Un golpe a tiempo los regresa a su casa.'},
+]
+_SENORA_WEAR = [
+ 'La Señora guarda sus tentáculos más largos; ya no alcanza los pilares de arriba.',
+ 'Algunos pétalos se le cierran solos, como ojos con sueño.',
+ 'Los payasos se asoman a verte con más curiosidad que enojo.',
+ 'La Señora se mece despacio. Ya no te empuja: te está mirando.',
+]
+PROFILES['senora_anemonas']={'hp':380,'accuracy':66,'damage':22,'reduction':.20,'evasion':6,'level':39,'category':'abrumador','family':'senora_anemonas',
+                             'prepared':True,'preparations':_SENORA_PREPARATIONS,'prepared_action':_SENORA_PREPARATIONS[0],'escala_jugador':True,'desgaste':_SENORA_WEAR}
+PARTY_HP['senora_anemonas']=2.9
+LEGEND_BOSSES=tuple(dict.fromkeys((*LEGEND_BOSSES,'senora_anemonas')))
+THREAT_OBSERVATIONS['senora_anemonas']='La Señora avisa cada movimiento. Agarrarte al pilar te cubre de su cortina y de su abanico; un golpe a tiempo espanta las cosquillas y a los payasos. Subir a respirar no la esquiva: te espera.'
+PEACEFUL_WITHDRAWALS['senora_anemonas']='Te retiras nadando hacia atrás, sin darle la espalda. La Señora vuelve a peinar su jardín y deja libre la avenida.'
+CREATURE_PROSE['senora_anemonas']={'hit':['{n} te envuelve en tentáculos que pegan como miel y te saca del claro.','Un tentáculo de {n} te da un empujón blando pero firme.'],'miss':['Los tentáculos de {n} se cierran sobre puras burbujas.','{n} barre el agua y tú ya no estabas ahí.']}
+
 _FRONDA_PROFILES = {
  'fronda_saltahoja': (96, 60, 13, .05, 37),
  'fronda_tejedor_musgo': (94, 61, 13, .08, 37),

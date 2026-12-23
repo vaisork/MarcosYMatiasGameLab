@@ -15,7 +15,7 @@ class AchievementRulesTests(unittest.TestCase):
         self.world = {'flags': [], 'dragon_participants': []}
 
     def test_catalog_has_seventy_nine_cosmetic_achievements(self):
-        self.assertEqual(len(ACHIEVEMENTS), 79)
+        self.assertEqual(len(ACHIEVEMENTS), 83)
         self.state.update(level=10, visited=[f'room-{i}' for i in range(60)],
                           flags=[f'victoria:room:creature-{i}' for i in range(20)])
         before = (self.state['xp'], self.state['seals'])
