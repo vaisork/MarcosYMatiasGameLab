@@ -1204,6 +1204,8 @@ class Engine:
             return ' '.join(re.sub(r'[^\w\s]',' ',value).split())
         if text.strip().casefold().startswith('decir '):return {'id':'decir','text':text.strip()[6:]}
         typed=normalize(text);state=character['state'];room=self.room(character,world);matches=[]
+        if typed in ('estado','diario','mapa','encargos'):return {'id':typed}
+        if typed.startswith('enfrentarte a '):typed='combatir '+typed.removeprefix('enfrentarte a ')
         if typed in ('marea','mirar marea'):return {'id':'marea'}
         if typed in ('recetas','lista de recetas','listar recetas'):
             return {'id':'recetas'}
@@ -1257,6 +1259,13 @@ class Engine:
         for npc in self.people(room,state,world,self.ambient(room,world)) if not state['combat'] else []:
             if typed in {normalize(prefix+' '+npc['name']) for prefix in ('hablar','hablar con','conversar con')} or strip_articles(typed) in {strip_articles(normalize(prefix+' '+npc['name'])) for prefix in ('hablar','hablar con','conversar con')}:
                 return {'id':'saludar','target':npc['id']}
+        if not state['combat'] and typed.startswith(('hablar ','conversar con ')):
+            name=typed.removeprefix('hablar ').removeprefix('conversar ').removeprefix('con ')
+            people=[n for n in self.people(room,state,world,self.ambient(room,world))
+                    if set(name.split()) <= set(normalize(n['name']).split())]
+            if len(people)==1:return {'id':'saludar','target':people[0]['id']}
+        partial=[];by_alias={}
+        words=strip_articles(typed).split()
         candidate_map={'mirar':'mirar','inventario':'inventario','ayuda':'ayuda'}
         for choice in choices:
             id=choice['id'];target=choice.get('target');aliases={normalize(choice['label'])}
@@ -1266,6 +1275,7 @@ class Engine:
                 if target=='hogar':aliases.update(('volver a casa','volver al hogar','casa'))
                 short={'norte':'n','sur':'s','este':'e','oeste':'o','arriba':'ar','abajo':'ab'}
                 if target in short:aliases.add(short[target])
+            elif id=='descansar':aliases.add('descansar')
             elif id=='examinar':
                 aliases.add(normalize('examinar '+target))
                 aliases.add(normalize('x '+target))
@@ -1318,7 +1328,10 @@ class Engine:
                 stripped=strip_articles(a)
                 if stripped:all_aliases.add(stripped)
             for a in all_aliases:
+                by_alias.setdefault(a,[]).append(choice)
                 if not choice.get('disabled'):candidate_map[a]=a
+            if len(words)>1 and any(a.startswith(words[0]+' ') and set(words[1:])<=set(a.split()[1:]) for a in all_aliases):
+                partial.append(choice)
             if typed in all_aliases or strip_articles(typed) in all_aliases:matches.append(choice)
         for authored in room.get('actions',[]):
             lbl=normalize(authored['label'])
@@ -1343,6 +1356,15 @@ class Engine:
                         desc=', '.join(f"{k} {v}" for k,v in req.items())
                         raise RuleError(f'Requiere mayor formación: {desc}.',409)
                 matches.append({'id':authored['id']})
+        if not matches:
+            matches=partial
+        if not matches and len(typed)>=5:
+            # Several aliases can describe one action. Never guess a purchase or a decision.
+            near=difflib.get_close_matches(typed,by_alias,n=max(1,len(by_alias)),cutoff=.8)
+            possible=[choice for alias in near for choice in by_alias[alias]]
+            if possible and all(choice==possible[0] for choice in possible):
+                if possible[0]['id'] in ('mirar','observar','examinar','examinar_objeto','examinar_criatura','evaluar','buscar','hablar','descansar'):
+                    matches=[possible[0]]
         if len(matches)>1 and len({(m['id'],str(m.get('target','')).split(':')[0]) for m in matches})==1 and matches[0]['id'] in ('vender','fusionar'):
             matches=[matches[0]]
         if len(matches)!=1:
@@ -1350,6 +1372,9 @@ class Engine:
             priority.update({a['id']:2 for a in room.get('actions',[])})
             local=sorted((a for a in choices if not a.get('disabled')),key=lambda a:priority.get(a['id'],7))
             suggestions=[a['label'].replace('_', ' ') for a in local[:3]]
+            if len(matches)>1:
+                options=' · '.join(dict.fromkeys(a.get('label',a['id']) for a in matches))
+                raise RuleError('Hay varias opciones. Elige una de estas: '+options+'.',409)
             close=difflib.get_close_matches(typed,list(candidate_map.keys()),n=1,cutoff=0.6)
             if not close and strip_articles(typed)!=typed:
                 close=difflib.get_close_matches(strip_articles(typed),list(candidate_map.keys()),n=1,cutoff=0.6)
@@ -1471,6 +1496,23 @@ class Engine:
         returned_after_hours=(now_clock-state.get('last_active',now_clock))>=4*3600
         if action=='speedwalk':
             self.speedwalk(character,world,intent);return
+        if action in ('encargos','estado','diario','mapa'):
+            if action=='estado':
+                text=(f"Nivel {state['level']} · Vida {state['hp']:.0f}/{m.hp_max(state):.0f} · "
+                      f"Fatiga {state['fatigue']:.0f}/100 · {state['seals']} sellos. "+self.FATIGUE_HELP)
+            elif action=='diario':
+                text='\n'.join(state['journal'][-5:]) or 'Tu diario aún está en blanco.'
+            elif action=='mapa':
+                text=room['name']+'. '+self.exit_summary(character,state,self.actions(character,world))
+            else:
+                rows=[]
+                for entry in self.quest_entries(state,world):
+                    if entry['status']=='paid':continue
+                    rows.append(entry['name']+(' · Listo para entregar' if entry['status']=='ready' else ''))
+                    rows.extend(('✓ ' if step['done'] else '○ ')+step['label'] for step in entry['steps'])
+                text='\n'.join(rows) or 'No tienes encargos pendientes. Pregunta en los pueblos.'
+            state['events']=[event('info',text)]
+            return
         if action in ('ayuda','inventario'):
             if action=='ayuda':
                 if not target:text='Comandos básicos: mirar, observar, examinar <objeto>, ir <salida>, hablar con <nombre>, inventario.'+('\nBuzón de quejas y mejoras: escribe «buzón» y tu duda, queja o lo que quieras pedir para Vintage Telnet, Senku 2 o Senku VR; Claudi te contesta aquí. «buzón» solo muestra las respuestas.' if social.buzon_open(character) else '')
@@ -2273,6 +2315,27 @@ class Engine:
                     if needed['id']=='examinar' and needed.get('room')==state['location'] and needed not in instance['actions']:
                         state['events'].append(event('info',f"Para «{quest['name']}» prueba «examinar {needed['target']}»."))
 
+    def quest_entries(self,state,world):
+        quests=[]
+        for qid,instance in state['quests'].items():
+            quest=self.content.quests.get(qid)
+            if not quest or instance.get('status') not in ('accepted','ready','paid'):continue
+            _,reward_current=self.quest_reward(state,qid,self.clock())
+            entry={'id':qid,'name':quest['name'],'status':instance['status'],'reward':quest['payout'],'reward_current':reward_current,
+                   'summary':quest.get('ready_text','La tarea está lista para entregar.') if instance['status']=='ready' else quest.get('accept_text','Completa el encargo que aceptaste.')}
+            if instance['status']!='paid':
+                entry['steps']=self.quest_steps(quest,instance,state,world)
+                giver=self.content.npcs.get(quest.get('npc'),{}).get('name')
+                place=self.content.rooms[quest['accept_room']]['name']
+                entry['steps'].append(dict(label='Entregar'+(' a '+giver if giver else '')+' en '+place,done=False))
+            if quest['accept_room'] in state['visited']:entry['return_room_name']=self.content.rooms[quest['accept_room']]['name']
+            if instance['status']=='paid':
+                payments=[line for line in state['ledger'] if line.get('kind')=='errand' and line.get('quest')==qid]
+                if payments:entry['paid_amount']=payments[-1]['amount']
+                entry['summary']=quest.get('paid_text','Este encargo ya está completado.')
+            quests.append(entry)
+        return quests
+
     def snapshot(self,character,world):
         self.sync_dragon_participation(character,world)
         state=character['state'];room=self.room(character,world);ambient=self.ambient(room,world)
@@ -2354,24 +2417,7 @@ class Engine:
         char['active_numen']=m.get_active_numen(state)
         char['attribute_effects']=dict(m.ATTRIBUTE_EFFECTS)
         char.update(hp_max=m.hp_max(state),xp_next=m.xp_next(state.get('level',1)),combat=safe_combat)
-        quests=[]
-        for qid,instance in state['quests'].items():
-            quest=self.content.quests.get(qid)
-            if not quest or instance.get('status') not in ('accepted','ready','paid'):continue
-            _,reward_current=self.quest_reward(state,qid,self.clock())
-            entry={'id':qid,'name':quest['name'],'status':instance['status'],'reward':quest['payout'],'reward_current':reward_current,
-                   'summary':quest.get('ready_text','La tarea está lista para entregar.') if instance['status']=='ready' else quest.get('accept_text','Completa el encargo que aceptaste.')}
-            if instance['status']!='paid':
-                entry['steps']=self.quest_steps(quest,instance,state,world)
-                giver=self.content.npcs.get(quest.get('npc'),{}).get('name')
-                place=self.content.rooms[quest['accept_room']]['name']
-                entry['steps'].append(dict(label='Entregar'+(' a '+giver if giver else '')+' en '+place,done=False))
-            if quest['accept_room'] in state['visited']:entry['return_room_name']=self.content.rooms[quest['accept_room']]['name']
-            if instance['status']=='paid':
-                payments=[line for line in state['ledger'] if line.get('kind')=='errand' and line.get('quest')==qid]
-                if payments:entry['paid_amount']=payments[-1]['amount']
-                entry['summary']=quest.get('paid_text','Este encargo ya está completado.')
-            quests.append(entry)
+        quests=self.quest_entries(state,world)
         char['fatigue_help']=self.FATIGUE_HELP
         char['goal_book']=achievement_book.book(state,self.content,world)
         char['goals']=achievement_book.goals(state,self.content,world)

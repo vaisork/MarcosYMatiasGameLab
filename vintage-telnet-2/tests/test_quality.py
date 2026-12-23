@@ -202,3 +202,29 @@ class QualityTests(unittest.TestCase):
         self.prepare_forge()
         with self.assertRaisesRegex(RuleError, 'Puedes probar: Forjar'):
             self.command('algo por aquí')
+
+    def test_unique_shortcuts_and_ambiguous_forge(self):
+        self.prepare_forge()
+        self.assertEqual(self.command('hablar sarka')['id'], 'saludar')
+        with self.assertRaisesRegex(RuleError,'varias opciones'):
+            self.command('forjar amuleto')
+        self.assertEqual(self.s['seals'], 2000)
+        self.assertEqual(self.command('forjar vara')['target'], 'vara_aliento_quellor')
+        self.s['location'] = 'khariel_centro'
+        self.assertEqual(self.command('exminar bancos')['target'], 'bancos')
+
+    def test_frog_combat_synonyms(self):
+        self.s['location'] = 'fronda_poza_tintineo'
+        self.w['wildlife'] = {self.s['location']:dict(until=self.now+30,signal=dict(
+            creature='fronda_sapo_campana', text='Se oye un sapo.'))}
+        for text in ('atacar sapo','enfrentarte a sapo de campana'):
+            intent = self.e.parse_intent(self.c, self.w, dict(text=text))
+            self.assertEqual(intent, dict(id='combatir',target='fronda_sapo_campana'))
+
+    def test_text_readouts(self):
+        self.s['journal'] = [str(i) for i in range(9)]
+        self.s['quests']['valdren_estado_vado'] = dict(status='accepted', visited=[], actions=[])
+        for command, token in [('encargos','Examinar losa'),('estado','Fatiga'),('mapa','salir'),
+                               ('diario','4\n5\n6\n7\n8')]:
+            self.command(command)
+            self.assertIn(token,self.s['events'][0]['text'])
