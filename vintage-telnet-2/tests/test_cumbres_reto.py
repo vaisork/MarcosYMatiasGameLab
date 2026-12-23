@@ -109,6 +109,9 @@ class CumbresRetoTests(unittest.TestCase):
         self.assertTrue(any('30% menos' in e['text'] for e in state['events']))
         engine.death(character, world)
         self.assertEqual(state['alivio']['vaelok_forjador'], 3)
+        notice = next(e['text'] for e in state['events'] if 'la próxima vez' in e['text'])
+        self.assertIn(content.creatures['vaelok_forjador']['name'], notice)
+        self.assertIn('30% menos de vida y fuerza', notice)
 
 
 if __name__ == '__main__':

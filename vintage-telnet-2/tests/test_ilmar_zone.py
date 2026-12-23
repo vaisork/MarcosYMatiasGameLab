@@ -196,7 +196,7 @@ class IlmarZoneTests(unittest.TestCase):
             if attempt < 4:
                 self.assertEqual(self.state['location'], 'ilmar_arch_isla_anclada')
                 self.assertEqual(self.state['last_recovery']['distance'], 2)
-                self.assertTrue(any(f'{10 * min(3, attempt + 1)}% menos' in e['text'] for e in self.state['events']))
+                self.assertTrue(any(e['text'].startswith(self.content.creatures[boss]['name']) and f'{10 * min(3, attempt + 1)}% menos' in e['text'] for e in self.state['events']))
                 self.act('mover', 'sur')
                 self.act('mover', 'sur')
         self.assertIn('ilmar_don_casco_derrotado', self.state['flags'])
