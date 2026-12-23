@@ -30,6 +30,16 @@ class RealContentTests(unittest.TestCase):
    for direction,destination in self.content.rooms[room]['exits'].items():
     if destination not in seen:seen.add(destination);queue.append((destination,path+[direction]))
   self.fail('Unreachable actual authored room '+target)
+ def test_first_action_after_a_break_includes_news_once(self):
+  self.create()
+  csrf=self.client.get('/api/state').json['csrf_token']
+  self.clock.now+=4*3600
+  response=self.client.post('/api/action',json=dict(id='mirar',csrf_token=csrf,request_id='return-news'))
+  self.assertEqual(response.status_code,200)
+  self.assertEqual(sum('Noticias de Vaisgard' in line['text'] for line in response.json['narrative']),2)
+  again=self.action('mirar')
+  self.assertFalse(any('Noticias de Vaisgard' in line['text'] for line in again['narrative']))
+  self.assertEqual(sum('Noticias de Vaisgard' in text for text in again['journal']),2)
  def test_real_errand_social_economy_home_and_reconnect(self):
   self.create();initial=self.client.get('/api/state').json;home=initial['room']['id']
   self.assertTrue(all('target' not in exit for exit in initial['room']['exits']))

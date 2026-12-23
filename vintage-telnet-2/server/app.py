@@ -407,9 +407,11 @@ def create_app(config=None):
                 heartbeat(e,char,world);store.save_world(db,world);store.save(db,char);result=e.snapshot(char,world);result['social']=social.snapshot(db,world,char,e,e.clock());result.update(authenticated=True,csrf_token=csrf());
                 if char['state'].get('tester_enabled') is True:result['tester']={'enabled':True,'destinations':tester_destinations(e,char)}
                 return jsonify(result)
-            e=engine();world=store.world(db);update_world_calendar(e,world);char,unread=settle_combat(db,e,world);e.tick(char,world)
-            # A decision may arrive just as the server resolves due rounds.
+            e=engine();world=store.world(db);update_world_calendar(e,world);char,unread=settle_combat(db,e,world)
+            # A decision may arrive as rounds resolve or a return notice is issued.
             feedback=char['state']['events']
+            offset=0 if unread else len(feedback)
+            e.tick(char,world)
             command=str(intent.get('text','')).strip()
             social_command=(intent.get('id')=='social' or command.casefold() in ('buzon','buzón','quien','quién','quienes','quiénes','grupo','grupo aceptar','grupo salir','salir grupo','dejar de seguir','dejar seguir','confirmar regalo','confirmar dar') or command.casefold().startswith(('buzon ','buzón ','seguir ','seguir\t','grupo invitar ','invitar ','susurrar ','dar ')))
             if social_command:
@@ -420,8 +422,8 @@ def create_app(config=None):
                 parsed=e.parse_intent(char,world,intent);previous_location=char['state'].get('location');e.apply(char,world,parsed)
                 if char['state'].get('location')!=previous_location:
                     social.stop_following(world,char['id']);social.follow_move(db,world,char,e)
-            if unread and char['state']['events'] is not feedback:
-                char['state']['events'][:0]=feedback
+            if char['state']['events'] is not feedback:
+                char['state']['events'][:0]=feedback[offset:]
             social.buzon_notice(char)
             heartbeat(e,char,world);store.save_world(db,world);store.save(db,char)
             result=e.snapshot(char,world);result['social']=social.snapshot(db,world,char,e,e.clock());result.update(authenticated=True,csrf_token=csrf())

@@ -36,6 +36,15 @@ vm.runInContext(`battleGroup='Arcano de los Ecos';renderBattleMenu();`,context);
 assert.match(nodes.get('battle-menu').children[0].children.map(child=>child.textContent||'').join(' '),/Invocar eco: Espinajo/);
 assert.match(nodes.get('battle-menu').children[0].children.map(child=>child.textContent||'').join(' '),/2 rondas restantes/);
 console.log('RPG battle menu: specialization action and remaining cooldown shown OK');
+// Identical hits are distinct events even when a round ends the encounter.
+vm.runInContext(`
+snapshot={character:{id:1,combat:{round:1,hp:50}},room:{id:'field'},inventory:[],narrative:[]};
+lines=[];narrativeKey='';dialogueExpanded=true;
+updatePresentation(snapshot,{...snapshot,narrative:[{id:'round:4:0',text:'8 de daño.'},{id:'round:8:0',text:'8 de daño.'}]});
+`,context);
+assert.equal(nodes.get('dialogue-full-text').children.filter(n=>n.textContent==='8 de daño.').length,2);
+vm.runInContext('dialogueExpanded=false;',context);
+
 // Render contract: cached full-room background, optional front after actors, tiles fallback.
 vm.runInContext(`
 outcome=null;animation=null;snapshot={character:{},room:{npcs:[]},actions:[]};
@@ -748,6 +757,7 @@ vm.runInContext(`
    { id: 'edran_plaza', name: 'Plaza Mayor', visited: true, position: [1, 0] },
    { id: 'cueva_secreta', name: 'Cueva Oculta', visited: false, position: [2, 0] }
   ],
+  new_paths: [{ from: 'edran_plaza',direction: 'sur' }],
   routes: [{ from: 'edran_canal', to: 'edran_plaza', direction: 'este' }]
  };
  const mapNodes = [];
@@ -785,6 +795,7 @@ vm.runInContext(`
  const before = snapshot.character.location;
  selectMapPlace('edran_plaza');
  assert(/Plaza Mayor/.test(info.textContent) && info.hidden === false, 'Tapping a place shows its name');
+ assert(info.textContent.includes('✦ Por explorar al sur'), 'Remote path is marked with its direction');
  assert(snapshot.character.location === before, 'Tapping a place never travels');
  selectMapPlace('edran_plaza');
  assert(info.hidden === true, 'Tapping the same place again hides the name');
@@ -822,6 +833,23 @@ vm.runInContext(`
  document.createElement = oldCreate;
 })();
 `, context);
+// Render the actual hero drawer with the server's steps, diary and remote actions.
+vm.runInContext(`(()=>{
+ const create=document.createElement, query=document.querySelector;
+ document.createElement=()=>Object.assign(create(),{setAttribute(){},style:{}});
+ document.querySelector=()=>null;
+ for(const id of ['hp-bar-fill','hp-bar-text'])$(id).style={};
+ viewMode='game';menuGroup='Personaje';scene={npcs:[],creatures:[],exits:[]};focus=null;outcome=null;
+ snapshot={authenticated:true,character:{id:1,status:'approved',hp:90,hp_max:100,level:31,fatigue:76,fatigue_help:'Descansar en casa'},
+  room:{id:'town',npcs:[]},journal:['Noticias de Vaisgard'],quests:[{id:'toldo',name:'Toldo',status:'ready',steps:[{label:'Ver a Seli',done:false}]}],
+  actions:[{id:'traer_numen',label:'Llamar a Luna',menu:'companion'},{id:'cobrar',target:'toldo',label:'Entregar toldo'}]};
+ entryRender();
+ document.createElement=create;document.querySelector=query;
+})()`,context);
+const drawer=JSON.stringify(nodes.get('contexts').children);
+for(const expected of ['○ Ver a Seli','Entregar toldo','Noticias de Vaisgard','Descansar en casa','Llamar a Luna'])assert.ok(drawer.includes(expected),expected);
+assert.match(nodes.get('identity').textContent,/Fatiga 76/);
+console.log('RPG hero drawer, remote paths and repeated hits OK');
 // World map style contract: names ≥14px, tool buttons and places ≥44px, gold HUD frame.
 const mapCss=fs.readFileSync(new URL('../client-rpg/rpg.css',import.meta.url),'utf8');
 const mapRule=selector=>{const m=mapCss.match(new RegExp(selector.replace(/[.]/g,'\\.')+'\\s*\\{([^}]*)\\}'));return m?m[1]:'';};

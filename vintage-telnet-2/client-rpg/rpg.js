@@ -1692,6 +1692,12 @@ function render(){
   if(!quests.length)contracts.append(node('p','Pregunta en los pueblos quién necesita ayuda.'));
   $('contexts').append(contracts);
 
+  const diary=node('details','');diary.className='rpg-panel-section';diary.dataset.section='journal';diary.open=openPanelSections.has('journal');
+  diary.append(node('summary','Diario y noticias'));
+  for(const text of [...(snapshot.journal||[])].reverse())diary.append(node('p',text));
+  if(!snapshot.journal?.length)diary.append(node('p','Tu diario aún está en blanco.'));
+  $('contexts').append(diary);
+
   const goals=c.goals||[];
   const goalsDetails=node('details','');goalsDetails.className='rpg-panel-section';goalsDetails.dataset.section='goals';goalsDetails.open=openPanelSections.has('goals');
   goalsDetails.append(node('summary','Metas'));
