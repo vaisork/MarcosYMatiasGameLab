@@ -1846,6 +1846,16 @@ export function capabilityReadingHint(action){
 
 // Lightweight views of illustrations already used by the authored bestiary.
 const bestiaryThumbnails=Object.freeze({
+  "/client/art/bestiary/pez_trompeta_pilares-anime-v1.webp": "/client/art/bestiary/pez_trompeta_pilares-anime-v1-thumb.webp",
+  "/client/art/bestiary/erizo_rodador-anime-v1.webp": "/client/art/bestiary/erizo_rodador-anime-v1-thumb.webp",
+  "/client/art/bestiary/cangrejo_decorador-anime-v1.webp": "/client/art/bestiary/cangrejo_decorador-anime-v1-thumb.webp",
+  "/client/art/bestiary/caballito_cabezon-anime-v1.webp": "/client/art/bestiary/caballito_cabezon-anime-v1-thumb.webp",
+  "/client/art/bestiary/sepia_tintera-anime-v1.webp": "/client/art/bestiary/sepia_tintera-anime-v1-thumb.webp",
+  "/client/art/bestiary/manta_corriente-anime-v1.webp": "/client/art/bestiary/manta_corriente-anime-v1-thumb.webp",
+  "/client/art/bestiary/pez_ballesta_grunon-anime-v1.webp": "/client/art/bestiary/pez_ballesta_grunon-anime-v1-thumb.webp",
+  "/client/art/bestiary/babosa_farolera-anime-v1.webp": "/client/art/bestiary/babosa_farolera-anime-v1-thumb.webp",
+  "/client/art/bestiary/mero_abuelo-anime-v1.webp": "/client/art/bestiary/mero_abuelo-anime-v1-thumb.webp",
+  "/client/art/bestiary/senora_anemonas-anime-v1.webp": "/client/art/bestiary/senora_anemonas-anime-v1-thumb.webp",
   "/client/art/bestiary/dragon_aguas_antiguas-anime-v1.webp": "/client/art/bestiary/dragon_aguas_antiguas-anime-v1-thumb.webp",
   "/client/art/bestiary/aguaculebra-anime-v1.webp": "/client/art/bestiary/aguaculebra-anime-v1-thumb.webp",
   "/client/art/bestiary/cienfango-anime-v1.webp": "/client/art/bestiary/cienfango-anime-v1-thumb.webp",
