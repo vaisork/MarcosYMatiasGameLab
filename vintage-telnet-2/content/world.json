@@ -3812,10 +3812,10 @@
         }
       ],
       "accept_dialogue": "Mis carros cargados salen hacia Lethra y hacia Veyra, y los dos caminos cruzan agua. Antes de cargar quiero saber si los pasos aguantan. Uno es el Vado de Juncos: sal del pueblo por el este, sigue la acequia y baja por los sauces hasta el puente; mira sus apoyos desde la orilla. El otro está en el Paso hacia Veyra, al final de la calzada, al norte: mira la losa junto al poste. No te metas en el agua ni te acerques a ningún animal. Sólo mira y vuelve a contármelo.",
-      "ready_text": "Ya has visto los apoyos del puente y la losa. Vuelve al cobertizo de Bren, en Valdren, para contarle lo que observaste en cada cruce. Él comparará esas noticias con la carga del siguiente carro.",
-      "delivery_text": "Le explicas a Bren cómo están los apoyos del puente y la losa del poste. Él lo apunta en una tablilla y la cuelga fuera de la cuerda de giro, donde la vean los conductores.",
+      "ready_text": "Ya conoces los dos cruces. Vuelve al cobertizo de Bren, en Valdren, para contarle lo que observaste en cada cruce. Él comparará esas noticias con la carga del siguiente carro.",
+      "delivery_text": "Le cuentas a Bren lo que viste en los dos cruces. Él lo apunta en una tablilla y la cuelga fuera de la cuerda de giro, donde la vean los conductores.",
       "payment_dialogue": "Ya tengo noticias de los dos cruces. Antes de elegir el camino del siguiente carro compararé su carga con lo que viste desde la orilla. Gracias por mirar desde un sitio seguro; no te pedí probar el paso entrando al agua.",
-      "paid_text": "Trajiste a Bren noticias de los apoyos del cruce y de la losa junto al hito. Puede preparar el viaje con esa información, sin confundir la revisión con una prueba de carga."
+      "paid_text": "Trajiste a Bren noticias de los dos cruces. Puede preparar el viaje con esa información, sin confundir la revisión con una prueba de carga."
     },
     "khariel_polea": {
       "id": "khariel_polea",
@@ -3832,6 +3832,7 @@
           "room": "hoshai_taller_apoyos"
         }
       ],
+      "decision_label": "Devolver la polea a Daren",
       "required_flags": [
         "hoshai_polea_devuelta"
       ],
@@ -3868,6 +3869,7 @@
           "room": "hoshai_mercado_cintas"
         }
       ],
+      "decision_label": "Dar a Luma tu recomendación",
       "required_flags": [
         "hoshai_cornisa_informada"
       ],
@@ -3897,6 +3899,7 @@
           "room": "nhal_umbral_elin"
         }
       ],
+      "decision_label": "Entregar el recipiente a Elin",
       "required_flags": [
         "nhal_entrega_elin_completada"
       ],
@@ -3922,24 +3925,20 @@
       ],
       "required_actions": [
         {
-          "id": "examinar",
-          "target": "costuras",
-          "room": "lethra_plataforma_secado"
-        },
-        {
           "id": "hablar",
           "target": "lethra_nima",
           "topic": "preparativos",
           "room": "lethra_cocina_reunion"
         }
       ],
+      "decision_label": "Elegir dónde poner los cuencos y avisar a Nima",
       "required_flags": [
         "lethra_reunion_comunicada"
       ],
       "payout": 6,
       "family": "local_lethra_mercado_hojas",
       "repeatable": false,
-      "accept_text": "Tila lleva los cuencos para la cena de Mira y Sola en la cocina vecinal. Mira las costuras del paño común en la plataforma de secado (al sur del taller de fibras) y elige: esperar a que seque para cubrir la mesa, o cenar bajo la cubierta y dejarlo tendido. Lleva tu propuesta a Nima, en la cocina, y vuelve al mercado con Tila.",
+      "accept_text": "Tila lleva los cuencos para la cena de Mira y Sola en la cocina vecinal. En la plataforma de secado (al sur del taller de fibras) puedes mirar las costuras. Elige entre esperar a que seque para cubrir la mesa o cenar bajo la cubierta y dejarlo tendido. Lleva tu propuesta a Nima, en la cocina, y vuelve al mercado con Tila.",
       "source": "Ampliación original autorizada: servicio local remunerado, sin XP por conversación",
       "accept_dialogue": "Mira y su hermana Sola van a cenar con sus familias en la cocina vecinal. Yo llevo los cuencos, pero no sé dónde ponerlos. Mira quiere cubrir la mesa con el paño común, el que tiene costuras de toda la familia, y todavía está secándose en la plataforma. Ve a mirar las costuras: desde la plaza, entra en el taller de fibras y baja a la plataforma de secado. Decide si conviene esperar a que seque o cenar bajo la cubierta y dejarlo tendido. Cuéntaselo a Nima, en la cocina, y vuelve para decirme adónde llevo los cuencos.",
       "ready_text": "Nima ya sabe dónde irán los cuencos. Vuelve al mercado de Narevia para decírselo a Tila.",
@@ -3964,6 +3963,7 @@
           "room": "veyra_puerta_piedra"
         }
       ],
+      "decision_label": "Llevar el aviso al archivo",
       "required_flags": [
         "encargo_veyra_aviso_entregado"
       ],
@@ -3986,22 +3986,17 @@
       "required_rooms": [
         "veyra_calle_toldos"
       ],
-      "required_actions": [
-        {
-          "id": "examinar",
-          "target": "costura",
-          "room": "veyra_calle_toldos"
-        }
-      ],
+      "required_actions": [],
+      "decision_label": "Llevar junco a Seli o sujetar las perchas",
       "required_flags": [
         "encargo_veyra_toldo_listo"
       ],
       "payout": 6,
       "repeatable": false,
       "family": "local_veyra_calle_toldos",
-      "accept_text": "Seli tiene un toldo rasgado que moja la puerta del taller de abajo. Examina la costura en la calle de los toldos. Luego elige: llevarle un haz de junco (Bela, en el mercado al oeste, presta uno) para atar el desgarro, o sujetar las perchas para que Seli lo termine. El encargo se entrega aquí mismo, a Seli.",
+      "accept_text": "Seli tiene un toldo rasgado que moja la puerta del taller de abajo. En la calle de los toldos puedes mirar la costura y elegir entre llevarle un haz de junco (Bela, en el mercado al oeste, presta uno) para atar el desgarro o sujetar las perchas para que Seli lo termine. El encargo se entrega aquí mismo, a Seli.",
       "source": "Ampliación original autorizada: trabajo local con pago único anunciado",
-      "accept_dialogue": "El toldo que comparto con mi vecino se ha rasgado por una costura vieja. Cuando llueve, el agua cae justo en la puerta del taller de abajo, y ya hablan de cerrarlo. No hace falta: basta con coser bien y dejar que el agua salga hacia la calle. Primero mira la costura, para ver dónde está el daño. Después puedes ayudarme de dos maneras: traer un haz de junco (Bela, en el mercado de aquí al oeste, presta uno para esto) y lo atamos, o sujetarme las perchas mientras marco la costura, y yo la termino después sin gastar junco.",
+      "accept_dialogue": "El toldo que comparto con mi vecino se ha rasgado por una costura vieja. Cuando llueve, el agua cae justo en la puerta del taller de abajo, y ya hablan de cerrarlo. No hace falta: basta con coser bien y dejar que el agua salga hacia la calle. Si quieres ver el daño de cerca, mira la costura. Después puedes ayudarme de dos maneras: traer un haz de junco (Bela, en el mercado de aquí al oeste, presta uno para esto) y lo atamos, o sujetarme las perchas mientras marco la costura, y yo la termino después sin gastar junco.",
       "ready_text": "Ya ayudaste con la costura. Puedes cerrar el encargo con Seli aquí mismo; si preparaste las perchas, ella todavía debe terminar la sujeción.",
       "delivery_text": "La costura vieja ya no es sólo una raya que viste al pasar. Sabes dónde hace falta sujetarla y has ayudado a preparar ese trabajo. El borde por donde sale el agua sigue libre; al volver junto al toldo, reconoces los apoyos de la unión antes de levantar la vista hacia la tela.",
       "payment_dialogue": "Me has dejado una ayuda concreta. Si usamos junco, revisaré el amarre; si preparaste las perchas, seguiré desde esas marcas. Lo importante es que el agua aún tiene por dónde salir. Gracias. A veces un arreglo pequeño evita que dos vecinos se pasen la tarde discutiendo.",
@@ -4034,6 +4029,7 @@
           "room": "korven_entrante_piezas"
         }
       ],
+      "decision_label": "Dar tu recomendación a Taren",
       "required_flags": [
         "encargo_korven_taza_informada"
       ],
@@ -4055,6 +4051,7 @@
       "accept_room": "korven_registro_cauce",
       "required_rooms": [],
       "required_actions": [],
+      "decision_label": "Devolver la calma a la Grieta Madre",
       "required_flags": [
         "korven_grieta_en_calma"
       ],
@@ -4082,6 +4079,7 @@
           "id": "ilmar_agua_todos_llenar"
         }
       ],
+      "decision_label": "Llenar los cántaros en el manantial",
       "required_flags": [
         "ilmar_cantaros_llenos"
       ],

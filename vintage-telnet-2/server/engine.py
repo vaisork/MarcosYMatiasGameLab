@@ -508,8 +508,11 @@ class Engine:
 
     def tick(self,character,world):
         state=character['state'];before=self.exploration_facts(state)
-        self.compact_quest_actions(state)
         result=self.tick_action(character,world)
+        if not state.get('quest_actions_version'):
+            self.compact_quest_actions(state)
+            self.update_quests(state,world,None)
+            result=True
         if before!=self.exploration_facts(state):self.reward_exploration(character,before)
         return result
 
@@ -2168,23 +2171,61 @@ class Engine:
             return
         for qid, instance in state.get('quests', {}).items():
             quest = self.content.quests.get(qid)
+            # Original visits to both crossings count once, only on an old contract.
+            if qid == 'valdren_estado_vado' and quest and instance.get('status') == 'accepted':
+                if set(quest['required_rooms']).issubset(instance.get('visited', [])):
+                    instance['legacy_crossings'] = True
             if quest and instance.get('actions'):
                 old, instance['actions'] = instance['actions'], []
                 for performed in old:
                     self.compact_quest_action(instance, quest, performed)
         state['quest_actions_version'] = 1
 
+    def quest_steps(self, quest, instance, state, world):
+        steps = [{'label': 'Visitar ' + self.content.rooms[rid]['name'],
+                  'done': rid in instance.get('visited', [])} for rid in quest.get('required_rooms', [])]
+        if not instance.get('legacy_crossings'):
+            for needed in quest.get('required_actions', []):
+                room = self.content.rooms.get(needed.get('room'), {})
+                if needed['id'] == 'examinar':
+                    label = 'Examinar ' + needed['target']
+                elif needed['id'] == 'hablar':
+                    label = f"Hablar con {self.content.npcs[needed['target']]['name']} sobre {needed['topic']}"
+                else:
+                    label = next((a['label'] for a in room.get('actions', []) if a['id'] == needed['id']),
+                                 quest.get('decision_label', 'Completar el encargo'))
+                if room:
+                    label += ' en ' + room['name']
+                done = any(all(action.get(k) == v for k,v in needed.items())
+                           for action in instance.get('actions', []))
+                steps.append(dict(label=label, done=done))
+        if quest.get('required_flags'):
+            label = quest.get('decision_label', 'Cumplir la tarea acordada')
+            done = set(quest['required_flags']).issubset(flags_for(state, world))
+            if steps and steps[-1]['label'] == label:
+                steps[-1]['done'] &= done
+            else:
+                steps.append(dict(label=label, done=done))
+        return steps
+
     def update_quests(self,state,world,intent,room=None):
         for qid,instance in state['quests'].items():
-            if instance['status']!='accepted':continue
             quest=self.content.quests.get(qid)
-            if not quest:continue
-            performed={k:intent[k] for k in ('id','target','topic') if k in intent};performed['room']=room or state['location']
-            instance.setdefault('actions',[])
-            self.compact_quest_action(instance,quest,performed)
-            if state['location'] in quest.get('required_rooms',[]) and state['location'] not in instance['visited']:instance['visited'].append(state['location'])
-            if set(quest.get('required_rooms',[])).issubset(instance['visited']) and set(quest.get('required_flags',[])).issubset(flags_for(state,world)) and all(any(all(done.get(k)==v for k,v in needed.items()) for done in instance['actions']) for needed in quest.get('required_actions',[])):
-                instance['status']='ready';state['events'].append(event('discovery',quest.get('ready_text','El encargo ya puede entregarse.')))
+            if not quest or instance['status']!='accepted':continue
+            if intent:
+                performed={k:intent[k] for k in ('id','target','topic') if k in intent}
+                performed['room']=room or state['location']
+                instance.setdefault('actions',[])
+                self.compact_quest_action(instance,quest,performed)
+                if state['location'] in quest.get('required_rooms',[]) and state['location'] not in instance['visited']:
+                    instance['visited'].append(state['location'])
+            if all(step['done'] for step in self.quest_steps(quest,instance,state,world)):
+                instance['status']='ready'
+                state['events'].append(event('discovery',quest.get('ready_text','El encargo ya puede entregarse.')))
+            elif intent and intent['id'] in ('mover','aceptar'):
+                for needed in quest.get('required_actions',[]):
+                    if needed['id']=='examinar' and needed.get('room')==state['location'] and needed not in instance['actions']:
+                        state['events'].append(event('info',f"Para «{quest['name']}» prueba «examinar {needed['target']}»."))
 
     def snapshot(self,character,world):
         self.sync_dragon_participation(character,world)
@@ -2274,6 +2315,11 @@ class Engine:
             _,reward_current=self.quest_reward(state,qid,self.clock())
             entry={'id':qid,'name':quest['name'],'status':instance['status'],'reward':quest['payout'],'reward_current':reward_current,
                    'summary':quest.get('ready_text','La tarea está lista para entregar.') if instance['status']=='ready' else quest.get('accept_text','Completa el encargo que aceptaste.')}
+            if instance['status']!='paid':
+                entry['steps']=self.quest_steps(quest,instance,state,world)
+                giver=self.content.npcs.get(quest.get('npc'),{}).get('name')
+                place=self.content.rooms[quest['accept_room']]['name']
+                entry['steps'].append(dict(label='Entregar'+(' a '+giver if giver else '')+' en '+place,done=False))
             if quest['accept_room'] in state['visited']:entry['return_room_name']=self.content.rooms[quest['accept_room']]['name']
             if instance['status']=='paid':
                 payments=[line for line in state['ledger'] if line.get('kind')=='errand' and line.get('quest')==qid]

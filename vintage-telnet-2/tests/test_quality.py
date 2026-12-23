@@ -30,6 +30,7 @@ class QualityTests(unittest.TestCase):
 
     def test_large_saved_copy_only_keeps_required_evidence(self):
         quests = self.s['quests']
+        self.s.pop('quest_actions_version')
         for qid, status in zip(('valdren_recado_forja', 'valdren_revision_cobertizos',
                                 'ilmar_agua_todos'), ('accepted', 'ready', 'paid')):
             need = self.content.quests[qid]['required_actions'][0]
@@ -54,3 +55,39 @@ class QualityTests(unittest.TestCase):
         for n in range(100):
             self.e.update_quests(restored['state'], self.w, dict(id='examinar', target=str(n)))
         self.assertEqual(compact, before['state']['quests'])
+
+    def test_three_old_contracts_ready_without_inventing_examinations(self):
+        self.s.pop('quest_actions_version')
+        for qid in ('narevia_preparativos', 'vaisgard_toldo', 'valdren_estado_vado'):
+            q = self.content.quests[qid]
+            self.s['visited'].append(q['accept_room'])
+            self.s['flags'].extend(q['required_flags'])
+            self.s['quests'][qid] = dict(status='accepted', visited=q['required_rooms'][:],
+                actions=[a for a in q['required_actions'] if a['id'] == 'hablar'])
+        self.e.tick(self.c, self.w)
+        entries = self.e.snapshot(self.c, self.w)['quests']
+        self.assertEqual(len(entries), 3)
+        for q in entries:
+            self.assertEqual(q['status'], 'ready')
+            self.assertEqual([s['label'] for s in q['steps'] if not s['done']],
+                             [q['steps'][-1]['label']])
+            self.assertIn(q['return_room_name'], q['steps'][-1]['label'])
+            self.s['location'] = self.content.quests[q['id']]['accept_room']
+            self.e.apply(self.c, self.w, dict(id='cobrar', target=q['id']))
+        self.assertEqual(len(self.s['ledger']), 3)
+        self.assertFalse(self.s.get('examined'))
+
+    def test_new_crossings_still_need_examinations_and_give_hints(self):
+        qid = 'valdren_estado_vado'
+        quest = self.content.quests[qid]
+        instance = self.s['quests'][qid] = dict(status='accepted', visited=[], actions=[])
+        for room in quest['required_rooms']:
+            self.s['location'] = room
+            self.e.update_quests(self.s, self.w, dict(id='mover'))
+        self.assertEqual(instance['status'], 'accepted')
+        self.assertIn('examinar losa', self.s['events'][-1]['text'])
+        self.assertIn('Examinar apoyos', str(self.e.snapshot(self.c, self.w)['quests']))
+        for action in quest['required_actions']:
+            self.s['location'] = action['room']
+            self.e.update_quests(self.s, self.w, action)
+        self.assertEqual(instance['status'], 'ready')

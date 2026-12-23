@@ -1068,6 +1068,7 @@ function questEntry(quest){
  const status={accepted:'En marcha',ready:'Listo para entregar',paid:'Entregado'}[quest.status]||'En marcha';
  const reward=quest.status==='paid'?quest.paid_amount:quest.reward_current??quest.reward;
  const entry=el('article',{class:'tile quest-entry'},el('h3',{},quest.name),el('span',{class:'pill'},status),quest.summary?el('p',{},quest.summary):null,typeof reward==='number'?subtitle(`${quest.status==='paid'?'Recibiste':'Recompensa actual'}: ${reward} sellos`):null,quest.return_room_name?subtitle(`Entrega: ${quest.return_room_name}`):null);
+ for(const step of list(quest.steps))entry.append(el('div',{},(step.done?'✓ ':'○ ')+step.label));
  const claim=actions(state.actions).find(action=>action.id==='cobrar'&&action.target===quest.id);
  if(claim)entry.append(actionButton(claim));
  else if(quest.status!=='paid'&&quest.return_room_name){const destination=list(state.map?.nodes).find(node=>node.name===quest.return_room_name);if(destination)entry.append(button('Ver dónde entregar',()=>{selectedPlace=destination.id;mapOverview=false;mapScale=1;navigate('map');}));}

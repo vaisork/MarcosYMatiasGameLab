@@ -213,3 +213,7 @@ Una región, mazmorra o parte nueva del juego no se publica solo con texto y mec
 - **Hallazgos:** texto (`text`) en cada hallazgo de búsqueda.
 
 Las pruebas de contenido fallan si falta cualquiera de estos. Motivo: Cumbres Veladas salió sin 10 criaturas, sin rivales ni habitantes ilustrados y con «Buscar» roto; Marcos lo notó jugando.
+
+## Encargos y partidas anteriores · 23/12/2026
+
+El servidor conserva en cada instancia una evidencia por acción exigida, con sala y tema cuando corresponden. Al cargar por primera vez compacta las listas antiguas y reevalúa las instancias abiertas. En el vado antiguo cuentan las dos visitas de la instancia. Al repetirlo se exigen ambos exámenes. La decisión de Seli y el acuerdo con Nima permiten entregar sin volver a examinar la tela. El registro personal de exámenes queda intacto. Ambos clientes reciben los mismos pasos y el punto de entrega. El pago sigue exigiendo la acción de entregar y la presencia correspondiente.

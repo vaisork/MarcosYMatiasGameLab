@@ -1668,6 +1668,19 @@ function render(){
   echoDetails.append(node('summary',`Ecos (${echoes.length})`),echoes.length?node('p',echoes.map(e=>`${e.name} · fuerza ${e.power}`).join('  |  ')):node('p','Aún no guardas ecos de criaturas.'));
   $('contexts').append(echoDetails);
 
+  const quests=snapshot.quests||[];
+  const contracts=node('details','');contracts.className='rpg-panel-section';contracts.dataset.section='quests';contracts.open=openPanelSections.has('quests');
+  contracts.append(node('summary',`Encargos · ${quests.filter(q=>q.status!=='paid').length} pendientes`));
+  for(const q of quests){
+   contracts.append(node('strong',q.name),node('p',q.summary));
+   for(const step of q.steps||[])contracts.append(node('div',(step.done?'✓ ':'○ ')+step.label));
+   contracts.append(node('p',q.status==='paid'?'Entregado':`${q.status==='ready'?'Listo para entregar':'En marcha'} · ${q.reward_current} sellos`));
+   const claim=snapshot.actions.find(a=>a.id==='cobrar'&&a.target===q.id);
+   if(claim)contracts.append(actionButton(claim));
+  }
+  if(!quests.length)contracts.append(node('p','Pregunta en los pueblos quién necesita ayuda.'));
+  $('contexts').append(contracts);
+
   const goals=c.goals||[];
   const goalsDetails=node('details','');goalsDetails.className='rpg-panel-section';goalsDetails.dataset.section='goals';goalsDetails.open=openPanelSections.has('goals');
   goalsDetails.append(node('summary','Metas'));
