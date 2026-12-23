@@ -1080,7 +1080,7 @@ def resolve_round(state, creature, rng, respond=True):
   if combat.pop('opening',False):accuracy=min(90,accuracy+15)
   if rng.random()*100<accuracy:
    damage=max(1,rounded(raw*power*(1-profile['reduction'])));combat['hp']-=damage
-   events.append({'kind':'combat','text':weapon_prose(weapon,'final' if combat['hp']<=0 else 'hit',creature['name'],damage,combat['round'],profile['hp'])})
+   events.append({'kind':'combat','text':creature['final_blow'].format(d=damage) if combat['hp']<=0 and creature.get('final_blow') else weapon_prose(weapon,'final' if combat['hp']<=0 else 'hit',creature['name'],damage,combat['round'],profile['hp'])})
    if signature and cls=='artifice':
     if prepared and prepared.get('interruptible',False):
      combat['prepared']=False;enemy_accuracy=profile['accuracy'];events.append({'kind':'combat','text':f"Tu disparo interrumpe {prepared['name']}."})
@@ -1185,7 +1185,8 @@ def resolve_round(state, creature, rng, respond=True):
  preps=preparations_for(profile,combat['hp'])
  if preps and state['hp']>0 and combat['hp']>0:
   combat['prepared']=True
-  next_prep=preps[combat['round']%len(preps)]
+  # Avanza por la última preparación resuelta, no por la ronda: subir a respirar no se salta ninguna.
+  combat['prep_i']=combat.get('prep_i',0)+1;next_prep=preps[combat['prep_i']%len(preps)]
   combat['prepared_action']=next_prep
   if next_prep.get('tell'):events.append({'kind':'danger','text':next_prep['tell']})
  else:

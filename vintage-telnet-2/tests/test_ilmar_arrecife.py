@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import re
+import unicodedata
 import unittest
 
 from server import mechanics as m
@@ -182,7 +183,11 @@ class ArrecifeTests(unittest.TestCase):
   for _ in range(4):self.round('atacar')
   self.assertEqual((combat['air'],combat['ritmo']),(0,m.RITMO_MAX))
   self.assertEqual(self.engine.snapshot(self.char,self.world)['character']['combat']['bell'],'Campana: ○○○○○○ · ritmo 3')
-  self.dice.value=0;enemy=combat['hp'];life=self.state['hp'];self.round('atacar')      # subida automática
+  for choice in self.choices():                                                         # sin aire nada se descarta en silencio
+   self.assertEqual(bool(choice.get('disabled')),choice['id']!='respirar',choice['id'])
+  self.assertEqual(self.choice('huir')['reason'],'Primero sube a respirar.')
+  with self.assertRaises(RuleError):self.act('huir')
+  self.dice.value=0;enemy=combat['hp'];life=self.state['hp'];self.round()      # subida automática
   self.assertTrue(any('La campana da su último toque' in e['text'] for e in self.state['events']))
   self.assertEqual((combat['air'],combat['ritmo'],combat['surfaces']),(m.AIR_MAX,0,1))
   self.assertEqual((self.state['hp'],combat['hp']),(life,enemy))                       # nadie golpea a nadie
@@ -190,7 +195,7 @@ class ArrecifeTests(unittest.TestCase):
   combat['prepared']=True;combat['prepared_action']=m.PROFILES[BOSS]['preparations'][1];combat['air']=1
   life=self.state['hp'];self.round('defender','resistir')
   self.assertEqual(combat['air'],0);self.assertEqual(self.state['hp'],life)
-  self.round('atacar');self.assertEqual((combat['air'],combat['surfaces']),(m.AIR_MAX,2));self.assertEqual(self.state['hp'],life)
+  self.round();self.assertEqual((combat['air'],combat['surfaces']),(m.AIR_MAX,2));self.assertEqual(self.state['hp'],life)
   self.assertIsNotNone(self.state['combat'])
 
  def test_breathing_is_never_twice_in_a_row_nor_with_full_air_and_the_boss_waits(self):
@@ -338,6 +343,8 @@ class ArrecifeTests(unittest.TestCase):
   self.assertEqual(combat['profile']['hp'],round(full*.9))
   combat['hp']=1;self.round('atacar')
   self.assertIsNone(self.state['combat']);self.assertIn(BOSS,self.world['legends'])
+  texts=[e['text'] for e in self.state['events']]
+  self.assertTrue(any(t.startswith('Vences a la Señora de las Anémonas.') for t in texts));self.assertFalse(any('ya no puede seguir' in t for t in texts))
   self.assertTrue({'ilmar_senora_derrotada','ilmar_arr_visita_abierta'}<=set(self.state['flags']))
   self.assertTrue(any(i['id']=='anillo_anemona' for i in self.state['inventory']))
   self.assertEqual(self.content.items['anillo_anemona']['slot'],'anillo')
@@ -349,6 +356,66 @@ class ArrecifeTests(unittest.TestCase):
   marisma=next(p for p in self.engine.people(self.content.rooms[P+'plat_plaza'],self.state,self.world,{'time_of_day':'Día'}) if p['id']=='marisma')
   self.assertIn('pedir permiso todos los días',marisma['topics']['quedarse']['text'])
   self.assertEqual(metrics(self.state,self.content,self.world)['ilmar_senora_abre_jardin'],1);self.assertEqual(len(ACHIEVEMENTS),83)
+
+ def boss_fight(self,char):
+  state=char['state'];self.open_zone(state);state['flags'].append('ilmar_arr_misterio_cerrado');self.go('glorieta',char)
+  if self.choice('acercarse',BOSS,char):self.act('acercarse',BOSS,char)
+  self.act('combatir',BOSS,char);return state['combat']
+
+ def test_every_preparation_falls_when_alternating_breath_and_attack_alone_and_in_pairs(self):
+  cycle=['cortina_tentaculos','cosquillas','abanico_corriente','llamar_payasos','cortina_tentaculos']
+  combat=self.boss_fight(self.char);seen=[]
+  for _ in cycle:
+   seen.append(combat['prepared_action']['id']);self.round('atacar');self.round('respirar')
+  self.assertEqual(seen,cycle)
+  self.state['combat']=None;self.world.pop('encounters',None);self.world.pop('creature_states',None)
+  other=self.person(905,'vesperi');party=[self.char,other];mine=self.boss_fight(self.char);self.boss_fight(other);seen=[]
+  for first,second in (('atacar','atacar'),('respirar','respirar'),('atacar','atacar'),('respirar','atacar'),('atacar','respirar'),('respirar','atacar')):
+   seen.append(mine['prepared_action']['id']);self.act(first);self.act(second,char=other);self.now+=4;self.engine.tick_shared(party,self.world)
+  self.assertEqual(seen,[cycle[0],cycle[1],cycle[1],*cycle[2:]])        # solo espera cuando las dos subieron
+  self.assertEqual(other['state']['combat']['prepared_action']['id'],mine['prepared_action']['id'])
+
+ def test_winner_can_accompany_without_loot_legend_or_achievement(self):
+  won='victoria:ilmar_arr_glorieta:senora_anemonas';self.open_zone();self.state['flags']+=['ilmar_arr_misterio_cerrado',won];self.go('glorieta')
+  self.assertIsNone(self.choice('acercarse',BOSS) or self.choice('combatir',BOSS))                      # nadie pelea: no hay a quién acompañar
+  other=self.person(906,'dravak');self.boss_fight(other)
+  self.act('combatir',BOSS);combat=self.state['combat'];self.assertTrue(combat['companion'])
+  self.assertNotIn('companion',other['state']['combat'])
+  xp,items,seals=self.state['xp'],len(self.state['inventory']),self.state['seals']
+  def turn():
+   self.act('atacar');self.act('atacar',char=other);self.now+=4;self.engine.tick_shared([self.char,other],self.world)
+  turn()                                                                # la vida de grupo se suma en la primera ronda compartida
+  for char in (self.char,other):char['state']['combat']['hp']=1
+  self.world['creature_states'][P+'glorieta:'+BOSS]['hp']=1;self.dice.value=0;turn()
+  self.assertIsNone(self.state['combat']);self.assertIsNone(other['state']['combat'])
+  self.assertEqual((self.state['xp'],len(self.state['inventory']),self.state['seals']),(xp,items,seals))
+  self.assertNotIn('ilmar_senora_derrotada',self.state['flags']);self.assertEqual(metrics(self.state,self.content,self.world)['ilmar_senora_abre_jardin'],0)
+  self.assertTrue(any('Acompañaste hasta el final' in e['text'] for e in self.state['events']))
+  self.assertTrue(any(i['id']=='anillo_anemona' for i in other['state']['inventory']))
+  self.assertIn('Buzo906',json.dumps(self.world['legends'],ensure_ascii=False));self.assertNotIn('Buzo901',json.dumps(self.world['legends'],ensure_ascii=False))
+
+ def test_bored_creature_stays_for_another_diver_fighting_it_apart(self):
+  other=self.person(907,'felaryn');self.open_zone(other['state']);self.open_zone();key=P+'jardin_somero:erizo_rodador'
+  self.dive('jardin_somero','erizo_rodador',other);self.dive('jardin_somero','erizo_rodador')
+  self.world.setdefault('creature_states',{})[key]={'hp':50}
+  for _ in range(m.BORED_SURFACES):self.round('atacar');self.round('respirar')
+  self.assertIsNone(self.state['combat']);self.assertIsNotNone(other['state']['combat'])
+  self.assertEqual(self.world['encounters'][key],other['id']);self.assertIn(key,self.world['creature_states'])
+
+ def test_descriptions_do_not_repeat_the_room_own_texts(self):
+  stop=set('el la de que y en un una se con por los las del al su sus lo como mas a o e ni no es son esta estan hay para muy tan sin sobre entre desde hasta donde cuando si ya le les aqui'.split())
+  def grams(text):
+   plain=''.join(c for c in unicodedata.normalize('NFD',text.casefold()) if unicodedata.category(c)!='Mn')
+   w=[x for x in re.findall(r'[a-zñ]+',plain) if x not in stop];return {tuple(w[i:i+3]) for i in range(len(w)-2)}
+  def texts(value):
+   if isinstance(value,str):yield value
+   else:
+    for item in (value.values() if isinstance(value,dict) else value):yield from texts(item)
+  for rid,room in self.rooms().items():
+   own=grams(room['description'])
+   self.assertNotRegex(room['description'],r'(?i)\b(de día|de noche|el sol|la luna)\b',rid)
+   for field in ('examine','brief','dawn','day','dusk','night','rain','clear','return'):
+    for text in texts(room.get(field)):self.assertFalse(own&grams(text),(rid,field,sorted(own&grams(text))))
 
  def test_the_fallen_wake_in_the_hammocks_of_their_own_zone(self):
   """El refugio lo elige Content.recovery_zone (prefijo ilmar_arr) y lo busca Engine.nearest_settlement, llamado por Engine.death."""

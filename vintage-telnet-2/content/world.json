@@ -2265,7 +2265,9 @@
       "victory_flags": [
         "ilmar_senora_derrotada",
         "ilmar_arr_visita_abierta"
-      ]
+      ],
+      "victory_name": "la Señora de las Anémonas",
+      "final_blow": "Tu último golpe llega justo a tiempo: la Señora recoge sus tentáculos y se queda quieta, mirándote. {d} de daño."
     },
     "garfio": {
       "id": "garfio",
