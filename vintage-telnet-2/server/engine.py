@@ -972,8 +972,7 @@ class Engine:
             gate=room.get('exit_requirements',{}).get(direction,{})
             tide_closed=bool(gate.get('requires_tide') and not self.allowed(gate,state,world))
             _,origin=self.region_for(character['species'])
-            time_open=not gate.get('requires_time') or self.allowed(gate,state,world)
-            gate_open=time_open and (destination==origin['settlement'] or destination in state['visited'] or state.get('tester_enabled') is True or self.allowed(gate,state,world)) and not tide_closed
+            gate_open=(destination==origin['settlement'] or destination in state['visited'] or state.get('tester_enabled') is True or self.allowed(gate,state,world))
             actions.append({'id':'mover','target':direction,'label':f"{direction.capitalize()} · {self.content.rooms[destination]['name'] if destination in state['visited'] else 'Salida por explorar'}",'disabled':not gate_open or tide_closed,'reason':('El agua cubre el banco; vuelve con la marea baja o busca una barca.' if tide_closed else gate.get('text','Solicita permiso antes de entrar.') if not gate_open else '')})
         _,region=self.region_for(character['species'])
         if state['location']==region['settlement']:actions.append({'id':'mover','target':'hogar','label':'Regresar a tu hogar'})

@@ -48,6 +48,9 @@ class IlmarZoneTests(unittest.TestCase):
                     self.act('mover', direction)
                 return
             for direction, neighbor in self.content.rooms[room].get('exits', {}).items():
+                gate = self.content.rooms[room].get('exit_requirements', {}).get(direction, {})
+                if gate and not self.engine.allowed(gate, self.state, self.world):
+                    continue
                 if neighbor not in seen:
                     seen.add(neighbor); queue.append((neighbor, path + [direction]))
         self.fail(f'No existe recorrido a {destination}')
@@ -68,18 +71,31 @@ class IlmarZoneTests(unittest.TestCase):
         self.assertEqual({rid for rid in scenes if rid.startswith('ilmar_arch_')}, {rid for rid in rooms if rid.startswith('ilmar_arch_')})
         self.assertEqual(rooms['ilmar_ruta_borde']['exits']['este'], 'ilmar_arch_bancal')
 
-    def test_cave_entry_follows_tide_window_even_after_visit(self):
+    def test_cave_open_all_day_with_low_tide_details(self):
         self.walk('ilmar_islote_cima')
-        self.assertTrue(any(a['id'] == 'mover' and a['target'] == 'oeste' and a['disabled'] for a in self.engine.actions(self.char, self.world)))
-        with self.assertRaises(RuleError):
+        for hour in (12, 7, 22, 18, 10):
+            self.now = hour * 3600
             self.act('mover', 'oeste')
-        self.now = 7 * 3600
-        self.act('mover', 'oeste')
-        self.assertEqual(self.state['location'], 'ilmar_cueva_entrada')
-        self.now = 12 * 3600
-        self.act('mover', 'este')
-        with self.assertRaises(RuleError):
-            self.act('mover', 'oeste')
+            self.assertEqual(self.state['location'], 'ilmar_cueva_entrada')
+            self.assertEqual(any('bajamar' in e['text'] for e in self.state['events']), hour in (7, 18))
+            self.act('mover', 'este')
+        self.walk('ilmar_arch_bancal')
+        self.assertEqual(self.state['location'], 'ilmar_arch_bancal')
+
+    def test_timed_exits_worldwide_have_permanent_detours(self):
+        for start, room in self.content.rooms.items():
+            for direction, gate in room.get('exit_requirements', {}).items():
+                if not (gate.get('requires_time') or gate.get('requires_tide')):
+                    continue
+                queue = [start]
+                seen = {start}
+                for location in queue:
+                    step = self.content.rooms[location]
+                    for d, dest in step['exits'].items():
+                        if dest not in seen and not step.get('exit_requirements', {}).get(d):
+                            seen.add(dest)
+                            queue.append(dest)
+                self.assertIn(room['exits'][direction], seen, (start, direction))
 
     def test_mystery_and_knot_riddle(self):
         self.now = 7 * 3600

@@ -1111,16 +1111,7 @@
       },
       "look": {
         "norte": "Al norte baja la cuesta hacia la playa de arena blanca del islote.",
-        "oeste": "Al oeste, entre las rocas, se abre una entrada oscura que solo aparece con la marea baja."
-      },
-      "exit_requirements": {
-        "oeste": {
-          "requires_time": [
-            "amanecer",
-            "atardecer"
-          ],
-          "text": "La cueva sólo se abre por la mañana o al atardecer."
-        }
+        "oeste": "Hacia el oeste, una cornisa seca se mete bajo las rocas. Las olas pasan por debajo."
       },
       "arrivals": {},
       "npcs": [],
@@ -1133,12 +1124,15 @@
       "name": "Cueva de la marea baja",
       "region": "ilmar",
       "kind": "wilderness",
-      "description": "Cuando el mar baja, aparece entre las rocas una boca oscura y húmeda: la cueva. Solo se puede entrar por la mañana o al atardecer. Las paredes brillan mojadas y pequeñas conchas se pegan a ellas como botones. Sientes un aire fresco que viene de adentro, con olor a piedra y agua. Un goteo suave hace eco lejos.",
+      "description": "Una cornisa de piedra bordea la boca de la cueva por encima de la marca más alta del mar. Las paredes brillan mojadas y pequeñas conchas se pegan a ellas como botones. Sientes un aire fresco que viene de adentro, con olor a piedra y agua. Un goteo suave hace eco lejos.",
+      "dawn": "La bajamar descubre una escalera de charcos. Por cada peldaño baja un cangrejo de lado.",
+      "dusk": "En la arena que deja la bajamar reluce una hilera de conchas. La última se levanta y se va andando.",
+      "focus": ["activity"],
       "day": "La luz entra por la boca de la cueva y dibuja ondas doradas en el techo mojado.",
       "night": "La entrada es una mancha negra; solo se oye el goteo y el mar que sube despacito afuera.",
       "return": "Vuelves a la entrada de la cueva, con su aire fresco, su goteo y sus conchitas brillantes.",
       "rain": "La lluvia cae como cortina afuera y adentro todo huele a piedra mojada y a refugio.",
-      "brief": "La boca de la cueva que aparece con la marea baja.",
+      "brief": "El sendero seco cruza la boca de la cueva por encima del agua.",
       "examine": {
         "conchas": "Pequeñísimas y pegadas a la roca. Si pasas el dedo con cuidado, sientes cada espiral como un caracolito en miniatura.",
         "roca": "Húmeda y fresca, con pequeñas estrellas de sal que brillan cuando la luz les pega.",
