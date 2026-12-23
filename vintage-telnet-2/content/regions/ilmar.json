@@ -2042,9 +2042,9 @@
       "exit_requirements": {
         "sur": {
           "requires_flags": [
-            "nudo_de_marea"
+            "ilmar_nudo_de_marea"
           ],
-          "text": "El nudo de marea deja lista la barca prestada."
+          "text": "Necesitas el nudo de marea. Lo enseñan en la Escuela de nudos."
         }
       },
       "one_way_exits": []
@@ -2775,9 +2775,9 @@
       "exit_requirements": {
         "norte": {
           "requires_flags": [
-            "nudo_de_marea"
+            "ilmar_nudo_de_marea"
           ],
-          "text": "La barca espera atada por el nudo de marea."
+          "text": "Necesitas el nudo de marea. Lo enseñan en la Escuela de nudos."
         }
       },
       "one_way_exits": []

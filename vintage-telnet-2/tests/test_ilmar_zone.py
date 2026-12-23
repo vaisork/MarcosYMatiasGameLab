@@ -7,6 +7,7 @@ import unittest
 from server import mechanics as m
 from server.content import Content
 from server.engine import Engine, RuleError
+from server.store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOM_IDS = [
@@ -96,6 +97,31 @@ class IlmarZoneTests(unittest.TestCase):
                             seen.add(dest)
                             queue.append(dest)
                 self.assertIn(room['exits'][direction], seen, (start, direction))
+
+    def test_knot_opens_the_pier_before_visiting_the_island(self):
+        self.walk('ilmar_arch_muelle_flotante')
+        with self.assertRaisesRegex(RuleError, 'Escuela de nudos'):
+            self.act('mover', 'sur')
+        self.walk('ilmar_nudo_escuela')
+        self.act('ilmar_acertijo_nudo_marea')
+        self.walk('ilmar_arch_muelle_flotante')
+        self.assertNotIn('ilmar_arch_isla_anclada', self.state['visited'])
+        self.act('mover', 'sur')
+        self.assertEqual(self.state['location'], 'ilmar_arch_isla_anclada')
+        self.act('mover', 'norte')
+        self.assertEqual(self.state['location'], 'ilmar_arch_muelle_flotante')
+
+    def test_legacy_knot_survives_reload_and_opens_north(self):
+        self.walk('ilmar_arch_isla_anclada')
+        self.assertNotIn('ilmar_arch_muelle_flotante', self.state['visited'])
+        self.state['flags'].append('nudo_de_marea')
+        for _ in range(2):
+            self.state = Store.load({'state': json.dumps(self.state)})['state']
+            self.assertNotIn('nudo_de_marea', self.state['flags'])
+            self.assertEqual(self.state['flags'].count('ilmar_nudo_de_marea'), 1)
+        self.char['state'] = self.state
+        self.act('mover', 'norte')
+        self.assertEqual(self.state['location'], 'ilmar_arch_muelle_flotante')
 
     def test_mystery_and_knot_riddle(self):
         self.now = 7 * 3600
