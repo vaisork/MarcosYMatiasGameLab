@@ -814,7 +814,7 @@ def creature_prose(creature, kind, damage, combat_round):
     if not options:
         return f"{creature['name']} te alcanza: {damage} de daño." if kind == 'hit' else f"La respuesta de {creature['name']} pasa sin alcanzarte."
     text = options[combat_round % len(options)].format(n=creature['name'])
-    return text + f": {damage} de daño." if kind == 'hit' else text
+    return text.rstrip('.') + f": {damage} de daño." if kind == 'hit' else text
 
 def is_vaisork(state):
  return bool(isinstance(state,dict) and (state.get('vaisork') or 'vaisork' in state.get('flags',[])))

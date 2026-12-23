@@ -130,3 +130,7 @@ class QualityTests(unittest.TestCase):
         self.e.tick_shared([self.c, other], self.w)
         for char in (self.c, other):
             self.assertGreaterEqual(sum('de daño' in e['text'] for e in char['state']['events']), 2)
+
+    def test_hit_punctuation(self):
+        frog = self.content.creatures['fronda_sapo_campana']
+        self.assertIn('croac: 8 de daño.', m.creature_prose(frog, 'hit', 8, 1))
