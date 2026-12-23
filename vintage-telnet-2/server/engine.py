@@ -418,6 +418,8 @@ class Engine:
     def tick_shared(self,participants,world):
         before=[self.exploration_facts(p['state']) for p in participants]
         result=self.tick_shared_action(participants,world)
+        if result and len(participants)>1:
+            for player in participants:self.mark_combat_events(player['state'])
         for p,old in zip(participants,before):
             if old!=self.exploration_facts(p['state']):self.reward_exploration(p,old)
         return result
@@ -434,7 +436,7 @@ class Engine:
             for p in participants:p['state']['combat']['profile']['hp']=top
         due=min(p['state']['combat']['next_round'] for p in participants)
         changed=False
-        for _ in range(min(60,max(0,int((now-due)//4)+1))):
+        for index_round in range(min(60,max(0,int((now-due)//4)+1))):
             active=[p for p in participants if p['state']['combat']]
             if not active:break
             owner=world.setdefault('encounters',{}).get(key)
@@ -454,7 +456,9 @@ class Engine:
                 if contribution and not combat.get('cooperation_counted'):
                     self.record_cooperative_activity(state);combat['cooperation_counted']=True
                 state['_class']=player['class_id'];state['_now']=now;lines,outcome=m.resolve_round(state,creature,self.rng,respond=False);state.pop('_class',None);state.pop('_now',None)
-                state['events']=lines;state['last_active']=now;changed=True
+                if index_round == 0:state['events']=[]
+                state['events'].extend(lines)
+                state['last_active']=now;changed=True
                 if combat.get('_response',{}).get('action')=='inspirar_valentia':
                     for other in active:
                         if other is not player:other['state']['combat']['inspirado']=dict(combat['inspirado'])
@@ -463,7 +467,7 @@ class Engine:
                 if creature_id=='dragon_aguas_antiguas' and contribution:
                     if player['id'] not in world.setdefault('dragon_participants',[]):
                         world['dragon_participants'].append(player['id'])
-                responses.append((player,combat.get('_response',{})));combat['next_round']=due+4
+                responses.append((player,dict(combat.get('_response',{}),used=any('Usas ' in line['text'] for line in lines))));combat['next_round']=due+4
                 if animal['hp']<=0:
                     eligible=[p for p in active if p['state']['combat'] and p['state']['combat'].get('eligible')]
                     group=1 if len(eligible)==1 else .8 if len(eligible)==2 else .7 if len(eligible)==3 else .6
@@ -478,7 +482,7 @@ class Engine:
             accuracy=reply.get('accuracy',combat['profile']['accuracy'])
             for player,response in responses:
                 if player is primary:continue
-                if player['class_id'] in ('arcano','sombra','artifice') and any('Usas ' in event['text'] for event in player['state']['events']):accuracy=min(accuracy,response.get('accuracy',accuracy))
+                if player['class_id'] in ('arcano','sombra','artifice') and response['used']:accuracy=min(accuracy,response.get('accuracy',accuracy))
             if self.rng.random()*100<m.clamp(accuracy,20,90):
                 damage=max(1,m.rounded(combat['profile']['damage']*(1-reply.get('reduction',0))*(1-state.get('armor_reduction',0))*(1-reply.get('guard',0))))
                 barrier=combat.pop('barrier',0)
@@ -506,9 +510,15 @@ class Engine:
             due+=4
         return changed
 
+    def mark_combat_events(self,state):
+        for index,line in enumerate(state['events']):
+            line.setdefault('id',f"round:{self.clock()}:{index}")
+
     def tick(self,character,world):
         state=character['state'];before=self.exploration_facts(state)
+        fighting=bool(state.get('combat'))
         result=self.tick_action(character,world)
+        if fighting and result:self.mark_combat_events(state)
         if not state.get('quest_actions_version'):
             self.compact_quest_actions(state)
             self.update_quests(state,world,None)
@@ -539,6 +549,7 @@ class Engine:
             return state['fatigue']<previous_fatigue or greeted or pushed
         # Persist every due round exactly once; reconnect does not pause combat.
         rounds=min(60,max(0,int((now-combat['next_round'])//4)+1))
+        if rounds:state['events']=[]
         for _ in range(rounds):
             if not state['combat']:break
             combat=state['combat'];state['_class']=character['class_id'];state['_now']=now
@@ -547,7 +558,7 @@ class Engine:
                 world.setdefault('creature_states',{}).setdefault(f"{state['location']}:{combat['creature']}",{})['escape_open']=True
                 state.pop('_class',None);state.pop('_now',None)
                 self.withdraw_animal(character,world,combat['creature']);changed=True;break
-            lines,outcome=m.resolve_round(state,creature,self.rng);state.pop('_class',None);state.pop('_now',None);state['events']=lines;changed=True
+            lines,outcome=m.resolve_round(state,creature,self.rng);state.pop('_class',None);state.pop('_now',None);state['events'].extend(lines);changed=True
             world.setdefault('creature_states',{}).setdefault(f"{state['location']}:{combat['creature']}",{}).update(hp=max(0,combat['hp']))
             if combat['creature']=='dragon_aguas_antiguas':
                 if character['id'] not in world.setdefault('dragon_participants',[]):

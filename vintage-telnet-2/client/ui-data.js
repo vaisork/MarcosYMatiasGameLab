@@ -24,7 +24,7 @@ export class NarrativeJournal {
  consume(snapshot,explicit=false){
   if(!snapshot?.character||!snapshot?.room)return [];
   if(this.character!==snapshot.character.id){this.reset();this.character=snapshot.character.id;}
-  const scene=events(snapshot.scene),reply=events(snapshot.narrative),stamp=e=>e.kind+'\n'+e.text;
+  const scene=events(snapshot.scene),reply=events(snapshot.narrative),stamp=e=>(e.id??'')+e.kind+'\n'+e.text;
   if(!scene.length&&snapshot.room.description)scene.push({kind:'WORLD',text:snapshot.room.description});
   const current=new Set(scene.map(stamp)),moved=this.room!==snapshot.room.id,feedbackKey=JSON.stringify(reply.map(stamp));
   const additions=[];

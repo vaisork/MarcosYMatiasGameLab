@@ -295,11 +295,13 @@ function updatePresentation(previous,next){
  else if(sameCharacter&&!combat&&!old&&next.character.hp>previous.character.hp&&lastAction&&performance.now()-lastAction.at<5000)sonido('curar');
  // Recolección fuera de combate: destello cuando una cantidad real del inventario sube.
  if(sameCharacter&&!combat&&!old&&previous.inventory&&(next.inventory||[]).some(i=>{const was=previous.inventory.find(j=>j.id===i.id);return (i.quantity||1)>(was?was.quantity||1:0);}))fxPlay('brillo',fxHeroPos);
- const text=(next.narrative||[]).map(e=>typeof e==='string'?e:e.text).filter(Boolean), key=JSON.stringify(text);
+ const reply=(next.narrative||[]).filter(e=>typeof e==='string'||e.text);
+ const text=reply.map(e=>typeof e==='string'?e:e.text);
+ const stamps=reply.map((e,i)=>e.id??text[i]), key=JSON.stringify(stamps);
  if(key!==narrativeKey){
-  const oldText=JSON.parse(narrativeKey||'[]');let common=0;while(common<text.length&&common<oldText.length&&text[common]===oldText[common])common++;
+  const oldText=JSON.parse(narrativeKey||'[]');let common=0;while(common<text.length&&common<oldText.length&&stamps[common]===oldText[common])common++;
   const incoming=text.slice(common);
-  const unread=old&&combat&&lines.length&&lineIndex<lines.length-1?lines.slice(lineIndex):[];
+  const unread=old&&lines.length&&(lineIndex<lines.length-1||letters<lines[lineIndex]?.length)?lines.slice(lineIndex):[];
   lines=[...unread,...incoming.flatMap(text=>pages(text))];lineIndex=0;letters=reduced?(lines[0]?.length||0):0;narrativeKey=key;
  }
  paintLine();

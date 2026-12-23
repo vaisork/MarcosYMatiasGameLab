@@ -102,3 +102,31 @@ class QualityTests(unittest.TestCase):
         self.e.apply(self.c, self.w, dict(id='cobrar', target=qid))
         self.assertEqual(self.s['xp'] - before, 62)
         self.assertEqual(self.s['ledger'][-1]['amount'], 40)
+
+    def start_fight(self):
+        self.s['location'] = 'edran_surcos'
+        self.e.apply(self.c, self.w, dict(id='combatir', target='espinajo_rastrojo'))
+        self.s['combat']['hp'] = 500
+        self.e.rng.random = lambda: 0
+
+    def test_two_due_rounds_and_no_replay(self):
+        self.start_fight()
+        self.now += 8
+        self.assertTrue(self.e.tick(self.c, self.w))
+        events = self.s['events']
+        self.assertGreaterEqual(sum('de daño' in e['text'] for e in events), 4)
+        self.assertEqual(len(events), len({line['id'] for line in events}))
+        self.assertFalse(self.e.tick(self.c, self.w))
+        self.now += 4
+        self.e.tick(self.c, self.w)
+        self.assertTrue({e['id'] for e in events}.isdisjoint(e['id'] for e in self.s['events']))
+
+    def test_shared_rounds_retain_both_players_actions(self):
+        self.start_fight()
+        other = copy.deepcopy(self.c)
+        other['id'] += 1
+        self.w['creature_states']['edran_surcos:espinajo_rastrojo']['hp'] = 500
+        self.now += 8
+        self.e.tick_shared([self.c, other], self.w)
+        for char in (self.c, other):
+            self.assertGreaterEqual(sum('de daño' in e['text'] for e in char['state']['events']), 2)

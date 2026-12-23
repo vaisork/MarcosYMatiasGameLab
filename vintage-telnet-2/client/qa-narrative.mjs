@@ -47,3 +47,8 @@ assert.equal(fighting.entries.at(-2).urgent,true);
 const peaceful=new NarrativeJournal();peaceful.consume(snapshot('sendero',undefined,[tell]));
 assert.equal(peaceful.entries.at(-1).urgent,false);
 console.log(JSON.stringify({checks:22,scope:'Initial scene once, passive refresh, explicit result, retry, weather delta, travel, revisit, deliberate observation, character isolation, bounded history, identity, reset, arrival wording, region crossing, stable regional refresh',limits:['No browser','Printing renderer needs visual review']}));
+
+const rounds=new NarrativeJournal(), hit={kind:'combat',text:'Recibes 8 de daño.'};
+const double=snapshot('sendero',undefined,[{...hit,id:'round:1:0'},{...hit,id:'round:1:1'}]);
+assert.equal(rounds.consume(double).filter(e=>e.text===hit.text).length,2);
+assert.equal(rounds.consume(double).length,0);
