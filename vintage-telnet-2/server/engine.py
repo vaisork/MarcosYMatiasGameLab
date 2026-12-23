@@ -212,6 +212,7 @@ class Engine:
         else:
             empty=search.get('empty') or [room.get('description') or 'No encuentras nada nuevo; el lugar está tranquilo.'];fraction=(roll-.75)/.25
             fraction=max(0.0,min(0.999,fraction))
+            if isinstance(empty,str):empty=[empty]
             state['events']=[event('world',empty[min(int(fraction*len(empty)),len(empty)-1)])]
 
     def ambient(self,room,world):

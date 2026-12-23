@@ -62,7 +62,11 @@
         "traces": [
           "Una línea de espuma marca hasta dónde llegó la marea."
         ],
-        "empty": "Miras entre las tablas y las algas, pero ya no queda nada que guardar."
+        "empty": [
+          "Miras entre las algas, pero ya no queda nada que guardar.",
+          "Algo brilla a tus pies. Al acercarte, la burbuja revienta.",
+          "Solo encuentras un caracol con la casa a cuestas. La está usando."
+        ]
       }
     }
   },
