@@ -1836,7 +1836,7 @@ class Engine:
         elif action=='aceptar':
             quest=self.content.quests[target]
             payout=quest.get('payout')
-            if not isinstance(payout,int) or not 0<=payout<=24:raise RuleError('El encargo no tiene una recompensa válida.',409)
+            if not isinstance(payout,int) or not 0<=payout<=40:raise RuleError('El encargo no tiene una recompensa válida.',409)
             state['quests'][target]={'status':'accepted','accepted_at':self.clock(),'visited':[],'actions':[]}
             if quest.get('give_items'):self.effects(state,world,{'give_items':quest['give_items']})
             for flag in quest.get('accept_flags',[]):
@@ -1849,6 +1849,7 @@ class Engine:
         elif action=='cobrar':
             quest=self.content.quests[target];instance=state['quests'][target];now=self.clock()
             family,amount=self.quest_reward(state,target,now)
+            first = not any(row.get('quest') == target and row.get('kind') == 'errand' for row in state['ledger'])
             state['seals']+=amount;state['ledger'].append({'kind':'errand','family':family,'quest':target,'at':now,'amount':amount});instance['status']='paid'
             for flag in quest.get('complete_flags',[]):
                 if flag not in state.setdefault('flags',[]):state['flags'].append(flag)
@@ -1860,6 +1861,12 @@ class Engine:
             state['events']=([event('world',delivery)] if delivery else [])
             if quest.get('payment_dialogue') and speaker:state['events'].append(event('npc',speaker['name']+': '+quest['payment_dialogue']))
             state['events'].append(event('reward',f"Entregas el encargo «{quest['name']}». "+(f"{speaker['name']} te paga {amount} sellos." if speaker else f"Recibes {amount} sellos.")))
+            if first:
+                bonus=2*state['level']
+                state['xp']+=bonus
+                state['ledger'][-1]['xp']=bonus
+                state['events'].append(event('reward',f"+{bonus} experiencia por tu primera entrega de este encargo."))
+                self.advance_levels(state,character)
             if amount<quest['payout']:state['events'].append(event('info','El pago es menor porque has cobrado varios encargos de esta misma clase en la última hora.'))
         elif action=='recuperacion':
             if state['seals']<18:raise RuleError('Necesitas 18 sellos para el servicio.',409)

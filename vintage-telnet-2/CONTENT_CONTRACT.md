@@ -158,8 +158,7 @@ Las acciones de sala, temas de conversación de NPCs, exámenes y requisitos de 
 El motor concede una sola vez por personaje: sala nueva 1 XP (excepto hogar),
 secreto del catálogo 10, texto nuevo del diario 3, cierre 25, encargo 15 y dato
 nuevo de conducta 3. La tabla `EXPLORATION_XP` vive en `server/mechanics.py`.
-Los encargos dan XP al pasar a `ready`; cobrar y repetir el mismo ID no vuelven
-a concederla. El cierre se reconoce por el flag del último paso de `stories`,
+Los encargos dan XP al pasar a `ready`; esa XP de exploración se concede una sola vez. La primera entrega de cada ID añade 2 XP por nivel y deja recibo en el registro de pagos. El cierre se reconoce por el flag del último paso de `stories`,
 por flags `hilo`/`arco` terminados en `completado`, `concluido`, `cerrado` o
 `resuelto`, o por entradas de diario que comienzan con «Cierre»/«Conclusión».
 Las fuentes distintas pueden sumar premios; varias historias con el mismo flag

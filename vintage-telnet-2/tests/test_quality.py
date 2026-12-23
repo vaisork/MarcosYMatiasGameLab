@@ -91,3 +91,14 @@ class QualityTests(unittest.TestCase):
             self.s['location'] = action['room']
             self.e.update_quests(self.s, self.w, action)
         self.assertEqual(instance['status'], 'ready')
+
+    def test_high_level_first_delivery_bonus(self):
+        qid = 'korven_grieta_madre'
+        self.s.update(level=31, location=self.content.quests[qid]['accept_room'])
+        self.e.apply(self.c, self.w, dict(id='aceptar', target=qid))
+        self.s['flags'].append('korven_grieta_en_calma')
+        self.e.update_quests(self.s, self.w, dict(id='mirar'))
+        before = self.s['xp']
+        self.e.apply(self.c, self.w, dict(id='cobrar', target=qid))
+        self.assertEqual(self.s['xp'] - before, 62)
+        self.assertEqual(self.s['ledger'][-1]['amount'], 40)
