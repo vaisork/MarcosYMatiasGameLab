@@ -293,3 +293,12 @@ class QualityTests(unittest.TestCase):
         self.command('sur')
         self.assertNotIn({'from':'lethra_muelle_vecinal','direction':'sur'},
                          self.e.snapshot(self.c, self.w)['map']['new_paths'])
+
+    def test_fronda_book_is_repeatable_without_unlock(self):
+        rooms = [r for r in self.content.rooms.values() if r['region']=='fronda']
+        self.assertTrue(all(len(r['description'])>=160 for r in rooms))
+        self.s['location'] = 'fronda_arbol_madre'
+        for _ in range(2):
+            self.command('examinar libro')
+            self.assertIn('La cesta que volvió llena de viento', str(self.s['events']))
+            self.assertIn('nota del cucharón', str(self.s['events']))
