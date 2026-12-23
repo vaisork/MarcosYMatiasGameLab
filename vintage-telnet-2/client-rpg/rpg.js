@@ -224,8 +224,9 @@ function updateDialogueState(){
  if(dialogueExpanded){
   const fullText=$('dialogue-full-text');
   if(fullText){
-   const allItems=[...new Set([snapshot?.room?.description,...lines,...(snapshot?.narrative||[]).map(e=>typeof e==='string'?e:e.text)])].filter(Boolean);
-   fullText.replaceChildren(...allItems.map(t=>node('p',t)));
+   const description=snapshot?.room?.description;
+   const items=description&&!lines.includes(description)?[description,...lines]:lines;
+   fullText.replaceChildren(...items.map(t=>node('p',t)));
   }
  }
 }
@@ -256,8 +257,9 @@ function paintLine(){
  if(dialogueExpanded){
   const fullText=$('dialogue-full-text');
   if(fullText){
-   const allItems=[...new Set([snapshot?.room?.description,...lines,...(snapshot?.narrative||[]).map(e=>typeof e==='string'?e:e.text)])].filter(Boolean);
-   fullText.replaceChildren(...allItems.map(t=>node('p',t)));
+   const description=snapshot?.room?.description;
+   const items=description&&!lines.includes(description)?[description,...lines]:lines;
+   fullText.replaceChildren(...items.map(t=>node('p',t)));
   }
  }
 }
@@ -295,11 +297,13 @@ function updatePresentation(previous,next){
  else if(sameCharacter&&!combat&&!old&&next.character.hp>previous.character.hp&&lastAction&&performance.now()-lastAction.at<5000)sonido('curar');
  // Recolección fuera de combate: destello cuando una cantidad real del inventario sube.
  if(sameCharacter&&!combat&&!old&&previous.inventory&&(next.inventory||[]).some(i=>{const was=previous.inventory.find(j=>j.id===i.id);return (i.quantity||1)>(was?was.quantity||1:0);}))fxPlay('brillo',fxHeroPos);
- const text=(next.narrative||[]).map(e=>typeof e==='string'?e:e.text).filter(Boolean), key=JSON.stringify(text);
+ const reply=(next.narrative||[]).filter(e=>typeof e==='string'||e.text);
+ const text=reply.map(e=>typeof e==='string'?e:e.text);
+ const stamps=reply.map((e,i)=>e.id??text[i]), key=JSON.stringify(stamps);
  if(key!==narrativeKey){
-  const oldText=JSON.parse(narrativeKey||'[]');let common=0;while(common<text.length&&common<oldText.length&&text[common]===oldText[common])common++;
+  const oldText=JSON.parse(narrativeKey||'[]');let common=0;while(common<text.length&&common<oldText.length&&stamps[common]===oldText[common])common++;
   const incoming=text.slice(common);
-  const unread=old&&combat&&lines.length&&lineIndex<lines.length-1?lines.slice(lineIndex):[];
+  const unread=old&&lines.length&&(lineIndex<lines.length-1||letters<lines[lineIndex]?.length)?lines.slice(lineIndex):[];
   lines=[...unread,...incoming.flatMap(text=>pages(text))];lineIndex=0;letters=reduced?(lines[0]?.length||0):0;narrativeKey=key;
  }
  paintLine();
@@ -1000,7 +1004,7 @@ function buildMapGeometry(){
  for(const n of map.nodes){
   if(!positions.has(n.id))continue;
   const [x,y]=point(n.id);
-  nodes.push({id:n.id,name:n.name||'Lugar',region:n.region,visited:n.visited!==false,current:n.id===currentId,x,y});
+  nodes.push({id:n.id,newDirections:n.newDirections,name:n.name||'Lugar',region:n.region,visited:n.visited!==false,current:n.id===currentId,x,y});
   holes.push({x,y,inner:MAP_CELL*2.16,outer:MAP_CELL*3.6});
   for(const direction of n.unexplored_directions||[]){
    const vector=vectors[direction];
@@ -1068,7 +1072,7 @@ function buildMapPlaces(){
   body.className='map-pin-body';
   const mark=document.createElement('span');
   mark.className='map-pin-mark';
-  mark.textContent=place.current?'★':'';
+  mark.textContent=place.current?'★':place.newDirections?'✦':'';
   body.append(mark);
   if(place.current){
    const pulse=document.createElement('span');
@@ -1080,7 +1084,7 @@ function buildMapPlaces(){
   label.className='map-label';
   const name=document.createElement('span');
   name.className='map-label-name';
-  name.textContent=place.name;
+  name.textContent=(place.newDirections?'✦ ':'')+place.name;
   label.append(name);
   if(place.current){
    const badge=document.createElement('span');
@@ -1108,7 +1112,7 @@ function updateMapInfo(){
  if(!info)return;
  const entry=mapPlaces.find(p=>p.place.id===mapSelectedId);
  if(!entry){info.hidden=true;info.textContent='';return;}
- info.textContent=mapPlaceLabel(entry.place);
+ info.textContent=mapPlaceLabel(entry.place)+(entry.place.newDirections?' · ✦ Por explorar al '+entry.place.newDirections.join(', '):'');
  info.hidden=false;
 }
 
@@ -1656,17 +1660,44 @@ function render(){
   sInfo.append(node('small',`${speciesNames[c.species]||c.species} · ${classNames[c.class_id]||c.class_id}`));
   sInfo.append(node('p',`Salud: ${c.hp} / ${c.hp_max} · Experiencia: ${c.xp} / ${c.xp_next}`));
   if(c.seals!==undefined)sInfo.append(node('p',`Sellos: ${c.seals}`));
-  if(c.fatigue!==undefined)sInfo.append(node('p',`Fatiga: ${Math.round(c.fatigue)} / 100`));
+  if(c.fatigue!==undefined)sInfo.append(node('p',`Fatiga: ${Math.round(c.fatigue)} / 100. ${c.fatigue_help||''}`));
+  if(snapshot.bestiary_total)sInfo.append(node('p',`Bestiario · ${snapshot.bestiary.length} de ${snapshot.bestiary_total} criaturas`));
   const specialization=c.especializacion;
   if(specialization?.name||specialization?.id)sInfo.append(node('p',`Especialización: ${specialization.name||({'arcano_ecos':'Arcano de los Ecos','juramentado_heroico':'Juramentado Heroico'}[specialization.id]||specialization.id)}`));
   const ranks=(c.rangos||[]).map(rank=>rank.name).filter(Boolean);
   if(ranks.length)sInfo.append(node('p',`Rangos: ${ranks.join(' · ')}`));
   statsBox.append(sInfo);$('contexts').append(statsBox);
 
+  const companions=snapshot.actions.filter(a=>a.menu==='companion');
+  if(companions.length){
+   const roster=node('details','');roster.className='rpg-panel-section';roster.dataset.section='companions';roster.open=openPanelSections.has('companions');
+   roster.append(node('summary','Compañero'),...companions.map(actionButton));
+   $('contexts').append(roster);
+  }
   const echoes=c.ecos||[];
   const echoDetails=node('details','');echoDetails.className='rpg-panel-section';echoDetails.dataset.section='echoes';echoDetails.open=openPanelSections.has('echoes');
   echoDetails.append(node('summary',`Ecos (${echoes.length})`),echoes.length?node('p',echoes.map(e=>`${e.name} · fuerza ${e.power}`).join('  |  ')):node('p','Aún no guardas ecos de criaturas.'));
   $('contexts').append(echoDetails);
+
+  const quests=snapshot.quests||[];
+  const contracts=node('details','');contracts.className='rpg-panel-section';contracts.dataset.section='quests';contracts.open=openPanelSections.has('quests');
+  contracts.append(node('summary',`Encargos · ${quests.filter(q=>q.status!=='paid').length} pendientes`));
+  for(const q of quests){
+   contracts.append(node('strong',q.name),node('p',q.summary));
+   for(const step of q.steps||[])contracts.append(node('div',(step.done?'✓ ':'○ ')+step.label));
+   contracts.append(node('p',q.status==='paid'?'Entregado':`${q.status==='ready'?'Listo para entregar':'En marcha'} · ${q.reward_current} sellos`));
+   const claim=snapshot.actions.find(a=>a.id==='cobrar'&&a.target===q.id);
+   if(claim)contracts.append(actionButton(claim));
+  }
+  if(!quests.length)contracts.append(node('p','Pregunta en los pueblos quién necesita ayuda.'));
+  $('contexts').append(contracts);
+
+  const diary=node('details','');diary.className='rpg-panel-section';diary.dataset.section='journal';diary.open=openPanelSections.has('journal');
+  diary.append(node('summary','Diario y noticias'));
+  // Solo las últimas 30 entradas: el diario completo crece sin tope.
+  for(const text of (snapshot.journal||[]).slice(-30).reverse())diary.append(node('p',text));
+  if(!snapshot.journal?.length)diary.append(node('p','Tu diario aún está en blanco.'));
+  $('contexts').append(diary);
 
   const goals=c.goals||[];
   const goalsDetails=node('details','');goalsDetails.className='rpg-panel-section';goalsDetails.dataset.section='goals';goalsDetails.open=openPanelSections.has('goals');
@@ -1679,7 +1710,7 @@ function render(){
   const completed=errands.filter(errand=>errand.completed).length;
   const errandsDetails=node('details','');errandsDetails.className='rpg-panel-section';errandsDetails.dataset.section='errands';errandsDetails.open=openPanelSections.has('errands');
   errandsDetails.append(node('summary',`Recados de hoy · ${completed}/${errands.length}`));
-  for(const errand of errands)errandsDetails.append(node('p',`${errand.completed?'✓':'○'} ${errand.title} · ${errand.completed?'Completado':`Recompensa: ${errand.reward} XP`}`));
+  for(const errand of errands)errandsDetails.append(node('p',`${errand.completed?'✓':'○'} ${errand.title} · ${errand.instruction||''} ${errand.completed?'Completado':`${errand.reward} XP`+(errand.seals?` y ${errand.seals} sellos`:'')}`));
   if(daily.streak)errandsDetails.append(node('p',`Racha: ${daily.streak} días`));
   $('contexts').append(errandsDetails);
 
@@ -1690,7 +1721,7 @@ function render(){
   $('contexts').append(achievements);
  }
 
- const actions=snapshot.actions.filter(a=>focus?a.target===focus:menuGroup&&category(a)===menuGroup);
+ const actions=snapshot.actions.filter(a=>a.menu!=='companion'&&(focus?a.target===focus:menuGroup&&category(a)===menuGroup));
  $('actions').replaceChildren(...actions.map(actionButton));
  if(menuGroup&&actions.length===0&&!focus&&menuGroup!=='Personaje')$('actions').append(node('p','No hay decisiones disponibles aquí.'));
  if(pending){const b=node('button','Reintentar la misma decisión');b.onclick=()=>send(pending);$('actions').prepend(b);}
@@ -1714,6 +1745,11 @@ async function perform(action){
  if(!offered||offered.disabled){notice(offered?.reason||'Esta acción no está disponible ahora.');return;}
  const payload={id:offered.id,request_id:requestId()};
  for(const key of ['target','topic','confirmed'])if(offered[key]!==undefined)payload[key]=offered[key];
+ if(['nombrar_numen','vincular_numen'].includes(offered.id)){
+  const name=window.prompt('¿Qué nombre le quieres dar a tu compañero?');
+  if(!name?.trim())return;
+  payload.name=name.trim();
+ }
  if(offered.confirmation){if(!window.confirm(offered.confirmation))return;payload.confirmed=true;}
  if(snapshot.character.combat){selectedRound=snapshot.character.combat.round;battleGroup=null;}
  lastAction={id:offered.id,at:performance.now()};

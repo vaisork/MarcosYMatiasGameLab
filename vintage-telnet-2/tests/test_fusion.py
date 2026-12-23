@@ -299,6 +299,10 @@ class FusionTests(unittest.TestCase):
         self.assertEqual(intent['id'], 'fusionar')
         self.assertEqual(intent['target'], 'dagas_gemelas:1')
         self.assertTrue(intent['confirmed'])
+        # Un nombre parcial con dos piezas iguales tampoco pregunta cuál: elige la primera.
+        for text, action in (('fusionar dagas', 'fusionar'), ('vender dagas', 'vender')):
+            partial = self.engine.parse_intent(self.character, self.world, {'text': text, 'confirmed': True})
+            self.assertEqual((partial['id'], partial['target']), (action, 'dagas_gemelas:1'))
 
 if __name__ == '__main__':
     unittest.main()

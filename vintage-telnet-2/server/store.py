@@ -45,6 +45,11 @@ class Store:
             return None
         result = dict(row)
         result['state'] = json.loads(result['state'])
+        flags = result['state'].get('flags', [])
+        if 'nudo_de_marea' in flags:
+            flags[:] = [flag for flag in flags if flag != 'nudo_de_marea']
+            if 'ilmar_nudo_de_marea' not in flags:
+                flags.append('ilmar_nudo_de_marea')
         return result
 
     @staticmethod

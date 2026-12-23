@@ -7,6 +7,7 @@ import unittest
 from server import mechanics as m
 from server.content import Content
 from server.engine import Engine, RuleError
+from server.store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOM_IDS = [
@@ -48,6 +49,9 @@ class IlmarZoneTests(unittest.TestCase):
                     self.act('mover', direction)
                 return
             for direction, neighbor in self.content.rooms[room].get('exits', {}).items():
+                gate = self.content.rooms[room].get('exit_requirements', {}).get(direction, {})
+                if gate and not self.engine.allowed(gate, self.state, self.world):
+                    continue
                 if neighbor not in seen:
                     seen.add(neighbor); queue.append((neighbor, path + [direction]))
         self.fail(f'No existe recorrido a {destination}')
@@ -68,18 +72,135 @@ class IlmarZoneTests(unittest.TestCase):
         self.assertEqual({rid for rid in scenes if rid.startswith('ilmar_arch_')}, {rid for rid in rooms if rid.startswith('ilmar_arch_')})
         self.assertEqual(rooms['ilmar_ruta_borde']['exits']['este'], 'ilmar_arch_bancal')
 
-    def test_cave_entry_follows_tide_window_even_after_visit(self):
+    def test_cave_open_all_day_with_low_tide_details(self):
         self.walk('ilmar_islote_cima')
-        self.assertTrue(any(a['id'] == 'mover' and a['target'] == 'oeste' and a['disabled'] for a in self.engine.actions(self.char, self.world)))
-        with self.assertRaises(RuleError):
+        for hour in (12, 7, 22, 18, 10):
+            self.now = hour * 3600
             self.act('mover', 'oeste')
-        self.now = 7 * 3600
-        self.act('mover', 'oeste')
-        self.assertEqual(self.state['location'], 'ilmar_cueva_entrada')
-        self.now = 12 * 3600
-        self.act('mover', 'este')
-        with self.assertRaises(RuleError):
-            self.act('mover', 'oeste')
+            self.assertEqual(self.state['location'], 'ilmar_cueva_entrada')
+            self.assertEqual(any('bajamar' in e['text'] for e in self.state['events']), hour in (7, 18))
+            self.act('mover', 'este')
+        self.walk('ilmar_arch_bancal')
+        self.assertEqual(self.state['location'], 'ilmar_arch_bancal')
+
+    def test_timed_exits_worldwide_have_permanent_detours(self):
+        for start, room in self.content.rooms.items():
+            for direction, gate in room.get('exit_requirements', {}).items():
+                if not (gate.get('requires_time') or gate.get('requires_tide')):
+                    continue
+                queue = [start]
+                seen = {start}
+                for location in queue:
+                    step = self.content.rooms[location]
+                    for d, dest in step['exits'].items():
+                        if dest not in seen and not step.get('exit_requirements', {}).get(d):
+                            seen.add(dest)
+                            queue.append(dest)
+                self.assertIn(room['exits'][direction], seen, (start, direction))
+
+    def test_knot_opens_the_pier_before_visiting_the_island(self):
+        self.walk('ilmar_arch_muelle_flotante')
+        with self.assertRaisesRegex(RuleError, 'Escuela de nudos'):
+            self.act('mover', 'sur')
+        self.walk('ilmar_nudo_escuela')
+        self.act('ilmar_acertijo_nudo_marea')
+        self.walk('ilmar_arch_muelle_flotante')
+        self.assertNotIn('ilmar_arch_isla_anclada', self.state['visited'])
+        self.act('mover', 'sur')
+        self.assertEqual(self.state['location'], 'ilmar_arch_isla_anclada')
+        self.act('mover', 'norte')
+        self.assertEqual(self.state['location'], 'ilmar_arch_muelle_flotante')
+
+    def test_legacy_knot_survives_reload_and_opens_north(self):
+        self.walk('ilmar_arch_isla_anclada')
+        self.assertNotIn('ilmar_arch_muelle_flotante', self.state['visited'])
+        self.state['flags'].append('nudo_de_marea')
+        for _ in range(2):
+            self.state = Store.load({'state': json.dumps(self.state)})['state']
+            self.assertNotIn('nudo_de_marea', self.state['flags'])
+            self.assertEqual(self.state['flags'].count('ilmar_nudo_de_marea'), 1)
+        self.char['state'] = self.state
+        self.act('mover', 'norte')
+        self.assertEqual(self.state['location'], 'ilmar_arch_muelle_flotante')
+
+    def test_recovery_stays_on_its_side_of_the_archipelago(self):
+        for location in self.content.rooms:
+            if location.startswith('ilmar_'):
+                refuge, _ = self.engine.nearest_settlement(location)
+                self.assertEqual(refuge.startswith('ilmar_arch_'), location.startswith('ilmar_arch_'), location)
+        self.walk('ilmar_arch_errante_guarida')
+        self.assertEqual(self.engine.nearest_settlement(self.state['location']), ('ilmar_arch_isla_anclada', 2))
+        self.assertEqual(self.engine.nearest_settlement('ilmar_arch_nudo_pasarela'), ('ilmar_arch_nudo_plaza', 1))
+
+    def inject(self, room_id, exits, **extra):
+        self.content.rooms[room_id] = {'id': room_id, 'name': room_id, 'region': 'ilmar', 'kind': 'wilderness', 'description': '', 'exits': exits, **extra}
+
+    def test_room_without_recovery_zone_takes_it_from_its_id(self):
+        self.inject('ilmar_arch_prueba_orilla', {'norte': 'ilmar_arch_isla_anclada'})
+        self.content.rooms['ilmar_arch_isla_anclada']['exits']['prueba'] = 'ilmar_arch_prueba_orilla'
+        self.assertEqual(self.content.recovery_zone('ilmar_arch_prueba_orilla'), 'ilmar_arch')
+        self.assertEqual(self.content.recovery_zone('ilmar_arr_coral'), 'ilmar_arr')
+        self.assertEqual(self.engine.nearest_settlement('ilmar_arch_prueba_orilla'), ('ilmar_arch_isla_anclada', 1))
+
+    def test_zone_without_refuge_falls_back_to_the_region_town_and_death_never_raises(self):
+        self.inject('ilmar_arr_coral', {'sur': 'ilmar_arr_poza'})
+        self.inject('ilmar_arr_poza', {'norte': 'ilmar_arr_coral'}, recovery_zone='ilmar_arr')
+        town = self.content.regions['ilmar']['settlement']
+        for location in ('ilmar_arr_coral', 'ilmar_arr_poza'):
+            with self.subTest(location=location):
+                self.state['location'] = location
+                self.state['combat'] = {'creature': 'cangrejo_ermitaño_colosal', 'profile': {}, 'hp': 1}
+                self.engine.death(self.char, self.world)
+                self.assertEqual(self.state['location'], town)
+                self.assertIsNone(self.state['combat'])
+        self.assertEqual(self.engine.nearest_settlement('ilmar_arr_coral'), (town, 0))
+
+    def test_content_rejects_a_declared_zone_without_safe_settlement(self):
+        self.content.validate_recovery_zones()
+        self.inject('ilmar_arr_poza', {}, recovery_zone='ilmar_arr')
+        with self.assertRaisesRegex(ValueError, 'ilmar_arr'):
+            self.content.validate_recovery_zones()
+        self.inject('ilmar_arr_refugio', {}, kind='settlement', safe=True)
+        self.content.validate_recovery_zones()
+
+    def test_don_casco_shows_progress_on_fall_and_retry_until_victory(self):
+        boss = 'cangrejo_ermitaño_colosal'
+        self.walk('ilmar_arch_nudo_vigia')
+        self.act('ilmar_isla_avistamientos')
+        self.walk('ilmar_arch_bajo_dunas')
+        self.act('examinar', 'huellas')
+        self.walk('ilmar_arch_bajo_restos')
+        self.act('ilmar_isla_restos_accion')
+        self.walk('ilmar_arch_nudo_mapas')
+        self.act('ilmar_isla_mapa_accion')
+        self.walk('ilmar_arch_errante_escotilla')
+        self.act('ilmar_misterio_cierre')
+        self.walk('ilmar_arch_errante_guarida')
+        self.engine.rng.random = lambda: 0
+        for attempt in range(5):
+            self.act('acercarse', boss)
+            self.act('combatir', boss)
+            profile = self.state['combat']['profile']
+            factor = 1 - .1 * min(3, attempt)
+            self.assertEqual((profile['hp'], profile['damage']), (round(430 * factor), round(24 * factor)))
+            if attempt:
+                self.assertTrue(any(f'{10 * min(3, attempt)}% menos' in e['text'] for e in self.state['events']))
+            if attempt == 4:
+                self.state['combat']['hp'] = 1
+            else:
+                self.state['hp'] = 1
+            self.act('atacar')
+            self.now += 4
+            self.engine.tick(self.char, self.world)
+            self.assertIsNone(self.state['combat'])
+            if attempt < 4:
+                self.assertEqual(self.state['location'], 'ilmar_arch_isla_anclada')
+                self.assertEqual(self.state['last_recovery']['distance'], 2)
+                self.assertTrue(any(e['text'].startswith(self.content.creatures[boss]['name']) and f'{10 * min(3, attempt + 1)}% menos' in e['text'] for e in self.state['events']))
+                self.act('mover', 'sur')
+                self.act('mover', 'sur')
+        self.assertIn('ilmar_don_casco_derrotado', self.state['flags'])
+        self.assertNotIn(boss, self.state['alivio'])
 
     def test_mystery_and_knot_riddle(self):
         self.now = 7 * 3600

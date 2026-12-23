@@ -7,7 +7,7 @@ export const specializationConfirmations={
  juramento_pronunciar:'Al pronunciarlo eliges para siempre ser Juramentado Heroico. Podrás reconsiderarlo una sola vez mediante otra misión. ¿Quieres hacer este juramento?'
 };
 export function rankStars(power){return '★'.repeat(Math.max(1,Math.min(3,Math.ceil(Number(power||0)/3))))+'☆'.repeat(Math.max(0,3-Math.ceil(Number(power||0)/3)));}
-export const regionNames={veyra:'Cuenca de Veyra',edran:'Llanos de Edran',hoshai:'Sierra de Hoshai',korven:'Pedrales de Korven',lethra:'Aguas de Lethra',nhal:'Bosque de Nhal',cumbres:'Cumbres Veladas',fronda:'Fronda Honda'};
+export const regionNames={veyra:'Cuenca de Veyra',edran:'Llanos de Edran',hoshai:'Sierra de Hoshai',korven:'Pedrales de Korven',lethra:'Aguas de Lethra',nhal:'Bosque de Nhal',cumbres:'Cumbres Veladas',fronda:'Fronda Honda',ilmar:'Archipiélago de las Mareas'};
 export const kindNames={WORLD:'Entorno',LOOK:'El lugar',LOCATION:'Lugar',ACTION:'Tu decisión',NPC:'Voz',DIALOGUE:'Conversación',TRACE:'Señal',DANGER:'Peligro',COMBAT:'Encuentro',DAMAGE:'Daño',DISCOVERY:'Descubrimiento',REWARD:'Progreso',MEMORY:'Recuerdo',INFO:'Información',ERROR:'Aviso',CHAT:'Conversación local'};
 export function events(value){return Array.isArray(value)?value.filter(event=>event&&typeof event.text==='string'&&event.text.trim()).map(event=>({kind:String(event.kind||'WORLD').toUpperCase(),text:event.text,id:event.id??null})):[];}
 export function actions(value){return Array.isArray(value)?value.filter(action=>action&&typeof action.id==='string'&&typeof action.label==='string').map(action=>({...action,disabled:Boolean(action.disabled)})):[];}
@@ -24,7 +24,7 @@ export class NarrativeJournal {
  consume(snapshot,explicit=false){
   if(!snapshot?.character||!snapshot?.room)return [];
   if(this.character!==snapshot.character.id){this.reset();this.character=snapshot.character.id;}
-  const scene=events(snapshot.scene),reply=events(snapshot.narrative),stamp=e=>e.kind+'\n'+e.text;
+  const scene=events(snapshot.scene),reply=events(snapshot.narrative),stamp=e=>(e.id??'')+e.kind+'\n'+e.text;
   if(!scene.length&&snapshot.room.description)scene.push({kind:'WORLD',text:snapshot.room.description});
   const current=new Set(scene.map(stamp)),moved=this.room!==snapshot.room.id,feedbackKey=JSON.stringify(reply.map(stamp));
   const additions=[];
@@ -60,7 +60,14 @@ export function orientationMap(value,current){
   if(routes.some(route=>route.from===position&&route.direction===exit.direction))continue;
   frontierSeen.add(exit.direction);frontiers.push({from:position,direction:exit.direction});
  }
- return {...map,routes,frontiers,current:position,legacy};
+ const paths=new Map();
+ for(const exit of list(value?.new_paths)){
+  if(!ids.has(exit?.from)||!directions.has(exit.direction))continue;
+  if(!paths.has(exit.from))paths.set(exit.from,[]);
+  paths.get(exit.from).push(exit.direction);
+ }
+ const nodes=map.nodes.map(n=>paths.has(n.id)?{...n,newDirections:paths.get(n.id)}:n);
+ return {...map,nodes,routes,frontiers,current:position,legacy};
 }
 export function knownRoute(map,from,to){
  const ids=new Set(list(map?.nodes).map(n=>n.id));if(!ids.has(from)||!ids.has(to))return null;

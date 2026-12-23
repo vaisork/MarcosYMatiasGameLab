@@ -8,7 +8,7 @@ class Content:
     def __init__(self, root):
         self.root = Path(root)
         self.data = {key:{} for key in TABLES}
-        self.fishing={};self.crafting_stations={}
+        self.fishing={};self.crafting_stations={};self.news=[]
         files = sorted((self.root/'regions').glob('*.json'))
         if (self.root/'world.json').is_file():
             files.insert(0,self.root/'world.json')
@@ -22,6 +22,7 @@ class Content:
                         raise ValueError(f'Duplicate conflicting {table}:{key} in {filename.name}')
                     self.data[table][key] = value
             if filename.name=='world.json':
+                self.news=document.get('news',[])
                 self.fishing=document.get('fishing',{})
                 self.crafting_stations=document.get('crafting_stations',{})
         for npc_id, npc in self.npcs.items():
@@ -99,6 +100,7 @@ class Content:
         for quest_id,quest in self.quests.items():
             if quest.get('accept_room') not in self.rooms or not set(quest.get('required_rooms',[])).issubset(self.rooms):raise ValueError(f'Invalid quest rooms {quest_id}')
         self.validate_quest_templates()
+        self.validate_recovery_zones()
         for recipe_id,recipe in self.recipes.items():
             if recipe.get('output') not in self.items or not 2<=len(recipe.get('materials',{}))<=3 or type(recipe.get('seals')) is not int or recipe['seals']<0:
                 raise ValueError(f'Invalid crafting recipe {recipe_id}')
@@ -117,6 +119,18 @@ class Content:
             fish=table.get('fish',[])
             if table.get('id')!=room_id or room_id not in self.rooms or not fish or any(entry.get('item') not in self.items or self.items[entry['item']].get('kind')!='material' for entry in fish):
                 raise ValueError(f'Invalid fishing table for {room_id}')
+
+    def recovery_zone(self, room_id):
+        """Zone where a fallen traveller wakes: declared, or the first two words of the room id."""
+        parts=room_id.split('_')
+        return self.rooms.get(room_id,{}).get('recovery_zone') or ('_'.join(parts[:2]) if len(parts)>2 else None)
+
+    def validate_recovery_zones(self):
+        """Every declared zone needs a safe settlement where the fallen can wake."""
+        refuges={self.recovery_zone(key) for key,room in self.rooms.items() if room.get('kind')=='settlement' and room.get('safe')}
+        for key,room in self.rooms.items():
+            if room.get('recovery_zone') and room['recovery_zone'] not in refuges:
+                raise ValueError(f"Recovery zone without a safe settlement: {room['recovery_zone']} ({key})")
 
     def __getattr__(self, key):
         if key in TABLES:

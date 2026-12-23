@@ -43,6 +43,32 @@ class ArchipelagoTests(unittest.TestCase):
      if gate.get('requires_tide') and gate['requires_tide']!=tide:continue
      if dest in IDS and dest not in seen:seen.add(dest);queue.append(dest)
    self.assertEqual(seen,set(IDS))
+ def test_examinations_arrivals_and_views_have_their_own_details(self):
+  details=set()
+  for rid in IDS:
+   room=self.content.rooms[rid]
+   self.go(rid)
+   for target in room['examine']:
+    text=self.engine.narrative(self.char,self.world,'examinar',target)[0]['text'].strip()
+    self.assertNotRegex(text,r'(?i)^observas\b', (rid,target))
+    self.assertNotIn(text.casefold(),room['description'].casefold(),(rid,target))
+    self.assertNotIn(text,details,(rid,target))
+    details.add(text)
+   for layer in ('brief','dawn','day','dusk','night','clear','rain','return'):
+    self.assertNotIn(room['description'].split('.')[0].casefold(),room[layer].casefold(),rid)
+   for direction,text in room['look'].items():
+    self.assertTrue(text.startswith(f'Hacia el {direction} '),rid)
+    destination=self.content.rooms[room['exits'][direction]]
+    self.assertNotIn(destination['name'].casefold(),text.casefold(),rid)
+  self.assertEqual(len(details),120)
+ def test_no_ilmar_room_examines_with_the_template_or_its_own_description(self):
+  for rid,room in self.content.rooms.items():
+   if not rid.startswith('ilmar_'):continue
+   for target,value in (room.get('examine') or {}).items():
+    text=(value if isinstance(value,str) else value['text']).strip()
+    self.assertNotRegex(text,r'(?i)^observas\b',(rid,target))
+    self.assertNotIn(text.casefold().rstrip('.'),room['description'].casefold(),(rid,target))
+
  def test_tide_command_shortcuts_push_and_exact_canto(self):
   self.state['location']=IDS[1];self.now=6*3600
   self.act('marea');self.assertIn('baja',self.state['events'][0]['text'])
@@ -56,7 +82,7 @@ class ArchipelagoTests(unittest.TestCase):
   self.assertIn('próxima bajamar',self.state['events'][0]['text'])
  def test_canto_error_is_free_and_success_records_hazaña(self):
   self.state['location']=IDS[12];before=self.state['hp'];self.act('ilmar_canto_error');self.assertEqual(before,self.state['hp']);self.assertNotIn('canto_de_marea',self.state['flags'])
-  self.act('ilmar_canto_alta');self.assertIn('canto_de_marea',self.state['flags']);self.assertEqual(len(ACHIEVEMENTS),65)
+  self.act('ilmar_canto_alta');self.assertIn('canto_de_marea',self.state['flags']);self.assertEqual(len(ACHIEVEMENTS),79)
  def test_boss_is_prepared_softened_and_written_to_world_legends(self):
   boss='cangrejo_ermitaño_colosal';self.go(IDS[34]);self.state['flags']=['ilmar_isla_vigilia','ilmar_isla_huellas','ilmar_isla_restos','ilmar_isla_mapa','ilmar_misterio_cerrado']
   self.assertIn(boss,m.LEGEND_BOSSES);self.assertEqual(m.PARTY_HP[boss],3.0);self.assertEqual(len(m.PROFILES[boss]['preparations']),4);self.assertEqual(len(m.PROFILES[boss]['desgaste']),4)

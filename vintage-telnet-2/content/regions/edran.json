@@ -3794,6 +3794,7 @@
       "home_room": "valdren_cobertizo",
       "description": "Bren escucha un carro mientras lo mueve. No acepta que alguien se coloque dentro de su giro para ayudarle a mirar.",
       "topics": {
+        "mar": "Mis carros llegan hasta Narevia. Allí, en el muelle de las cestas, la carga cambia las ruedas por remos. Sigue el canal hacia el sur y llegarás al mar de Ilmar.",
         "rueda": "Cruje cuando el carro avanza, no cuando para. Es la rueda izquierda: la cuña se sale como un dedo por fuera del aro. Si te manda Daro, dile eso: un dedo, lado izquierdo. Si quieres verlo, quédate fuera de la cuerda; yo muevo el carro despacio.",
         "carga": "Un carro vacío parece obedecer a cualquiera. Cargado de sacos, la rueda pisa distinto y el peso tira hacia la cuesta. Lo probamos primero en este patio para no descubrir el problema en medio del camino. Prefiero que una entrega salga tarde a que alguien se lastime intentando sujetarla.",
         "noticias": {

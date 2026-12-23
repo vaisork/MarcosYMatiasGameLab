@@ -62,7 +62,11 @@
         "traces": [
           "Una línea de espuma marca hasta dónde llegó la marea."
         ],
-        "empty": "Miras entre las tablas y las algas, pero ya no queda nada que guardar."
+        "empty": [
+          "Miras entre las algas, pero ya no queda nada que guardar.",
+          "Algo brilla a tus pies. Al acercarte, la burbuja revienta.",
+          "Solo encuentras un caracol con la casa a cuestas. La está usando."
+        ]
       }
     }
   },
@@ -1111,16 +1115,7 @@
       },
       "look": {
         "norte": "Al norte baja la cuesta hacia la playa de arena blanca del islote.",
-        "oeste": "Al oeste, entre las rocas, se abre una entrada oscura que solo aparece con la marea baja."
-      },
-      "exit_requirements": {
-        "oeste": {
-          "requires_time": [
-            "amanecer",
-            "atardecer"
-          ],
-          "text": "La cueva sólo se abre por la mañana o al atardecer."
-        }
+        "oeste": "Hacia el oeste, una cornisa seca se mete bajo las rocas. Las olas pasan por debajo."
       },
       "arrivals": {},
       "npcs": [],
@@ -1133,12 +1128,15 @@
       "name": "Cueva de la marea baja",
       "region": "ilmar",
       "kind": "wilderness",
-      "description": "Cuando el mar baja, aparece entre las rocas una boca oscura y húmeda: la cueva. Solo se puede entrar por la mañana o al atardecer. Las paredes brillan mojadas y pequeñas conchas se pegan a ellas como botones. Sientes un aire fresco que viene de adentro, con olor a piedra y agua. Un goteo suave hace eco lejos.",
+      "description": "Una cornisa de piedra bordea la boca de la cueva por encima de la marca más alta del mar. Las paredes brillan mojadas y pequeñas conchas se pegan a ellas como botones. Sientes un aire fresco que viene de adentro, con olor a piedra y agua. Un goteo suave hace eco lejos.",
+      "dawn": "La bajamar descubre una escalera de charcos. Por cada peldaño baja un cangrejo de lado.",
+      "dusk": "En la arena que deja la bajamar reluce una hilera de conchas. La última se levanta y se va andando.",
+      "focus": ["activity"],
       "day": "La luz entra por la boca de la cueva y dibuja ondas doradas en el techo mojado.",
       "night": "La entrada es una mancha negra; solo se oye el goteo y el mar que sube despacito afuera.",
       "return": "Vuelves a la entrada de la cueva, con su aire fresco, su goteo y sus conchitas brillantes.",
       "rain": "La lluvia cae como cortina afuera y adentro todo huele a piedra mojada y a refugio.",
-      "brief": "La boca de la cueva que aparece con la marea baja.",
+      "brief": "El sendero seco cruza la boca de la cueva por encima del agua.",
       "examine": {
         "conchas": "Pequeñísimas y pegadas a la roca. Si pasas el dedo con cuidado, sientes cada espiral como un caracolito en miniatura.",
         "roca": "Húmeda y fresca, con pequeñas estrellas de sal que brillan cuando la luz les pega.",
@@ -1691,19 +1689,20 @@
       "id": "ilmar_arch_bancal",
       "name": "Bancal de la entrada",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Arena blanca, palmas jóvenes y agua clara que cambia de verde a azul según la hondura. Desde aquí se distingue la cadena de islas. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, arena blanca, palmas jóvenes y agua clara que cambia de verde a azul según la hondura. Desde aquí se distingue la cadena de islas.",
-      "day": "El sol aclara los colores de bancal de la entrada y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de bancal de la entrada.",
-      "night": "Bajo las estrellas, bancal de la entrada se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de bancal de la entrada.",
-      "clear": "El cielo despejado deja ver el agua clara junto a bancal de la entrada.",
-      "return": "Regresas a bancal de la entrada y reconoces huellas, que sigue en su sitio.",
+      "description": "Arena blanca, palmas jóvenes y agua clara que cambia de verde a azul según la hondura. Desde aquí se distingue la cadena de islas.",
+      "dawn": "La primera franja de luz pinta de rosa la espuma.",
+      "day": "Un pez cruza del verde al azul y desaparece justo en la raya.",
+      "dusk": "Las islas del fondo se juntan en una silueta de dientes chuecos.",
+      "night": "Cada barca lleva su propia estrella colgada del mástil.",
+      "rain": "Los granos saltan al golpe de las gotas.",
+      "clear": "Distingues hasta las ondas del fondo arenoso.",
+      "return": "Ya sabes dónde cambia de color el agua. El pie se te hunde justo antes.",
       "examine": {
-        "huellas": "Observas huellas: arena blanca, palmas jóvenes y agua clara que cambia de verde a azul según la hondura.",
-        "palmas": "Observas palmas: arena blanca, palmas jóvenes y agua clara que cambia de verde a azul según la hondura.",
-        "cadena de islas": "Observas cadena de islas: arena blanca, palmas jóvenes y agua clara que cambia de verde a azul según la hondura."
+        "huellas": "Las pisadas van descalzas hasta la orilla. De vuelta traen suelas con dibujo de espiga. ¿Quién se pone los zapatos para nadar?",
+        "palmas": "Una palma recién nacida todavía lleva el coco partido por sombrero.",
+        "cadena de islas": "Si cierras un ojo, las islas parecen tocarse. Una vela diminuta se cuela por las rendijas."
       },
       "exits": {
         "este": "ilmar_arch_banco_largo",
@@ -1711,9 +1710,9 @@
         "oeste": "ilmar_ruta_borde"
       },
       "look": {
-        "este": "Hacia al este, el paso continúa hasta Banco largo.",
-        "sur": "Hacia al sur, el paso continúa hasta Fogón flotante.",
-        "oeste": "Hacia al oeste, el paso continúa hasta Borde del Archipiélago."
+        "este": "Hacia el este asoman hojas tumbadas a ras del agua.",
+        "sur": "Hacia el sur llega un olor a tortilla recién hecha.",
+        "oeste": "Hacia el oeste baila la última boya de la ruta."
       },
       "arrivals": {},
       "npcs": [
@@ -1724,7 +1723,7 @@
         {
           "id": "ilmar_intentar_arrecife",
           "label": "Preguntar por el paso hacia los pilares",
-          "text": "el agua aquí es honda; hace falta la campana de aliento y un guía que conozca los pilares",
+          "text": "El agua aquí es honda. Hace falta la campana de aliento y un guía que conozca los pilares.",
           "forbids_flags": [
             "ilmar_zona3_abierta"
           ]
@@ -1732,7 +1731,7 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "Arena blanca, palmas jóvenes y agua clara que cambia de verde a azul según la hondura. Desde aquí se distingue la cadena de islas.",
+      "brief": "Una franja de arena blanca entre canales verdes y azules.",
       "hallazgos": [
         {
           "item": "perla_marea",
@@ -1751,19 +1750,20 @@
       "id": "ilmar_arch_banco_largo",
       "name": "Banco largo",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Una lengua de arena une dos islas. Con el agua alta solo asoman las puntas de unas palmas caídas. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, una lengua de arena une dos islas. Con el agua alta solo asoman las puntas de unas palmas caídas.",
-      "day": "El sol aclara los colores de banco largo y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de banco largo.",
-      "night": "Bajo las estrellas, banco largo se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de banco largo.",
-      "clear": "El cielo despejado deja ver el agua clara junto a banco largo.",
-      "return": "Regresas a banco largo y reconoces arena, que sigue en su sitio.",
+      "description": "Una lengua de arena une dos islas. Con el agua alta solo asoman las puntas de unas palmas caídas.",
+      "dawn": "El agua se retira y deja una cresta de arena recién peinada.",
+      "day": "Las puntas de las hojas hacen cosquillas a la panza de una barca.",
+      "dusk": "La franja de arena crece desde las dos orillas hasta que las puntas se besan.",
+      "night": "Por encima del banco nadan peces donde antes cabían pisadas.",
+      "rain": "Las gotas repiquetean sobre las hojas caídas.",
+      "clear": "Se distingue una línea pálida entre los canales.",
+      "return": "La palma torcida sigue apuntando a mitad del cruce.",
       "examine": {
-        "arena": "Observas arena: una lengua de arena une dos islas.",
-        "palmas caídas": "Observas palmas caídas: una lengua de arena une dos islas.",
-        "paso entre islas": "Observas paso entre islas: una lengua de arena une dos islas."
+        "arena": "La arena chirría al apretarla entre los dedos. Hay trocitos de concha tan finos como harina.",
+        "palmas caídas": "De un tronco tendido salen raíces nuevas. La palma se ha puesto cómoda de lado.",
+        "paso entre islas": "Dos hileras de piedras blancas señalan los bordes del camino. Entre ellas cabe una carretilla, si la empuja alguien con buena puntería."
       },
       "exits": {
         "oeste": "ilmar_arch_bancal",
@@ -1771,9 +1771,9 @@
         "sur": "ilmar_arch_nudo_mapas"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Bancal de la entrada.",
-        "este": "Hacia al este, el paso continúa hasta Poza de las estrellas.",
-        "sur": "Hacia al sur, el paso continúa hasta Casa de los mapas de corriente."
+        "oeste": "Hacia el oeste las palmitas se enderezan en la arena blanca.",
+        "este": "Hacia el este relucen manchas de colores en un hueco de la roca.",
+        "sur": "Hacia el sur varios cabos se pierden por una ventana."
       },
       "arrivals": {},
       "npcs": [
@@ -1783,7 +1783,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Una lengua de arena une dos islas. Con el agua alta solo asoman las puntas de unas palmas caídas.",
+      "brief": "Las copas de las palmas marcan la línea del banco.",
       "tide_low": true,
       "safe_tide_room": "ilmar_arch_bancal",
       "states": [
@@ -1812,19 +1812,20 @@
       "id": "ilmar_arch_poza_estrellas",
       "name": "Poza de las estrellas",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Una charca amplia guarda estrellas de mar de colores; varios cangrejos pequeños caminan en fila. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, una charca amplia guarda estrellas de mar de colores; varios cangrejos pequeños caminan en fila.",
-      "day": "El sol aclara los colores de poza de las estrellas y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de poza de las estrellas.",
-      "night": "Bajo las estrellas, poza de las estrellas se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de poza de las estrellas.",
-      "clear": "El cielo despejado deja ver el agua clara junto a poza de las estrellas.",
-      "return": "Regresas a poza de las estrellas y reconoces estrellas, que sigue en su sitio.",
+      "description": "Una charca amplia guarda estrellas de mar de colores. Varios cangrejos pequeños caminan en fila.",
+      "dawn": "Una estrella violeta se despega de su sombra.",
+      "day": "Los cangrejitos rodean una burbuja con muchísimo respeto.",
+      "dusk": "La poza se pone roja antes que el cielo.",
+      "night": "Hay estrellas arriba, estrellas abajo y algunas que tienen patas de más.",
+      "rain": "Por un instante cada gota encierra una estrella en un círculo.",
+      "clear": "El fondo parece tan cerca que engaña al dedo.",
+      "return": "La fila de cangrejos ha cambiado de guía. Sigue dando vueltas.",
       "examine": {
-        "estrellas": "Observas estrellas: una charca amplia guarda estrellas de mar de colores; varios cangrejos pequeños caminan en fila.",
-        "cangrejos": "Observas cangrejos: una charca amplia guarda estrellas de mar de colores; varios cangrejos pequeños caminan en fila.",
-        "charca": "Observas charca: una charca amplia guarda estrellas de mar de colores; varios cangrejos pequeños caminan en fila."
+        "estrellas": "Una estrella naranja parece quieta. Mira la piedrita junto a su brazo. Ahora la piedrita está debajo.",
+        "cangrejos": "El último cangrejo lleva una hoja en alto. Cuando la fila da vuelta, la hoja avisa antes que él.",
+        "charca": "En el borde hay un canal diminuto. Cada ola trae agua nueva y a veces un pasajero con aletas."
       },
       "exits": {
         "oeste": "ilmar_arch_banco_largo",
@@ -1832,9 +1833,9 @@
         "sur": "ilmar_arch_nudo_conchas"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Banco largo.",
-        "este": "Hacia al este, el paso continúa hasta Poste Mayor de las mareas.",
-        "sur": "Hacia al sur, el paso continúa hasta Taller de conchas."
+        "oeste": "Hacia el oeste flotan hojas en una raya de agua clara.",
+        "este": "Hacia el este sobresale un tronco con muchas muescas.",
+        "sur": "Hacia el sur se oye el roce de algo que pulen."
       },
       "arrivals": {},
       "npcs": [],
@@ -1842,52 +1843,52 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Una charca amplia guarda estrellas de mar de colores; varios cangrejos pequeños caminan en fila.",
+      "brief": "Un cuenco de roca lleno de estrellas de mar.",
       "wildlife_pool": [
         {
           "creature": "cangrejo_cocos",
-          "text": "Cangrejo de los cocos deja señales cerca de poza de las estrellas.",
+          "text": "Un Cangrejo de los cocos arrastra media cáscara como si fuera un trineo.",
           "level": 33,
           "requires_tide": "baja"
         },
         {
           "creature": "cangrejera_arena",
-          "text": "Cangrejera de arena deja señales cerca de poza de las estrellas.",
+          "text": "La Cangrejera de arena pasa en tropel. Detrás queda un bordado de puntitos.",
           "level": 33,
           "requires_tide": "baja"
         },
         {
           "creature": "tortuga_mordedora_bajo",
-          "text": "Tortuga mordedora del bajo deja señales cerca de poza de las estrellas.",
+          "text": "La Tortuga mordedora del bajo asoma la cabeza y hace chasquear el pico.",
           "level": 35,
           "requires_tide": "baja"
         },
         {
           "creature": "almeja_labios_azules",
-          "text": "Almeja gigante de labios azules deja señales cerca de poza de las estrellas.",
+          "text": "Una línea de azul intenso delata a la Almeja gigante de labios azules.",
           "level": 36,
           "requires_tide": "baja"
         },
         {
           "creature": "gavioton_palmas",
-          "text": "Gaviotón de las palmas deja señales cerca de poza de las estrellas.",
+          "text": "Un Gaviotón de las palmas vuela tan bajo que las puntas de las alas rozan el agua.",
           "level": 36
         },
         {
           "creature": "pez_globo_marea",
-          "text": "Pez globo de marea deja señales cerca de poza de las estrellas.",
+          "text": "El Pez globo de marea se infla hasta que sus aletas parecen demasiado pequeñas.",
           "level": 34,
           "requires_tide": "pleamar"
         },
         {
           "creature": "barracuda_plateada",
-          "text": "Barracuda plateada deja señales cerca de poza de las estrellas.",
+          "text": "Un destello largo y veloz anuncia a la Barracuda plateada.",
           "level": 35,
           "requires_tide": "pleamar"
         },
         {
           "creature": "pulpo_poza",
-          "text": "Pulpo de poza deja señales cerca de poza de las estrellas.",
+          "text": "Un brazo del Pulpo de poza tantea el fondo mientras los demás imitan una piedra.",
           "level": 34,
           "requires_tide": "pleamar"
         }
@@ -1899,19 +1900,20 @@
       "id": "ilmar_arch_poste_mayor",
       "name": "Poste Mayor de las mareas",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Un tronco altísimo lleva marcas talladas por muchas generaciones. Una raya nueva aparece por debajo de todas. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, un tronco altísimo lleva marcas talladas por muchas generaciones. Una raya nueva aparece por debajo de todas.",
-      "day": "El sol aclara los colores de poste mayor de las mareas y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de poste mayor de las mareas.",
-      "night": "Bajo las estrellas, poste mayor de las mareas se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de poste mayor de las mareas.",
-      "clear": "El cielo despejado deja ver el agua clara junto a poste mayor de las mareas.",
-      "return": "Regresas a poste mayor de las mareas y reconoces marcas, que sigue en su sitio.",
+      "description": "Un tronco altísimo lleva marcas talladas por muchas generaciones. Una raya nueva aparece por debajo de todas.",
+      "dawn": "El agua descubre la última marca, todavía húmeda.",
+      "day": "Una sombra larga sirve de camino a las hormigas.",
+      "dusk": "La bajamar deja al pie del poste una pulsera de espuma.",
+      "night": "Una tira blanca atada arriba permite encontrarlo a oscuras.",
+      "rain": "El agua corre por las muescas y cae a chorritos por los extremos.",
+      "clear": "Desde abajo se ve el nudo de la punta.",
+      "return": "Buscas la raya más baja con la vista. Esta vez ya sabes dónde agacharte.",
       "examine": {
-        "marcas": "Observas marcas: un tronco altísimo lleva marcas talladas por muchas generaciones.",
-        "raya nueva": "Observas raya nueva: un tronco altísimo lleva marcas talladas por muchas generaciones.",
-        "madera": "Observas madera: un tronco altísimo lleva marcas talladas por muchas generaciones."
+        "marcas": "Las muescas viejas son anchas como sonrisas. En una todavía cabe la punta del cuchillo que la empezó.",
+        "raya nueva": "Es la más baja de todas. La madera del corte sigue clara y una astilla se enrosca como una viruta de canela.",
+        "madera": "Por el lado del viento la sal ha blanqueado el tronco. Por el otro se leen iniciales de manos grandes y pequeñas."
       },
       "exits": {
         "oeste": "ilmar_arch_poza_estrellas",
@@ -1919,9 +1921,9 @@
         "sur": "ilmar_arch_nudo_tortugas"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Poza de las estrellas.",
-        "este": "Hacia al este, el paso continúa hasta Arrecife somero.",
-        "sur": "Hacia al sur, el paso continúa hasta Corral de las tortugas."
+        "oeste": "Hacia el oeste la roca recoge agua en una poza.",
+        "este": "Hacia el este se ven rayas que nadan entre ramas de coral.",
+        "sur": "Hacia el sur una cerca baja se mece entre boyas."
       },
       "arrivals": {},
       "npcs": [],
@@ -1929,7 +1931,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Un tronco altísimo lleva marcas talladas por muchas generaciones. Una raya nueva aparece por debajo de todas.",
+      "brief": "Un tronco rayado mide el vaivén del mar.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -1937,19 +1939,20 @@
       "id": "ilmar_arch_arrecife_somero",
       "name": "Arrecife somero",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Corales bajos y peces de rayas llenan el agua transparente; los pasos piden cuidado y paciencia. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, corales bajos y peces de rayas llenan el agua transparente; los pasos piden cuidado y paciencia.",
-      "day": "El sol aclara los colores de arrecife somero y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de arrecife somero.",
-      "night": "Bajo las estrellas, arrecife somero se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de arrecife somero.",
-      "clear": "El cielo despejado deja ver el agua clara junto a arrecife somero.",
-      "return": "Regresas a arrecife somero y reconoces corales, que sigue en su sitio.",
+      "description": "Corales bajos y peces de rayas llenan el agua transparente. Los pasos piden cuidado y paciencia.",
+      "dawn": "Las primeras aletas salen de las cuevitas del arrecife.",
+      "day": "Los reflejos hacen correr una red de luz sobre el fondo.",
+      "dusk": "Un pez busca su hueco para dormir. Ya tiene vecino.",
+      "night": "Con las rayas a oscuras, delatan a los peces sus coletazos.",
+      "rain": "La superficie se arruga y los corales parecen bailar.",
+      "clear": "Hasta la sombra de una aleta tiene bordes nítidos.",
+      "return": "Reconoces la curva por el coral en forma de oreja.",
       "examine": {
-        "corales": "Observas corales: corales bajos y peces de rayas llenan el agua transparente; los pasos piden cuidado y paciencia.",
-        "peces de rayas": "Observas peces de rayas: corales bajos y peces de rayas llenan el agua transparente; los pasos piden cuidado y paciencia.",
-        "huellas": "Observas huellas: corales bajos y peces de rayas llenan el agua transparente; los pasos piden cuidado y paciencia."
+        "corales": "Las puntitas de una rama se abren en flores minúsculas. Una recoge los pétalos al pasar un pez.",
+        "peces de rayas": "De frente son casi invisibles. Dan media vuelta y de pronto el agua tiene barrotes amarillos.",
+        "huellas": "Las pisadas se estrechan donde crece el coral. Alguien pasó de puntitas para no pisar ni una rama."
       },
       "exits": {
         "oeste": "ilmar_arch_poste_mayor",
@@ -1957,9 +1960,9 @@
         "sur": "ilmar_arch_nudo_canto"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Poste Mayor de las mareas.",
-        "este": "Hacia al este, el paso continúa hasta Muelle flotante.",
-        "sur": "Hacia al sur, el paso continúa hasta Cubierta del canto."
+        "oeste": "Hacia el oeste un poste se alza sobre la espuma.",
+        "este": "Hacia el este chocan troncos atados lado a lado.",
+        "sur": "Hacia el sur las voces marcan el ritmo de los remos."
       },
       "arrivals": {},
       "npcs": [],
@@ -1967,29 +1970,29 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Corales bajos y peces de rayas llenan el agua transparente; los pasos piden cuidado y paciencia.",
+      "brief": "Un pasillo de arena serpentea entre corales bajos.",
       "wildlife_pool": [
         {
           "creature": "pez_globo_marea",
-          "text": "Pez globo de marea deja señales cerca de arrecife somero.",
+          "text": "El Pez globo de marea se infla hasta que sus aletas parecen demasiado pequeñas.",
           "level": 34,
           "requires_tide": "pleamar"
         },
         {
           "creature": "barracuda_plateada",
-          "text": "Barracuda plateada deja señales cerca de arrecife somero.",
+          "text": "Un destello largo y veloz anuncia a la Barracuda plateada.",
           "level": 35,
           "requires_tide": "pleamar"
         },
         {
           "creature": "pulpo_poza",
-          "text": "Pulpo de poza deja señales cerca de arrecife somero.",
+          "text": "Un brazo del Pulpo de poza tantea el fondo mientras los demás imitan una piedra.",
           "level": 34,
           "requires_tide": "pleamar"
         },
         {
           "creature": "gavioton_palmas",
-          "text": "Gaviotón de las palmas deja señales cerca de arrecife somero.",
+          "text": "Un Gaviotón de las palmas vuela tan bajo que las puntas de las alas rozan el agua.",
           "level": 36
         }
       ],
@@ -2000,19 +2003,20 @@
       "id": "ilmar_arch_muelle_flotante",
       "name": "Muelle flotante",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Una plataforma de troncos atados sube y baja con el agua. Aquí descansan las barcas de la zona. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, una plataforma de troncos atados sube y baja con el agua. Aquí descansan las barcas de la zona.",
-      "day": "El sol aclara los colores de muelle flotante y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de muelle flotante.",
-      "night": "Bajo las estrellas, muelle flotante se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de muelle flotante.",
-      "clear": "El cielo despejado deja ver el agua clara junto a muelle flotante.",
-      "return": "Regresas a muelle flotante y reconoces cuerdas, que sigue en su sitio.",
+      "description": "Una plataforma de troncos atados sube y baja con el agua. Aquí descansan las barcas de la zona.",
+      "dawn": "Las barcas descansan tan abajo que se ven las barrigas de los troncos.",
+      "day": "Una ola levanta el piso justo cuando vas a dar un paso.",
+      "dusk": "Los remos vuelven mojados y se cuelgan de dos en dos.",
+      "night": "Una amarra tensa zumba al pasar la brisa.",
+      "rain": "La madera mojada huele a corteza recién abierta.",
+      "clear": "Se ven pececitos entre los troncos.",
+      "return": "Esta vez doblas las rodillas antes de que el muelle dé su saltito.",
       "examine": {
-        "cuerdas": "Observas cuerdas: una plataforma de troncos atados sube y baja con el agua.",
-        "barcas": "Observas barcas: una plataforma de troncos atados sube y baja con el agua.",
-        "nudo": "Observas nudo: una plataforma de troncos atados sube y baja con el agua."
+        "cuerdas": "Cada cuerda lleva un trozo de cuero justo donde roza la madera. Hasta las cuerdas necesitan zapatos.",
+        "barcas": "En el fondo de la barca prestada hay una cuchara de madera enorme. Para sacar agua, aclara un dibujo. Qué alivio.",
+        "nudo": "El lazo corre por el poste sin soltarse. En la Escuela de nudos enseñan a dejarle juego para que la barca suba con la marea."
       },
       "exits": {
         "oeste": "ilmar_arch_arrecife_somero",
@@ -2020,9 +2024,9 @@
         "sur": "ilmar_arch_isla_anclada"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Arrecife somero.",
-        "este": "Hacia al este, el paso continúa hasta Pasarela del Nudo Errante.",
-        "sur": "Hacia al sur, el paso continúa hasta Isla Anclada."
+        "oeste": "Hacia el oeste el fondo se llena de ramas de colores.",
+        "este": "Hacia el este empiezan las tablas pintadas.",
+        "sur": "Hacia el sur una barca prestada apunta a las casas sobre el agua."
       },
       "arrivals": {},
       "npcs": [],
@@ -2040,13 +2044,13 @@
       ],
       "search": null,
       "safe": true,
-      "brief": "Una plataforma de troncos atados sube y baja con el agua. Aquí descansan las barcas de la zona.",
+      "brief": "Los troncos del muelle acompañan la subida del agua.",
       "exit_requirements": {
         "sur": {
           "requires_flags": [
-            "nudo_de_marea"
+            "ilmar_nudo_de_marea"
           ],
-          "text": "El nudo de marea deja lista la barca prestada."
+          "text": "Necesitas el nudo de marea. Lo enseñan en la Escuela de nudos."
         }
       },
       "one_way_exits": []
@@ -2055,19 +2059,20 @@
       "id": "ilmar_arch_nudo_pasarela",
       "name": "Pasarela del Nudo Errante",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Las tablas de la pasarela llevan pintados los nombres de las islas donde vivió cada familia. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, las tablas de la pasarela llevan pintados los nombres de las islas donde vivió cada familia.",
-      "day": "El sol aclara los colores de pasarela del nudo errante y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de pasarela del nudo errante.",
-      "night": "Bajo las estrellas, pasarela del nudo errante se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de pasarela del nudo errante.",
-      "clear": "El cielo despejado deja ver el agua clara junto a pasarela del nudo errante.",
-      "return": "Regresas a pasarela del nudo errante y reconoces nombres pintados, que sigue en su sitio.",
+      "description": "Las tablas de la pasarela llevan pintados los nombres de las islas donde vivió cada familia.",
+      "dawn": "Una brocha añade la última curva a una letra azul.",
+      "day": "Niños descalzos saltan de isla en isla sin salir de la pasarela.",
+      "dusk": "El barniz fresco atrapa la luz del cielo.",
+      "night": "Se puede seguir el camino por el crujido de las tablas.",
+      "rain": "El agua aviva los nombres más viejos.",
+      "clear": "Debajo del azul se distinguen hasta las pinceladas verdes.",
+      "return": "Te acuerdas de la tabla que se hunde un poquito al pisar.",
       "examine": {
-        "nombres pintados": "Observas nombres pintados: las tablas de la pasarela llevan pintados los nombres de las islas donde vivió cada familia.",
-        "tablas": "Observas tablas: las tablas de la pasarela llevan pintados los nombres de las islas donde vivió cada familia.",
-        "vela": "Observas vela: las tablas de la pasarela llevan pintados los nombres de las islas donde vivió cada familia."
+        "nombres pintados": "Bajo un nombre azul asoma otro verde. Hay una familia que se ha mudado tantas veces que ya escribe en el canto de la tabla.",
+        "tablas": "Una tabla lleva dos huellas de pie pintadas al revés. Son para leer los nombres de regreso.",
+        "vela": "En una esquina han cosido un bolsillo. Guarda el pincel y una buena cantidad de arena."
       },
       "exits": {
         "oeste": "ilmar_arch_muelle_flotante",
@@ -2075,9 +2080,9 @@
         "sur": "ilmar_arch_nudo_vigia"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Muelle flotante.",
-        "este": "Hacia al este, el paso continúa hasta Plaza de velas.",
-        "sur": "Hacia al sur, el paso continúa hasta Cofa del vigía."
+        "oeste": "Hacia el oeste se balancean unas barcas sin vela.",
+        "este": "Hacia el este se hinchan grandes paños de colores.",
+        "sur": "Hacia el sur una escala de cuerda sube por un mástil."
       },
       "arrivals": {},
       "npcs": [
@@ -2087,7 +2092,7 @@
         {
           "creature": "almeja_labios_azules",
           "level": 36,
-          "text": "Hay señales frescas de almeja gigante de labios azules cerca.",
+          "text": "La Almeja gigante de labios azules cierra sus valvas bajo una tabla.",
           "persistent_trace": false,
           "requires_tide": "baja"
         }
@@ -2095,7 +2100,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Las tablas de la pasarela llevan pintados los nombres de las islas donde vivió cada familia.",
+      "brief": "Una pasarela pintada cuenta los viajes del Nudo Errante.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2103,27 +2108,28 @@
       "id": "ilmar_arch_nudo_plaza",
       "name": "Plaza de velas",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "settlement",
-      "description": "Las velas se secan como banderas junto al tablón de encargos y las puertas abiertas de las barcas-casa. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, las velas se secan como banderas junto al tablón de encargos y las puertas abiertas de las barcas-casa.",
-      "day": "El sol aclara los colores de plaza de velas y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de plaza de velas.",
-      "night": "Bajo las estrellas, plaza de velas se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de plaza de velas.",
-      "clear": "El cielo despejado deja ver el agua clara junto a plaza de velas.",
-      "return": "Regresas a plaza de velas y reconoces tablón, que sigue en su sitio.",
+      "description": "Las velas se secan como banderas junto al tablón de encargos y las puertas abiertas de las barcas-casa.",
+      "dawn": "Las primeras velas gotean en fila sobre las tablas.",
+      "day": "Un remolino de viento esconde media plaza detrás de una vela.",
+      "dusk": "Dos vecinos doblan un paño enorme. Cada uno da un paso y acaban nariz con nariz.",
+      "night": "Entre dos velas se recorta la sombra de alguien que cuenta un cuento con las manos.",
+      "rain": "Los tendederos se convierten en techos improvisados.",
+      "clear": "El viento estira la ropa de punta a punta.",
+      "return": "Ya puedes cruzar por debajo de la vela amarilla sin despeinarte.",
       "examine": {
-        "tablón": "Observas tablón: las velas se secan como banderas junto al tablón de encargos y las puertas abiertas de las barcas-casa.",
-        "banderas": "Observas banderas: las velas se secan como banderas junto al tablón de encargos y las puertas abiertas de las barcas-casa.",
-        "cuerda": "Observas cuerda: las velas se secan como banderas junto al tablón de encargos y las puertas abiertas de las barcas-casa."
+        "tablón": "Hay papelitos prendidos con espinas de pescado. En uno piden ayuda para encontrar un sombrero. El sombrero cuelga del otro lado.",
+        "banderas": "Una bandera tiene parches de todas las demás. Cuando ondea, parece que saluda el pueblo entero.",
+        "cuerda": "La cuerda del tendedero pasa por una rueda. Hasta el más bajito puede izar la vela más grande."
       },
       "exits": {
         "oeste": "ilmar_arch_nudo_pasarela",
         "sur": "ilmar_arch_nudo_popa"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Pasarela del Nudo Errante.",
-        "sur": "Hacia al sur, el paso continúa hasta Popa de los viejos."
+        "oeste": "Hacia el oeste corren nombres de colores bajo los pies.",
+        "sur": "Hacia el sur cuelgan redes a medio remendar."
       },
       "arrivals": {},
       "npcs": [
@@ -2133,14 +2139,14 @@
         {
           "creature": "gavioton_palmas",
           "level": 36,
-          "text": "Hay señales frescas de gaviotón de las palmas cerca.",
+          "text": "Un Gaviotón de las palmas ha elegido la vela más limpia para sentarse.",
           "persistent_trace": false
         }
       ],
       "actions": [],
       "search": null,
       "safe": true,
-      "brief": "Las velas se secan como banderas junto al tablón de encargos y las puertas abiertas de las barcas-casa.",
+      "brief": "Entre velas tendidas queda libre el centro de la plaza.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2148,19 +2154,20 @@
       "id": "ilmar_arch_nudo_fogon",
       "name": "Fogón flotante",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "interior",
-      "description": "Una balsa de piedra sostiene el fogón; huele a tortillas de alga y pescado a la brasa. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, una balsa de piedra sostiene el fogón; huele a tortillas de alga y pescado a la brasa.",
-      "day": "El sol aclara los colores de fogón flotante y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de fogón flotante.",
-      "night": "Bajo las estrellas, fogón flotante se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de fogón flotante.",
-      "clear": "El cielo despejado deja ver el agua clara junto a fogón flotante.",
-      "return": "Regresas a fogón flotante y reconoces fogón, que sigue en su sitio.",
+      "description": "Una balsa de piedra sostiene el fogón. Huele a tortillas de alga y pescado a la brasa.",
+      "dawn": "Alguien aviva las brasas con una hoja de palma.",
+      "day": "La primera tortilla que se tuesta por una orilla pasa a llamarse «la del cocinero».",
+      "dusk": "Una cucharada de caldo basta para empañar todos los lentes de la mesa.",
+      "night": "Las brasas dibujan una boca roja en la piedra.",
+      "rain": "La lluvia sisea donde termina el alero caliente.",
+      "clear": "El humo sube derecho hasta perderse.",
+      "return": "El olor te dice qué hay de comer antes de que veas el fuego.",
       "examine": {
-        "fogón": "Observas fogón: una balsa de piedra sostiene el fogón; huele a tortillas de alga y pescado a la brasa.",
-        "tortillas": "Observas tortillas: una balsa de piedra sostiene el fogón; huele a tortillas de alga y pescado a la brasa.",
-        "cesta": "Observas cesta: una balsa de piedra sostiene el fogón; huele a tortillas de alga y pescado a la brasa."
+        "fogón": "Las piedras encajan en un marco de madera. Una pestaña de barro ataja las brasas cuando se inclina la balsa.",
+        "tortillas": "Una tortilla de alga se infla como un cachete. La cocinera le da una palmadita y sale un suspiro de vapor.",
+        "cesta": "La tapa está trenzada con juncos. Un pez de mimbre en el asa avisa de lo que hay dentro."
       },
       "exits": {
         "este": "ilmar_arch_nudo_mapas",
@@ -2168,9 +2175,9 @@
         "sur": "ilmar_arch_isla_palmas"
       },
       "look": {
-        "este": "Hacia al este, el paso continúa hasta Casa de los mapas de corriente.",
-        "norte": "Hacia al norte, el paso continúa hasta Bancal de la entrada.",
-        "sur": "Hacia al sur, el paso continúa hasta Isla de las palmas."
+        "este": "Hacia el este una puerta enmarca un enredo de cuerdas.",
+        "norte": "Hacia el norte la arena blanca llega al borde de la balsa.",
+        "sur": "Hacia el sur caen cocos con un golpe sordo."
       },
       "arrivals": {},
       "npcs": [],
@@ -2178,7 +2185,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Una balsa de piedra sostiene el fogón; huele a tortillas de alga y pescado a la brasa.",
+      "brief": "Una balsa lleva el fuego y el olor a pescado asado.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2186,19 +2193,20 @@
       "id": "ilmar_arch_nudo_mapas",
       "name": "Casa de los mapas de corriente",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "interior",
-      "description": "Cuerdas con nudos dibujan corrientes sobre las paredes. Oleana compara aquí sus mapas. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, cuerdas con nudos dibujan corrientes sobre las paredes. Oleana compara aquí sus mapas.",
-      "day": "El sol aclara los colores de casa de los mapas de corriente y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de casa de los mapas de corriente.",
-      "night": "Bajo las estrellas, casa de los mapas de corriente se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de casa de los mapas de corriente.",
-      "clear": "El cielo despejado deja ver el agua clara junto a casa de los mapas de corriente.",
-      "return": "Regresas a casa de los mapas de corriente y reconoces mapa, que sigue en su sitio.",
+      "description": "Cuerdas con nudos dibujan corrientes sobre las paredes. Oleana compara aquí sus mapas.",
+      "dawn": "Una punta de cordel se tiñe en un tazón de añil.",
+      "day": "Por la ventana se cuela una brisa que pone todo el mapa en movimiento.",
+      "dusk": "Las sombras de los hilos dibujan otro archipiélago en el suelo.",
+      "night": "Una lámpara de aceite ilumina la parte más enredada del mar.",
+      "rain": "El aire húmedo tensa las cuerdas.",
+      "clear": "La luz atraviesa los aros y deja lunares en la pared.",
+      "return": "Vuelves a encontrar el aro suelto entre tanto nudo.",
       "examine": {
-        "mapa": "Observas mapa: cuerdas con nudos dibujan corrientes sobre las paredes.",
-        "nudos": "Observas nudos: cuerdas con nudos dibujan corrientes sobre las paredes.",
-        "corriente": "Observas corriente: cuerdas con nudos dibujan corrientes sobre las paredes."
+        "mapa": "Un aro de madera rodea cada isla. Hay uno suelto, con la cuerda demasiado larga para quedarse en un solo lugar.",
+        "nudos": "Donde los nudos se aprietan, las barcas de juguete del mapa llevan las velas recogidas.",
+        "corriente": "Una hebra azul da la vuelta completa a los bajos. Puedes seguirla con el dedo hasta tocarte el pulgar."
       },
       "exits": {
         "oeste": "ilmar_arch_nudo_fogon",
@@ -2207,10 +2215,10 @@
         "sur": "ilmar_arch_isla_manantial"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Fogón flotante.",
-        "este": "Hacia al este, el paso continúa hasta Taller de conchas.",
-        "norte": "Hacia al norte, el paso continúa hasta Banco largo.",
-        "sur": "Hacia al sur, el paso continúa hasta Manantial dulce."
+        "oeste": "Hacia el oeste llega un chasquido de brasas.",
+        "este": "Hacia el este brilla una mesa llena de conchas.",
+        "norte": "Hacia el norte se alarga una franja pálida entre las olas.",
+        "sur": "Hacia el sur se oye llenar un cántaro."
       },
       "arrivals": {},
       "npcs": [
@@ -2237,7 +2245,7 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "Cuerdas con nudos dibujan corrientes sobre las paredes. Oleana compara aquí sus mapas.",
+      "brief": "Las corrientes se dibujan con cuerdas en las paredes.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2245,19 +2253,20 @@
       "id": "ilmar_arch_nudo_conchas",
       "name": "Taller de conchas",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "interior",
-      "description": "Conchas pulidas esperan convertirse en silbatos, botones y cucharas de bordes suaves. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, conchas pulidas esperan convertirse en silbatos, botones y cucharas de bordes suaves.",
-      "day": "El sol aclara los colores de taller de conchas y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de taller de conchas.",
-      "night": "Bajo las estrellas, taller de conchas se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de taller de conchas.",
-      "clear": "El cielo despejado deja ver el agua clara junto a taller de conchas.",
-      "return": "Regresas a taller de conchas y reconoces conchas, que sigue en su sitio.",
+      "description": "Conchas pulidas esperan convertirse en silbatos, botones y cucharas de bordes suaves.",
+      "dawn": "Una mano escoge conchas del color de la leche.",
+      "day": "Ferro sopla una concha por el lado equivocado y se llena de polvo la nariz.",
+      "dusk": "La última cuchara refleja un sol pequeñito.",
+      "night": "En un estante reluce una hilera de botones de nácar.",
+      "rain": "El polvo mojado deja huellas blancas de dedos en la mesa.",
+      "clear": "Los bordes pulidos devuelven destellos al techo.",
+      "return": "El silbato pequeño sigue dando la nota más grave.",
       "examine": {
-        "conchas": "Observas conchas: conchas pulidas esperan convertirse en silbatos, botones y cucharas de bordes suaves.",
-        "silbato": "Observas silbato: conchas pulidas esperan convertirse en silbatos, botones y cucharas de bordes suaves.",
-        "cucharas": "Observas cucharas: conchas pulidas esperan convertirse en silbatos, botones y cucharas de bordes suaves."
+        "conchas": "De la parte lisa sacan botones. La orilla con ondas acaba de peine y el resto, molido, da brillo a la siguiente concha.",
+        "silbato": "Tiene un agujerito para el pulgar. Tapado, llama como una gaviota adulta. Destapado, como su pollito con hambre.",
+        "cucharas": "Cada mango se curva para colgarse del borde del plato. En una balsa, la sopa persigue a la cuchara."
       },
       "exits": {
         "oeste": "ilmar_arch_nudo_mapas",
@@ -2266,10 +2275,10 @@
         "sur": "ilmar_arch_isla_cueva_viento"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Casa de los mapas de corriente.",
-        "este": "Hacia al este, el paso continúa hasta Corral de las tortugas.",
-        "norte": "Hacia al norte, el paso continúa hasta Poza de las estrellas.",
-        "sur": "Hacia al sur, el paso continúa hasta Cueva del viento."
+        "oeste": "Hacia el oeste unas cuerdas de colores cruzan una pared.",
+        "este": "Hacia el este se ve una aleta asomar entre listones.",
+        "norte": "Hacia el norte la piedra forma un cuenco natural.",
+        "sur": "Hacia el sur un silbido sale de entre las rocas."
       },
       "arrivals": {},
       "npcs": [
@@ -2279,7 +2288,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Conchas pulidas esperan convertirse en silbatos, botones y cucharas de bordes suaves.",
+      "brief": "El polvo de concha blanquea una mesa de trabajo.",
       "shop": [
         "anzuelo_ferro"
       ],
@@ -2290,19 +2299,20 @@
       "id": "ilmar_arch_nudo_tortugas",
       "name": "Corral de las tortugas",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "interior",
-      "description": "Varias tortugas marinas jóvenes descansan en un corral amplio mientras los niños preparan su próxima suelta. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, varias tortugas marinas jóvenes descansan en un corral amplio mientras los niños preparan su próxima suelta.",
-      "day": "El sol aclara los colores de corral de las tortugas y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de corral de las tortugas.",
-      "night": "Bajo las estrellas, corral de las tortugas se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de corral de las tortugas.",
-      "clear": "El cielo despejado deja ver el agua clara junto a corral de las tortugas.",
-      "return": "Regresas a corral de las tortugas y reconoces tortugas, que sigue en su sitio.",
+      "description": "Varias tortugas marinas jóvenes descansan en un corral amplio mientras los niños preparan su próxima suelta.",
+      "dawn": "Un hocico diminuto rompe la superficie lisa.",
+      "day": "Los niños ensayan la suelta con una cáscara de coco. Sale campeona.",
+      "dusk": "La última tortuguita en subir a la tabla encuentra sitio entre dos hermanas.",
+      "night": "Se escucha un soplido corto cada vez que una nariz toma aire.",
+      "rain": "Las aletas hacen olitas entre las gotas.",
+      "clear": "Se ven los dibujos de cada caparazón bajo el agua.",
+      "return": "Reconoces a la dormilona por su manchita en forma de frijol.",
       "examine": {
-        "tortugas": "Observas tortugas: varias tortugas marinas jóvenes descansan en un corral amplio mientras los niños preparan su próxima suelta.",
-        "corral": "Observas corral: varias tortugas marinas jóvenes descansan en un corral amplio mientras los niños preparan su próxima suelta.",
-        "canasto": "Observas canasto: varias tortugas marinas jóvenes descansan en un corral amplio mientras los niños preparan su próxima suelta."
+        "tortugas": "Una tortuguita estira el cuello para respirar y vuelve a dormir con una aleta sobre la cara.",
+        "corral": "La puerta se abre hacia el mar. Tiene una rampa suave para que hasta la más pequeña pueda salir por su cuenta.",
+        "canasto": "A cada lado hay un asa de tamaño infantil. La carga es poca, pero todos quieren ayudar a llevarla."
       },
       "exits": {
         "oeste": "ilmar_arch_nudo_conchas",
@@ -2311,10 +2321,10 @@
         "sur": "ilmar_arch_isla_mirador"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Taller de conchas.",
-        "este": "Hacia al este, el paso continúa hasta Cubierta del canto.",
-        "norte": "Hacia al norte, el paso continúa hasta Poste Mayor de las mareas.",
-        "sur": "Hacia al sur, el paso continúa hasta Mirador de las islas."
+        "oeste": "Hacia el oeste una concha silba dos notas.",
+        "este": "Hacia el este varios remos se levantan juntos.",
+        "norte": "Hacia el norte una sombra altísima cae sobre el agua.",
+        "sur": "Hacia el sur un sendero de roca sube sobre la playa."
       },
       "arrivals": {},
       "npcs": [],
@@ -2322,7 +2332,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Varias tortugas marinas jóvenes descansan en un corral amplio mientras los niños preparan su próxima suelta.",
+      "brief": "Un recinto de agua tranquila protege a las tortugas jóvenes.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2330,19 +2340,20 @@
       "id": "ilmar_arch_nudo_canto",
       "name": "Cubierta del canto",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "interior",
-      "description": "La cubierta de los remeros resuena con canciones que ayudan a mover los remos a la vez. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, la cubierta de los remeros resuena con canciones que ayudan a mover los remos a la vez.",
-      "day": "El sol aclara los colores de cubierta del canto y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de cubierta del canto.",
-      "night": "Bajo las estrellas, cubierta del canto se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de cubierta del canto.",
-      "clear": "El cielo despejado deja ver el agua clara junto a cubierta del canto.",
-      "return": "Regresas a cubierta del canto y reconoces remos, que sigue en su sitio.",
+      "description": "La cubierta de los remeros resuena con canciones que ayudan a mover los remos a la vez.",
+      "dawn": "Tía Brisa aclara la garganta. Una gaviota contesta primero.",
+      "day": "Una voz se adelanta y el remo de la punta salpica al coro.",
+      "dusk": "El estribillo se oye cada vez más lejos a medida que parten las barcas.",
+      "night": "Basta un golpecito en el banco para que alguien tararee la respuesta.",
+      "rain": "Las gotas llevan su propio ritmo sobre los tambores.",
+      "clear": "El canto viaja sin tropiezos sobre el mar.",
+      "return": "Tu talón recuerda la canción antes que tú.",
       "examine": {
-        "remos": "Observas remos: la cubierta de los remeros resuena con canciones que ayudan a mover los remos a la vez.",
-        "canción": "Observas canción: la cubierta de los remeros resuena con canciones que ayudan a mover los remos a la vez.",
-        "cubierta": "Observas cubierta: la cubierta de los remeros resuena con canciones que ayudan a mover los remos a la vez."
+        "remos": "Cada mango tiene una parte lisa del tamaño de dos manos. A golpe de canción, todas esas manos se mueven juntas.",
+        "canción": "La voz primera lanza una pregunta y las demás la devuelven cantando. En el silencio entre versos entran los remos al agua.",
+        "cubierta": "En la madera se han formado hoyitos de tanto marcar el compás con el talón."
       },
       "exits": {
         "oeste": "ilmar_arch_nudo_tortugas",
@@ -2351,10 +2362,10 @@
         "sur": "ilmar_arch_anclada_huertos"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Corral de las tortugas.",
-        "este": "Hacia al este, el paso continúa hasta Barca de cuidados.",
-        "norte": "Hacia al norte, el paso continúa hasta Arrecife somero.",
-        "sur": "Hacia al sur, el paso continúa hasta Huertos de la Isla Anclada."
+        "oeste": "Hacia el oeste unos niños se agachan junto a una cerca baja.",
+        "este": "Hacia el este flotan mantas recién tendidas.",
+        "norte": "Hacia el norte hay peces de franjas brillantes.",
+        "sur": "Hacia el sur la tierra sube en escalones verdes."
       },
       "arrivals": {},
       "npcs": [
@@ -2392,7 +2403,7 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "La cubierta de los remeros resuena con canciones que ayudan a mover los remos a la vez.",
+      "brief": "Los bancos de los remeros rodean un espacio para cantar.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2400,27 +2411,28 @@
       "id": "ilmar_arch_nudo_cuidados",
       "name": "Barca de cuidados",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "interior",
-      "description": "Una barca tranquila ofrece mantas secas, agua fresca y cuidados atentos. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, una barca tranquila ofrece mantas secas, agua fresca y cuidados atentos.",
-      "day": "El sol aclara los colores de barca de cuidados y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de barca de cuidados.",
-      "night": "Bajo las estrellas, barca de cuidados se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de barca de cuidados.",
-      "clear": "El cielo despejado deja ver el agua clara junto a barca de cuidados.",
-      "return": "Regresas a barca de cuidados y reconoces mantas, que sigue en su sitio.",
+      "description": "Una barca tranquila ofrece mantas secas, agua fresca y cuidados atentos.",
+      "dawn": "Las mantas se airean en la proa.",
+      "day": "Una mano baja el toldo para que la luz no dé en los ojos.",
+      "dusk": "Mareo camina de puntitas. La tabla bajo su talón opina distinto.",
+      "night": "Una lucecita junto al agua ayuda a encontrar el jarro.",
+      "rain": "El techo de lona amortigua hasta los truenos lejanos.",
+      "clear": "Entra aire fresco por una cortina levantada.",
+      "return": "Vuelves a oler el jabón suave de las mantas.",
       "examine": {
-        "mantas": "Observas mantas: una barca tranquila ofrece mantas secas, agua fresca y cuidados atentos.",
-        "cántaros": "Observas cántaros: una barca tranquila ofrece mantas secas, agua fresca y cuidados atentos.",
-        "botiquín": "Observas botiquín: una barca tranquila ofrece mantas secas, agua fresca y cuidados atentos."
+        "mantas": "En cada esquina hay una bolsita de arena cosida. Si se levanta viento, la manta se queda contigo.",
+        "cántaros": "El barro está fresco y un poco húmedo. De un asa cuelga un jarrito boca abajo para que no se llene de polvo.",
+        "botiquín": "Las vendas van enrolladas en carretes. Alguien le puso una de muestra a un muñeco de trapo, hasta las orejas."
       },
       "exits": {
         "oeste": "ilmar_arch_nudo_canto",
         "este": "ilmar_arch_nudo_vigia"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Cubierta del canto.",
-        "este": "Hacia al este, el paso continúa hasta Cofa del vigía."
+        "oeste": "Hacia el oeste se escucha un coro acompasado.",
+        "este": "Hacia el este se balancea una cesta en lo alto."
       },
       "arrivals": {},
       "npcs": [
@@ -2430,7 +2442,7 @@
       "actions": [],
       "search": null,
       "safe": true,
-      "brief": "Una barca tranquila ofrece mantas secas, agua fresca y cuidados atentos.",
+      "brief": "Una barca de bordas altas se mece al abrigo del viento.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2438,19 +2450,20 @@
       "id": "ilmar_arch_nudo_vigia",
       "name": "Cofa del vigía",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "interior",
-      "description": "Desde el mástil se ve la Isla que camina en un sitio distinto según la hora. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, desde el mástil se ve la Isla que camina en un sitio distinto según la hora.",
-      "day": "El sol aclara los colores de cofa del vigía y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de cofa del vigía.",
-      "night": "Bajo las estrellas, cofa del vigía se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de cofa del vigía.",
-      "clear": "El cielo despejado deja ver el agua clara junto a cofa del vigía.",
-      "return": "Regresas a cofa del vigía y reconoces horizonte, que sigue en su sitio.",
+      "description": "Desde el mástil se ve la Isla que camina en un sitio distinto según la hora.",
+      "dawn": "Nilo limpia el rocío de la baranda para apoyar los codos.",
+      "day": "Al este asoma la Isla que camina. Sal tapa un ojo para apuntar mejor.",
+      "dusk": "Los gemelos se turnan para parpadear. No quieren perderse nada.",
+      "night": "La palma torcida se recorta al sur. Al este hay puro mar.",
+      "rain": "El agua escurre por la escala y hace sonar los peldaños.",
+      "clear": "La vista alcanza hasta la última boya.",
+      "return": "Ahora entiendes por qué hay que mirar en dos direcciones.",
       "examine": {
-        "horizonte": "Observas horizonte: desde el mástil se ve la isla que camina en un sitio distinto según la hora.",
-        "mástil": "Observas mástil: desde el mástil se ve la isla que camina en un sitio distinto según la hora.",
-        "isla lejana": "Observas isla lejana: desde el mástil se ve la isla que camina en un sitio distinto según la hora."
+        "horizonte": "Dos muescas en el borde de la cofa señalan el este y el sur. En las dos alguien dibujó la misma palma torcida.",
+        "mástil": "Cada peldaño tiene un nudo debajo. El último lleva un letrero diminuto. «Ya llegaste. Suelta la escalera».",
+        "isla lejana": "Una palma torcida, una mancha de arena y una punta de madera oscura. Es la misma silueta de los dibujos de Nilo y Sal."
       },
       "exits": {
         "oeste": "ilmar_arch_nudo_cuidados",
@@ -2459,10 +2472,10 @@
         "sur": "ilmar_arch_anclada_consejo"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Barca de cuidados.",
-        "este": "Hacia al este, el paso continúa hasta Popa de los viejos.",
-        "norte": "Hacia al norte, el paso continúa hasta Pasarela del Nudo Errante.",
-        "sur": "Hacia al sur, el paso continúa hasta Casa del consejo."
+        "oeste": "Hacia el oeste se ve el toldo de una barca resguardada.",
+        "este": "Hacia el este unos abuelos desenredan una red.",
+        "norte": "Hacia el norte la escala baja a un camino de tablas pintadas.",
+        "sur": "Hacia el sur se ve una casa con las puertas abiertas."
       },
       "arrivals": {},
       "npcs": [
@@ -2485,7 +2498,7 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "Desde el mástil se ve la Isla que camina en un sitio distinto según la hora.",
+      "brief": "La cofa domina las rutas entre las islas.",
       "states": [
         {
           "requires_flags": [
@@ -2504,19 +2517,20 @@
       "id": "ilmar_arch_nudo_popa",
       "name": "Popa de los viejos",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "interior",
-      "description": "Los mayores remiendan redes y conservan historias de cuando los dos pueblos compartían una sola familia. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, los mayores remiendan redes y conservan historias de cuando los dos pueblos compartían una sola familia.",
-      "day": "El sol aclara los colores de popa de los viejos y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de popa de los viejos.",
-      "night": "Bajo las estrellas, popa de los viejos se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de popa de los viejos.",
-      "clear": "El cielo despejado deja ver el agua clara junto a popa de los viejos.",
-      "return": "Regresas a popa de los viejos y reconoces redes, que sigue en su sitio.",
+      "description": "Los mayores remiendan redes y conservan historias de cuando los dos pueblos compartían una sola familia.",
+      "dawn": "El Abuelo Tamo separa los hilos buenos antes de empezar.",
+      "day": "Dos agujas de madera se cruzan y cierran un agujero del tamaño de una sandía.",
+      "dusk": "Al primer «cuando yo era chico» se llena el banco.",
+      "night": "Una voz baja cuenta la parte del viaje que nadie quiere interrumpir.",
+      "rain": "Las redes gotean a espaldas de los oyentes.",
+      "clear": "Las barcas lejanas parecen caber en los huecos de la red.",
+      "return": "En la banca queda un huequito justo donde se oye mejor.",
       "examine": {
-        "redes": "Observas redes: los mayores remiendan redes y conservan historias de cuando los dos pueblos compartían una sola familia.",
-        "banco": "Observas banco: los mayores remiendan redes y conservan historias de cuando los dos pueblos compartían una sola familia.",
-        "campana": "Observas campana: los mayores remiendan redes y conservan historias de cuando los dos pueblos compartían una sola familia."
+        "redes": "Un remiendo verde tiene forma de pez. El Abuelo Tamo jura que así los peces saben por dónde entrar.",
+        "banco": "En un extremo la madera está pulida por los pantalones de quienes se acercan poquito a poco para oír mejor.",
+        "campana": "El badajo está envuelto en lana. Los cuentos duran más cuando nadie oye la hora de volver."
       },
       "exits": {
         "oeste": "ilmar_arch_nudo_vigia",
@@ -2524,9 +2538,9 @@
         "sur": "ilmar_arch_anclada_embarcadero"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Cofa del vigía.",
-        "norte": "Hacia al norte, el paso continúa hasta Plaza de velas.",
-        "sur": "Hacia al sur, el paso continúa hasta Embarcadero de pilotes."
+        "oeste": "Hacia el oeste un mástil corta el cielo.",
+        "norte": "Hacia el norte los paños tendidos se inflan como velas.",
+        "sur": "Hacia el sur una escalerita baja hasta las barcas."
       },
       "arrivals": {},
       "npcs": [
@@ -2549,7 +2563,7 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "Los mayores remiendan redes y conservan historias de cuando los dos pueblos compartían una sola familia.",
+      "brief": "Una banca larga da la espalda a las redes tendidas.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2557,19 +2571,20 @@
       "id": "ilmar_arch_isla_palmas",
       "name": "Isla de las palmas",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Cocos maduros y palmas anchas ofrecen sombra fresca a quienes cruzan la isla. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, cocos maduros y palmas anchas ofrecen sombra fresca a quienes cruzan la isla.",
-      "day": "El sol aclara los colores de isla de las palmas y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de isla de las palmas.",
-      "night": "Bajo las estrellas, isla de las palmas se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de isla de las palmas.",
-      "clear": "El cielo despejado deja ver el agua clara junto a isla de las palmas.",
-      "return": "Regresas a isla de las palmas y reconoces cocos, que sigue en su sitio.",
+      "description": "Cocos maduros y palmas anchas ofrecen sombra fresca a quienes cruzan la isla.",
+      "dawn": "Las hojas escurren el rocío en la cáscara de un coco.",
+      "day": "La sombra más pequeña está ocupada por el cangrejo más grande.",
+      "dusk": "Los troncos proyectan rayas larguísimas sobre la orilla.",
+      "night": "Algo rasca una cáscara a oscuras. Se detiene. Vuelve a rascar.",
+      "rain": "Un coco vacío se llena hasta desbordarse.",
+      "clear": "Entre las hojas se abren ventanas de cielo azul.",
+      "return": "El coco con bigote sigue sonriendo junto al camino.",
       "examine": {
-        "cocos": "Observas cocos: cocos maduros y palmas anchas ofrecen sombra fresca a quienes cruzan la isla.",
-        "palmas": "Observas palmas: cocos maduros y palmas anchas ofrecen sombra fresca a quienes cruzan la isla.",
-        "sombra": "Observas sombra: cocos maduros y palmas anchas ofrecen sombra fresca a quienes cruzan la isla."
+        "cocos": "Un coco tiene tres agujeritos que parecen ojos y boca. Un cangrejo le está poniendo bigote con las fibras.",
+        "palmas": "Las hojas más altas se deshilachan en tiras largas. El viento pasa entre ellas sin doblar el tronco.",
+        "sombra": "Una hoja agujereada deja en el suelo un dibujo de lunares que se te sube por los pies."
       },
       "exits": {
         "este": "ilmar_arch_isla_manantial",
@@ -2577,9 +2592,9 @@
         "sur": "ilmar_arch_bajo_almejas"
       },
       "look": {
-        "este": "Hacia al este, el paso continúa hasta Manantial dulce.",
-        "norte": "Hacia al norte, el paso continúa hasta Fogón flotante.",
-        "sur": "Hacia al sur, el paso continúa hasta Bajo de las almejas."
+        "este": "Hacia el este se oye un hilo de agua sobre piedra.",
+        "norte": "Hacia el norte flota humo con olor a pescado.",
+        "sur": "Hacia el sur la arena está picada de hoyitos."
       },
       "arrivals": {},
       "npcs": [],
@@ -2587,7 +2602,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Cocos maduros y palmas anchas ofrecen sombra fresca a quienes cruzan la isla.",
+      "brief": "El suelo está fresco bajo los racimos de cocos.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2595,19 +2610,20 @@
       "id": "ilmar_arch_isla_manantial",
       "name": "Manantial dulce",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Agua dulce brota de una grieta limpia en la roca; los dos pueblos vienen a llenar sus cántaros. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, agua dulce brota de una grieta limpia en la roca; los dos pueblos vienen a llenar sus cántaros.",
-      "day": "El sol aclara los colores de manantial dulce y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de manantial dulce.",
-      "night": "Bajo las estrellas, manantial dulce se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de manantial dulce.",
-      "clear": "El cielo despejado deja ver el agua clara junto a manantial dulce.",
-      "return": "Regresas a manantial dulce y reconoces manantial, que sigue en su sitio.",
+      "description": "Agua dulce brota de una grieta limpia en la roca. Los dos pueblos vienen a llenar sus cántaros.",
+      "dawn": "Llegan cántaros vacíos en la primera barca.",
+      "day": "El agua sabe más fresca después del camino caliente.",
+      "dusk": "La fila de cántaros se acorta y la de barcas cargadas crece.",
+      "night": "A oscuras se oye cuándo está por llenarse un jarro. La nota sube y sube.",
+      "rain": "El chorro de la grieta gana compañía.",
+      "clear": "Se ve el fondo de cada cántaro lleno.",
+      "return": "Ya distingues el sonido del barro lleno del sonido del barro vacío.",
       "examine": {
-        "manantial": "Observas manantial: agua dulce brota de una grieta limpia en la roca; los dos pueblos vienen a llenar sus cántaros.",
-        "cántaro": "Observas cántaro: agua dulce brota de una grieta limpia en la roca; los dos pueblos vienen a llenar sus cántaros.",
-        "grieta": "Observas grieta: agua dulce brota de una grieta limpia en la roca; los dos pueblos vienen a llenar sus cántaros."
+        "manantial": "El chorro empuja un granito de arena cuesta arriba. Apenas se aparta del agua, el granito rueda y vuelve a empezar.",
+        "cántaro": "En el cuello hay dos dibujos, una casa sobre pilotes y otra con remos. Comparten el asa.",
+        "grieta": "Un helecho mete las raíces en la rendija y saca las hojas por donde le hace cosquillas el agua."
       },
       "exits": {
         "oeste": "ilmar_arch_isla_palmas",
@@ -2616,10 +2632,10 @@
         "sur": "ilmar_arch_bajo_dunas"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Isla de las palmas.",
-        "este": "Hacia al este, el paso continúa hasta Cueva del viento.",
-        "norte": "Hacia al norte, el paso continúa hasta Casa de los mapas de corriente.",
-        "sur": "Hacia al sur, el paso continúa hasta Dunas mojadas."
+        "oeste": "Hacia el oeste se inclinan unas palmas cargadas.",
+        "este": "Hacia el este una roca silba al respirar el mar.",
+        "norte": "Hacia el norte asoman madejas por una ventana.",
+        "sur": "Hacia el sur la arena sube y baja en lomos redondos."
       },
       "arrivals": {},
       "npcs": [],
@@ -2648,7 +2664,7 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "Agua dulce brota de una grieta limpia en la roca; los dos pueblos vienen a llenar sus cántaros.",
+      "brief": "Un hilo de agua dulce baja por la roca oscura.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2656,19 +2672,20 @@
       "id": "ilmar_arch_isla_cueva_viento",
       "name": "Cueva del viento",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "El viento atraviesa una cueva baja y silba con notas distintas cuando cambia el nivel del agua. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, el viento atraviesa una cueva baja y silba con notas distintas cuando cambia el nivel del agua.",
-      "day": "El sol aclara los colores de cueva del viento y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de cueva del viento.",
-      "night": "Bajo las estrellas, cueva del viento se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de cueva del viento.",
-      "clear": "El cielo despejado deja ver el agua clara junto a cueva del viento.",
-      "return": "Regresas a cueva del viento y reconoces silbido, que sigue en su sitio.",
+      "description": "El viento atraviesa una cueva baja y silba con notas distintas cuando cambia el nivel del agua.",
+      "dawn": "La bajamar destapa una nota grave, todavía ronca de sueño.",
+      "day": "Con el agua alta sale un silbido finito por la rendija de arriba.",
+      "dusk": "El mar se retira y la cueva da un bostezo largo.",
+      "night": "El viento de afuera hace dúo con la marea alta.",
+      "rain": "Las gotas ponen acompañamiento de tambor al silbido.",
+      "clear": "Un rayo de luz atraviesa la pared por un agujerito.",
+      "return": "Antes de entrar ya reconoces la nota de la cueva.",
       "examine": {
-        "silbido": "Observas silbido: el viento atraviesa una cueva baja y silba con notas distintas cuando cambia el nivel del agua.",
-        "pared": "Observas pared: el viento atraviesa una cueva baja y silba con notas distintas cuando cambia el nivel del agua.",
-        "marea": "Observas marea: el viento atraviesa una cueva baja y silba con notas distintas cuando cambia el nivel del agua."
+        "silbido": "La nota se parte en dos al pasar por una grieta. Una mitad te zumba en el oído y la otra parece venir de muy lejos.",
+        "pared": "Los agujeritos de la pared tienen los bordes lisos, como la boca de una flauta que lleva años sonando.",
+        "marea": "A ras del agua se abre otro túnel, del ancho de un puño. Cuando se llena, la cueva cambia de voz."
       },
       "exits": {
         "oeste": "ilmar_arch_isla_manantial",
@@ -2677,10 +2694,10 @@
         "sur": "ilmar_arch_bajo_canal"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Manantial dulce.",
-        "este": "Hacia al este, el paso continúa hasta Mirador de las islas.",
-        "norte": "Hacia al norte, el paso continúa hasta Taller de conchas.",
-        "sur": "Hacia al sur, el paso continúa hasta Canal entre bajos."
+        "oeste": "Hacia el oeste el agua cae sobre cántaros de barro.",
+        "este": "Hacia el este la roca forma un balcón natural.",
+        "norte": "Hacia el norte una hilera de conchas cuelga de un alero.",
+        "sur": "Hacia el sur se abre un carril de agua más oscura."
       },
       "arrivals": {},
       "npcs": [],
@@ -2688,7 +2705,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "El viento atraviesa una cueva baja y silba con notas distintas cuando cambia el nivel del agua.",
+      "brief": "Una abertura en la roca convierte el viento en música.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2696,22 +2713,23 @@
       "id": "ilmar_arch_isla_mirador",
       "name": "Mirador de las islas",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "El sendero alto mira las islas. Junto a una marca infantil yace una piedra gris extraña. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, el sendero alto mira las islas. Junto a una marca infantil yace una piedra gris extraña.",
-      "day": "El sol aclara los colores de mirador de las islas y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de mirador de las islas.",
-      "night": "Bajo las estrellas, mirador de las islas se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de mirador de las islas.",
-      "clear": "El cielo despejado deja ver el agua clara junto a mirador de las islas.",
-      "return": "Regresas a mirador de las islas y reconoces piedra gris, que sigue en su sitio.",
+      "description": "El sendero alto mira las islas. Junto a una marca infantil yace una piedra gris extraña.",
+      "dawn": "Los guijarros de la playa proyectan sombras de montaña.",
+      "day": "Una niña cambia de sitio la línea de meta justo antes de que llegue su hermano.",
+      "dusk": "Las velas que vuelven se tiñen de naranja por el mismo lado.",
+      "night": "Una barca rodea la punta. Su farol desaparece y vuelve a salir.",
+      "rain": "El agua revela vetas oscuras en la piedra gris.",
+      "clear": "Cuentas las playas por las medias lunas de espuma.",
+      "return": "La marca de los niños te ayuda a encontrar la piedra entre tantas otras.",
       "examine": {
         "piedra gris": {
           "text": "Piedra gris que no es piedra: al romperse muestra varillas rojas de óxido por dentro.",
           "flag": "ilmar_pista_piedra"
         },
-        "playa": "Observas playa: el sendero alto mira las islas.",
-        "islas": "Observas islas: el sendero alto mira las islas."
+        "playa": "Una línea de guijarros separa dos equipos de castillos de arena. La marea les ha puesto el mismo foso.",
+        "islas": "Vistas desde aquí, las islas dejan entre ellas un hueco del tamaño de otra isla. Es un hueco muy bien dibujado."
       },
       "exits": {
         "oeste": "ilmar_arch_isla_cueva_viento",
@@ -2720,10 +2738,10 @@
         "sur": "ilmar_arch_bajo_puente_partido"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Cueva del viento.",
-        "este": "Hacia al este, el paso continúa hasta Huertos de la Isla Anclada.",
-        "norte": "Hacia al norte, el paso continúa hasta Corral de las tortugas.",
-        "sur": "Hacia al sur, el paso continúa hasta Roca del puente partido."
+        "oeste": "Hacia el oeste la brisa arranca una nota a la piedra.",
+        "este": "Hacia el este hay hojas enormes a distintas alturas.",
+        "norte": "Hacia el norte una rampa entra en un cercado de agua.",
+        "sur": "Hacia el sur una curva de roca se pierde entre las olas."
       },
       "arrivals": {},
       "npcs": [],
@@ -2731,7 +2749,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "El sendero alto mira las islas. Junto a una marca infantil yace una piedra gris extraña.",
+      "brief": "Un sendero alto termina sobre la playa marcada por los niños.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2739,19 +2757,20 @@
       "id": "ilmar_arch_isla_anclada",
       "name": "Isla Anclada",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "settlement",
-      "description": "Casas de madera sobre pilotes rodean jardines de calabaza; algunas familias eligieron quedarse. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, casas de madera sobre pilotes rodean jardines de calabaza; algunas familias eligieron quedarse.",
-      "day": "El sol aclara los colores de isla anclada y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de isla anclada.",
-      "night": "Bajo las estrellas, isla anclada se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de isla anclada.",
-      "clear": "El cielo despejado deja ver el agua clara junto a isla anclada.",
-      "return": "Regresas a isla anclada y reconoces pilotes, que sigue en su sitio.",
+      "description": "Casas de madera sobre pilotes rodean jardines de calabaza. Algunas familias eligieron quedarse.",
+      "dawn": "Las familias bajan las escaleras con regaderas de barro.",
+      "day": "Doña Coral aparta una hoja para que una abeja encuentre la flor.",
+      "dusk": "Por las ventanas salen olores de calabaza asada.",
+      "night": "Las casas tienen luz en las ventanas y otra, temblona, entre los pilotes.",
+      "rain": "Los techos vierten el agua en barriles junto a los jardines.",
+      "clear": "Las hojas brillan como si alguien las hubiera encerado.",
+      "return": "Buscas la hamaca más pequeña. La calabaza apenas cabe.",
       "examine": {
-        "pilotes": "Observas pilotes: casas de madera sobre pilotes rodean jardines de calabaza; algunas familias eligieron quedarse.",
-        "jardín": "Observas jardín: casas de madera sobre pilotes rodean jardines de calabaza; algunas familias eligieron quedarse.",
-        "calabazas": "Observas calabazas: casas de madera sobre pilotes rodean jardines de calabaza; algunas familias eligieron quedarse."
+        "pilotes": "Hay rayas con nombres a distintas alturas. Los niños insisten en que miden lo que crecen ellos, no lo que sube el mar.",
+        "jardín": "Una enredadera trepa hasta la cocina por una cuerda. El desayuno va en camino.",
+        "calabazas": "La más pesada descansa en una hamaca hecha a su medida. A juzgar por el tamaño, duerme muy bien."
       },
       "exits": {
         "oeste": "ilmar_arch_anclada_huertos",
@@ -2760,10 +2779,10 @@
         "sur": "ilmar_arch_bajo_garzas"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Huertos de la Isla Anclada.",
-        "este": "Hacia al este, el paso continúa hasta Casa del consejo.",
-        "norte": "Hacia al norte, el paso continúa hasta Muelle flotante.",
-        "sur": "Hacia al sur, el paso continúa hasta Isleta de las garzas."
+        "oeste": "Hacia el oeste los cultivos trepan por un muro bajo.",
+        "este": "Hacia el este se oye el vaivén de una conversación.",
+        "norte": "Hacia el norte una amarra cruza el agua hacia unos troncos flotantes.",
+        "sur": "Hacia el sur se agrupan aves blancas en un islote."
       },
       "arrivals": {},
       "npcs": [
@@ -2773,13 +2792,13 @@
       "actions": [],
       "search": null,
       "safe": true,
-      "brief": "Casas de madera sobre pilotes rodean jardines de calabaza; algunas familias eligieron quedarse.",
+      "brief": "Las casas de la Isla Anclada se alzan sobre pilotes.",
       "exit_requirements": {
         "norte": {
           "requires_flags": [
-            "nudo_de_marea"
+            "ilmar_nudo_de_marea"
           ],
-          "text": "La barca espera atada por el nudo de marea."
+          "text": "Necesitas el nudo de marea. Lo enseñan en la Escuela de nudos."
         }
       },
       "one_way_exits": []
@@ -2788,19 +2807,20 @@
       "id": "ilmar_arch_anclada_huertos",
       "name": "Huertos de la Isla Anclada",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "interior",
-      "description": "Calabazas, chiles y frijoles crecen en terrazas de piedra regadas con cuidado. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, calabazas, chiles y frijoles crecen en terrazas de piedra regadas con cuidado.",
-      "day": "El sol aclara los colores de huertos de la isla anclada y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de huertos de la isla anclada.",
-      "night": "Bajo las estrellas, huertos de la isla anclada se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de huertos de la isla anclada.",
-      "clear": "El cielo despejado deja ver el agua clara junto a huertos de la isla anclada.",
-      "return": "Regresas a huertos de la isla anclada y reconoces calabazas, que sigue en su sitio.",
+      "description": "Calabazas, chiles y frijoles crecen en terrazas de piedra regadas con cuidado.",
+      "dawn": "Las flores de calabaza abren sus trompetas amarillas.",
+      "day": "Una lagartija se estira sobre la piedra más caliente.",
+      "dusk": "Los frijoles dan sombra a los chiles del escalón inferior.",
+      "night": "Un grillo escondido entre hojas parece contestarse a sí mismo.",
+      "rain": "Los surcos se llenan de arroyitos cafés.",
+      "clear": "La tierra recién regada huele hasta el último escalón.",
+      "return": "Sabes en qué curva asoma el primer chile rojo.",
       "examine": {
-        "calabazas": "Observas calabazas: calabazas, chiles y frijoles crecen en terrazas de piedra regadas con cuidado.",
-        "chiles": "Observas chiles: calabazas, chiles y frijoles crecen en terrazas de piedra regadas con cuidado.",
-        "terrazas": "Observas terrazas: calabazas, chiles y frijoles crecen en terrazas de piedra regadas con cuidado."
+        "calabazas": "Bajo una flor marchita ya se adivina una calabacita. Todavía lleva la flor seca como gorro de dormir.",
+        "chiles": "Un letrero con una lengua de fuego marca la hilera de los chiquitos. Aviso recibido.",
+        "terrazas": "Cada muro deja pasar un chorrito al escalón de abajo. La última planta bebe del agua que sobró arriba."
       },
       "exits": {
         "oeste": "ilmar_arch_isla_mirador",
@@ -2809,10 +2829,10 @@
         "sur": "ilmar_arch_bajo_corriente"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Mirador de las islas.",
-        "este": "Hacia al este, el paso continúa hasta Isla Anclada.",
-        "norte": "Hacia al norte, el paso continúa hasta Cubierta del canto.",
-        "sur": "Hacia al sur, el paso continúa hasta Corriente del medio."
+        "oeste": "Hacia el oeste la tierra termina en un escalón de roca.",
+        "este": "Hacia el este hay casas altas entre enredaderas.",
+        "norte": "Hacia el norte un canto sube desde el agua.",
+        "sur": "Hacia el sur la espuma se parte en dos."
       },
       "arrivals": {},
       "npcs": [],
@@ -2820,7 +2840,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Calabazas, chiles y frijoles crecen en terrazas de piedra regadas con cuidado.",
+      "brief": "Peldaños de tierra verde bajan hacia la playa.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2828,19 +2848,20 @@
       "id": "ilmar_arch_anclada_consejo",
       "name": "Casa del consejo",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "settlement",
-      "description": "En la casa abierta del consejo se conversa sobre anclar o viajar; nadie alza la voz. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, en la casa abierta del consejo se conversa sobre anclar o viajar; nadie alza la voz.",
-      "day": "El sol aclara los colores de casa del consejo y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de casa del consejo.",
-      "night": "Bajo las estrellas, casa del consejo se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de casa del consejo.",
-      "clear": "El cielo despejado deja ver el agua clara junto a casa del consejo.",
-      "return": "Regresas a casa del consejo y reconoces mesa, que sigue en su sitio.",
+      "description": "En la casa abierta del consejo se conversa sobre anclar o viajar. Nadie alza la voz.",
+      "dawn": "Doña Coral abre las puertas de par en par para que entre la brisa.",
+      "day": "Desde la ventana piden turno levantando una cuchara.",
+      "dusk": "La conversación se detiene para pasar una bandeja de rebanadas de calabaza.",
+      "night": "La luz de una lámpara se pasea de cara en cara.",
+      "rain": "El techo suena tan fuerte que la barquita da una vuelta entera sin que nadie hable.",
+      "clear": "Se alcanza a oír el crujido de la pluma sobre el papel.",
+      "return": "Al volver a la mesa buscas quién tiene ahora la barquita.",
       "examine": {
-        "mesa": "Observas mesa: en la casa abierta del consejo se conversa sobre anclar o viajar; nadie alza la voz.",
-        "sillas": "Observas sillas: en la casa abierta del consejo se conversa sobre anclar o viajar; nadie alza la voz.",
-        "acta": "Observas acta: en la casa abierta del consejo se conversa sobre anclar o viajar; nadie alza la voz."
+        "mesa": "Una barquita tallada pasa de mano en mano. Quien la tiene habla. Cuando va a la deriva por la mesa, todos piensan.",
+        "sillas": "Las patas de una silla son más cortas que las demás. Tiene un cojín tan alto que compensa con creces.",
+        "acta": "Al margen de la última hoja alguien dibujó una casa con remos y macetas. Debajo hay muchas firmas pequeñas."
       },
       "exits": {
         "oeste": "ilmar_arch_isla_anclada",
@@ -2849,10 +2870,10 @@
         "sur": "ilmar_arch_bajo_restos"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Isla Anclada.",
-        "este": "Hacia al este, el paso continúa hasta Embarcadero de pilotes.",
-        "norte": "Hacia al norte, el paso continúa hasta Cofa del vigía.",
-        "sur": "Hacia al sur, el paso continúa hasta Restos de una barca vieja."
+        "oeste": "Hacia el oeste los jardines rodean casas de madera.",
+        "este": "Hacia el este chocan remos contra unos postes.",
+        "norte": "Hacia el norte una cuerda sube hasta una cesta de vigía.",
+        "sur": "Hacia el sur hay tablas encalladas en la arena."
       },
       "arrivals": {},
       "npcs": [
@@ -2862,7 +2883,7 @@
       "actions": [],
       "search": null,
       "safe": true,
-      "brief": "En la casa abierta del consejo se conversa sobre anclar o viajar; nadie alza la voz.",
+      "brief": "Una mesa redonda reúne a las familias bajo un techo de palma.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2870,19 +2891,20 @@
       "id": "ilmar_arch_anclada_embarcadero",
       "name": "Embarcadero de pilotes",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Pilotes firmes sostienen un embarcadero desde donde parten barcas pequeñas hacia los bajos. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, pilotes firmes sostienen un embarcadero desde donde parten barcas pequeñas hacia los bajos.",
-      "day": "El sol aclara los colores de embarcadero de pilotes y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de embarcadero de pilotes.",
-      "night": "Bajo las estrellas, embarcadero de pilotes se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de embarcadero de pilotes.",
-      "clear": "El cielo despejado deja ver el agua clara junto a embarcadero de pilotes.",
-      "return": "Regresas a embarcadero de pilotes y reconoces pilotes, que sigue en su sitio.",
+      "description": "Pilotes firmes sostienen un embarcadero desde donde parten barcas pequeñas hacia los bajos.",
+      "dawn": "Con el agua baja aparece el último peldaño.",
+      "day": "Los pasajeros suben casi a la altura del muelle.",
+      "dusk": "El mar se lleva los reflejos de los remos hacia los bajos.",
+      "night": "El farol de un poste oscila al ritmo de las barcas amarradas.",
+      "rain": "Cada peldaño deja caer una cortina de agua sobre el siguiente.",
+      "clear": "Una sombra con forma de escalera baja hasta el fondo.",
+      "return": "Te agarras justo donde la baranda tiene una curva para el pulgar.",
       "examine": {
-        "pilotes": "Observas pilotes: pilotes firmes sostienen un embarcadero desde donde parten barcas pequeñas hacia los bajos.",
-        "barca": "Observas barca: pilotes firmes sostienen un embarcadero desde donde parten barcas pequeñas hacia los bajos.",
-        "escalera": "Observas escalera: pilotes firmes sostienen un embarcadero desde donde parten barcas pequeñas hacia los bajos."
+        "pilotes": "Cada pilote lleva una falda de conchas que señala hasta dónde llega el agua. Uno tiene hasta flecos de alga.",
+        "barca": "La proa tiene pintados dos ojos. Uno quedó detrás de una cuerda y parece que la barca te guiña el otro.",
+        "escalera": "Los peldaños de abajo están verdes y resbalosos. Las manos han dejado la baranda lisa como jabón."
       },
       "exits": {
         "oeste": "ilmar_arch_anclada_consejo",
@@ -2890,9 +2912,9 @@
         "sur": "ilmar_arch_bajo_niebla"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Casa del consejo.",
-        "norte": "Hacia al norte, el paso continúa hasta Popa de los viejos.",
-        "sur": "Hacia al sur, el paso continúa hasta Niebla de la marea."
+        "oeste": "Hacia el oeste el viento hojea unos papeles sobre una mesa.",
+        "norte": "Hacia el norte una red cuelga de la popa de una barca.",
+        "sur": "Hacia el sur el agua se pierde en una franja de bruma."
       },
       "arrivals": {},
       "npcs": [],
@@ -2900,7 +2922,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Pilotes firmes sostienen un embarcadero desde donde parten barcas pequeñas hacia los bajos.",
+      "brief": "Una escalera une el piso de madera con las barcas.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -2908,19 +2930,20 @@
       "id": "ilmar_arch_bajo_almejas",
       "name": "Bajo de las almejas",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Con la marea baja se abre un banco donde viven almejas; la arena brilla con pequeñas gotas. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, con la marea baja se abre un banco donde viven almejas; la arena brilla con pequeñas gotas.",
-      "day": "El sol aclara los colores de bajo de las almejas y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de bajo de las almejas.",
-      "night": "Bajo las estrellas, bajo de las almejas se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de bajo de las almejas.",
-      "clear": "El cielo despejado deja ver el agua clara junto a bajo de las almejas.",
-      "return": "Regresas a bajo de las almejas y reconoces almejas, que sigue en su sitio.",
+      "description": "Con la marea baja se abre un banco donde viven almejas. La arena brilla con pequeñas gotas.",
+      "dawn": "La bajamar deja al descubierto un campo de pequeños surtidores.",
+      "day": "Sobre el banco sumergido se deslizan sombras de aletas.",
+      "dusk": "A medida que baja el agua, los hoyitos de la arena vuelven a respirar.",
+      "night": "El agua alta amplifica el clic de las conchas al cerrarse.",
+      "rain": "Las gotas borran los dibujos más finos del fondo.",
+      "clear": "Se ve una concha enterrada de canto.",
+      "return": "Vuelves a mirar los agujeritos desde una distancia prudente.",
       "examine": {
-        "almejas": "Observas almejas: con la marea baja se abre un banco donde viven almejas; la arena brilla con pequeñas gotas.",
-        "arena": "Observas arena: con la marea baja se abre un banco donde viven almejas; la arena brilla con pequeñas gotas.",
-        "perlas": "Observas perlas: con la marea baja se abre un banco donde viven almejas; la arena brilla con pequeñas gotas."
+        "almejas": "Dos tubitos asoman por cada hueco. Por uno entra agua y por el otro sale un chorrito que moja al curioso.",
+        "arena": "Los agujeros van por parejas. Un grano se mueve contra la corriente y desaparece dentro de uno.",
+        "perlas": "De lejos parecen gotas redondas. La diferencia está en que una gota de verdad se aplasta y estas ruedan."
       },
       "exits": {
         "este": "ilmar_arch_bajo_dunas",
@@ -2928,9 +2951,9 @@
         "sur": "ilmar_arch_errante_orilla"
       },
       "look": {
-        "este": "Hacia al este, el paso continúa hasta Dunas mojadas.",
-        "norte": "Hacia al norte, el paso continúa hasta Isla de las palmas.",
-        "sur": "Hacia al sur, el paso continúa hasta Orilla de la Isla que camina."
+        "este": "Hacia el este el fondo dibuja una hilera de dunas.",
+        "norte": "Hacia el norte una palmera cargada se inclina sobre el agua.",
+        "sur": "Hacia el sur la orilla tiene una curva de madera."
       },
       "arrivals": {},
       "npcs": [],
@@ -2938,7 +2961,7 @@
         {
           "creature": "cangrejo_cocos",
           "level": 33,
-          "text": "Hay señales frescas de cangrejo de los cocos cerca.",
+          "text": "Un Cangrejo de los cocos tantea los hoyitos con la punta de la pinza.",
           "persistent_trace": false,
           "requires_tide": "baja"
         }
@@ -2956,37 +2979,37 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "Con la marea baja se abre un banco donde viven almejas; la arena brilla con pequeñas gotas.",
+      "brief": "La arena del bajo está sembrada de conchitas.",
       "tide_low": true,
       "safe_tide_room": "ilmar_arch_anclada_embarcadero",
       "wildlife_pool": [
         {
           "creature": "cangrejo_cocos",
-          "text": "Cangrejo de los cocos deja señales cerca de bajo de las almejas.",
+          "text": "Un Cangrejo de los cocos arrastra media cáscara como si fuera un trineo.",
           "level": 33,
           "requires_tide": "baja"
         },
         {
           "creature": "cangrejera_arena",
-          "text": "Cangrejera de arena deja señales cerca de bajo de las almejas.",
+          "text": "La Cangrejera de arena pasa en tropel. Detrás queda un bordado de puntitos.",
           "level": 33,
           "requires_tide": "baja"
         },
         {
           "creature": "tortuga_mordedora_bajo",
-          "text": "Tortuga mordedora del bajo deja señales cerca de bajo de las almejas.",
+          "text": "La Tortuga mordedora del bajo asoma la cabeza y hace chasquear el pico.",
           "level": 35,
           "requires_tide": "baja"
         },
         {
           "creature": "almeja_labios_azules",
-          "text": "Almeja gigante de labios azules deja señales cerca de bajo de las almejas.",
+          "text": "Una línea de azul intenso delata a la Almeja gigante de labios azules.",
           "level": 36,
           "requires_tide": "baja"
         },
         {
           "creature": "gavioton_palmas",
-          "text": "Gaviotón de las palmas deja señales cerca de bajo de las almejas.",
+          "text": "Un Gaviotón de las palmas vuela tan bajo que las puntas de las alas rozan el agua.",
           "level": 36
         }
       ],
@@ -3002,22 +3025,23 @@
       "id": "ilmar_arch_bajo_dunas",
       "name": "Dunas mojadas",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Las dunas mojadas guardan huellas enormes y redondas que van del agua al agua. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, las dunas mojadas guardan huellas enormes y redondas que van del agua al agua.",
-      "day": "El sol aclara los colores de dunas mojadas y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de dunas mojadas.",
-      "night": "Bajo las estrellas, dunas mojadas se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de dunas mojadas.",
-      "clear": "El cielo despejado deja ver el agua clara junto a dunas mojadas.",
-      "return": "Regresas a dunas mojadas y reconoces huellas, que sigue en su sitio.",
+      "description": "Las dunas mojadas guardan huellas enormes y redondas que van del agua al agua.",
+      "dawn": "La marea se aparta de las huellas y deja un charco en cada una.",
+      "day": "La luz dibuja anillos bajo el agua alta.",
+      "dusk": "Un borde de arena mojada asoma alrededor de cada charco.",
+      "night": "El mar cubre las lomas y mece las algas de las cimas.",
+      "rain": "Se deshacen los bordes más finos de las pisadas.",
+      "clear": "Las huellas se distinguen hasta donde cambia el color del fondo.",
+      "return": "Sigues la fila con los ojos. Falta una pisada justo donde hay una roca.",
       "examine": {
         "huellas": {
-          "text": "Huellas enormes, redondas y en fila van del agua al agua.",
+          "text": "Cada huella es redonda y tan honda que cabrías sentado dentro. Van en fila del agua al agua, y ninguna tiene dedos ni talón.",
           "flag": "ilmar_isla_huellas"
         },
-        "dunas": "Observas dunas: las dunas mojadas guardan huellas enormes y redondas que van del agua al agua.",
-        "agua": "Observas agua: las dunas mojadas guardan huellas enormes y redondas que van del agua al agua."
+        "dunas": "Cada loma tiene una cara lisa y otra llena de pequeñas arrugas. El agua peinó toda la arena en la misma dirección.",
+        "agua": "Un pececito atraviesa de lado a lado una sola pisada. A medio camino se detiene a descansar."
       },
       "exits": {
         "oeste": "ilmar_arch_bajo_almejas",
@@ -3026,10 +3050,10 @@
         "sur": "ilmar_arch_errante_escotilla"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Bajo de las almejas.",
-        "este": "Hacia al este, el paso continúa hasta Canal entre bajos.",
-        "norte": "Hacia al norte, el paso continúa hasta Manantial dulce.",
-        "sur": "Hacia al sur, el paso continúa hasta Escotilla cubierta de lapas."
+        "oeste": "Hacia el oeste burbujea la arena junto a unas conchas.",
+        "este": "Hacia el este una barca cruza una cinta de agua.",
+        "norte": "Hacia el norte el agua dulce baja por la roca.",
+        "sur": "Hacia el sur sobresale una tapa con costras blancas."
       },
       "arrivals": {},
       "npcs": [],
@@ -3037,7 +3061,7 @@
         {
           "creature": "cangrejera_arena",
           "level": 33,
-          "text": "Hay señales frescas de cangrejera de arena cerca.",
+          "text": "La Cangrejera de arena corre por las dunas en una nube de patitas.",
           "persistent_trace": false,
           "requires_tide": "baja"
         }
@@ -3045,7 +3069,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Las dunas mojadas guardan huellas enormes y redondas que van del agua al agua.",
+      "brief": "Las dunas conservan una hilera de huellas redondas.",
       "tide_low": true,
       "safe_tide_room": "ilmar_arch_anclada_embarcadero",
       "exit_requirements": {
@@ -3060,19 +3084,20 @@
       "id": "ilmar_arch_bajo_canal",
       "name": "Canal entre bajos",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "El canal separa varios bajos. En marea alta una barca permite cruzarlo con calma. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, el canal separa varios bajos. En marea alta una barca permite cruzarlo con calma.",
-      "day": "El sol aclara los colores de canal entre bajos y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de canal entre bajos.",
-      "night": "Bajo las estrellas, canal entre bajos se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de canal entre bajos.",
-      "clear": "El cielo despejado deja ver el agua clara junto a canal entre bajos.",
-      "return": "Regresas a canal entre bajos y reconoces canal, que sigue en su sitio.",
+      "description": "El canal separa varios bajos. En marea alta una barca permite cruzarlo con calma.",
+      "dawn": "La barca roza el fondo con un ruido de escoba.",
+      "day": "La marea alta levanta la proa por encima de los bajos.",
+      "dusk": "Una hilera de remolinos acompaña al agua que sale.",
+      "night": "Una estela clara revela el paso de una barca sin farol.",
+      "rain": "Las ondas de las gotas se estiran al entrar en la corriente.",
+      "clear": "Se ven surcos paralelos bajo la quilla.",
+      "return": "Ya sabes en qué curva conviene recoger los codos.",
       "examine": {
-        "canal": "Observas canal: el canal separa varios bajos.",
-        "barca": "Observas barca: el canal separa varios bajos.",
-        "corriente": "Observas corriente: el canal separa varios bajos."
+        "canal": "La franja oscura marca la parte honda. A ambos lados se ven huellas de remos que se quedaron cortos de agua.",
+        "barca": "En cada costado hay un listón gastado. La barca conoce las curvas del canal mejor que quien rema.",
+        "corriente": "Una hoja avanza de punta, da una vuelta completa en la curva y sigue de espaldas."
       },
       "exits": {
         "oeste": "ilmar_arch_bajo_dunas",
@@ -3081,10 +3106,10 @@
         "sur": "ilmar_arch_errante_bodega"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Dunas mojadas.",
-        "este": "Hacia al este, el paso continúa hasta Roca del puente partido.",
-        "norte": "Hacia al norte, el paso continúa hasta Cueva del viento.",
-        "sur": "Hacia al sur, el paso continúa hasta Bodega del casco."
+        "oeste": "Hacia el oeste la arena ondula en lomos suaves.",
+        "este": "Hacia el este algo cuelga de una piedra curva.",
+        "norte": "Hacia el norte el viento entra y sale por una abertura.",
+        "sur": "Hacia el sur asoma el costado oscuro de una embarcación."
       },
       "arrivals": {},
       "npcs": [],
@@ -3092,54 +3117,54 @@
         {
           "creature": "gavioton_palmas",
           "level": 36,
-          "text": "Hay señales frescas de gaviotón de las palmas cerca.",
+          "text": "El Gaviotón de las palmas viaja en la proa sin mover una pluma.",
           "persistent_trace": false
         },
         {
           "creature": "bruma",
           "level": 34,
-          "text": "Los hermanos de Bruma recogen sus redes y aceptan conversar antes de cualquier reto.",
+          "text": "Bruma recoge el borde de la red y espera a que te acerques.",
           "persistent_trace": false
         },
         {
           "creature": "trueno",
           "level": 34,
-          "text": "Los hermanos de Bruma recogen sus redes y aceptan conversar antes de cualquier reto.",
+          "text": "Trueno deja los remos para escuchar mejor.",
           "persistent_trace": false
         },
         {
           "creature": "gota",
           "level": 34,
-          "text": "Los hermanos de Bruma recogen sus redes y aceptan conversar antes de cualquier reto.",
+          "text": "Gota aparta un flotador y te hace sitio en el banco.",
           "persistent_trace": false
         }
       ],
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "El canal separa varios bajos. En marea alta una barca permite cruzarlo con calma.",
+      "brief": "Una barca cabe justo entre dos lenguas de arena.",
       "wildlife_pool": [
         {
           "creature": "pez_globo_marea",
-          "text": "Pez globo de marea deja señales cerca de canal entre bajos.",
+          "text": "El Pez globo de marea se infla hasta que sus aletas parecen demasiado pequeñas.",
           "level": 34,
           "requires_tide": "pleamar"
         },
         {
           "creature": "barracuda_plateada",
-          "text": "Barracuda plateada deja señales cerca de canal entre bajos.",
+          "text": "Un destello largo y veloz anuncia a la Barracuda plateada.",
           "level": 35,
           "requires_tide": "pleamar"
         },
         {
           "creature": "pulpo_poza",
-          "text": "Pulpo de poza deja señales cerca de canal entre bajos.",
+          "text": "Un brazo del Pulpo de poza tantea el fondo mientras los demás imitan una piedra.",
           "level": 34,
           "requires_tide": "pleamar"
         },
         {
           "creature": "gavioton_palmas",
-          "text": "Gaviotón de las palmas deja señales cerca de canal entre bajos.",
+          "text": "Un Gaviotón de las palmas vuela tan bajo que las puntas de las alas rozan el agua.",
           "level": 36
         }
       ],
@@ -3150,22 +3175,23 @@
       "id": "ilmar_arch_bajo_puente_partido",
       "name": "Roca del puente partido",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Un arco partido aparece entre las rocas solo cuando baja el agua; algo delgado cuelga de su borde. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, un arco partido aparece entre las rocas solo cuando baja el agua; algo delgado cuelga de su borde.",
-      "day": "El sol aclara los colores de roca del puente partido y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de roca del puente partido.",
-      "night": "Bajo las estrellas, roca del puente partido se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de roca del puente partido.",
-      "clear": "El cielo despejado deja ver el agua clara junto a roca del puente partido.",
-      "return": "Regresas a roca del puente partido y reconoces arco, que sigue en su sitio.",
+      "description": "Un arco partido aparece entre las rocas solo cuando baja el agua. Algo delgado cuelga de su borde.",
+      "dawn": "El arco sale del agua con un fleco de gotas.",
+      "day": "Una sombra curva se dobla bajo la superficie.",
+      "dusk": "El agua se aparta de la roca y queda a la vista un borde roto.",
+      "night": "Una ola se parte contra algo que apenas asoma.",
+      "rain": "La lluvia lava la sal de los bordes.",
+      "clear": "Se distingue una línea recta donde termina la curva.",
+      "return": "La espuma vuelve a dibujar la parte que falta.",
       "examine": {
         "arco": {
           "text": "Un puente partido; de su borde cuelgan hilos de metal más gruesos que un brazo.",
           "flag": "ilmar_pista_puente"
         },
-        "hilos": "Observas hilos: un arco partido aparece entre las rocas solo cuando baja el agua; algo delgado cuelga de su borde.",
-        "roca": "Observas roca: un arco partido aparece entre las rocas solo cuando baja el agua; algo delgado cuelga de su borde."
+        "hilos": "Las puntas se abren en hebras más finas. Todas se balancean juntas salvo una, atrapada entre dos conchas.",
+        "roca": "En la cara de arriba hay una franja lisa en medio de dos bordes levantados. El mar ha rellenado los rincones de caracolitos."
       },
       "exits": {
         "oeste": "ilmar_arch_bajo_canal",
@@ -3174,10 +3200,10 @@
         "sur": "ilmar_arch_errante_cubierta"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Canal entre bajos.",
-        "este": "Hacia al este, el paso continúa hasta Corriente del medio.",
-        "norte": "Hacia al norte, el paso continúa hasta Mirador de las islas.",
-        "sur": "Hacia al sur, el paso continúa hasta Cubierta cubierta de arena."
+        "oeste": "Hacia el oeste una barca se desliza entre bancos de arena.",
+        "este": "Hacia el este el agua se arremolina entre dos peñas.",
+        "norte": "Hacia el norte el sendero gana altura sobre la playa.",
+        "sur": "Hacia el sur la arena descansa sobre tablones."
       },
       "arrivals": {},
       "npcs": [],
@@ -3185,7 +3211,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Un arco partido aparece entre las rocas solo cuando baja el agua; algo delgado cuelga de su borde.",
+      "brief": "Una curva incompleta de piedra marca el borde del bajo.",
       "tide_low": true,
       "safe_tide_room": "ilmar_arch_anclada_embarcadero",
       "exit_requirements": {
@@ -3200,19 +3226,20 @@
       "id": "ilmar_arch_bajo_garzas",
       "name": "Isleta de las garzas",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Garzas blancas descansan en una isleta y alzan el vuelo cuando pasa una barca. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, garzas blancas descansan en una isleta y alzan el vuelo cuando pasa una barca.",
-      "day": "El sol aclara los colores de isleta de las garzas y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de isleta de las garzas.",
-      "night": "Bajo las estrellas, isleta de las garzas se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de isleta de las garzas.",
-      "clear": "El cielo despejado deja ver el agua clara junto a isleta de las garzas.",
-      "return": "Regresas a isleta de las garzas y reconoces garzas, que sigue en su sitio.",
+      "description": "Garzas blancas descansan en una isleta y alzan el vuelo cuando pasa una barca.",
+      "dawn": "Las primeras garzas llegan con el cuello doblado.",
+      "day": "Un ala abierta hace sombra sobre la laguna.",
+      "dusk": "Una garza sacude los pies antes de acomodarse para dormir.",
+      "night": "Entre tantos cuellos recogidos sobresale un pico atento.",
+      "rain": "Las aves se vuelven todas de espaldas al viento.",
+      "clear": "El blanco de las alas se ve desde muy lejos.",
+      "return": "El sitio de la garza más alta está ocupado por la más bajita.",
       "examine": {
-        "garzas": "Observas garzas: garzas blancas descansan en una isleta y alzan el vuelo cuando pasa una barca.",
-        "plumas": "Observas plumas: garzas blancas descansan en una isleta y alzan el vuelo cuando pasa una barca.",
-        "agua": "Observas agua: garzas blancas descansan en una isleta y alzan el vuelo cuando pasa una barca."
+        "garzas": "La más alta lleva tanto tiempo quieta que un pececito se ha parado a la sombra de su pico. Mala elección de sombrilla.",
+        "plumas": "Una pluma flota con la punta levantada. Una gotita de agua rueda por el centro sin mojarla.",
+        "agua": "Cada pata tiene su reflejo. Así es muy fácil contar el doble de garzas, sobre todo si esconden una pata."
       },
       "exits": {
         "oeste": "ilmar_arch_bajo_corriente",
@@ -3221,10 +3248,10 @@
         "sur": "ilmar_arch_errante_guarida"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Corriente del medio.",
-        "este": "Hacia al este, el paso continúa hasta Restos de una barca vieja.",
-        "norte": "Hacia al norte, el paso continúa hasta Isla Anclada.",
-        "sur": "Hacia al sur, el paso continúa hasta Guarida de Don Casco."
+        "oeste": "Hacia el oeste dos rocas parten la corriente.",
+        "este": "Hacia el este la arena sostiene una hilera de tablas.",
+        "norte": "Hacia el norte se levantan casas sobre postes.",
+        "sur": "Hacia el sur una abertura enorme se adentra bajo la madera."
       },
       "arrivals": {},
       "npcs": [],
@@ -3232,7 +3259,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Garzas blancas descansan en una isleta y alzan el vuelo cuando pasa una barca.",
+      "brief": "Una franja de roca blanca sirve de descanso a las garzas.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -3240,19 +3267,20 @@
       "id": "ilmar_arch_bajo_corriente",
       "name": "Corriente del medio",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "La corriente del medio se divide alrededor de dos rocas y deja una ruta escondida bajo la espuma. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, la corriente del medio se divide alrededor de dos rocas y deja una ruta escondida bajo la espuma.",
-      "day": "El sol aclara los colores de corriente del medio y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de corriente del medio.",
-      "night": "Bajo las estrellas, corriente del medio se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de corriente del medio.",
-      "clear": "El cielo despejado deja ver el agua clara junto a corriente del medio.",
-      "return": "Regresas a corriente del medio y reconoces corriente, que sigue en su sitio.",
+      "description": "La corriente del medio se divide alrededor de dos rocas y deja una ruta escondida bajo la espuma.",
+      "dawn": "El agua baja deja al aire las bases verdes de las rocas.",
+      "day": "Un banco de peces se divide y vuelve a reunirse sin perder la fila.",
+      "dusk": "La corriente arrastra hacia afuera una larga trenza de espuma.",
+      "night": "El agua alta murmura por encima de las piedras bajas.",
+      "rain": "Las gotas saltan de las peñas al remolino.",
+      "clear": "Se distingue una vena de agua verde bajo la azul.",
+      "return": "Encuentras el carril tranquilo entre las dos espirales.",
       "examine": {
-        "corriente": "Observas corriente: la corriente del medio se divide alrededor de dos rocas y deja una ruta escondida bajo la espuma.",
-        "rocas": "Observas rocas: la corriente del medio se divide alrededor de dos rocas y deja una ruta escondida bajo la espuma.",
-        "espuma": "Observas espuma: la corriente del medio se divide alrededor de dos rocas y deja una ruta escondida bajo la espuma."
+        "corriente": "En la superficie las hojas se apartan. Más abajo una cinta de alga se estira en otra dirección.",
+        "rocas": "Una peña está pulida por fuera y llena de huecos por dentro. La otra encajaría ahí como la tapa de un frasco.",
+        "espuma": "Dos espirales giran en sentidos contrarios. En medio queda un carril liso del ancho de una barca."
       },
       "exits": {
         "oeste": "ilmar_arch_bajo_puente_partido",
@@ -3261,10 +3289,10 @@
         "sur": "ilmar_arch_errante_palmar"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Roca del puente partido.",
-        "este": "Hacia al este, el paso continúa hasta Isleta de las garzas.",
-        "norte": "Hacia al norte, el paso continúa hasta Huertos de la Isla Anclada.",
-        "sur": "Hacia al sur, el paso continúa hasta Palmar sobre el casco."
+        "oeste": "Hacia el oeste se corta de golpe una línea de piedra.",
+        "este": "Hacia el este hay pájaros de patas muy largas.",
+        "norte": "Hacia el norte la orilla tiene escalones de cultivo.",
+        "sur": "Hacia el sur la espuma esconde la base de unas palmas."
       },
       "arrivals": {},
       "npcs": [],
@@ -3285,52 +3313,52 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "La corriente del medio se divide alrededor de dos rocas y deja una ruta escondida bajo la espuma.",
+      "brief": "Dos rocas separan las aguas del canal central.",
       "wildlife_pool": [
         {
           "creature": "cangrejo_cocos",
-          "text": "Cangrejo de los cocos deja señales cerca de corriente del medio.",
+          "text": "Un Cangrejo de los cocos arrastra media cáscara como si fuera un trineo.",
           "level": 33,
           "requires_tide": "baja"
         },
         {
           "creature": "cangrejera_arena",
-          "text": "Cangrejera de arena deja señales cerca de corriente del medio.",
+          "text": "La Cangrejera de arena pasa en tropel. Detrás queda un bordado de puntitos.",
           "level": 33,
           "requires_tide": "baja"
         },
         {
           "creature": "tortuga_mordedora_bajo",
-          "text": "Tortuga mordedora del bajo deja señales cerca de corriente del medio.",
+          "text": "La Tortuga mordedora del bajo asoma la cabeza y hace chasquear el pico.",
           "level": 35,
           "requires_tide": "baja"
         },
         {
           "creature": "almeja_labios_azules",
-          "text": "Almeja gigante de labios azules deja señales cerca de corriente del medio.",
+          "text": "Una línea de azul intenso delata a la Almeja gigante de labios azules.",
           "level": 36,
           "requires_tide": "baja"
         },
         {
           "creature": "gavioton_palmas",
-          "text": "Gaviotón de las palmas deja señales cerca de corriente del medio.",
+          "text": "Un Gaviotón de las palmas vuela tan bajo que las puntas de las alas rozan el agua.",
           "level": 36
         },
         {
           "creature": "pez_globo_marea",
-          "text": "Pez globo de marea deja señales cerca de corriente del medio.",
+          "text": "El Pez globo de marea se infla hasta que sus aletas parecen demasiado pequeñas.",
           "level": 34,
           "requires_tide": "pleamar"
         },
         {
           "creature": "barracuda_plateada",
-          "text": "Barracuda plateada deja señales cerca de corriente del medio.",
+          "text": "Un destello largo y veloz anuncia a la Barracuda plateada.",
           "level": 35,
           "requires_tide": "pleamar"
         },
         {
           "creature": "pulpo_poza",
-          "text": "Pulpo de poza deja señales cerca de corriente del medio.",
+          "text": "Un brazo del Pulpo de poza tantea el fondo mientras los demás imitan una piedra.",
           "level": 34,
           "requires_tide": "pleamar"
         }
@@ -3349,19 +3377,20 @@
       "id": "ilmar_arch_bajo_restos",
       "name": "Restos de una barca vieja",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Grandes tablas y conchas raspadas descansan en la orilla; parecen venir de una barca antigua. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, grandes tablas y conchas raspadas descansan en la orilla; parecen venir de una barca antigua.",
-      "day": "El sol aclara los colores de restos de una barca vieja y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de restos de una barca vieja.",
-      "night": "Bajo las estrellas, restos de una barca vieja se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de restos de una barca vieja.",
-      "clear": "El cielo despejado deja ver el agua clara junto a restos de una barca vieja.",
-      "return": "Regresas a restos de una barca vieja y reconoces tablas, que sigue en su sitio.",
+      "description": "Grandes tablas y conchas raspadas descansan en la orilla. Parecen venir de una barca antigua.",
+      "dawn": "Las junturas de la madera amanecen llenas de arena nueva.",
+      "day": "Un trocito de brea se ablanda y huele a astillero.",
+      "dusk": "La sombra de una tabla encaja en el hueco de otra.",
+      "night": "Una tabla suelta golpea el borde de la playa con cada ola.",
+      "rain": "La madera mojada recupera por un rato el azul de la pintura.",
+      "clear": "Aparecen puntitos de nácar entre las astillas.",
+      "return": "Vuelves a comparar las dos mordidas. Son exactamente iguales.",
       "examine": {
-        "tablas": "Observas tablas: grandes tablas y conchas raspadas descansan en la orilla; parecen venir de una barca antigua.",
-        "conchas raspadas": "Observas conchas raspadas: grandes tablas y conchas raspadas descansan en la orilla; parecen venir de una barca antigua.",
-        "marca de quilla": "Observas marca de quilla: grandes tablas y conchas raspadas descansan en la orilla; parecen venir de una barca antigua."
+        "tablas": "En el canto de cada tabla faltan dos medias lunas enfrentadas. Algo las sujetó con mucha fuerza.",
+        "conchas raspadas": "Las raspaduras empiezan muy juntas y se abren en abanico. En el centro sigue pegada una astilla azul.",
+        "marca de quilla": "El surco mide lo que una barca pequeña de ancho, pero termina en seco. No hay rastro de la barca."
       },
       "exits": {
         "oeste": "ilmar_arch_bajo_garzas",
@@ -3370,10 +3399,10 @@
         "sur": "ilmar_arch_errante_mirador"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Isleta de las garzas.",
-        "este": "Hacia al este, el paso continúa hasta Niebla de la marea.",
-        "norte": "Hacia al norte, el paso continúa hasta Casa del consejo.",
-        "sur": "Hacia al sur, el paso continúa hasta Mirador de popa."
+        "oeste": "Hacia el oeste se elevan alas blancas.",
+        "este": "Hacia el este una cortina fina flota sobre el mar.",
+        "norte": "Hacia el norte suena una conversación tras unas puertas abiertas.",
+        "sur": "Hacia el sur una baranda alta mira al mar abierto."
       },
       "arrivals": {},
       "npcs": [],
@@ -3381,7 +3410,7 @@
         {
           "creature": "tortuga_mordedora_bajo",
           "level": 35,
-          "text": "Hay señales frescas de tortuga mordedora del bajo cerca.",
+          "text": "Una Tortuga mordedora del bajo prueba la dureza de una tabla con el pico.",
           "persistent_trace": false,
           "requires_tide": "baja"
         }
@@ -3401,29 +3430,29 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "Grandes tablas y conchas raspadas descansan en la orilla; parecen venir de una barca antigua.",
+      "brief": "Una quilla ha dejado un surco entre tablas mordidas.",
       "wildlife_pool": [
         {
           "creature": "pez_globo_marea",
-          "text": "Pez globo de marea deja señales cerca de restos de una barca vieja.",
+          "text": "El Pez globo de marea se infla hasta que sus aletas parecen demasiado pequeñas.",
           "level": 34,
           "requires_tide": "pleamar"
         },
         {
           "creature": "barracuda_plateada",
-          "text": "Barracuda plateada deja señales cerca de restos de una barca vieja.",
+          "text": "Un destello largo y veloz anuncia a la Barracuda plateada.",
           "level": 35,
           "requires_tide": "pleamar"
         },
         {
           "creature": "pulpo_poza",
-          "text": "Pulpo de poza deja señales cerca de restos de una barca vieja.",
+          "text": "Un brazo del Pulpo de poza tantea el fondo mientras los demás imitan una piedra.",
           "level": 34,
           "requires_tide": "pleamar"
         },
         {
           "creature": "gavioton_palmas",
-          "text": "Gaviotón de las palmas deja señales cerca de restos de una barca vieja.",
+          "text": "Un Gaviotón de las palmas vuela tan bajo que las puntas de las alas rozan el agua.",
           "level": 36
         }
       ],
@@ -3434,18 +3463,19 @@
       "id": "ilmar_arch_bajo_niebla",
       "name": "Niebla de la marea",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Una niebla ligera de mañana cubre el agua. Se oyen chasquidos grandes, acompasados y lejanos. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, una niebla ligera de mañana cubre el agua. Se oyen chasquidos grandes, acompasados y lejanos.",
-      "day": "El sol aclara los colores de niebla de la marea y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de niebla de la marea.",
-      "night": "Bajo las estrellas, niebla de la marea se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de niebla de la marea.",
-      "clear": "El cielo despejado deja ver el agua clara junto a niebla de la marea.",
-      "return": "Regresas a niebla de la marea y reconoces niebla, que sigue en su sitio.",
+      "description": "Sobre el agua queda una franja de bruma. De algún lugar ahí dentro viene un chasquido grave y lento.",
+      "dawn": "Un velo blanco borra la línea entre el agua y el cielo.",
+      "day": "La bruma se deshilacha y deja ver un extremo del bajo.",
+      "dusk": "El aire se enfría y la niebla se junta de nuevo en los huecos.",
+      "night": "La luz de una barca se vuelve un círculo grande y borroso.",
+      "rain": "Las gotas abren breves ventanas en el velo.",
+      "clear": "La niebla se retira hasta quedar en una cinta lejana.",
+      "return": "Reconoces el instante de silencio antes del siguiente chasquido.",
       "examine": {
-        "niebla": "Observas niebla: una niebla ligera de mañana cubre el agua.",
-        "agua": "Observas agua: una niebla ligera de mañana cubre el agua.",
+        "niebla": "Por debajo de la bruma queda un hueco estrecho. Se ven las patas de las aves mucho antes que las aves.",
+        "agua": "Una onda llega hasta el borde, se detiene y retrocede. Después del siguiente chasquido llega otra.",
         "chasquidos": "Los chasquidos se repiten despacio, como patas grandes que tocan el casco y vuelven a descansar."
       },
       "exits": {
@@ -3454,9 +3484,9 @@
         "sur": "ilmar_arch_borde_arrecife"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Restos de una barca vieja.",
-        "norte": "Hacia al norte, el paso continúa hasta Embarcadero de pilotes.",
-        "sur": "Hacia al sur, el paso continúa hasta Borde del Arrecife."
+        "oeste": "Hacia el oeste se perfilan tablas sueltas en la orilla.",
+        "norte": "Hacia el norte asoma una escala entre postes.",
+        "sur": "Hacia el sur el azul del fondo se vuelve mucho más oscuro."
       },
       "arrivals": {},
       "npcs": [],
@@ -3464,7 +3494,7 @@
         {
           "creature": "almeja_labios_azules",
           "level": 36,
-          "text": "Hay señales frescas de almeja gigante de labios azules cerca.",
+          "text": "Entre los jirones de niebla se abre la concha de una Almeja gigante de labios azules.",
           "persistent_trace": false,
           "requires_tide": "baja"
         }
@@ -3472,52 +3502,52 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Una niebla ligera de mañana cubre el agua. Se oyen chasquidos grandes, acompasados y lejanos.",
+      "brief": "Del agua llegan chasquidos espaciados.",
       "wildlife_pool": [
         {
           "creature": "cangrejo_cocos",
-          "text": "Cangrejo de los cocos deja señales cerca de niebla de la marea.",
+          "text": "Un Cangrejo de los cocos arrastra media cáscara como si fuera un trineo.",
           "level": 33,
           "requires_tide": "baja"
         },
         {
           "creature": "cangrejera_arena",
-          "text": "Cangrejera de arena deja señales cerca de niebla de la marea.",
+          "text": "La Cangrejera de arena pasa en tropel. Detrás queda un bordado de puntitos.",
           "level": 33,
           "requires_tide": "baja"
         },
         {
           "creature": "tortuga_mordedora_bajo",
-          "text": "Tortuga mordedora del bajo deja señales cerca de niebla de la marea.",
+          "text": "La Tortuga mordedora del bajo asoma la cabeza y hace chasquear el pico.",
           "level": 35,
           "requires_tide": "baja"
         },
         {
           "creature": "almeja_labios_azules",
-          "text": "Almeja gigante de labios azules deja señales cerca de niebla de la marea.",
+          "text": "Una línea de azul intenso delata a la Almeja gigante de labios azules.",
           "level": 36,
           "requires_tide": "baja"
         },
         {
           "creature": "gavioton_palmas",
-          "text": "Gaviotón de las palmas deja señales cerca de niebla de la marea.",
+          "text": "Un Gaviotón de las palmas vuela tan bajo que las puntas de las alas rozan el agua.",
           "level": 36
         },
         {
           "creature": "pez_globo_marea",
-          "text": "Pez globo de marea deja señales cerca de niebla de la marea.",
+          "text": "El Pez globo de marea se infla hasta que sus aletas parecen demasiado pequeñas.",
           "level": 34,
           "requires_tide": "pleamar"
         },
         {
           "creature": "barracuda_plateada",
-          "text": "Barracuda plateada deja señales cerca de niebla de la marea.",
+          "text": "Un destello largo y veloz anuncia a la Barracuda plateada.",
           "level": 35,
           "requires_tide": "pleamar"
         },
         {
           "creature": "pulpo_poza",
-          "text": "Pulpo de poza deja señales cerca de niebla de la marea.",
+          "text": "Un brazo del Pulpo de poza tantea el fondo mientras los demás imitan una piedra.",
           "level": 34,
           "requires_tide": "pleamar"
         }
@@ -3529,27 +3559,28 @@
       "id": "ilmar_arch_errante_orilla",
       "name": "Orilla de la Isla que camina",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Una playa de arena y palmas cubre el casco de una barca gigantesca que solo llega durante su ciclo. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, una playa de arena y palmas cubre el casco de una barca gigantesca que solo llega durante su ciclo.",
-      "day": "El sol aclara los colores de orilla de la isla que camina y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de orilla de la isla que camina.",
-      "night": "Bajo las estrellas, orilla de la isla que camina se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de orilla de la isla que camina.",
-      "clear": "El cielo despejado deja ver el agua clara junto a orilla de la isla que camina.",
-      "return": "Regresas a orilla de la isla que camina y reconoces casco, que sigue en su sitio.",
+      "description": "Una playa de arena y palmas cubre el casco de una barca gigantesca que solo llega durante su ciclo.",
+      "dawn": "La marea deja al descubierto una fila de agujeros para remos.",
+      "day": "Una ola sube por la madera y deposita una hoja en plena playa.",
+      "dusk": "Las palmas se inclinan juntas aunque ha dejado de soplar el viento.",
+      "night": "Bajo la arena cruje una viga con un sonido largo y grave.",
+      "rain": "La arena se hunde entre las tablas y dibuja rayas negras.",
+      "clear": "Se distingue la veta de la madera bajo el agua.",
+      "return": "Ahora sabes por qué la playa cruje cuando la pisas.",
       "examine": {
-        "casco": "Observas casco: una playa de arena y palmas cubre el casco de una barca gigantesca que solo llega durante su ciclo.",
-        "palmas": "Observas palmas: una playa de arena y palmas cubre el casco de una barca gigantesca que solo llega durante su ciclo.",
-        "conchas": "Observas conchas: una playa de arena y palmas cubre el casco de una barca gigantesca que solo llega durante su ciclo."
+        "casco": "Donde una ola se lleva arena quedan a la vista dos tablas unidas con brea. La junta sigue la curva de toda la playa.",
+        "palmas": "Las raíces abrazan la borda por los dos lados. Una palma ha metido la punta por el agujero de un remo.",
+        "conchas": "Hay conchas pegadas unas encima de otras. Las de abajo llevan tanto tiempo aquí que ya son parte del suelo."
       },
       "exits": {
         "este": "ilmar_arch_errante_escotilla",
         "norte": "ilmar_arch_bajo_almejas"
       },
       "look": {
-        "este": "Hacia al este, el paso continúa hasta Escotilla cubierta de lapas.",
-        "norte": "Hacia al norte, el paso continúa hasta Bajo de las almejas."
+        "este": "Hacia el este una tapa cuadrada interrumpe la arena.",
+        "norte": "Hacia el norte el fondo se llena de puntitos brillantes."
       },
       "arrivals": {},
       "npcs": [],
@@ -3557,52 +3588,52 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Una playa de arena y palmas cubre el casco de una barca gigantesca que solo llega durante su ciclo.",
+      "brief": "Bajo esta playa asoma la madera de una barca enorme.",
       "wildlife_pool": [
         {
           "creature": "cangrejo_cocos",
-          "text": "Cangrejo de los cocos deja señales cerca de orilla de la isla que camina.",
+          "text": "Un Cangrejo de los cocos arrastra media cáscara como si fuera un trineo.",
           "level": 33,
           "requires_tide": "baja"
         },
         {
           "creature": "cangrejera_arena",
-          "text": "Cangrejera de arena deja señales cerca de orilla de la isla que camina.",
+          "text": "La Cangrejera de arena pasa en tropel. Detrás queda un bordado de puntitos.",
           "level": 33,
           "requires_tide": "baja"
         },
         {
           "creature": "tortuga_mordedora_bajo",
-          "text": "Tortuga mordedora del bajo deja señales cerca de orilla de la isla que camina.",
+          "text": "La Tortuga mordedora del bajo asoma la cabeza y hace chasquear el pico.",
           "level": 35,
           "requires_tide": "baja"
         },
         {
           "creature": "almeja_labios_azules",
-          "text": "Almeja gigante de labios azules deja señales cerca de orilla de la isla que camina.",
+          "text": "Una línea de azul intenso delata a la Almeja gigante de labios azules.",
           "level": 36,
           "requires_tide": "baja"
         },
         {
           "creature": "gavioton_palmas",
-          "text": "Gaviotón de las palmas deja señales cerca de orilla de la isla que camina.",
+          "text": "Un Gaviotón de las palmas vuela tan bajo que las puntas de las alas rozan el agua.",
           "level": 36
         },
         {
           "creature": "pez_globo_marea",
-          "text": "Pez globo de marea deja señales cerca de orilla de la isla que camina.",
+          "text": "El Pez globo de marea se infla hasta que sus aletas parecen demasiado pequeñas.",
           "level": 34,
           "requires_tide": "pleamar"
         },
         {
           "creature": "barracuda_plateada",
-          "text": "Barracuda plateada deja señales cerca de orilla de la isla que camina.",
+          "text": "Un destello largo y veloz anuncia a la Barracuda plateada.",
           "level": 35,
           "requires_tide": "pleamar"
         },
         {
           "creature": "pulpo_poza",
-          "text": "Pulpo de poza deja señales cerca de orilla de la isla que camina.",
+          "text": "Un brazo del Pulpo de poza tantea el fondo mientras los demás imitan una piedra.",
           "level": 34,
           "requires_tide": "pleamar"
         }
@@ -3614,19 +3645,20 @@
       "id": "ilmar_arch_errante_palmar",
       "name": "Palmar sobre el casco",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "El suelo de arena se mueve muy despacio bajo las palmas que han crecido sobre el casco. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, el suelo de arena se mueve muy despacio bajo las palmas que han crecido sobre el casco.",
-      "day": "El sol aclara los colores de palmar sobre el casco y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de palmar sobre el casco.",
-      "night": "Bajo las estrellas, palmar sobre el casco se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de palmar sobre el casco.",
-      "clear": "El cielo despejado deja ver el agua clara junto a palmar sobre el casco.",
-      "return": "Regresas a palmar sobre el casco y reconoces palmas, que sigue en su sitio.",
+      "description": "El suelo de arena se mueve muy despacio bajo las palmas que han crecido sobre el casco.",
+      "dawn": "Las palmas sacuden el rocío todas a la vez.",
+      "day": "Una sombra se desplaza un paso entero en lo que dura un parpadeo.",
+      "dusk": "Los cocos se tocan con un ruido hueco.",
+      "night": "Una estrella aparece a un lado del tronco y luego al otro.",
+      "rain": "El agua acumulada en las hojas cae en una sola ducha.",
+      "clear": "Entre los troncos se recorta toda la curva de la borda.",
+      "return": "Ya abres los pies un poco para acompañar el balanceo.",
       "examine": {
-        "palmas": "Observas palmas: el suelo de arena se mueve muy despacio bajo las palmas que han crecido sobre el casco.",
-        "arena": "Observas arena: el suelo de arena se mueve muy despacio bajo las palmas que han crecido sobre el casco.",
-        "movimiento": "Observas movimiento: el suelo de arena se mueve muy despacio bajo las palmas que han crecido sobre el casco."
+        "palmas": "Una palma creció torcida hasta encontrar una rendija de luz. Desde allí sigue derecha, como si hubiera doblado una esquina.",
+        "arena": "Los granos bajan por una pendiente, se detienen y vuelven por donde vinieron. El suelo acaba de cambiar de idea.",
+        "movimiento": "El vaivén tiene pausas muy largas. Si miras una isla lejana entre dos troncos, la verás salir y volver a entrar."
       },
       "exits": {
         "oeste": "ilmar_arch_errante_cubierta",
@@ -3634,9 +3666,9 @@
         "norte": "ilmar_arch_bajo_corriente"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Cubierta cubierta de arena.",
-        "este": "Hacia al este, el paso continúa hasta Guarida de Don Casco.",
-        "norte": "Hacia al norte, el paso continúa hasta Corriente del medio."
+        "oeste": "Hacia el oeste las raíces dejan paso a una extensión de arena.",
+        "este": "Hacia el este la madera forma una entrada del tamaño de una casa.",
+        "norte": "Hacia el norte se oye agua rápida bajo la espuma."
       },
       "arrivals": {},
       "npcs": [],
@@ -3644,7 +3676,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "El suelo de arena se mueve muy despacio bajo las palmas que han crecido sobre el casco.",
+      "brief": "Raíces y arena sujetan el palmar a la barca.",
       "exit_requirements": {
         "norte": {
           "requires_flags": [
@@ -3659,19 +3691,20 @@
       "id": "ilmar_arch_errante_escotilla",
       "name": "Escotilla cubierta de lapas",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Una escotilla cubierta de lapas cruje con suavidad; debajo asoman patas como columnas. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, una escotilla cubierta de lapas cruje con suavidad; debajo asoman patas como columnas.",
-      "day": "El sol aclara los colores de escotilla cubierta de lapas y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de escotilla cubierta de lapas.",
-      "night": "Bajo las estrellas, escotilla cubierta de lapas se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de escotilla cubierta de lapas.",
-      "clear": "El cielo despejado deja ver el agua clara junto a escotilla cubierta de lapas.",
-      "return": "Regresas a escotilla cubierta de lapas y reconoces lapas, que sigue en su sitio.",
+      "description": "Una escotilla cubierta de lapas cruje con suavidad. Por debajo se mueven sombras anchas como columnas.",
+      "dawn": "Una línea de luz se cuela por la junta de la tapa.",
+      "day": "El sol calienta la argolla y seca la sal del borde.",
+      "dusk": "Al bajar el agua se oye un golpe suave debajo de los tablones.",
+      "night": "Una corriente tibia sale por la rendija a intervalos regulares.",
+      "rain": "El agua se escurre en cuatro hilos por las esquinas.",
+      "clear": "Se distingue hasta la sombra de las lapas más chicas.",
+      "return": "Esperas a que termine el crujido para acercar el oído.",
       "examine": {
-        "lapas": "Observas lapas: una escotilla cubierta de lapas cruje con suavidad; debajo asoman patas como columnas.",
-        "escotilla": "Observas escotilla: una escotilla cubierta de lapas cruje con suavidad; debajo asoman patas como columnas.",
-        "patas": "Observas patas: una escotilla cubierta de lapas cruje con suavidad; debajo asoman patas como columnas."
+        "lapas": "Cada lapa tiene su propio sombrerito de piedra. Hasta las hay prendidas del sombrero de otra.",
+        "escotilla": "El tirador es una argolla de madera tan grande que cabrían tus dos brazos. Está pulida por la parte de abajo.",
+        "patas": "Por la rendija ves una columna doblarse por la mitad y apoyar la punta más adelante. Luego hace lo mismo la siguiente."
       },
       "exits": {
         "oeste": "ilmar_arch_errante_orilla",
@@ -3679,9 +3712,9 @@
         "norte": "ilmar_arch_bajo_dunas"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Orilla de la Isla que camina.",
-        "este": "Hacia al este, el paso continúa hasta Bodega del casco.",
-        "norte": "Hacia al norte, el paso continúa hasta Dunas mojadas."
+        "oeste": "Hacia el oeste la borda desaparece bajo la playa.",
+        "este": "Hacia el este huele a brea y a tela guardada.",
+        "norte": "Hacia el norte hay surcos redondos en la arena."
       },
       "arrivals": {},
       "npcs": [],
@@ -3705,7 +3738,7 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "Una escotilla cubierta de lapas cruje con suavidad; debajo asoman patas como columnas.",
+      "brief": "Una tapa cuadrada cruje bajo su costra de lapas.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -3713,19 +3746,20 @@
       "id": "ilmar_arch_errante_bodega",
       "name": "Bodega del casco",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "interior",
-      "description": "La bodega guarda botones de concha, una vela vieja y la campana rota de una barca. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, la bodega guarda botones de concha, una vela vieja y la campana rota de una barca.",
-      "day": "El sol aclara los colores de bodega del casco y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de bodega del casco.",
-      "night": "Bajo las estrellas, bodega del casco se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de bodega del casco.",
-      "clear": "El cielo despejado deja ver el agua clara junto a bodega del casco.",
-      "return": "Regresas a bodega del casco y reconoces botones de concha, que sigue en su sitio.",
+      "description": "La bodega guarda botones de concha, una vela vieja y la campana rota de una barca.",
+      "dawn": "Por una rendija entra una hebra de luz llena de polvo.",
+      "day": "Los botones proyectan puntitos de luz en el techo bajo.",
+      "dusk": "La sombra de la campana trepa por la pared.",
+      "night": "Algo rueda dentro de la campana y suelta un tintineo mínimo.",
+      "rain": "El golpeteo de arriba suena aquí como dedos en una caja.",
+      "clear": "Un rectángulo de luz descubre las costuras de la vela.",
+      "return": "Te sorprendes buscando un botón más grande que el de ayer.",
       "examine": {
-        "botones de concha": "Observas botones de concha: la bodega guarda botones de concha, una vela vieja y la campana rota de una barca.",
-        "vela vieja": "Observas vela vieja: la bodega guarda botones de concha, una vela vieja y la campana rota de una barca.",
-        "bitácora": "Observas bitácora: la bodega guarda botones de concha, una vela vieja y la campana rota de una barca."
+        "botones de concha": "Hay botones clasificados por tamaño, desde una lenteja hasta un plato. ¿Qué camisa necesitaría el último?",
+        "vela vieja": "En una esquina se lee «La Paciente». Al levantar un doblez asoma una campana rota con el badajo todavía dentro.",
+        "bitácora": "La caja de brea conserva las páginas secas. En la última cambia la letra y la tinta es de otro color."
       },
       "exits": {
         "oeste": "ilmar_arch_errante_escotilla",
@@ -3733,9 +3767,9 @@
         "norte": "ilmar_arch_bajo_canal"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Escotilla cubierta de lapas.",
-        "este": "Hacia al este, el paso continúa hasta Cubierta cubierta de arena.",
-        "norte": "Hacia al norte, el paso continúa hasta Canal entre bajos."
+        "oeste": "Hacia el oeste una argolla asoma por una tapa de madera.",
+        "este": "Hacia el este entra arena por una puerta baja.",
+        "norte": "Hacia el norte se oye un remo rozar el fondo."
       },
       "arrivals": {},
       "npcs": [],
@@ -3756,27 +3790,28 @@
       ],
       "search": null,
       "safe": true,
-      "brief": "La bodega guarda botones de concha, una vela vieja y la campana rota de una barca.",
+      "brief": "Una vela vieja envuelve una colección de tesoros diminutos.",
       "exit_requirements": {},
       "one_way_exits": []
     },
     "ilmar_arch_errante_cubierta": {
       "id": "ilmar_arch_errante_cubierta",
-      "name": "Cubierta cubierta de arena",
+      "name": "Cubierta de arena",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Bajo la arena se ven patas enormes que entran y salen del agua sin apurarse. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, bajo la arena se ven patas enormes que entran y salen del agua sin apurarse.",
-      "day": "El sol aclara los colores de cubierta cubierta de arena y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de cubierta cubierta de arena.",
-      "night": "Bajo las estrellas, cubierta cubierta de arena se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de cubierta cubierta de arena.",
-      "clear": "El cielo despejado deja ver el agua clara junto a cubierta cubierta de arena.",
-      "return": "Regresas a cubierta cubierta de arena y reconoces arena, que sigue en su sitio.",
+      "description": "Bajo la arena se ven patas enormes que entran y salen del agua sin apurarse.",
+      "dawn": "La luz entra por debajo de la borda y alarga las sombras de las patas.",
+      "day": "Una pisada levanta un abanico de agua.",
+      "dusk": "Las puntas de las patas dejan hoyos redondos en el fondo.",
+      "night": "Las olas suenan por turnos a cada lado de la barca.",
+      "rain": "La arena mojada deja ver las cabezas de los clavos.",
+      "clear": "Desde la borda se ve el fondo entre los apoyos.",
+      "return": "Ya puedes adivinar qué pata se levantará primero.",
       "examine": {
-        "arena": "Observas arena: bajo la arena se ven patas enormes que entran y salen del agua sin apurarse.",
-        "patas": "Observas patas: bajo la arena se ven patas enormes que entran y salen del agua sin apurarse.",
-        "mar": "Observas mar: bajo la arena se ven patas enormes que entran y salen del agua sin apurarse."
+        "arena": "La arena se amontona a un lado de cada clavo. Todos los montoncitos apuntan hacia la misma esquina.",
+        "patas": "Una pata sale del agua con un manojo de algas en la punta. Lo sacude con la delicadeza de quien se quita un calcetín mojado.",
+        "mar": "En torno a cada pata nacen círculos. A medio camino se encuentran con los de la pata vecina y forman rombos."
       },
       "exits": {
         "oeste": "ilmar_arch_errante_bodega",
@@ -3784,9 +3819,9 @@
         "norte": "ilmar_arch_bajo_puente_partido"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Bodega del casco.",
-        "este": "Hacia al este, el paso continúa hasta Palmar sobre el casco.",
-        "norte": "Hacia al norte, el paso continúa hasta Roca del puente partido."
+        "oeste": "Hacia el oeste bajan escalones hacia un cuarto con olor a brea.",
+        "este": "Hacia el este varios troncos viajan al mismo compás.",
+        "norte": "Hacia el norte una hilera de piedras termina en el aire."
       },
       "arrivals": {},
       "npcs": [],
@@ -3794,7 +3829,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Bajo la arena se ven patas enormes que entran y salen del agua sin apurarse.",
+      "brief": "Una capa de arena cubre las tablas de la cubierta.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -3802,19 +3837,20 @@
       "id": "ilmar_arch_errante_guarida",
       "name": "Guarida de Don Casco",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Un cangrejo ermitaño colosal ocupa el casco y mira desde su refugio; parece más terco que feroz. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, un cangrejo ermitaño colosal ocupa el casco y mira desde su refugio; parece más terco que feroz.",
-      "day": "El sol aclara los colores de guarida de don casco y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de guarida de don casco.",
-      "night": "Bajo las estrellas, guarida de don casco se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de guarida de don casco.",
-      "clear": "El cielo despejado deja ver el agua clara junto a guarida de don casco.",
-      "return": "Regresas a guarida de don casco y reconoces casco, que sigue en su sitio.",
+      "description": "La barca se ensancha aquí hasta formar una cueva de madera. En el suelo hay dos huecos enormes, perfectamente redondos, y entre ellos un caminito de botones de concha.",
+      "dawn": "La entrada se llena de reflejos verdes cuando el agua se aparta.",
+      "day": "El techo de la guarida da sombra a una playa entera.",
+      "dusk": "La última ola deja un borde de espuma en los dos huecos de la arena.",
+      "night": "El mar retumba dentro del casco como en una concha pegada al oído.",
+      "rain": "Por un agujero del techo cae un chorro en un cubo de madera.",
+      "clear": "Una franja de luz llega hasta el fondo de la casa.",
+      "return": "Esta vez recuerdas mirar también por encima de la puerta.",
       "examine": {
-        "casco": "Observas casco: un cangrejo ermitaño colosal ocupa el casco y mira desde su refugio; parece más terco que feroz.",
-        "pinzas": "Observas pinzas: un cangrejo ermitaño colosal ocupa el casco y mira desde su refugio; parece más terco que feroz.",
-        "ojos en tallos": "Observas ojos en tallos: un cangrejo ermitaño colosal ocupa el casco y mira desde su refugio; parece más terco que feroz."
+        "casco": "La madera está pulida por dentro, justo a la altura de los hombros de Don Casco. Ha tardado mucho en dejarla a su gusto.",
+        "pinzas": "En el suelo quedan dos huecos para apoyar las pinzas. En el pequeño cabría una barca de remos.",
+        "ojos en tallos": "Por encima de la entrada hay dos agujeros redondos. Desde allí Don Casco puede vigilar la puerta y la merienda al mismo tiempo."
       },
       "exits": {
         "oeste": "ilmar_arch_errante_palmar",
@@ -3822,9 +3858,9 @@
         "norte": "ilmar_arch_bajo_garzas"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Palmar sobre el casco.",
-        "este": "Hacia al este, el paso continúa hasta Mirador de popa.",
-        "norte": "Hacia al norte, el paso continúa hasta Isleta de las garzas."
+        "oeste": "Hacia el oeste las palmas hunden las raíces en la borda.",
+        "este": "Hacia el este una baranda rodea la punta de la barca.",
+        "norte": "Hacia el norte descansan aves blancas en el agua baja."
       },
       "arrivals": {},
       "npcs": [],
@@ -3845,7 +3881,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Un cangrejo ermitaño colosal ocupa el casco y mira desde su refugio; parece más terco que feroz.",
+      "brief": "El casco forma una casa con espacio para unas pinzas colosales.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -3853,19 +3889,20 @@
       "id": "ilmar_arch_errante_mirador",
       "name": "Mirador de popa",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "Desde la popa se distinguen pilares altos a lo lejos, entre el agua azul y el cielo claro. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, desde la popa se distinguen pilares altos a lo lejos, entre el agua azul y el cielo claro.",
-      "day": "El sol aclara los colores de mirador de popa y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de mirador de popa.",
-      "night": "Bajo las estrellas, mirador de popa se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de mirador de popa.",
-      "clear": "El cielo despejado deja ver el agua clara junto a mirador de popa.",
-      "return": "Regresas a mirador de popa y reconoces pilares, que sigue en su sitio.",
+      "description": "Desde la popa se distinguen pilares altos a lo lejos, entre el agua azul y el cielo claro.",
+      "dawn": "El primer rayo atraviesa el hueco entre dos pilares.",
+      "day": "A lo lejos el calor hace temblar los bordes de las columnas.",
+      "dusk": "El sol cabe por un instante entre dos puntas oscuras.",
+      "night": "Las estrellas desaparecen en fila detrás de los pilares.",
+      "rain": "Una cortina gris borra las columnas de una en una.",
+      "clear": "Puedes separar con la vista los pilares que parecían pegados.",
+      "return": "El pilar más bajo vuelve a jugar a las escondidas.",
       "examine": {
-        "pilares": "Observas pilares: desde la popa se distinguen pilares altos a lo lejos, entre el agua azul y el cielo claro.",
-        "mar abierto": "Observas mar abierto: desde la popa se distinguen pilares altos a lo lejos, entre el agua azul y el cielo claro.",
-        "popa": "Observas popa: desde la popa se distinguen pilares altos a lo lejos, entre el agua azul y el cielo claro."
+        "pilares": "Uno parece más corto que los demás. Cuando pasa una ola alta, su punta desaparece por completo.",
+        "mar abierto": "Una línea azul oscuro cruza de lado a lado el horizonte. Las barcas pequeñas dan la vuelta antes de tocarla.",
+        "popa": "Queda un trocito de pintura dorada en la baranda. Siguiendo la curva con el dedo encuentras el final de una letra."
       },
       "exits": {
         "oeste": "ilmar_arch_errante_guarida",
@@ -3873,9 +3910,9 @@
         "norte": "ilmar_arch_bajo_restos"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Guarida de Don Casco.",
-        "este": "Hacia al este, el paso continúa hasta Borde del Arrecife.",
-        "norte": "Hacia al norte, el paso continúa hasta Restos de una barca vieja."
+        "oeste": "Hacia el oeste el casco se ensancha alrededor de una abertura.",
+        "este": "Hacia el este el oleaje dibuja una frontera blanca.",
+        "norte": "Hacia el norte flotan astillas junto a una quilla vieja."
       },
       "arrivals": {},
       "npcs": [],
@@ -3883,7 +3920,7 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "Desde la popa se distinguen pilares altos a lo lejos, entre el agua azul y el cielo claro.",
+      "brief": "Sobre la popa se abre una vista lejana de los pilares.",
       "exit_requirements": {},
       "one_way_exits": []
     },
@@ -3891,27 +3928,28 @@
       "id": "ilmar_arch_borde_arrecife",
       "name": "Borde del Arrecife",
       "region": "ilmar",
+      "recovery_zone": "ilmar_arch",
       "kind": "wilderness",
-      "description": "El agua se vuelve honda frente a los pilares. La corriente devuelve con suavidad a quien se acerca. La brisa trae olor a sal y madera mojada; cada rincón guarda algo que mirar o escuchar.",
-      "dawn": "Con la luz temprana, el agua se vuelve honda frente a los pilares. La corriente devuelve con suavidad a quien se acerca.",
-      "day": "El sol aclara los colores de borde del arrecife y la gente comparte el espacio con calma.",
-      "dusk": "Al atardecer, el agua refleja tonos dorados alrededor de borde del arrecife.",
-      "night": "Bajo las estrellas, borde del arrecife se llena de sonidos suaves del agua y las palmas.",
-      "rain": "La lluvia hace círculos pequeños en el agua y moja las cuerdas de borde del arrecife.",
-      "clear": "El cielo despejado deja ver el agua clara junto a borde del arrecife.",
-      "return": "Regresas a borde del arrecife y reconoces agua honda, que sigue en su sitio.",
+      "description": "El agua se vuelve honda frente a los pilares. La corriente devuelve con suavidad a quien se acerca.",
+      "dawn": "Una raya encendida marca el borde de la profundidad.",
+      "day": "Dos tonos de azul se juntan sin mezclarse.",
+      "dusk": "El agua devuelve una hilera de hojas a la orilla.",
+      "night": "En la oscuridad se oye la distancia entre una ola y su eco.",
+      "rain": "La lluvia disimula el límite del arrecife, pero la corriente sigue marcándolo.",
+      "clear": "La última roca del fondo termina en un corte brusco.",
+      "return": "Ya sabes dónde esperar la hoja que regresa.",
       "examine": {
-        "agua honda": "Observas agua honda: el agua se vuelve honda frente a los pilares.",
-        "pilares": "Observas pilares: el agua se vuelve honda frente a los pilares.",
-        "corriente": "Observas corriente: el agua se vuelve honda frente a los pilares."
+        "agua honda": "El color cambia en un solo paso. Un pez baja detrás de otro y a la tercera sacudida de cola ya no se ven.",
+        "pilares": "Al pie de cada columna se forma un collar blanco de espuma. Las olas llegan a todas casi al mismo tiempo.",
+        "corriente": "Una hoja se aleja hacia los pilares. Poco después vuelve a pasar junto a ti, esta vez del otro lado."
       },
       "exits": {
         "oeste": "ilmar_arch_errante_mirador",
         "norte": "ilmar_arch_bajo_niebla"
       },
       "look": {
-        "oeste": "Hacia al oeste, el paso continúa hasta Mirador de popa.",
-        "norte": "Hacia al norte, el paso continúa hasta Niebla de la marea."
+        "oeste": "Hacia el oeste una punta de madera se levanta sobre las olas.",
+        "norte": "Hacia el norte una tira de bruma roza el agua."
       },
       "arrivals": {},
       "npcs": [],
@@ -3919,10 +3957,10 @@
       "actions": [],
       "search": null,
       "safe": false,
-      "brief": "El agua se vuelve honda frente a los pilares. La corriente devuelve con suavidad a quien se acerca.",
+      "brief": "Una corriente de regreso bordea el agua honda.",
       "blocked_exits": {
         "este": {
-          "text": "el agua aquí es honda; hace falta la campana de aliento y un guía que conozca los pilares"
+          "text": "El agua aquí es honda. Hace falta la campana de aliento y un guía que conozca los pilares."
         }
       },
       "exit_requirements": {},

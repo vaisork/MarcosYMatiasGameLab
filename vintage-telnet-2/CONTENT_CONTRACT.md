@@ -158,8 +158,7 @@ Las acciones de sala, temas de conversación de NPCs, exámenes y requisitos de 
 El motor concede una sola vez por personaje: sala nueva 1 XP (excepto hogar),
 secreto del catálogo 10, texto nuevo del diario 3, cierre 25, encargo 15 y dato
 nuevo de conducta 3. La tabla `EXPLORATION_XP` vive en `server/mechanics.py`.
-Los encargos dan XP al pasar a `ready`; cobrar y repetir el mismo ID no vuelven
-a concederla. El cierre se reconoce por el flag del último paso de `stories`,
+Los encargos dan XP al pasar a `ready`; esa XP de exploración se concede una sola vez. La primera entrega de cada ID añade 2 XP por nivel y deja recibo en el registro de pagos. El cierre se reconoce por el flag del último paso de `stories`,
 por flags `hilo`/`arco` terminados en `completado`, `concluido`, `cerrado` o
 `resuelto`, o por entradas de diario que comienzan con «Cierre»/«Conclusión».
 Las fuentes distintas pueden sumar premios; varias historias con el mismo flag
@@ -213,3 +212,19 @@ Una región, mazmorra o parte nueva del juego no se publica solo con texto y mec
 - **Hallazgos:** texto (`text`) en cada hallazgo de búsqueda.
 
 Las pruebas de contenido fallan si falta cualquiera de estos. Motivo: Cumbres Veladas salió sin 10 criaturas, sin rivales ni habitantes ilustrados y con «Buscar» roto; Marcos lo notó jugando.
+
+## Encargos y partidas anteriores · 23/12/2026
+
+El servidor conserva en cada instancia una evidencia por acción exigida, con sala y tema cuando corresponden. Al cargar por primera vez compacta las listas antiguas y reevalúa las instancias abiertas. En el vado antiguo cuentan las dos visitas de la instancia. Al repetirlo se exigen ambos exámenes. La decisión de Seli y el acuerdo con Nima permiten entregar sin volver a examinar la tela. El registro personal de exámenes queda intacto. Ambos clientes reciben los mismos pasos y el punto de entrega. El pago sigue exigiendo la acción de entregar y la presencia correspondiente.
+
+El mapa añade `new_paths` para salidas de lugares visitados hacia lugares desconocidos. Cada entrada contiene únicamente `from` y `direction`. La estrella desaparece cuando el destino ya se conoce. Las noticias del mundo se anotan una vez en el diario al reconocer un punto de partida visitado o al regresar tras cuatro horas si aún queda ese camino por descubrir.
+
+## Zona de recuperación (`recovery_zone`) · 23/12/2026
+
+`rooms.<id>.recovery_zone` nombra la zona donde despierta quien cae en esa sala (p. ej. `ilmar_arch`). Al caer, `Engine.nearest_settlement` (`server/engine.py`) busca el refugio más cercano de la misma zona —una sala `kind: settlement` con `safe: true`, o el pueblo de una región— y solo camina por salidas cuyo regreso no tenga `exit_requirements`, para no dejar al viajero detrás de un paso cerrado.
+
+- **Derivación por prefijo.** Si la sala no declara `recovery_zone`, la zona son las dos primeras palabras de su id (`ilmar_arr_poza` → `ilmar_arr`); un id de dos palabras o menos no tiene zona. La regla vive en `Content.recovery_zone` (`server/content.py`). Declarar el campo sigue siendo lo recomendado en toda sala de zona nueva.
+- **Zona sin refugio.** Si la zona no tiene refugio alcanzable, se usa el pueblo más cercano por caminos reales fuera de las zonas declaradas (el comportamiento anterior a las zonas) y, si tampoco lo hay, el `settlement` de la región de la sala, a 0 tramos. `nearest_settlement` nunca lanza error para una sala del contenido, así que `death()` siempre termina en un lugar seguro.
+- **Validación.** `Content.validate_recovery_zones` rechaza al cargar («Recovery zone without a safe settlement») toda zona declarada que no tenga al menos una sala `settlement` + `safe` cuya zona, declarada o derivada, sea esa misma.
+
+Pruebas: `tests/test_ilmar_zone.py` (sala sin `recovery_zone`, zona sin refugio, caída sin excepción y rechazo de zona sin refugio).

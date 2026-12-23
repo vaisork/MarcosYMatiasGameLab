@@ -35,6 +35,19 @@ class FriendlyParserTests(unittest.TestCase):
   labels=[a['label'] for a in self.e.actions(self.c,self.w) if not a.get('disabled')]
   for suggestion in suggestions:self.assertIn(suggestion,labels)
   self.assertNotIn('barquita',str(caught.exception))
+ def suggestions(self):
+  with self.assertRaises(RuleError) as caught:self.command('abrir puerta inexistente')
+  return str(caught.exception).split('Puedes probar: ')[1].rstrip('.').split('; ')
+ def test_suggestions_put_the_creature_before_the_scenery(self):
+  self.place('edran_surcos','humano')
+  self.assertEqual(self.suggestions()[:2],['Examinar Espinajo de rastrojo','Enfrentarte a Espinajo de rastrojo'])
+  self.place('lethra_orilla_silente','marevyn')
+  self.assertEqual(self.suggestions()[:2],['Examinar Dorsalodo','Observar de cerca a Dorsalodo'])
+ def test_suggestions_greet_the_person_in_the_room(self):
+  self.place('valdren_fragua','humano')
+  suggestions=self.suggestions()
+  self.assertEqual(suggestions[0],'Hablar con Daro')
+  self.assertEqual(self.command(suggestions[0])['id'],'saludar')
  def test_help_inventory(self):
   self.command('ayuda');self.assertIn('examinar',self.c['state']['events'][0]['text'])
   self.command('inventario')
@@ -86,6 +99,7 @@ class FriendlyParserTests(unittest.TestCase):
   self.assertEqual(intent4['id'],'examinar')
   self.assertEqual(intent4['target'],'boya_tallada')
   self.content.rooms['lethra_orilla_silente']['examine']['apoyo_alto']='Un saliente de piedra.'
+  self.content.rooms['lethra_orilla_silente']['signals']=[]  # sin criatura, las sugerencias vuelven al paisaje
   self.place('lethra_orilla_silente','felaryn')
   with self.assertRaises(RuleError) as caught:self.command('accion inexistente')
   error=str(caught.exception)

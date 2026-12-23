@@ -25,3 +25,7 @@ assert.equal(legacy.legacy,true);assert.equal(knownRoute(legacy,'home','road').l
 assert(knownRoute(legacy,'home','road').every(step=>!('direction' in step)));
 assert.equal(orientationMap(raw,'secret').current,null);
 console.log(JSON.stringify({checks:15,scope:'Known-only oriented routes, actual asymmetric directions, home, shortest route, one-way, disconnected, frontier sanitization, old server without guessing directions',limits:['No browser']}));
+
+const remote=orientationMap({...raw,new_paths:[{from:'well',direction:'sur',to:'secret'},{from:'secret',direction:'sur'}]},'town');
+assert.deepEqual(remote.nodes.find(n=>n.id==='well').newDirections,['sur']);
+assert(!JSON.stringify(remote).includes('secret'));

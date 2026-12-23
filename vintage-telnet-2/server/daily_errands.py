@@ -127,7 +127,7 @@ def _complete(engine, state, record, errands, errand):
     if seals:
         state['seals'] += seals
     reward = f'+{gain} experiencia'+(f' y {seals} sellos' if seals else '')
-    state['events'].append({'kind': 'reward', 'text': f'{reward}: recado diario completado.'})
+    state['events'].append({'kind': 'reward', 'text': f"Recado diario completado «{errand['title']}». {reward}."})
     engine.advance_levels(state)
     if len(errands) == 3 and len(record['completed']) == 3 and record.get('last_complete_date') != record['date']:
         previous = record.get('last_complete_date')
@@ -145,6 +145,13 @@ def record_action(engine, character, intent, region_before, combat_before=False)
     record = _record(engine, state, region_before, date)
     errands = generate(engine, date, record['region'])
     action = intent.get('id')
+    if action == 'mover' and not record.get('announced'):
+        rows = [f"{item['title']} · {item['reward']} XP" +
+                (f" y {item['seals']} sellos" if item['seals'] else '')
+                for item in snapshot(engine, character)['errands']]
+        if rows:
+            state['events'].append({'kind': 'info', 'text': 'Recados de hoy\n' + '\n'.join(rows)})
+            record['announced'] = True
     record.setdefault('completed', [])
     for errand in errands:
         if errand['id'] in record['completed']:

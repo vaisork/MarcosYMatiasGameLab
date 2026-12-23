@@ -47,7 +47,12 @@ def allowed(item,state,world):
          and check_attribute_requirement(item,state))
 
 class Engine:
+    FATIGUE_HELP = ('Desde 70 de fatiga tus golpes pierden fuerza y precisión. '
+                    'Para bajarla, elige «Descansar» en tu hogar o en un lugar seguro, o usa una provisión.')
     HELP_TOPICS = {
+        'forja': ('Forja del Primer Aliento', 'Desde la Residencia Pyrrok ve al oeste por el arco.', 'Con la maestra Sarka, usa «recetas» para ver los materiales. «forjar vara» crea la pieza y gasta los materiales y sellos indicados.'),
+        'mapa': ('Mapa', '«mapa» muestra salidas y vecinos conocidos. La estrella marca caminos por explorar.', 'Usa «ir a Narevia» si ya conoces el camino hasta la plaza.'),
+        'descansar': ('Descansar', FATIGUE_HELP, 'Prueba «estado» para ver cuánto has recuperado.'),
         'moverse': ('Moverse', 'Usa norte, sur, este u oeste para salir de una sala.', 'En el mapa, elige un lugar conocido y toca «Ir a».', 'Escribe «n n e» para seguir pasos que ya conoces.'),
         'hablar': ('Hablar', 'Elige un tema disponible junto al personaje.', 'Puedes escribir «hablar con nombre tema».', 'Para conversar con otro jugador, usa «decir» si está aquí.'),
         'combatir': ('Combatir', 'Observa la señal y revisa las opciones antes de acercarte.', 'Elige una respuesta disponible en cada ronda.', 'Puedes huir cuando el combate lo permita.'),
@@ -207,6 +212,7 @@ class Engine:
         else:
             empty=search.get('empty') or [room.get('description') or 'No encuentras nada nuevo; el lugar está tranquilo.'];fraction=(roll-.75)/.25
             fraction=max(0.0,min(0.999,fraction))
+            if isinstance(empty,str):empty=[empty]
             state['events']=[event('world',empty[min(int(fraction*len(empty)),len(empty)-1)])]
 
     def ambient(self,room,world):
@@ -418,6 +424,8 @@ class Engine:
     def tick_shared(self,participants,world):
         before=[self.exploration_facts(p['state']) for p in participants]
         result=self.tick_shared_action(participants,world)
+        if result and len(participants)>1:
+            for player in participants:self.mark_combat_events(player['state'])
         for p,old in zip(participants,before):
             if old!=self.exploration_facts(p['state']):self.reward_exploration(p,old)
         return result
@@ -434,7 +442,7 @@ class Engine:
             for p in participants:p['state']['combat']['profile']['hp']=top
         due=min(p['state']['combat']['next_round'] for p in participants)
         changed=False
-        for _ in range(min(60,max(0,int((now-due)//4)+1))):
+        for index_round in range(min(60,max(0,int((now-due)//4)+1))):
             active=[p for p in participants if p['state']['combat']]
             if not active:break
             owner=world.setdefault('encounters',{}).get(key)
@@ -454,7 +462,9 @@ class Engine:
                 if contribution and not combat.get('cooperation_counted'):
                     self.record_cooperative_activity(state);combat['cooperation_counted']=True
                 state['_class']=player['class_id'];state['_now']=now;lines,outcome=m.resolve_round(state,creature,self.rng,respond=False);state.pop('_class',None);state.pop('_now',None)
-                state['events']=lines;state['last_active']=now;changed=True
+                if index_round == 0:state['events']=[]
+                state['events'].extend(lines)
+                state['last_active']=now;changed=True
                 if combat.get('_response',{}).get('action')=='inspirar_valentia':
                     for other in active:
                         if other is not player:other['state']['combat']['inspirado']=dict(combat['inspirado'])
@@ -463,7 +473,7 @@ class Engine:
                 if creature_id=='dragon_aguas_antiguas' and contribution:
                     if player['id'] not in world.setdefault('dragon_participants',[]):
                         world['dragon_participants'].append(player['id'])
-                responses.append((player,combat.get('_response',{})));combat['next_round']=due+4
+                responses.append((player,dict(combat.get('_response',{}),used=any('Usas ' in line['text'] for line in lines))));combat['next_round']=due+4
                 if animal['hp']<=0:
                     eligible=[p for p in active if p['state']['combat'] and p['state']['combat'].get('eligible')]
                     group=1 if len(eligible)==1 else .8 if len(eligible)==2 else .7 if len(eligible)==3 else .6
@@ -478,7 +488,7 @@ class Engine:
             accuracy=reply.get('accuracy',combat['profile']['accuracy'])
             for player,response in responses:
                 if player is primary:continue
-                if player['class_id'] in ('arcano','sombra','artifice') and any('Usas ' in event['text'] for event in player['state']['events']):accuracy=min(accuracy,response.get('accuracy',accuracy))
+                if player['class_id'] in ('arcano','sombra','artifice') and response['used']:accuracy=min(accuracy,response.get('accuracy',accuracy))
             if self.rng.random()*100<m.clamp(accuracy,20,90):
                 damage=max(1,m.rounded(combat['profile']['damage']*(1-reply.get('reduction',0))*(1-state.get('armor_reduction',0))*(1-reply.get('guard',0))))
                 barrier=combat.pop('barrier',0)
@@ -506,9 +516,19 @@ class Engine:
             due+=4
         return changed
 
+    def mark_combat_events(self,state):
+        for index,line in enumerate(state['events']):
+            line.setdefault('id',f"round:{self.clock()}:{index}")
+
     def tick(self,character,world):
         state=character['state'];before=self.exploration_facts(state)
+        fighting=bool(state.get('combat'))
         result=self.tick_action(character,world)
+        if fighting and result:self.mark_combat_events(state)
+        if not state.get('quest_actions_version'):
+            self.compact_quest_actions(state)
+            self.update_quests(state,world,None)
+            result=True
         if before!=self.exploration_facts(state):self.reward_exploration(character,before)
         return result
 
@@ -525,6 +545,17 @@ class Engine:
             else:pushed=False
             elapsed=max(0,now-state['last_active']);previous_fatigue=state['fatigue'];state['fatigue']=max(0,state['fatigue']-math.floor(elapsed/10));state['last_active']+=math.floor(elapsed/10)*10
             greeted=False
+            for news in self.content.news:
+                if news['id'] in state.get('news_seen',[]):continue
+                origin=news['origin']
+                if origin not in state['visited'] and elapsed<4*3600:continue
+                destination=self.content.rooms[origin]['exits'][news['direction']]
+                if destination in state['visited']:continue
+                text='Noticias de Vaisgard · '+news['text']
+                state.setdefault('news_seen',[]).append(news['id'])
+                state['events'].append(event('discovery',text))
+                state['journal'].append(text)
+                greeted=True
             if elapsed>=4*3600:
                 active_numen=m.get_active_numen(state)
                 if active_numen:
@@ -535,6 +566,7 @@ class Engine:
             return state['fatigue']<previous_fatigue or greeted or pushed
         # Persist every due round exactly once; reconnect does not pause combat.
         rounds=min(60,max(0,int((now-combat['next_round'])//4)+1))
+        if rounds:state['events']=[]
         for _ in range(rounds):
             if not state['combat']:break
             combat=state['combat'];state['_class']=character['class_id'];state['_now']=now
@@ -543,7 +575,7 @@ class Engine:
                 world.setdefault('creature_states',{}).setdefault(f"{state['location']}:{combat['creature']}",{})['escape_open']=True
                 state.pop('_class',None);state.pop('_now',None)
                 self.withdraw_animal(character,world,combat['creature']);changed=True;break
-            lines,outcome=m.resolve_round(state,creature,self.rng);state.pop('_class',None);state.pop('_now',None);state['events']=lines;changed=True
+            lines,outcome=m.resolve_round(state,creature,self.rng);state.pop('_class',None);state.pop('_now',None);state['events'].extend(lines);changed=True
             world.setdefault('creature_states',{}).setdefault(f"{state['location']}:{combat['creature']}",{}).update(hp=max(0,combat['hp']))
             if combat['creature']=='dragon_aguas_antiguas':
                 if character['id'] not in world.setdefault('dragon_participants',[]):
@@ -660,13 +692,31 @@ class Engine:
                 state['events'].append(event('reward',f"Recuperas una unidad de {self.content.items[item_id]['name']}."))
 
     def nearest_settlement(self,location):
+        rooms=self.content.rooms
         towns={region['settlement'] for region in self.content.regions.values()}
-        queue=[(location,0)];seen={location}
-        for place,distance in queue:
-            if place in towns:return place,distance
-            for destination in self.content.rooms.get(place,{}).get('exits',{}).values():
-                if destination not in seen:
+        def search(zone):
+            # Without a zone, the walk stays outside every declared zone, as before zones existed.
+            zone_of=self.content.recovery_zone if zone else lambda place:rooms.get(place,{}).get('recovery_zone')
+            queue=[(location,0)];seen={location}
+            for place,distance in queue:
+                room=rooms.get(place,{})
+                if zone_of(place)!=zone:continue
+                if place in towns or (room.get('kind')=='settlement' and room.get('safe')):
+                    return place,distance
+                for destination in room.get('exits',{}).values():
+                    if destination in seen or destination not in rooms:continue
+                    if zone:
+                        # The return walk must work without a timed or locked shortcut.
+                        other=rooms[destination]
+                        gates=other.get('exit_requirements',{})
+                        if not any(target==place and not gates.get(d) for d,target in other.get('exits',{}).items()):continue
                     seen.add(destination);queue.append((destination,distance+1))
+        zone=self.content.recovery_zone(location)
+        found=(zone and search(zone)) or search(None)
+        if found:return found
+        # A zone without a refuge falls back to the town of its region.
+        region=self.content.regions.get(rooms.get(location,{}).get('region'))
+        if region:return region['settlement'],0
         raise RuleError('No hay un pueblo accesible desde este lugar.',409)
 
     def death(self,character,world):
@@ -679,7 +729,10 @@ class Engine:
         state['last_recovery']=recovery
         world.setdefault('encounters',{}).pop(f"{state['location']}:{state['combat']['creature']}",None)
         if state['combat'].get('profile',{}).get('escala_jugador'):
-            alivio=state.setdefault('alivio',{});alivio[state['combat']['creature']]=min(3,alivio.get(state['combat']['creature'],0)+1)
+            rival=state['combat']['creature']
+            alivio=state.setdefault('alivio',{})
+            alivio[rival]=min(3,alivio.get(rival,0)+1)
+            state['events'].append(event('info',f"{self.creature_prose(room,rival)['name']} también acusa el esfuerzo: la próxima vez tendrá un {10*alivio[rival]}% menos de vida y fuerza. Conservas la ventaja hasta la victoria."))
         state['combat']=None;state['hp']=.6*m.hp_max(state);state['fatigue']=40;state['rest_budget']=None
         state['wound']={'grave':'moderada','moderada':'leve','leve':None,None:None}[state['wound']]
         self.visit(state,destination,mark_route=False);state['events'].append(event('danger',f"Caes en {room['name']}. Recuperas el conocimiento en {recovery['to_name']}, el pueblo más cercano, a {distance} tramos del lugar de la derrota. Es un traslado de recuperación; conservas tu progreso."))
@@ -733,6 +786,20 @@ class Engine:
                 if target not in seen:seen.add(target);queue.append((target,path+[direction]))
         return None
 
+    def travel_danger(self,character,world):
+        state=character['state']
+        if not any(item.get('kind')=='danger' for item in state['events']):return False
+        room=self.room(character,world)
+        found=False
+        for signal in room.get('signals',[]):
+            if not self.allowed(signal,state,world) or not signal_present(signal,room,world,self.clock()):continue
+            profile=m.PROFILES.get(signal['creature'])
+            if not profile:continue
+            found=True
+            effective=m.scaled(profile,signal.get('level'),state['level'])
+            if effective['category']!='favorable' and effective['level']>state['level']-10:return True
+        return not found
+
     def speedwalk(self,character,world,intent):
         state=character['state'];neighbors=self.known_neighbors(character,state)
         if state.get('combat'):raise RuleError('No puedes viajar mientras estás en combate.',409)
@@ -741,11 +808,20 @@ class Engine:
             def normalize(value):
                 value=''.join(c for c in unicodedata.normalize('NFKD',str(value)) if not unicodedata.combining(c)).casefold()
                 return ' '.join(re.sub(r'[^\w\s]',' ',value).split())
-            known=[]
-            for room_id in state['known']:
-                room=self.room({**character,'state':{**state,'location':room_id}},world)
-                if normalize(room['name'])==normalize(intent['target']) or strip_articles(normalize(room['name']))==strip_articles(normalize(intent['target'])):known.append(room_id)
-            if len(known)!=1:raise RuleError('Elige el nombre exacto de una sala conocida.')
+            query=strip_articles(normalize(intent['target']))
+            names={rid:strip_articles(normalize(self.room({**character,'state':{**state,'location':rid}},world)['name']))
+                   for rid in state['known'] if rid==state['home'] or rid in self.content.rooms}
+            known=[rid for rid,name in names.items() if query==name]
+            if not known:
+                for region_id,region in self.content.regions.items():
+                    center=region['settlement']
+                    if center not in names:continue
+                    town=names[center].partition(' de ')[2]
+                    if query and query in (normalize(region_id),strip_articles(normalize(region['name'])),town):
+                        known.append(center)
+            if not known and query:
+                known=[rid for rid,name in names.items() if set(query.split())<=set(name.split())]
+            if len(known)!=1:raise RuleError('Prueba con el nombre de un pueblo conocido o añade otra palabra del lugar.')
             steps=self.known_route(character,state,known[0])
             if steps is None:raise RuleError('Todavía no conoces un camino hasta ese lugar.')
         if not steps:
@@ -756,11 +832,18 @@ class Engine:
             target=neighbors.get(cursor,{}).get(direction)
             if not target:raise RuleError('El recorrido incluye un paso que todavía no conoces; no te has movido.')
             cursor=target
-        moved=0;stopped=''
+        moved=0;stopped='';notices=[]
         for direction in steps:
-            self.apply_action(character,world,{'id':'mover','target':direction});moved+=1
-            if state.get('combat') or any(item.get('kind')=='danger' for item in state.get('events',[])):
+            step={'id':'mover','target':direction}
+            region=daily_errands.region_for(self,character)
+            self.apply_action(character,world,step);moved+=1
+            offset=len(state['events'])
+            daily_errands.record_action(self,character,step,region)
+            notices.extend(state['events'][offset:])
+            del state['events'][offset:]
+            if state.get('combat') or self.travel_danger(character,world):
                 stopped=f' El camino se detuvo en {self.room(character,world)["name"]} al aparecer una señal de peligro.';break
+        state['events'].extend(notices)
         total=len(steps);state['events'].insert(0,event('info',f'Recorriste {moved} de {total} {"sala" if total==1 else "salas"}.{stopped}'))
 
     def add_item(self,state,item_id):
@@ -911,8 +994,7 @@ class Engine:
             gate=room.get('exit_requirements',{}).get(direction,{})
             tide_closed=bool(gate.get('requires_tide') and not self.allowed(gate,state,world))
             _,origin=self.region_for(character['species'])
-            time_open=not gate.get('requires_time') or self.allowed(gate,state,world)
-            gate_open=time_open and (destination==origin['settlement'] or destination in state['visited'] or state.get('tester_enabled') is True or self.allowed(gate,state,world)) and not tide_closed
+            gate_open=(destination==origin['settlement'] or destination in state['visited'] or state.get('tester_enabled') is True or self.allowed(gate,state,world))
             actions.append({'id':'mover','target':direction,'label':f"{direction.capitalize()} · {self.content.rooms[destination]['name'] if destination in state['visited'] else 'Salida por explorar'}",'disabled':not gate_open or tide_closed,'reason':('El agua cubre el banco; vuelve con la marea baja o busca una barca.' if tide_closed else gate.get('text','Solicita permiso antes de entrar.') if not gate_open else '')})
         _,region=self.region_for(character['species'])
         if state['location']==region['settlement']:actions.append({'id':'mover','target':'hogar','label':'Regresar a tu hogar'})
@@ -1026,7 +1108,7 @@ class Engine:
                 base_name=re.sub(r'\s*\+\d+$','',item['name'])
                 confirmation=f"¿Fusionar dos ejemplares para obtener {base_name} +{next_lvl}? Coste: {cost} sellos y {qty} {mat_name}. Uno de los dos objetos se consumirá."
                 actions.append({'id':'fusionar','target':item['id'],'label':f"Fusionar {item['name']} · {cost} sellos · +{next_lvl}",'confirmation':confirmation,'disabled':disabled,'reason':reason})
-            if item.get('kind') in ('weapon','armor','block','accessory'):
+            if item.get('kind') in ('weapon','armor','block','accessory') and item['id'] not in state['equipment'].values():
                 wrong_class=item.get('class_id') and item['class_id']!=character['class_id']
                 reason='La pieza fue forjada para otra clase.' if wrong_class else 'La pieza necesita reparación.' if item.get('condition','intact')!='intact' else 'La pieza requiere validación de Forja.' if not item.get('activated',True) else ''
                 actions.append({'id':'equipar','target':item['id'],'label':'Equipar '+item['name'],'disabled':bool(wrong_class) or item.get('condition','intact')!='intact' or not item.get('activated',True),'reason':reason})
@@ -1156,8 +1238,22 @@ class Engine:
                                     'reason':f"Necesitas {recipe['seals']} sellos y los materiales de la receta."})
         story_ids={item['id'] for item in room.get('actions',[])}
         numen_prio={'observar_numen','aproximar_numen','confiar_numen','calmar_numen','vincular_numen','cuidar_numen','alimentar_numen','nombrar_numen','activar_numen','descansar_numen','apoyo_numen','traer_numen','alimentar_lejos'}
-        actions.sort(key=lambda action:0 if action['id'] in story_ids or action['id'] in ('cobrar','examinar_criatura','buscar','combatir','acercarse','retirarse','calmar') or action['id'] in numen_prio else 1)
+        for action in actions:
+            if action['id'] in ('traer_numen','alimentar_lejos','nombrar_numen','activar_numen'):
+                action['menu']='companion'
+        actions.sort(key=lambda action:2 if action.get('menu')=='companion' else 0 if action['id'] in story_ids or action['id'] in ('cobrar','examinar_criatura','buscar','combatir','acercarse','retirarse','calmar') or action['id'] in numen_prio else 1)
         return actions
+
+    def exit_summary(self,character,state,choices):
+        learned=self.known_neighbors(character,state).get(state['location'],{})
+        labels=[]
+        for choice in choices:
+            if choice['id']!='mover':continue
+            direction=choice['target']
+            rid=learned.get(direction)
+            name='Hogar' if rid==state['home'] else self.content.rooms.get(rid,{}).get('name')
+            labels.append(direction+(f" ({name})" if name else ''))
+        return 'Salidas: '+(', '.join(labels) or 'ninguna disponible')+'.'
 
     def parse_intent(self,character,world,intent):
         if intent.get('id')=='decir':return intent
@@ -1169,6 +1265,8 @@ class Engine:
             return ' '.join(re.sub(r'[^\w\s]',' ',value).split())
         if text.strip().casefold().startswith('decir '):return {'id':'decir','text':text.strip()[6:]}
         typed=normalize(text);state=character['state'];room=self.room(character,world);matches=[]
+        if typed in ('estado','diario','mapa','encargos'):return {'id':typed}
+        if typed.startswith('enfrentarte a '):typed='combatir '+typed.removeprefix('enfrentarte a ')
         if typed in ('marea','mirar marea'):return {'id':'marea'}
         if typed in ('recetas','lista de recetas','listar recetas'):
             return {'id':'recetas'}
@@ -1182,22 +1280,27 @@ class Engine:
             if topic:
                 aliases={'movimiento':'moverse','mover':'moverse','viajar':'moverse','numenes':'numen','compañero':'numen','companero':'numen','encargo':'encargos','hermano':'hermano','social':'hermano'}
                 topic=aliases.get(topic,topic)
-                if topic!='*' and topic not in self.HELP_TOPICS:raise RuleError('Temas de ayuda: moverse, hablar, combatir, Númen, encargos, hermano.')
+                if topic!='*' and topic not in self.HELP_TOPICS:raise RuleError('Temas de ayuda: moverse, hablar, combatir, Númen, encargos, hermano, forja, mapa, descansar.')
             return {'id':'ayuda','target':topic}
         elif typed.startswith('ir a '):
             return {'id':'speedwalk','target':typed[5:].strip()}
         elif (len(typed.split())>1 or typed[:1].isdigit()) and re.fullmatch(r'(?:\d*[nsewo]|\d*(?:norte|sur|este|oeste|arriba|abajo|salir|hogar))(?:\s+\d*[nsewo]|\s+\d*(?:norte|sur|este|oeste|arriba|abajo|salir|hogar))*',typed):
             steps=[]
             for token in typed.split():
-                match=re.fullmatch(r'(\d*)(n|s|e|o|norte|sur|este|oeste|arriba|abajo|salir|hogar)',token)
+                match=re.fullmatch(r'(\d*)(n|s|e|o|w|norte|sur|este|oeste|arriba|abajo|salir|hogar)',token)
                 count=int(match.group(1) or 1);direction=match.group(2)
-                direction={'n':'norte','s':'sur','e':'este','o':'oeste'}.get(direction,direction)
+                direction={'n':'norte','s':'sur','e':'este','o':'oeste','w':'oeste'}.get(direction,direction)
                 if count<1 or count>20 or len(steps)+count>30:raise RuleError('Ese recorrido es demasiado largo; prueba hasta 30 pasos.')
                 steps.extend([direction]*count)
             return {'id':'speedwalk','steps':steps}
         elif typed=='x':typed='examinar'
         elif typed.startswith('x '):typed='examinar '+typed[2:].strip()
         choices=self.actions(character,world)
+        direction=typed.removeprefix('ir ').removeprefix('mover ')
+        direction={'n':'norte','s':'sur','e':'este','o':'oeste','w':'oeste','ar':'arriba','ab':'abajo'}.get(direction,direction)
+        if not state['combat'] and direction in ('norte','sur','este','oeste','arriba','abajo'):
+            if not any(a['id']=='mover' and a.get('target')==direction for a in choices):
+                raise RuleError(f"No hay camino {'hacia' if direction in ('arriba','abajo') else 'al'} {direction}. "+self.exit_summary(character,state,choices),409)
         if typed.isdigit():
             idx=int(typed)-1
             if 0<=idx<len(choices):
@@ -1209,7 +1312,7 @@ class Engine:
                 if v_choice:
                     if v_choice.get('disabled'):raise RuleError(v_choice.get('reason') or 'Esa decisión todavía no está disponible.',409)
                     return {'id':'vincular_numen','target':v_choice.get('target'),'name':raw_clean[len(prefix):]}
-        for prefix in ('nombrar numen ','renombrar numen ','nombrar ','renombrar ','llamar '):
+        for prefix in ('nombrar numen ','renombrar numen ','nombrar ','renombrar '):
             if raw_clean.casefold().startswith(prefix):
                 n_choice=next((c for c in choices if c['id']=='nombrar_numen'),None)
                 if n_choice:
@@ -1217,6 +1320,13 @@ class Engine:
         for npc in self.people(room,state,world,self.ambient(room,world)) if not state['combat'] else []:
             if typed in {normalize(prefix+' '+npc['name']) for prefix in ('hablar','hablar con','conversar con')} or strip_articles(typed) in {strip_articles(normalize(prefix+' '+npc['name'])) for prefix in ('hablar','hablar con','conversar con')}:
                 return {'id':'saludar','target':npc['id']}
+        if not state['combat'] and typed.startswith(('hablar ','conversar con ')):
+            name=typed.removeprefix('hablar ').removeprefix('conversar ').removeprefix('con ')
+            people=[n for n in self.people(room,state,world,self.ambient(room,world))
+                    if set(name.split()) <= set(normalize(n['name']).split())]
+            if len(people)==1:return {'id':'saludar','target':people[0]['id']}
+        partial=[];by_alias={}
+        words=strip_articles(typed).split()
         candidate_map={'mirar':'mirar','inventario':'inventario','ayuda':'ayuda'}
         for choice in choices:
             id=choice['id'];target=choice.get('target');aliases={normalize(choice['label'])}
@@ -1226,6 +1336,8 @@ class Engine:
                 if target=='hogar':aliases.update(('volver a casa','volver al hogar','casa'))
                 short={'norte':'n','sur':'s','este':'e','oeste':'o','arriba':'ar','abajo':'ab'}
                 if target in short:aliases.add(short[target])
+                if target=='oeste':aliases.add('w')
+            elif id=='descansar':aliases.add('descansar')
             elif id=='examinar':
                 aliases.add(normalize('examinar '+target))
                 aliases.add(normalize('x '+target))
@@ -1278,7 +1390,10 @@ class Engine:
                 stripped=strip_articles(a)
                 if stripped:all_aliases.add(stripped)
             for a in all_aliases:
+                by_alias.setdefault(a,[]).append(choice)
                 if not choice.get('disabled'):candidate_map[a]=a
+            if len(words)>1 and any(a.startswith(words[0]+' ') and set(words[1:])<=set(a.split()[1:]) for a in all_aliases):
+                partial.append(choice)
             if typed in all_aliases or strip_articles(typed) in all_aliases:matches.append(choice)
         for authored in room.get('actions',[]):
             lbl=normalize(authored['label'])
@@ -1303,12 +1418,27 @@ class Engine:
                         desc=', '.join(f"{k} {v}" for k,v in req.items())
                         raise RuleError(f'Requiere mayor formación: {desc}.',409)
                 matches.append({'id':authored['id']})
+        if matches:partial=[]
+        else:matches=partial
+        if not matches and len(typed)>=5:
+            # Several aliases can describe one action. Never guess a purchase or a decision.
+            near=difflib.get_close_matches(typed,by_alias,n=max(1,len(by_alias)),cutoff=.8)
+            possible=[choice for alias in near for choice in by_alias[alias]]
+            if possible and all(choice==possible[0] for choice in possible):
+                if possible[0]['id'] in ('mirar','observar','examinar','examinar_objeto','examinar_criatura','evaluar','buscar','descansar'):
+                    matches=[possible[0]]
         if len(matches)>1 and len({(m['id'],str(m.get('target','')).split(':')[0]) for m in matches})==1 and matches[0]['id'] in ('vender','fusionar'):
             matches=[matches[0]]
         if len(matches)!=1:
-            local=[a for a in choices if not a.get('disabled') and (a['id'] in ('mover','examinar') or a['id'] in {item['id'] for item in room.get('actions',[])})]
+            priority={'cobrar':0,'forjar':1,'acercarse':3,'examinar_criatura':3,'saludar':4,'hablar':4,'combatir':4,'examinar':5,'mover':6}
+            priority.update({a['id']:2 for a in room.get('actions',[])})
+            # A creature or a person in the room comes before the scenery; greeting first, then each topic.
+            greetings=[] if state['combat'] else [{'id':'saludar','label':'Hablar con '+npc['name']} for npc in self.people(room,state,world,self.ambient(room,world))]
+            local=sorted(greetings+[a for a in choices if not a.get('disabled')],key=lambda a:priority.get(a['id'],7))
             suggestions=[a['label'].replace('_', ' ') for a in local[:3]]
-            suggestions += [a['label'].replace('_', ' ') for a in choices if not a.get('disabled') and a['label'].replace('_', ' ') not in suggestions][:max(0,3-len(suggestions))]
+            if len(matches)>1:
+                options=' · '.join(dict.fromkeys(a.get('label',a['id']) for a in matches))
+                raise RuleError('Hay varias opciones. Elige una de estas: '+options+'.',409)
             close=difflib.get_close_matches(typed,list(candidate_map.keys()),n=1,cutoff=0.6)
             if not close and strip_articles(typed)!=typed:
                 close=difflib.get_close_matches(strip_articles(typed),list(candidate_map.keys()),n=1,cutoff=0.6)
@@ -1430,9 +1560,34 @@ class Engine:
         returned_after_hours=(now_clock-state.get('last_active',now_clock))>=4*3600
         if action=='speedwalk':
             self.speedwalk(character,world,intent);return
+        if action in ('encargos','estado','diario','mapa'):
+            if action=='estado':
+                text=(f"Nivel {state['level']} · Vida {state['hp']:.0f}/{m.hp_max(state):.0f} · "
+                      f"Fatiga {state['fatigue']:.0f}/100 · {state['seals']} sellos. "+self.FATIGUE_HELP)
+            elif action=='diario':
+                text='\n'.join(state['journal'][-5:]) or 'Tu diario aún está en blanco.'
+            elif action=='mapa':
+                text=room['name']+'. '+self.exit_summary(character,state,self.actions(character,world))
+            else:
+                rows=[]
+                for entry in self.quest_entries(state,world):
+                    if entry['status']=='paid':continue
+                    rows.append(entry['name']+(' · Listo para entregar' if entry['status']=='ready' else ''))
+                    rows.extend(('✓ ' if step['done'] else '○ ')+step['label'] for step in entry['steps'])
+                text='\n'.join(rows) or 'No tienes encargos pendientes. Pregunta en los pueblos.'
+            state['events']=[event('info',text)]
+            return
         if action in ('ayuda','inventario'):
             if action=='ayuda':
-                if not target:text='Comandos básicos: mirar, observar, examinar <objeto>, ir <salida>, hablar con <nombre>, inventario.'+('\nBuzón de quejas y mejoras: escribe «buzón» y tu duda, queja o lo que quieras pedir para Vintage Telnet, Senku 2 o Senku VR; Claudi te contesta aquí. «buzón» solo muestra las respuestas.' if social.buzon_open(character) else '')
+                if not target:text='\n'.join((
+                    '«mirar» describe el lugar. Prueba «examinar cuerdas» en el muelle.',
+                    '«buscar» rastrea objetos y huellas a tu alrededor.',
+                    '«mapa» muestra las salidas. Usa «ir a Narevia» por rutas conocidas.',
+                    '«hablar con Daro» muestra temas de conversación.',
+                    '«encargos» muestra los pasos. «diario» recuerda tus últimas pistas.',
+                    '«recetas» indica lo que necesitas para «forjar vara» con Sarka.',
+                    '«estado» muestra tu fatiga. Prueba «descansar» en casa.',
+                    '«evaluar sapo» te prepara. Consulta Rivales para conocer a tus adversarios humanos.'))+('\nBuzón de quejas y mejoras: escribe «buzón» y tu duda, queja o lo que quieras pedir para Vintage Telnet, Senku 2 o Senku VR; Claudi te contesta aquí. «buzón» solo muestra las respuestas.' if social.buzon_open(character) else '')
                 else:
                     fichas=list(self.HELP_TOPICS.values()) if target=='*' else [self.HELP_TOPICS[target]]
                     text='\n\n'.join('\n'.join(ficha) for ficha in fichas)
@@ -1800,6 +1955,8 @@ class Engine:
             self.observe(state,room,world)
             if target in state['bestiary']:state['bestiary'][target]['status']='encontrado'
             state['events']=[event('danger',creature.get('combat_intro',creature.get('warning',f"{creature['name']} responde a tu acercamiento. Puedes intervenir antes de que actúe.")))]
+            if state['fatigue']>=70:
+                state['events'].append(event('info',f"Fatiga {state['fatigue']:.0f}/100. "+self.FATIGUE_HELP))
             if state['combat'].get('stolen_item'):
                 state['events'].append(event('danger','La Gaviota ladrona toma un objeto común de tu mochila. Si la vences, lo dejará caer.'))
             prepared=m.preparation(state['combat'])
@@ -1832,7 +1989,7 @@ class Engine:
         elif action=='aceptar':
             quest=self.content.quests[target]
             payout=quest.get('payout')
-            if not isinstance(payout,int) or not 0<=payout<=24:raise RuleError('El encargo no tiene una recompensa válida.',409)
+            if not isinstance(payout,int) or not 0<=payout<=40:raise RuleError('El encargo no tiene una recompensa válida.',409)
             state['quests'][target]={'status':'accepted','accepted_at':self.clock(),'visited':[],'actions':[]}
             if quest.get('give_items'):self.effects(state,world,{'give_items':quest['give_items']})
             for flag in quest.get('accept_flags',[]):
@@ -1845,6 +2002,7 @@ class Engine:
         elif action=='cobrar':
             quest=self.content.quests[target];instance=state['quests'][target];now=self.clock()
             family,amount=self.quest_reward(state,target,now)
+            first = not any(row.get('quest') == target and row.get('kind') == 'errand' for row in state['ledger'])
             state['seals']+=amount;state['ledger'].append({'kind':'errand','family':family,'quest':target,'at':now,'amount':amount});instance['status']='paid'
             for flag in quest.get('complete_flags',[]):
                 if flag not in state.setdefault('flags',[]):state['flags'].append(flag)
@@ -1856,6 +2014,12 @@ class Engine:
             state['events']=([event('world',delivery)] if delivery else [])
             if quest.get('payment_dialogue') and speaker:state['events'].append(event('npc',speaker['name']+': '+quest['payment_dialogue']))
             state['events'].append(event('reward',f"Entregas el encargo «{quest['name']}». "+(f"{speaker['name']} te paga {amount} sellos." if speaker else f"Recibes {amount} sellos.")))
+            if first:
+                bonus=2*state['level']
+                state['xp']+=bonus
+                state['ledger'][-1]['xp']=bonus
+                state['events'].append(event('reward',f"+{bonus} experiencia por tu primera entrega de este encargo."))
+                self.advance_levels(state,character)
             if amount<quest['payout']:state['events'].append(event('info','El pago es menor porque has cobrado varios encargos de esta misma clase en la última hora.'))
         elif action=='recuperacion':
             if state['seals']<18:raise RuleError('Necesitas 18 sellos para el servicio.',409)
@@ -2048,6 +2212,7 @@ class Engine:
         elif action=='descansar_numen':
             active=m.get_active_numen(state)
             numen_name=active['name'] if active else 'Tu compañero'
+            if active:active.setdefault('care',{})['last_rested']=now_clock
             m.send_numen_home(state,target)
             state['events']=[event('action',f"{numen_name} descansa tranquilamente en tu hogar.")]
         else:
@@ -2156,15 +2321,93 @@ class Engine:
             state['hp']=min(state['hp'],m.hp_max(state))
             self.sync_ranks(state)
 
+    @staticmethod
+    def compact_quest_action(instance, quest, performed):
+        for needed in quest.get('required_actions', []):
+            if all(performed.get(k) == v for k, v in needed.items()) and needed not in instance['actions']:
+                instance['actions'].append(dict(needed))
+
+    def compact_quest_actions(self, state):
+        if state.get('quest_actions_version'):
+            return
+        for qid, instance in state.get('quests', {}).items():
+            quest = self.content.quests.get(qid)
+            # Original visits to both crossings count once, only on an old contract.
+            if qid == 'valdren_estado_vado' and quest and instance.get('status') == 'accepted':
+                if set(quest['required_rooms']).issubset(instance.get('visited', [])):
+                    instance['legacy_crossings'] = True
+            if quest and instance.get('actions'):
+                old, instance['actions'] = instance['actions'], []
+                for performed in old:
+                    self.compact_quest_action(instance, quest, performed)
+        state['quest_actions_version'] = 1
+
+    def quest_steps(self, quest, instance, state, world):
+        steps = [{'label': 'Visitar ' + self.content.rooms[rid]['name'],
+                  'done': rid in instance.get('visited', [])} for rid in quest.get('required_rooms', [])]
+        if not instance.get('legacy_crossings'):
+            for needed in quest.get('required_actions', []):
+                room = self.content.rooms.get(needed.get('room'), {})
+                if needed['id'] == 'examinar':
+                    label = 'Examinar ' + needed['target']
+                elif needed['id'] == 'hablar':
+                    label = f"Hablar con {self.content.npcs[needed['target']]['name']} sobre {needed['topic']}"
+                else:
+                    label = next((a['label'] for a in room.get('actions', []) if a['id'] == needed['id']),
+                                 quest.get('decision_label', 'Completar el encargo'))
+                if room:
+                    label += ' en ' + room['name']
+                done = any(all(action.get(k) == v for k,v in needed.items())
+                           for action in instance.get('actions', []))
+                steps.append(dict(label=label, done=done))
+        if quest.get('required_flags'):
+            label = quest.get('decision_label', 'Cumplir la tarea acordada')
+            done = set(quest['required_flags']).issubset(flags_for(state, world))
+            if steps and steps[-1]['label'] == label:
+                steps[-1]['done'] &= done
+            else:
+                steps.append(dict(label=label, done=done))
+        return steps
+
     def update_quests(self,state,world,intent,room=None):
         for qid,instance in state['quests'].items():
-            if instance['status']!='accepted':continue
-            quest=self.content.quests[qid]
-            performed={k:intent[k] for k in ('id','target','topic') if k in intent};performed['room']=room or state['location']
-            if performed not in instance.setdefault('actions',[]):instance['actions'].append(performed)
-            if state['location'] in quest.get('required_rooms',[]) and state['location'] not in instance['visited']:instance['visited'].append(state['location'])
-            if set(quest.get('required_rooms',[])).issubset(instance['visited']) and set(quest.get('required_flags',[])).issubset(flags_for(state,world)) and all(any(all(done.get(k)==v for k,v in needed.items()) for done in instance['actions']) for needed in quest.get('required_actions',[])):
-                instance['status']='ready';state['events'].append(event('discovery',quest.get('ready_text','El encargo ya puede entregarse.')))
+            quest=self.content.quests.get(qid)
+            if not quest or instance['status']!='accepted':continue
+            if intent:
+                performed={k:intent[k] for k in ('id','target','topic') if k in intent}
+                performed['room']=room or state['location']
+                instance.setdefault('actions',[])
+                self.compact_quest_action(instance,quest,performed)
+                if state['location'] in quest.get('required_rooms',[]) and state['location'] not in instance['visited']:
+                    instance['visited'].append(state['location'])
+            if all(step['done'] for step in self.quest_steps(quest,instance,state,world)):
+                instance['status']='ready'
+                state['events'].append(event('discovery',quest.get('ready_text','El encargo ya puede entregarse.')))
+            elif intent and intent['id'] in ('mover','aceptar'):
+                for needed in quest.get('required_actions',[]):
+                    if needed['id']=='examinar' and needed.get('room')==state['location'] and needed not in instance['actions']:
+                        state['events'].append(event('info',f"Para «{quest['name']}» prueba «examinar {needed['target']}»."))
+
+    def quest_entries(self,state,world):
+        quests=[]
+        for qid,instance in state['quests'].items():
+            quest=self.content.quests.get(qid)
+            if not quest or instance.get('status') not in ('accepted','ready','paid'):continue
+            _,reward_current=self.quest_reward(state,qid,self.clock())
+            entry={'id':qid,'name':quest['name'],'status':instance['status'],'reward':quest['payout'],'reward_current':reward_current,
+                   'summary':quest.get('ready_text','La tarea está lista para entregar.') if instance['status']=='ready' else quest.get('accept_text','Completa el encargo que aceptaste.')}
+            if instance['status']!='paid':
+                entry['steps']=self.quest_steps(quest,instance,state,world)
+                giver=self.content.npcs.get(quest.get('npc'),{}).get('name')
+                place=self.content.rooms[quest['accept_room']]['name']
+                entry['steps'].append(dict(label='Entregar'+(' a '+giver if giver else '')+' en '+place,done=False))
+            if quest['accept_room'] in state['visited']:entry['return_room_name']=self.content.rooms[quest['accept_room']]['name']
+            if instance['status']=='paid':
+                payments=[line for line in state['ledger'] if line.get('kind')=='errand' and line.get('quest')==qid]
+                if payments:entry['paid_amount']=payments[-1]['amount']
+                entry['summary']=quest.get('paid_text','Este encargo ya está completado.')
+            quests.append(entry)
+        return quests
 
     def snapshot(self,character,world):
         self.sync_dragon_participation(character,world)
@@ -2205,12 +2448,15 @@ class Engine:
         if state['location']==origin_region['settlement']:current_exits['hogar']=state['home']
         frontiers=[{'from':state['location'],'direction':direction} for direction in current_exits
                    if not any(r['from']==state['location'] and r['direction']==direction for r in routes)]
+        new_paths=[]
+        learned={(r['from'],r['direction']) for r in routes}
         for node in nodes:
             source=node['id']
             if not node['visited']:continue
             exits={'salir':origin_region['settlement']} if source==state['home'] else dict(self.content.rooms.get(source,{}).get('exits',{}))
             if source==origin_region['settlement']:exits['hogar']=state['home']
-            node['unexplored_directions']=[direction for direction in exits if not any(route['from']==source and route['direction']==direction for route in routes)]
+            node['unexplored_directions']=[direction for direction in exits if (source,direction) not in learned]
+            new_paths.extend({'from':source,'direction':d} for d,rid in exits.items() if rid not in known)
         combat=state['combat'];safe_combat=None
         if combat:
             creature=self.creature_prose(self.room(character,world),combat['creature'])
@@ -2247,19 +2493,8 @@ class Engine:
         char['active_numen']=m.get_active_numen(state)
         char['attribute_effects']=dict(m.ATTRIBUTE_EFFECTS)
         char.update(hp_max=m.hp_max(state),xp_next=m.xp_next(state.get('level',1)),combat=safe_combat)
-        quests=[]
-        for qid,instance in state['quests'].items():
-            quest=self.content.quests.get(qid)
-            if not quest or instance.get('status') not in ('accepted','ready','paid'):continue
-            _,reward_current=self.quest_reward(state,qid,self.clock())
-            entry={'id':qid,'name':quest['name'],'status':instance['status'],'reward':quest['payout'],'reward_current':reward_current,
-                   'summary':quest.get('ready_text','La tarea está lista para entregar.') if instance['status']=='ready' else quest.get('accept_text','Completa el encargo que aceptaste.')}
-            if quest['accept_room'] in state['visited']:entry['return_room_name']=self.content.rooms[quest['accept_room']]['name']
-            if instance['status']=='paid':
-                payments=[line for line in state['ledger'] if line.get('kind')=='errand' and line.get('quest')==qid]
-                if payments:entry['paid_amount']=payments[-1]['amount']
-                entry['summary']=quest.get('paid_text','Este encargo ya está completado.')
-            quests.append(entry)
+        quests=self.quest_entries(state,world)
+        char['fatigue_help']=self.FATIGUE_HELP
         char['goal_book']=achievement_book.book(state,self.content,world)
         char['goals']=achievement_book.goals(state,self.content,world)
         active_event=world.get('active_event')
@@ -2273,8 +2508,9 @@ class Engine:
             'presence':[{k:v[k] for k in ('id','name','species','class_id')} for v in world.get('presence',{}).values() if v['id']!=character['id'] and v['room']==state['location'] and self.clock()-v['at']<30],
             'chat':[{k:v[k] for k in ('id','sender_id','sender','text','at')} for v in world.get('chat',[]) if v['room']==state['location'] and self.clock()-v['at']<600 and character['id'] in v['recipients']][-30:],
             'narrative':state.get('events') or scene,'scene':scene,'world_event':active_event,'actions':self.actions(character,world),
-            'map':{'nodes':nodes,'edges':[p for p in state['routes'] if set(p).issubset(known)],'routes':routes,'frontiers':frontiers,**({'recovery':state['last_recovery']} if state.get('last_recovery') else {})},
+            'map':{'nodes':nodes,'edges':[p for p in state['routes'] if set(p).issubset(known)],'routes':routes,'frontiers':frontiers,'new_paths':new_paths,**({'recovery':state['last_recovery']} if state.get('last_recovery') else {})},
             'inventory':state['inventory'],'residents':[{'id':npc_id,'name':self.content.npcs[npc_id]['name'],'region':self.content.regions.get(self.content.rooms.get(self.content.npcs[npc_id].get('home_room'),{}).get('region'),{}).get('name',self.content.rooms.get(self.content.npcs[npc_id].get('home_room'),{}).get('region','')),'role':self.content.npcs[npc_id].get('role',''),'description':self.content.npcs[npc_id].get('description',''),'portrait':self.content.npcs[npc_id].get('portrait'),'thumbnail':self.content.npcs[npc_id]['portrait'].replace('.webp','-thumb.webp')} for npc_id in state.get('known_residents',[]) if npc_id in self.content.npcs and self.content.npcs[npc_id].get('portrait')],
-            'bestiary':[{**entry,'behavior':list(entry.get('behavior',[])),**({'illustration':self.content.creatures[cid]['illustration']} if self.content.creatures.get(cid,{}).get('illustration') else {})} for cid,entry in state['bestiary'].items() if self.content.creatures.get(cid,{}).get('combatant_kind')!='human'],
+            'bestiary_total':len(achievement_book.fauna_ids(self.content)),
+            'bestiary':[{**entry,'behavior':list(entry.get('behavior',[])),**({'illustration':self.content.creatures[cid]['illustration']} if self.content.creatures.get(cid,{}).get('illustration') else {})} for cid,entry in state['bestiary'].items() if cid in self.content.creatures and self.content.creatures[cid].get('combatant_kind')!='human'],
             'rivals':[{**entry,'illustration':self.content.creatures[cid]['illustration'],'thumbnail':self.content.creatures[cid]['illustration'].replace('.webp','-thumb.webp')} for cid,entry in state.get('rivals',{}).items() if self.content.creatures.get(cid,{}).get('combatant_kind')=='human' and self.content.creatures[cid].get('illustration')],
             'journal':state['journal'],'secrets':{'found':sum(1 for secret in getattr(self.content,'secrets',{}).values() if secret.get('flag') in state['flags'] or 'participated:'+str(secret.get('flag')) in state['flags'])},'quests':quests,'ambient':ambient}

@@ -53,9 +53,12 @@ class ExplorationXPTests(unittest.TestCase):
   self.content.quests['test']={'name':'Prueba','accept_room':self.room['id'],'payout':1,'required_flags':['quest_done'],'required_rooms':[]}
   self.state['quests']['test']={'status':'accepted','visited':[],'actions':[]}
   before=self.total();self.act(set_flags=['quest_done']);self.assertEqual(self.gained(before),15)
+  bonus=2*self.state['level']
   self.engine.apply(self.character,self.world,{'id':'cobrar','target':'test'})
   self.state['quests']['test']={'status':'accepted','visited':[],'actions':[]}
-  self.act();self.assertEqual(self.gained(before),15)
+  self.act();self.assertEqual(self.gained(before),15+bonus)
+  self.engine.apply(self.character,self.world,{'id':'cobrar','target':'test'})
+  self.assertEqual(self.gained(before),15+bonus)
  def test_behavior_new_text_once_and_no_get_reward(self):
   cid=next(cid for cid,c in self.content.creatures.items() if c.get('warning') and c.get('combatant_kind')!='human')
   self.room['signals']=[{'creature':cid,'text':'Una señal.'}]

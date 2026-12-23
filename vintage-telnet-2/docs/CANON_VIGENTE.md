@@ -51,3 +51,7 @@ Los animales tienen territorio, refugio, señales y presencia autorizada. Un ras
 Javier dirige las decisiones de producto y autoriza enriquecer el mundo. Los escritores pueden desarrollar voces y escenas dentro de los hechos existentes. Una nueva especie, parentesco, salida, poder, recompensa o suceso irreversible debe marcarse como propuesta y comprobarse antes de integrar. Mantener la procedencia de cada cambio. No presentar una hipótesis como canon cerrado.
 
 Esta guía fue recuperada y reconciliada el 12 de octubre de 2026. La evidencia histórica de origen está en el resguardo consolidado; `RECUPERACION_20261012.md` registra la integración actual. Si el comportamiento y el documento discrepan, registrar la contradicción y corregirla; no alterar la historia para esconder una prueba fallida.
+
+## Fronda Honda · 23/12/2026 · Codi
+
+En la copa del Árbol Madre se puede examinar el libro de hojas cosidas y releer «La cesta que volvió llena de viento». Es un cuento familiar de Cesta Alta. La nota del cucharón queda como juego para quien lee. La lectura está disponible en cualquier visita, sin condiciones ni recompensa. Tila, Bren y la vista de la copa orientan hacia el mar por el muelle de las cestas de Narevia.
