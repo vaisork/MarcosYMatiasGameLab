@@ -1,5 +1,7 @@
 """Marea, rutas seguras, misterio y paridad de Zona 2."""
 import json
+import re
+import unicodedata
 from pathlib import Path
 import unittest
 
@@ -71,6 +73,23 @@ class ArchipelagoTests(unittest.TestCase):
 
  def test_archipelago_descriptions_are_at_least_160_characters(self):
   for rid in IDS:self.assertGreaterEqual(len(self.content.rooms[rid]['description']),160,rid)
+ def test_archipelago_descriptions_do_not_repeat_the_room_own_texts(self):
+  stop=set('el la de que y en un una se con por los las del al su sus lo como mas a o e ni no es son esta estan hay para muy tan sin sobre entre desde hasta donde cuando si ya le les aqui'.split())
+  def words(text):
+   plain=''.join(c for c in unicodedata.normalize('NFD',text.casefold()) if unicodedata.category(c)!='Mn')
+   return [w for w in re.findall(r'[a-zñ]+',plain) if w not in stop]
+  def grams(text):
+   w=words(text);return {tuple(w[i:i+3]) for i in range(len(w)-2)}
+  def texts(value):
+   if isinstance(value,str):yield value
+   elif isinstance(value,dict):
+    for item in value.values():yield from texts(item)
+   elif isinstance(value,list):
+    for item in value:yield from texts(item)
+  for rid in IDS:
+   room=self.content.rooms[rid];own=grams(room['description'])
+   for field in ('examine','brief','dawn','day','dusk','night','rain','clear','return'):
+    for text in texts(room.get(field)):self.assertFalse(own&grams(text),(rid,field,sorted(own&grams(text))))
  def test_tide_command_shortcuts_push_and_exact_canto(self):
   self.state['location']=IDS[1];self.now=6*3600
   self.act('marea');self.assertIn('baja',self.state['events'][0]['text'])
