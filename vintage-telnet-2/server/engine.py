@@ -1346,9 +1346,10 @@ class Engine:
         if len(matches)>1 and len({(m['id'],str(m.get('target','')).split(':')[0]) for m in matches})==1 and matches[0]['id'] in ('vender','fusionar'):
             matches=[matches[0]]
         if len(matches)!=1:
-            local=[a for a in choices if not a.get('disabled') and (a['id'] in ('mover','examinar') or a['id'] in {item['id'] for item in room.get('actions',[])})]
+            priority={'cobrar':0,'forjar':1,'hablar':3,'combatir':4,'examinar':5,'mover':6}
+            priority.update({a['id']:2 for a in room.get('actions',[])})
+            local=sorted((a for a in choices if not a.get('disabled')),key=lambda a:priority.get(a['id'],7))
             suggestions=[a['label'].replace('_', ' ') for a in local[:3]]
-            suggestions += [a['label'].replace('_', ' ') for a in choices if not a.get('disabled') and a['label'].replace('_', ' ') not in suggestions][:max(0,3-len(suggestions))]
             close=difflib.get_close_matches(typed,list(candidate_map.keys()),n=1,cutoff=0.6)
             if not close and strip_articles(typed)!=typed:
                 close=difflib.get_close_matches(strip_articles(typed),list(candidate_map.keys()),n=1,cutoff=0.6)

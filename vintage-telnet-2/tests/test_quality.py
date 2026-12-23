@@ -190,3 +190,15 @@ class QualityTests(unittest.TestCase):
         self.assertIn('No hay camino', str(error.exception))
         self.assertIn('hogar (Hogar)', str(error.exception))
         self.assertNotIn('Quisiste', str(error.exception))
+
+    def prepare_forge(self):
+        self.s.update(location='cumbres_forja_primer_aliento', seals=2000)
+        for recipe in self.content.forge_recipes.values():
+            for material, count in recipe['materials'].items():
+                for _ in range(count):
+                    self.e.add_item(self.s, material)
+
+    def test_local_suggestions_include_available_forge(self):
+        self.prepare_forge()
+        with self.assertRaisesRegex(RuleError, 'Puedes probar: Forjar'):
+            self.command('algo por aquí')
