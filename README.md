@@ -12,3 +12,5 @@ Dos proyectos independientes:
 Antes de trabajar lee [AGENTS.md](AGENTS.md) y [REPO_STRUCTURE.md](REPO_STRUCTURE.md). [MIGRATION_REPORT.md](MIGRATION_REPORT.md) registra movimientos, validación, límites y reversión. Documentación compartida en `docs/shared/`; historia en `docs/archive/` y archivos de cada proyecto.
 
 El portal web conserva accesos anteriores. Runtime, partidas y secretos no forman parte del repositorio.
+
+<sub>Vaisork · vibecoding</sub>
