@@ -132,6 +132,45 @@ class IlmarZoneTests(unittest.TestCase):
         self.assertEqual(self.engine.nearest_settlement(self.state['location']), ('ilmar_arch_isla_anclada', 2))
         self.assertEqual(self.engine.nearest_settlement('ilmar_arch_nudo_pasarela'), ('ilmar_arch_nudo_plaza', 1))
 
+    def test_don_casco_shows_progress_on_fall_and_retry_until_victory(self):
+        boss = 'cangrejo_ermitaño_colosal'
+        self.walk('ilmar_arch_nudo_vigia')
+        self.act('ilmar_isla_avistamientos')
+        self.walk('ilmar_arch_bajo_dunas')
+        self.act('examinar', 'huellas')
+        self.walk('ilmar_arch_bajo_restos')
+        self.act('ilmar_isla_restos_accion')
+        self.walk('ilmar_arch_nudo_mapas')
+        self.act('ilmar_isla_mapa_accion')
+        self.walk('ilmar_arch_errante_escotilla')
+        self.act('ilmar_misterio_cierre')
+        self.walk('ilmar_arch_errante_guarida')
+        self.engine.rng.random = lambda: 0
+        for attempt in range(5):
+            self.act('acercarse', boss)
+            self.act('combatir', boss)
+            profile = self.state['combat']['profile']
+            factor = 1 - .1 * min(3, attempt)
+            self.assertEqual((profile['hp'], profile['damage']), (round(430 * factor), round(24 * factor)))
+            if attempt:
+                self.assertTrue(any(f'{10 * min(3, attempt)}% menos' in e['text'] for e in self.state['events']))
+            if attempt == 4:
+                self.state['combat']['hp'] = 1
+            else:
+                self.state['hp'] = 1
+            self.act('atacar')
+            self.now += 4
+            self.engine.tick(self.char, self.world)
+            self.assertIsNone(self.state['combat'])
+            if attempt < 4:
+                self.assertEqual(self.state['location'], 'ilmar_arch_isla_anclada')
+                self.assertEqual(self.state['last_recovery']['distance'], 2)
+                self.assertTrue(any(f'{10 * min(3, attempt + 1)}% menos' in e['text'] for e in self.state['events']))
+                self.act('mover', 'sur')
+                self.act('mover', 'sur')
+        self.assertIn('ilmar_don_casco_derrotado', self.state['flags'])
+        self.assertNotIn(boss, self.state['alivio'])
+
     def test_mystery_and_knot_riddle(self):
         self.now = 7 * 3600
         self.walk('ilmar_nudo_escuela')

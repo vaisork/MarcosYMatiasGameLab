@@ -720,7 +720,11 @@ class Engine:
         state['last_recovery']=recovery
         world.setdefault('encounters',{}).pop(f"{state['location']}:{state['combat']['creature']}",None)
         if state['combat'].get('profile',{}).get('escala_jugador'):
-            alivio=state.setdefault('alivio',{});alivio[state['combat']['creature']]=min(3,alivio.get(state['combat']['creature'],0)+1)
+            rival=state['combat']['creature']
+            alivio=state.setdefault('alivio',{})
+            alivio[rival]=min(3,alivio.get(rival,0)+1)
+            if rival=='cangrejo_ermitaño_colosal':
+                state['events'].append(event('info',f"¡Don Casco ya apoya las pinzas para descansar! La próxima vez tendrá un {10*alivio[rival]}% menos de vida y fuerza. Conservas la ventaja hasta vencerlo."))
         state['combat']=None;state['hp']=.6*m.hp_max(state);state['fatigue']=40;state['rest_budget']=None
         state['wound']={'grave':'moderada','moderada':'leve','leve':None,None:None}[state['wound']]
         self.visit(state,destination,mark_route=False);state['events'].append(event('danger',f"Caes en {room['name']}. Recuperas el conocimiento en {recovery['to_name']}, el pueblo más cercano, a {distance} tramos del lugar de la derrota. Es un traslado de recuperación; conservas tu progreso."))
