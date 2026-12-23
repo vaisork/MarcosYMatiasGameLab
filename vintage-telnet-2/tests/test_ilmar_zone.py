@@ -123,6 +123,15 @@ class IlmarZoneTests(unittest.TestCase):
         self.act('mover', 'norte')
         self.assertEqual(self.state['location'], 'ilmar_arch_muelle_flotante')
 
+    def test_recovery_stays_on_its_side_of_the_archipelago(self):
+        for location in self.content.rooms:
+            if location.startswith('ilmar_'):
+                refuge, _ = self.engine.nearest_settlement(location)
+                self.assertEqual(refuge.startswith('ilmar_arch_'), location.startswith('ilmar_arch_'), location)
+        self.walk('ilmar_arch_errante_guarida')
+        self.assertEqual(self.engine.nearest_settlement(self.state['location']), ('ilmar_arch_isla_anclada', 2))
+        self.assertEqual(self.engine.nearest_settlement('ilmar_arch_nudo_pasarela'), ('ilmar_arch_nudo_plaza', 1))
+
     def test_mystery_and_knot_riddle(self):
         self.now = 7 * 3600
         self.walk('ilmar_nudo_escuela')

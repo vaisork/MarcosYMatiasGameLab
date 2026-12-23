@@ -693,12 +693,21 @@ class Engine:
 
     def nearest_settlement(self,location):
         towns={region['settlement'] for region in self.content.regions.values()}
+        zone=self.content.rooms.get(location,{}).get('recovery_zone')
         queue=[(location,0)];seen={location}
         for place,distance in queue:
-            if place in towns:return place,distance
-            for destination in self.content.rooms.get(place,{}).get('exits',{}).values():
-                if destination not in seen:
-                    seen.add(destination);queue.append((destination,distance+1))
+            room=self.content.rooms.get(place,{})
+            if room.get('recovery_zone')!=zone:continue
+            if place in towns or (room.get('kind')=='settlement' and room.get('safe')):
+                return place,distance
+            for destination in room.get('exits',{}).values():
+                if destination in seen:continue
+                if zone:
+                    # The return walk must work without a timed or locked shortcut.
+                    other=self.content.rooms[destination]
+                    gates=other.get('exit_requirements',{})
+                    if not any(target==place and not gates.get(d) for d,target in other['exits'].items()):continue
+                seen.add(destination);queue.append((destination,distance+1))
         raise RuleError('No hay un pueblo accesible desde este lugar.',409)
 
     def death(self,character,world):
