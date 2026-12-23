@@ -692,22 +692,31 @@ class Engine:
                 state['events'].append(event('reward',f"Recuperas una unidad de {self.content.items[item_id]['name']}."))
 
     def nearest_settlement(self,location):
+        rooms=self.content.rooms
         towns={region['settlement'] for region in self.content.regions.values()}
-        zone=self.content.rooms.get(location,{}).get('recovery_zone')
-        queue=[(location,0)];seen={location}
-        for place,distance in queue:
-            room=self.content.rooms.get(place,{})
-            if room.get('recovery_zone')!=zone:continue
-            if place in towns or (room.get('kind')=='settlement' and room.get('safe')):
-                return place,distance
-            for destination in room.get('exits',{}).values():
-                if destination in seen:continue
-                if zone:
-                    # The return walk must work without a timed or locked shortcut.
-                    other=self.content.rooms[destination]
-                    gates=other.get('exit_requirements',{})
-                    if not any(target==place and not gates.get(d) for d,target in other['exits'].items()):continue
-                seen.add(destination);queue.append((destination,distance+1))
+        def search(zone):
+            # Without a zone, the walk stays outside every declared zone, as before zones existed.
+            zone_of=self.content.recovery_zone if zone else lambda place:rooms.get(place,{}).get('recovery_zone')
+            queue=[(location,0)];seen={location}
+            for place,distance in queue:
+                room=rooms.get(place,{})
+                if zone_of(place)!=zone:continue
+                if place in towns or (room.get('kind')=='settlement' and room.get('safe')):
+                    return place,distance
+                for destination in room.get('exits',{}).values():
+                    if destination in seen or destination not in rooms:continue
+                    if zone:
+                        # The return walk must work without a timed or locked shortcut.
+                        other=rooms[destination]
+                        gates=other.get('exit_requirements',{})
+                        if not any(target==place and not gates.get(d) for d,target in other.get('exits',{}).items()):continue
+                    seen.add(destination);queue.append((destination,distance+1))
+        zone=self.content.recovery_zone(location)
+        found=(zone and search(zone)) or search(None)
+        if found:return found
+        # A zone without a refuge falls back to the town of its region.
+        region=self.content.regions.get(rooms.get(location,{}).get('region'))
+        if region:return region['settlement'],0
         raise RuleError('No hay un pueblo accesible desde este lugar.',409)
 
     def death(self,character,world):

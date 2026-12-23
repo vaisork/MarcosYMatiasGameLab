@@ -132,6 +132,37 @@ class IlmarZoneTests(unittest.TestCase):
         self.assertEqual(self.engine.nearest_settlement(self.state['location']), ('ilmar_arch_isla_anclada', 2))
         self.assertEqual(self.engine.nearest_settlement('ilmar_arch_nudo_pasarela'), ('ilmar_arch_nudo_plaza', 1))
 
+    def inject(self, room_id, exits, **extra):
+        self.content.rooms[room_id] = {'id': room_id, 'name': room_id, 'region': 'ilmar', 'kind': 'wilderness', 'description': '', 'exits': exits, **extra}
+
+    def test_room_without_recovery_zone_takes_it_from_its_id(self):
+        self.inject('ilmar_arch_prueba_orilla', {'norte': 'ilmar_arch_isla_anclada'})
+        self.content.rooms['ilmar_arch_isla_anclada']['exits']['prueba'] = 'ilmar_arch_prueba_orilla'
+        self.assertEqual(self.content.recovery_zone('ilmar_arch_prueba_orilla'), 'ilmar_arch')
+        self.assertEqual(self.content.recovery_zone('ilmar_arr_coral'), 'ilmar_arr')
+        self.assertEqual(self.engine.nearest_settlement('ilmar_arch_prueba_orilla'), ('ilmar_arch_isla_anclada', 1))
+
+    def test_zone_without_refuge_falls_back_to_the_region_town_and_death_never_raises(self):
+        self.inject('ilmar_arr_coral', {'sur': 'ilmar_arr_poza'})
+        self.inject('ilmar_arr_poza', {'norte': 'ilmar_arr_coral'}, recovery_zone='ilmar_arr')
+        town = self.content.regions['ilmar']['settlement']
+        for location in ('ilmar_arr_coral', 'ilmar_arr_poza'):
+            with self.subTest(location=location):
+                self.state['location'] = location
+                self.state['combat'] = {'creature': 'cangrejo_ermitaño_colosal', 'profile': {}, 'hp': 1}
+                self.engine.death(self.char, self.world)
+                self.assertEqual(self.state['location'], town)
+                self.assertIsNone(self.state['combat'])
+        self.assertEqual(self.engine.nearest_settlement('ilmar_arr_coral'), (town, 0))
+
+    def test_content_rejects_a_declared_zone_without_safe_settlement(self):
+        self.content.validate_recovery_zones()
+        self.inject('ilmar_arr_poza', {}, recovery_zone='ilmar_arr')
+        with self.assertRaisesRegex(ValueError, 'ilmar_arr'):
+            self.content.validate_recovery_zones()
+        self.inject('ilmar_arr_refugio', {}, kind='settlement', safe=True)
+        self.content.validate_recovery_zones()
+
     def test_don_casco_shows_progress_on_fall_and_retry_until_victory(self):
         boss = 'cangrejo_ermitaño_colosal'
         self.walk('ilmar_arch_nudo_vigia')
