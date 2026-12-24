@@ -8935,11 +8935,30 @@
       "signals": [],
       "actions": [
         {
+          "id": "ilmar_ojo_pregunta_regla",
+          "label": "Preguntarle a Calma por dónde se entra al Ojo",
+          "text": "Calma no quita los ojos de las nubes: «Yo te digo por dónde no. Esa tormenta da vueltas, despacio, siempre para el mismo lado. ¿Cómo se le entra?»",
+          "requires_flags": [
+            "ilmar_tiro_sabe_latido"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_pregunta_regla",
+            "ilmar_ojo_regla_vuelta"
+          ],
+          "set_flags": [
+            "ilmar_ojo_pregunta_regla"
+          ]
+        },
+        {
           "id": "ilmar_ojo_regla_de_frente",
           "label": "Calma: «De frente y remando duro, para acabar pronto»",
           "text": "Calma se ríe sin dejar de mirar. «Llevo toda la vida esperando a que se quite: no se quita. Y de frente te regresa, muy educada, a donde empezaste. Otra vez: ¿cómo se le entra?»",
           "forbids_flags": [
             "ilmar_ojo_regla_vuelta"
+          ],
+          "requires_flags": [
+            "ilmar_tiro_sabe_latido",
+            "ilmar_ojo_pregunta_regla"
           ]
         },
         {
@@ -8952,7 +8971,11 @@
           "set_flags": [
             "ilmar_ojo_regla_vuelta"
           ],
-          "journal": "Calma te enseñó la regla de la vuelta: a la tormenta del Ojo se le entra de lado, para el mismo lado que gira. No se le entra peleando."
+          "journal": "Calma te enseñó la regla de la vuelta: a la tormenta del Ojo se le entra de lado, para el mismo lado que gira. No se le entra peleando.",
+          "requires_flags": [
+            "ilmar_tiro_sabe_latido",
+            "ilmar_ojo_pregunta_regla"
+          ]
         },
         {
           "id": "ilmar_ojo_regla_esperar",
@@ -8960,6 +8983,10 @@
           "text": "Calma se ríe sin dejar de mirar. «Llevo toda la vida esperando a que se quite: no se quita. Y de frente te regresa, muy educada, a donde empezaste. Otra vez: ¿cómo se le entra?»",
           "forbids_flags": [
             "ilmar_ojo_regla_vuelta"
+          ],
+          "requires_flags": [
+            "ilmar_tiro_sabe_latido",
+            "ilmar_ojo_pregunta_regla"
           ]
         }
       ],
@@ -9389,7 +9416,7 @@
       "return": "Claro te saluda sin dejar de contar. Ni un número se le cae.",
       "examine": {
         "torre": "Piedra abajo, madera arriba, y un techito de lona. Nunca le han puesto lumbre: arriba solo hay una banca y un clavo para colgar el sombrero.",
-        "marcas talladas": "Rayas cortas y largas, una argolla y una tortuga dibujada con cuatro palitos. Alguien las talló con paciencia, hace mucho, a la altura de la mano.",
+        "marcas talladas": "Rayas cortas y largas, una argolla y una tortuga dibujada con cuatro palitos. Las tallaron los primeros de la flotilla, con paciencia, hace mucho.",
         "ojo en espiral": "Un ojo tallado en espiral, como caracol, junto a las otras marcas. Debajo tiene un letrero raspado: «Aquí lo dejamos dormir»."
       },
       "exits": {
@@ -10130,11 +10157,26 @@
       "signals": [],
       "actions": [
         {
+          "id": "ilmar_ojo_pregunta_olas",
+          "label": "Preguntarle a Proa cómo llegan las olas",
+          "text": "Proa marca el ritmo en la borda: «El Rizo es ordenado: manda las olas de tres en tres. Chica, mediana, grande. Chica, mediana, grande. Vas remando y te acaba de pasar la mediana. ¿Qué haces?»",
+          "forbids_flags": [
+            "ilmar_ojo_pregunta_olas",
+            "ilmar_ojo_ve_venir"
+          ],
+          "set_flags": [
+            "ilmar_ojo_pregunta_olas"
+          ]
+        },
+        {
           "id": "ilmar_ojo_olas_descanso",
           "label": "Proa: «Descanso: ya pasó lo peor»",
           "text": "Proa levanta tres dedos y baja dos. «Chica. Mediana. ¿Y luego?» Espera a que lo digas tú.",
           "forbids_flags": [
             "ilmar_ojo_ve_venir"
+          ],
+          "requires_flags": [
+            "ilmar_ojo_pregunta_olas"
           ]
         },
         {
@@ -10147,7 +10189,10 @@
           "set_flags": [
             "ilmar_ojo_ve_venir"
           ],
-          "journal": "Proa te enseñó a contar las olas de tres en tres: después de la mediana viene la grande. Ahora las ves venir antes."
+          "journal": "Proa te enseñó a contar las olas de tres en tres: después de la mediana viene la grande. Ahora las ves venir antes.",
+          "requires_flags": [
+            "ilmar_ojo_pregunta_olas"
+          ]
         },
         {
           "id": "ilmar_ojo_olas_regreso",
@@ -10155,6 +10200,9 @@
           "text": "Proa levanta tres dedos y baja dos. «Chica. Mediana. ¿Y luego?» Ni se inmuta: espera a que lo digas tú.",
           "forbids_flags": [
             "ilmar_ojo_ve_venir"
+          ],
+          "requires_flags": [
+            "ilmar_ojo_pregunta_olas"
           ]
         }
       ],
@@ -10811,7 +10859,7 @@
       ],
       "search": null,
       "safe": false,
-      "brief": "El centro del Ojo, donde algo enorme respira bajo el agua.",
+      "brief": "El centro del Ojo, donde algo enorme late bajo el agua.",
       "exit_requirements": {},
       "one_way_exits": [],
       "listen": {
@@ -11430,7 +11478,7 @@
             "ilmar_leviatan_despierto"
           ],
           "overrides": {
-            "day": "En la banca se sientan más que nunca, porque la pared de nubes ahora se ve delgada y blanca.",
+            "day": "En la banca se sientan más que nunca, a ver cómo la tormenta se adelgaza de a poquito.",
             "description": "La banca larga de una sola pieza sigue de frente a la tormenta, que ahora se ve más delgada y más blanca. A ratos hay alguien nuevo sentado en ella: una señora mayor de trenza gris, con una taza entre las manos, que mira la tormenta desde adentro por primera vez y no deja de sonreír.",
             "brief": "La banca larga, y a veces una señora nueva mirando la tormenta."
           }

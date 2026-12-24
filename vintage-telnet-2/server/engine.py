@@ -476,7 +476,7 @@ class Engine:
                 state['_class']=player['class_id'];state['_now']=now;state['_blanco']=player is primary;lit=combat.get('luz')
                 if storm:combat['firme']=animal['firme'];state['_grupo']={'sostiene':holding}
                 lines,outcome=m.resolve_round(state,creature,self.rng,respond=False)
-                for key in ('_class','_now','_blanco','_grupo'):state.pop(key,None)
+                for scratch in ('_class','_now','_blanco','_grupo'):state.pop(scratch,None)
                 if storm and state['combat']:animal['firme']=combat.get('firme',0)
                 if combat.get('dark') and combat.get('luz')!=lit:
                     # La luz es de la sala: alumbra a todos, y un Apagón la apaga para todos.
@@ -508,7 +508,7 @@ class Engine:
                     return True
             remaining=[p for p in active if p['state']['combat']]
             if storm and remaining:
-                if wave and not holding and any(c!='montar_ola' for c in chosen_all.values()) and not primary['state']['combat'].get('amarrada'):
+                if wave and not holding and any(c!='montar_ola' for c in chosen_all.values()):
                     animal['firme']=max(0,animal['firme']-1)   # una sola reverencia por barca, no una por jugador
                 pair=wave and holding and any(c in m.ATTACK_CHOICES for c in chosen_all.values())
                 for p in remaining:
@@ -1188,8 +1188,11 @@ class Engine:
                 if m.PROFILES[cid]['category'] in m.AVOIDABLE_CATEGORIES and not warned:
                     actions.append({'id':'acercarse','target':cid,'label':f"Observar de cerca a {self.creature_prose(room,cid)['name']}"})
                 else:
-                    actions.append({'id':'combatir','target':cid,'label':('Acompañar contra ' if signal.get('companion') else 'Insistir en enfrentarte a ' if m.PROFILES[cid]['category'] in m.AVOIDABLE_CATEGORIES else 'Enfrentarte a ')+self.creature_prose(room,cid)['name']+(f" · nivel {m.scaled(m.PROFILES[cid],signal.get('level'),state['level'])['level']}" if signal.get('level') else '')})
-                if m.PROFILES[cid]['category'] in m.AVOIDABLE_CATEGORIES and warned:actions.append({'id':'retirarse','target':cid,'label':'Retirarte antes del enfrentamiento'})
+                    told=self.content.creatures[cid];name=self.creature_prose(room,cid)['name']
+                    # `companion_label` y `combat_label` dan el verbo propio de una criatura; el resto se enfrenta.
+                    label=told['companion_label'] if signal.get('companion') and told.get('companion_label') else ('Acompañar contra ' if signal.get('companion') else told.get('combat_label') or ('Insistir en enfrentarte a ' if m.PROFILES[cid]['category'] in m.AVOIDABLE_CATEGORIES else 'Enfrentarte a '))+name
+                    actions.append({'id':'combatir','target':cid,'label':label+(f" · nivel {m.scaled(m.PROFILES[cid],signal.get('level'),state['level'])['level']}" if signal.get('level') else '')})
+                if m.PROFILES[cid]['category'] in m.AVOIDABLE_CATEGORIES and warned:actions.append({'id':'retirarse','target':cid,'label':self.content.creatures[cid].get('retreat_label','Retirarte antes del enfrentamiento')})
                 if (state.get('attributes') or {}).get('voluntad',10)>=11 and not state.get('combat'):actions.append({'id':'calmar','target':cid,'label':f"Calmar a {self.creature_prose(room,cid)['name']}"})
         for qid,q in self.content.quests.items():
             if q.get('accept_room')==state['location']:
@@ -2093,8 +2096,7 @@ class Engine:
                 # La barca es una sola: quien llega tarde a un combate vivo hereda su `firme`.
                 saved=world.get('creature_states',{}).get(ckey,{}).get('firme') if live else None
                 state['combat'].update(storm=True,gust_every=context.get('gust_every',0),firme=m.FIRME_MAX if saved is None else saved,
-                                       **({'se_va_ronda':context['leave_round']} if context.get('leave_round') and target not in m.LEGEND_BOSSES and creature.get('combatant_kind')!='human' else {}),
-                                       **({'amarrada':True} if profile.get('efecto')=='tortuga' else {}))
+                                       **({'se_va_ronda':context['leave_round']} if context.get('leave_round') and target not in m.LEGEND_BOSSES and creature.get('combatant_kind')!='human' else {}))
             if target=='gaviota_ladrona':
                 common=next((i for i in state['inventory'] if i.get('kind') in ('material','consumable') and i.get('id') not in ('bocado_numen',)),None)
                 if common:
