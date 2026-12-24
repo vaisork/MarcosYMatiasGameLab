@@ -496,7 +496,7 @@ class Engine:
                         if person['state']['combat']:person['state']['combat']=None
                     return True
             remaining=[p for p in active if p['state']['combat']]
-            if not remaining:world['encounters'].pop(key,None);break
+            if not remaining:self.end_encounter(world,key);break
             if not primary['state']['combat']:primary=remaining[0];world['encounters'][key]=primary['id']
             if self.bored(remaining,world):return True
             # Inmersión: la criatura solo alcanza a quien está abajo; si todos subieron, no golpea y su preparación espera.
@@ -605,7 +605,7 @@ class Engine:
             if outcome=='victory':self.victory(character,world,combat,creature)
             elif outcome=='death':self.death(character,world)
             elif outcome=='fled':
-                world.setdefault('encounters',{}).pop(f"{state['location']}:{combat['creature']}",None);self.flee(character,world)
+                self.end_encounter(world,f"{state['location']}:{combat['creature']}");self.flee(character,world)
             elif self.bored([character],world):break
             else:combat['next_round']+=4
         state['last_active']=now
@@ -622,9 +622,13 @@ class Engine:
             state=player['state'];key=f"{state['location']}:{state['combat']['creature']}"
             self.clear_attention(player,world)
             # Otra persona no agrupada puede seguir con la misma criatura: su combate conserva dueño y vida.
-            if world.get('encounters',{}).get(key) in (None,*(p['id'] for p in fights)):world.setdefault('encounters',{}).pop(key,None);world.setdefault('creature_states',{}).pop(key,None)
+            if world.get('encounters',{}).get(key) in (None,*(p['id'] for p in fights)):self.end_encounter(world,key);world.setdefault('creature_states',{}).pop(key,None)
             state['combat']=None;state['events'].append(event('world','Con tanta luz le da pena: se esconde y ya no sale. Nadie ganó y nadie perdió.' if shy else 'Se cansa de esperarte y se va a sus asuntos.'))
         return True
+
+    def end_encounter(self,world,key):
+        # Al acabar un combate (victoria, caída, huida o aburrimiento) la luz destapada no se queda guardada en la sala.
+        world.setdefault('encounters',{}).pop(key,None);world.get('creature_states',{}).get(key,{}).pop('eco',None)
 
     def flee(self,character,world):
         state=character['state'];room=self.room(character,world)
@@ -679,7 +683,7 @@ class Engine:
         state['room_victories'] = room_victories[-30:]
         gain=m.rounded(min(m.xp_next(profile['level'])*coefficient,.25*m.xp_next(state['level']))*multiplier*level_gap_mult*room_mult*group)
         state['xp']+=gain;state['victories']=history;state['combat']=None
-        world.setdefault('encounters',{}).pop(f"{state['location']}:{combat['creature']}",None)
+        self.end_encounter(world,f"{state['location']}:{combat['creature']}")
         if creature.get('combatant_kind')=='human':
             rival=self.record_rival(state,self.room(character,world),combat['creature'],creature)
             rival['defeated']=rival.get('defeated',0)+1
@@ -771,7 +775,7 @@ class Engine:
         state=character['state'];room=self.room(character,world);destination,distance=self.nearest_settlement(state['location'])
         recovery={'from':state['location'],'from_name':room['name'],'to':destination,'to_name':self.content.rooms[destination]['name'],'distance':distance,'at':self.clock()}
         state['last_recovery']=recovery
-        world.setdefault('encounters',{}).pop(f"{state['location']}:{state['combat']['creature']}",None)
+        self.end_encounter(world,f"{state['location']}:{state['combat']['creature']}")
         if state['combat'].get('profile',{}).get('escala_jugador'):
             rival=state['combat']['creature']
             alivio=state.setdefault('alivio',{})
@@ -800,7 +804,7 @@ class Engine:
         animal['stage']='sheltered';animal.setdefault('attention',[])
         if character['id'] not in animal['attention']:animal['attention'].append(character['id'])
         state['wildlife_target']=key;state['combat']=None
-        world.setdefault('encounters',{}).pop(key,None)
+        self.end_encounter(world,key)
         state['events']=[event('danger','El Mordelinde aprovecha el paso libre y se recoge entre la maleza y su refugio. No vuelve para perseguirte.')]
 
     def visit(self,state,destination,mark_route=True):
@@ -1869,7 +1873,7 @@ class Engine:
             combat=state['combat']
             if not room.get('combat_context',{}).get('in_boat') or not combat.get('boarding'):
                 raise RuleError('Solo puedes cortar amarras durante un abordaje en barca.',409)
-            world.setdefault('encounters',{}).pop(f"{state['location']}:{combat['creature']}",None)
+            self.end_encounter(world,f"{state['location']}:{combat['creature']}")
             state['combat']=None
             state['events']=[event('action','Cortas las amarras del abordaje. El rival vuelve al agua y el combate termina sin botín.')]
             return
@@ -2014,6 +2018,7 @@ class Engine:
             # Cumbres: each fall against the same creature softens it 10% (max 30%) until the player wins.
             falls=min(3,state.get('alivio',{}).get(target,0)) if profile.get('escala_jugador') else 0
             if falls:profile=dict(profile,hp=round(profile['hp']*(1-.1*falls)),damage=round(profile['damage']*(1-.1*falls)))
+            live=ckey in world.get('encounters',{})   # combate vivo de otra persona: solo entonces se hereda su luz
             world.setdefault('encounters',{}).setdefault(ckey,character['id'])
             saved_hp=world.get('creature_states',{}).get(ckey,{}).get('hp')
             start_hp=min(saved_hp,profile['hp']) if (saved_hp is not None and saved_hp>0) else profile['hp']
@@ -2024,7 +2029,7 @@ class Engine:
                              **({'companion':True} if any(i.get('companion') and i['creature']==target and self.allowed(i,state,world) for i in room.get('signals',[])) else {}),
                              **({'air':m.AIR_MAX,'ritmo':0,'current':room['combat_context'].get('current_every',0)} if room.get('combat_context',{}).get('immersion') else {}),
                              # Eco: en sala oscura la criatura empieza sin ubicar; los rivales suenan solos. Quien llega tarde hereda la luz de la sala.
-                             **({'dark':True,**({'fijo':True} if creature.get('combatant_kind')=='human' else {}),**world.get('creature_states',{}).get(ckey,{}).get('eco',{})} if room.get('combat_context',{}).get('dark') else {}),
+                             **({'dark':True,**({'fijo':True} if creature.get('combatant_kind')=='human' else {}),**(world.get('creature_states',{}).get(ckey,{}).get('eco',{}) if live else {})} if room.get('combat_context',{}).get('dark') else {}),
                              **({'illustration':creature['illustration']} if creature.get('combatant_kind')=='human' and creature.get('illustration') else {})}
             if target=='gaviota_ladrona':
                 common=next((i for i in state['inventory'] if i.get('kind') in ('material','consumable') and i.get('id') not in ('bocado_numen',)),None)

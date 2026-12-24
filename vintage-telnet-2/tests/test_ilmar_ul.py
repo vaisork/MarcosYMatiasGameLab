@@ -282,7 +282,7 @@ class UlTests(unittest.TestCase):
   self.round('atacar');self.assertTrue(m.located(combat));self.round('atacar');self.round('atacar');self.assertTrue(m.located(combat))   # la luz dura todo el combate
   self.assertEqual(self.lights(),0)
   out=self.choice('alumbrar');self.assertTrue(out['disabled'])
-  self.state['combat']=None;self.world.pop('encounters',None);self.world.pop('creature_states',None);self.now+=600;self.fight('puente_susurros','calamar_capa',big=True)
+  self.dice.value=0;self.round('huir');self.assertIsNone(self.state['combat']);self.now+=600;self.fight('puente_susurros','calamar_capa',big=True)   # huir apaga la luz de la sala
   out=self.choice('alumbrar');self.assertTrue(out['disabled']);self.assertEqual(out['reason'],'Buscas en la bolsa. No queda ni una luz. Toca escuchar.')
   self.assertEqual({self.content.creatures[c].get('light') for c in FAUNA}-{None},{'timida','curiosa','encandilada'})
 
@@ -459,12 +459,27 @@ class UlTests(unittest.TestCase):
   # Quien entra tarde al mismo combate hereda la luz de la sala, solo o en grupo, y lo que la luz ya decidió.
   late=self.person(938,'dravak');self.open_zone(late['state']);joined=self.fight('puente_susurros','calamar_capa',late)
   self.assertTrue(joined['luz'] and joined['luz_usada']);self.assertFalse(joined.get('aviso_oculto'))
-  for char in (self.char,other,late):char['state']['combat']=None
-  self.world.pop('encounters',None);self.world.pop('creature_states',None);self.now+=600
-  self.engine.add_item(self.state,'luz_medusa');mine=self.fight('patio_columnas','anguila_jardinera',big=True);self.round('alumbrar')
-  joined=self.fight('patio_columnas','anguila_jardinera',late)
+  solo=self.person(940,'humano');self.open_zone(solo['state']);self.engine.add_item(solo['state'],'luz_medusa')
+  mine=self.fight('patio_columnas','anguila_jardinera',solo,big=True);self.round('alumbrar',char=solo)
+  late=self.person(941,'dravak');self.open_zone(late['state']);joined=self.fight('patio_columnas','anguila_jardinera',late)
   self.assertEqual((joined['luz'],joined['luz_usada'],joined['se_va']),(True,True,mine['se_va']))
   fresh=self.person(939,'humano');self.open_zone(fresh['state']);self.assertNotIn('luz',self.fight('calle_tinajas','camaron_tronador',fresh))
+
+ def test_light_of_a_finished_fight_is_not_inherited_hours_later(self):
+  self.open_zone();self.engine.add_item(self.state,'luz_medusa')
+  combat=self.fight('puente_susurros','calamar_capa',big=True);self.round('alumbrar');self.assertTrue(combat['luz'])
+  key=P+'puente_susurros:calamar_capa';self.assertTrue(self.world['creature_states'][key]['eco']['luz'])
+  self.state['hp']=1;self.dice.value=0;self.round('defender','resistir')
+  self.assertIsNone(self.state['combat']);self.assertEqual(self.state['location'],REFUGE)
+  self.assertNotIn('eco',self.world.get('creature_states',{}).get(key,{}))
+  self.now+=3*3600;later=self.person(942,'vesperi');self.open_zone(later['state'])
+  fresh=self.fight('puente_susurros','calamar_capa',later)
+  self.assertNotIn('luz',fresh);self.assertNotIn('luz_usada',fresh)
+  self.assertEqual(self.engine.snapshot(later,self.world)['character']['combat']['eco'],'Oscuridad: no sabes dónde está')
+  # Aunque quedara el dato viejo guardado, sin combate vivo de otra persona no se hereda.
+  later['state']['combat']=None;self.world['encounters'].pop(key,None)
+  self.world.setdefault('creature_states',{}).setdefault(key,{})['eco']={'luz':True,'luz_usada':True}
+  self.now+=600;self.go('puente_susurros');self.assertNotIn('luz',self.fight('puente_susurros','calamar_capa'))
 
  def test_the_fallen_wake_in_nana_kitchen_of_their_own_zone(self):
   """El refugio lo elige Content.recovery_zone (prefijo ilmar_ul) y lo busca Engine.nearest_settlement, llamado por Engine.death."""
