@@ -1192,7 +1192,7 @@ class Engine:
                     # `companion_label` y `combat_label` dan el verbo propio de una criatura; el resto se enfrenta.
                     label=told['companion_label'] if signal.get('companion') and told.get('companion_label') else ('Acompañar contra ' if signal.get('companion') else told.get('combat_label') or ('Insistir en enfrentarte a ' if m.PROFILES[cid]['category'] in m.AVOIDABLE_CATEGORIES else 'Enfrentarte a '))+name
                     actions.append({'id':'combatir','target':cid,'label':label+(f" · nivel {m.scaled(m.PROFILES[cid],signal.get('level'),state['level'])['level']}" if signal.get('level') else '')})
-                if m.PROFILES[cid]['category'] in m.AVOIDABLE_CATEGORIES and warned:actions.append({'id':'retirarse','target':cid,'label':'Retirarte antes del enfrentamiento'})
+                if m.PROFILES[cid]['category'] in m.AVOIDABLE_CATEGORIES and warned:actions.append({'id':'retirarse','target':cid,'label':self.content.creatures[cid].get('retreat_label','Retirarte antes del enfrentamiento')})
                 if (state.get('attributes') or {}).get('voluntad',10)>=11 and not state.get('combat'):actions.append({'id':'calmar','target':cid,'label':f"Calmar a {self.creature_prose(room,cid)['name']}"})
         for qid,q in self.content.quests.items():
             if q.get('accept_room')==state['location']:

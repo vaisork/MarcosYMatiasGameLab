@@ -65,6 +65,14 @@ class OjoTests(unittest.TestCase):
  def prepare(self,combat,prep_id):
   preps=combat['profile']['preparations']+combat['profile'].get('preparations_fase2',[])
   combat['prepared_action']=next(p for p in preps if p['id']==prep_id);combat['prepared']=True
+ def leave(self,char=None):
+  """Sale del combate huyendo, por el flujo real."""
+  char=char or self.char;dice=self.dice.value;self.dice.value=0
+  for _ in range(10):
+   if not char['state']['combat']:break
+   char['state']['combat']['prepared']=False;self.round('huir',char=char)
+  self.dice.value=dice;self.assertIsNone(char['state']['combat'])
+  self.assertNotIn(f"{char['state']['location']}:",' '.join(self.world.get('encounters',{})))
  def together(self,*chars):self.world['presence']={str(c['id']):{'room':c['state']['location'],'at':self.now} for c in chars}
  def person_in(self,npc_id,room):return next((p for p in self.engine.people(self.content.rooms[room],self.state,self.world,{'time_of_day':'Día'}) if p['id']==npc_id),None)
 
@@ -204,7 +212,7 @@ class OjoTests(unittest.TestCase):
      for word in ('Viene una ola','Una ola larga','la que sigue es la grande','ola_vista','gust'):self.assertNotIn(word,seen,(cls,combat['round']))
      if combat['firme']>=m.FIRME_MAX:self.assertIsNone(self.choice('sostener',char=char),cls)
    self.assertGreater(hidden,0,cls)
-   char['state']['combat']=None;self.engine.end_encounter(self.world,P+'rizo_truenos:pez_tambor')
+   self.leave(char)
 
  def test_seeing_waves_come_warns_as_many_rounds_ahead_as_the_storm_allows(self):
   for flags in ((),('ilmar_ojo_ve_venir',)):
@@ -219,17 +227,17 @@ class OjoTests(unittest.TestCase):
     lead=m.ola_adelanto(every,char['state']['flags'])
     if lead:self.assertEqual(wave-warned,lead+1,(room,flags))
     else:self.assertIsNone(warned,(room,flags))
-    char['state']['combat']=None;self.engine.end_encounter(self.world,f'{P}{room}:{cid}')
+    self.leave(char)
 
  def test_jellyfish_and_flying_fish_tricks_and_the_dolphin_game(self):
   self.open_zone();self.dice.value=0
   combat=self.fight('rizo_espuma','medusa_vela',big=True);combat['gust_every']=1;combat['prepared']=False;life=self.state['hp']
   self.round('defender','resistir');self.assertEqual(self.state['hp'],life);self.assertTrue(any('Pierden su turno' in t for t in self.texts()))
-  self.state['combat']=None;self.engine.end_encounter(self.world,P+'rizo_espuma:medusa_vela')
+  self.leave()
   combat=self.fight('rizo_lluvia','pez_volador_rizo',big=True);combat['gust_every']=1;combat['prepared']=False;combat['firme']=1
   self.round('sostener');self.assertEqual(self.state['hp'],life);self.assertTrue(any('por encima de la vela' in t for t in self.texts()))
   combat['prepared']=False;self.round('defender','resistir');self.assertLess(self.state['hp'],life)          # sin responder a la ola, sí pega
-  self.state['hp']=m.hp_max(self.state);self.state['combat']=None;self.engine.end_encounter(self.world,P+'rizo_lluvia:pez_volador_rizo')
+  self.state['hp']=m.hp_max(self.state);self.leave()
   # El delfín se va contento a la segunda ola bien montada: sin botín, sin experiencia y con su entrada de bestiario.
   self.dice.value=.99;combat=self.fight('rizo_sur','delfin_bromista',big=True);combat['gust_every']=1
   items,xp=len(self.state['inventory']),self.state['xp']
@@ -386,7 +394,8 @@ class OjoTests(unittest.TestCase):
  def test_boss_labels_and_the_accompanied_one_wins_by_holding_the_boat(self):
   self.open_zone();self.state['flags'].append('ilmar_ojo_misterio_cerrado');self.go('pupila');self.act('acercarse',BOSS)
   label=next(a['label'] for a in self.choices() if a['id']=='combatir' and a['target']==BOSS)
-  self.assertTrue(label.startswith('Despertar con calma al Leviatán de Ilmar'));self.assertNotRegex(label,r'(?i)contra|enfrent')
+  self.assertTrue(label.startswith('Despertar con calma al Leviatán de Ilmar'))
+  self.assertEqual(self.choice('retirarse',BOSS)['label'],'Dejarlo dormir y alejarte');self.assertNotRegex(label,r'(?i)contra|enfrent')
   self.state['flags'].append(f'victoria:{P}pupila:{BOSS}')
   other=self.person(958,'vesperi');self.open_zone(other['state']);self.boss_fight(other)
   label=next(a['label'] for a in self.choices() if a['id']=='combatir' and a['target']==BOSS)

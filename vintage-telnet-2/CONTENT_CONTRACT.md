@@ -272,7 +272,7 @@ Pruebas: `tests/test_ilmar_ul.py`.
 - Con la flag `ilmar_ojo_ve_venir` el aviso llega `min(2, gust_every-1)` rondas antes.
 - `PROFILES[...]['efecto']` de la fauna del Ojo: `volador`, `medusa`, `delfin` (se va a la segunda ola bien montada). Ningún efecto quita vida extra.
 - `creatures.<id>.recuerdo_flag`: la criatura que se va por `leave_round` deja su `material` una sola vez por jugador y su entrada de bestiario como encontrada.
-- `creatures.<id>.legend_verb` (`leyenda` [singular, plural], `recompensa`, `felicitacion`) cambia el verbo de la línea de leyenda, del premio y de la felicitación; `legend_rooms` agrega plazas donde se cuenta la leyenda. `combat_label` (prefijo, p. ej. «Despertar con calma al ») y `companion_label` (texto entero) cambian el botón de combate y el de «Acompañar». `PROFILES[...]['desgaste']` acepta 4 o 6 textos.
+- `creatures.<id>.legend_verb` (`leyenda` [singular, plural], `recompensa`, `felicitacion`) cambia el verbo de la línea de leyenda, del premio y de la felicitación; `legend_rooms` agrega plazas donde se cuenta la leyenda. `combat_label` (prefijo, p. ej. «Despertar con calma al ») y `companion_label` (texto entero) cambian el botón de combate y el de «Acompañar»; `retreat_label`, el de retirarse. `PROFILES[...]['desgaste']` acepta 4 o 6 textos.
 - `rooms.<id>.states[].overrides` acepta además `listen` y `adversary_prose`. Una acción de sala con `texts` (lista) rota su texto en cada uso.
 - Refugio: en una zona con un `settlement` seguro con `recovery_service`, quien cae despierta ahí y no en otro pueblo de la zona.
 - Mapa: las 40 salas del Ojo ocupan `x=27..34, y=50..54`, debajo de la pintura actual. La cuadrícula de los clientes se alarga a 42×55 cuando llegue la pintura de esa franja.

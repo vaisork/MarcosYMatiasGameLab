@@ -2910,7 +2910,8 @@
       },
       "companion_victory": "Sostuviste la barca hasta el final. Hoy los buenos días son de quien vino contigo.",
       "combat_label": "Despertar con calma al ",
-      "companion_label": "Acompañar a quien lo está despertando"
+      "companion_label": "Acompañar a quien lo está despertando",
+      "retreat_label": "Dejarlo dormir y alejarte"
     },
     "fanfarria": {
       "id": "fanfarria",
