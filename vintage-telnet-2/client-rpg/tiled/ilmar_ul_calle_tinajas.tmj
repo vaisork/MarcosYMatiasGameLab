@@ -834,6 +834,11 @@
       "value": "edran"
     },
     {
+      "name": "background",
+      "type": "string",
+      "value": "backgrounds/ilmar_ul_calle_tinajas.webp"
+    },
+    {
       "name": "battle_background",
       "type": "string",
       "value": "backgrounds/ilmar_battle.webp"

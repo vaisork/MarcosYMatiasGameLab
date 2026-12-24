@@ -795,6 +795,11 @@
       "value": "edran"
     },
     {
+      "name": "background",
+      "type": "string",
+      "value": "backgrounds/ilmar_ul_farolar_amarre.webp"
+    },
+    {
       "name": "battle_background",
       "type": "string",
       "value": "backgrounds/ilmar_battle.webp"

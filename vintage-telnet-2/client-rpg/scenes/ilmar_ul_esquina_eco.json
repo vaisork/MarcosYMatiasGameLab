@@ -100,5 +100,6 @@
       "11111111111111111111"
     ]
   },
-  "battle_background": "backgrounds/ilmar_battle.webp"
+  "battle_background": "backgrounds/ilmar_battle.webp",
+  "background": "backgrounds/ilmar_ul_esquina_eco.webp"
 }

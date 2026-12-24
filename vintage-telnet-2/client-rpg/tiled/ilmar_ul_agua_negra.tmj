@@ -815,6 +815,11 @@
       "value": "edran"
     },
     {
+      "name": "background",
+      "type": "string",
+      "value": "backgrounds/ilmar_ul_agua_negra.webp"
+    },
+    {
       "name": "battle_background",
       "type": "string",
       "value": "backgrounds/ilmar_battle.webp"
