@@ -2,7 +2,7 @@
 
 **Responsable:** Director de Arte/Publicación 04 · PR #708. **Fecha de corte:** 2026-10-16 (México).  
 **Estado:** **PRELECTURA PRIVADA / BORRADOR / NO CANON FINAL**.  
-**Archivo:** [`CV_L1_PRELECTURA_V03_ILUSTRADA_PROLOGO_C001_C012.epub`](prelecturas/CV_L1_PRELECTURA_V03_ILUSTRADA_PROLOGO_C001_C012.epub).  
+**Archivo:** [`CV_L1_PRELECTURA_V03_ILUSTRADA_PROLOGO_C001_C012.epub`](PRELECTURAS-EN-DRIVE.md).  
 **Git blob del EPUB:** `065213cb3bd6a4e4b5a69fcbbd02fc59e3834166`. **Tamaño:** 2,327,579 bytes. **Entradas ZIP/OCF:** 25 (19 recursos de texto, nav y metadatos, y 6 imágenes WebP).  
 **Fuente narrativa:** PR #705, rama `editorial/cronicas-vaisgard-agente-01-voz` con aprobaciones literarias del Arquitecto y Revisor.  
 **No se alteró la prosa, los manuscritos ni el videojuego.** Solo se omiten las cuatro líneas de cabecera administrativa del prólogo de la vista del lector.
@@ -51,8 +51,8 @@ WebP es tipo de imagen admitido como medio central en EPUB 3.3, con MIME `image/
 - [ ] Co-decisión de canon Arquitectura Editorial + VT2 y autorización de edición final pendientes. Los recursos adicionales C004–C012 requerirán examen y permiso focalizado.
 
 ## Relación con entregas anteriores
-- **v01:** [Prólogo y C001–C007](prelecturas/CV_L1_PRELECTURA_BORRADOR_PR705_PROLOGO_C001_C007.epub), conservada.
-- **v02:** [Prólogo y C001–C008](prelecturas/CV_L1_PRELECTURA_V02_PROLOGO_C001_C008.epub), conservada.
+- **v01:** [Prólogo y C001–C007](PRELECTURAS-EN-DRIVE.md), conservada.
+- **v02:** [Prólogo y C001–C008](PRELECTURAS-EN-DRIVE.md), conservada.
 - **v03:** la presente primera prelectura con los **12 capítulos y 6 ilustraciones autorizadas**.
 
 **C013 únicamente autorizado para escritura**, no incorporado sin cierre literario. PR continúa en borrador; no se solicita fusión ni se publica edición canónica final.

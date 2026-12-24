@@ -8,7 +8,7 @@ La decisión `VintageTelnet-Libros/plan/DECISION_EDITORIAL_C002_Y_AUTORIZACION_C
 
 Se ha creado **únicamente en la rama de #708**, NO en Drive ni como versión final:
 
-[`prelecturas/CV_L1_PRELECTURA_BORRADOR_PR705_P_C001_C002.epub`](prelecturas/CV_L1_PRELECTURA_BORRADOR_PR705_P_C001_C002.epub)
+[`prelecturas/CV_L1_PRELECTURA_BORRADOR_PR705_P_C001_C002.epub`](PRELECTURAS-EN-DRIVE.md)
 
 Git blob SHA del EPUB: `0cf5065daec9af803bed2accac46833765f11e26`, **49,458 bytes**. El producto se registra como `REVISION_INTERNA_NO_PUBLICADA`.
 

@@ -7,7 +7,7 @@
 El propietario indicó el 2026-10-16 que el libro es una propuesta de IA, que **no aprueba narración ni arte** y que espera un **libro terminado**. Por eso el director aplicó las correcciones narrativas y la selección de arte en una edición derivada (`edicion-v04/`). Los manuscritos de #705, el código y el arte del videojuego no se tocaron. El canon del juego y `POLITICA_DE_SECRETOS.md` se respetan: la carta de Dalia es ficción privada (COMPATIBLE) y las marcas en la piedra son una observación sin explicación (DESCUBRIBLE).
 
 ## Entregable
-- **EPUB:** [`prelecturas/CV_L1_EDICION_V04_ILUSTRADA_PROLOGO_C001_C015.epub`](prelecturas/CV_L1_EDICION_V04_ILUSTRADA_PROLOGO_C001_C015.epub). 5.744.403 bytes. SHA-256 `8a8040a1dbd0afd4fd9fda8c6d568e0e50676be51c28b8e6f01f6d75c99d878e`. Git blob `a13f5b10e0fd2fe45992d4f482a48f3215dd35d2`.
+- **EPUB:** [`prelecturas/CV_L1_EDICION_V04_ILUSTRADA_PROLOGO_C001_C015.epub`](PRELECTURAS-EN-DRIVE.md). 5.744.403 bytes. SHA-256 `8a8040a1dbd0afd4fd9fda8c6d568e0e50676be51c28b8e6f01f6d75c99d878e`. Git blob `a13f5b10e0fd2fe45992d4f482a48f3215dd35d2`.
 - **Copia local para el propietario:** `~/Descargas/CV_L1_EDICION_V04_ILUSTRADA_PROLOGO_C001_C015.epub`. No se subió a Drive: el propietario pidió no gastar tokens en subirlo.
 - **Fuentes reproducibles:**
   - `edicion-v04/texto/*.md`: unas 37.100 palabras.
