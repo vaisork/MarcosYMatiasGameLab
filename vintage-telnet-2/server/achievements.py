@@ -85,13 +85,17 @@ ACHIEVEMENTS = [
     ("ilmar_oido_fino", "Oído fino", "Gana un combate a oscuras escuchando y sin destapar una luz", "ilmar_oido_fino", 1),
     ("ilmar_ronda_sereno", "La ronda del sereno", "Descubre quién acomoda las sandalias en Ul", "ilmar_ronda_sereno", 1),
     ("ilmar_primer_escalon", "El primer escalón", "Convence al Guardián de la Escalera Honda de que tú también cuidas una luz", "ilmar_primer_escalon", 1),
+    ("ilmar_barca_aguanta", "Una barca que aguanta", "Zarpa con Tiro hacia el Ojo de la Marea", "ilmar_barca_aguanta", 1),
+    ("ilmar_dos_en_barca", "Dos en una barca", "Opcional, de compañía: completa con otro jugador cualquiera de los retos de dos", "ilmar_dos_en_barca", 1),
+    ("ilmar_compas_faltaba", "El compás que faltaba", "Contesta el latido que esperaba bajo el Ojo", "ilmar_compas_faltaba", 1),
+    ("ilmar_buenos_dias", "Buenos días, Leviatán", "Despierta con calma al Leviatán de Ilmar", "ilmar_buenos_dias", 1),
     ("fronda_pasos_copa", "Pasos de copa", "Entra a Fronda Honda por sus tres caminos", "fronda_entradas", 3),
     ("fronda_oido_hojas", "Oído de hojas", "Resuelve el acertijo de Ruska", "fronda_acertijo", 1),
     ("fronda_cesta_compartida", "Cesta compartida", "Cierra el misterio y participa en la fiesta", "fronda_cierre", 1),
     ("fronda_copa_mundo", "Copa del mundo", "Contempla Vaisgard, Khariel, Velmora y el mar de Ilmar desde el Árbol Madre", "fronda_copa_mundo", 1),
 ]
 
-assert len(ACHIEVEMENTS) == 87
+assert len(ACHIEVEMENTS) == 91
 
 
 def fauna_ids(content):
@@ -160,6 +164,10 @@ def metrics(state, content, world):
         "ilmar_oido_fino": int("ilmar_ul_gano_a_oscuras" in state.get("flags", [])),
         "ilmar_ronda_sereno": int("ilmar_ul_misterio_cerrado" in state.get("flags", [])),
         "ilmar_primer_escalon": int("ilmar_guardian_derrotado" in state.get("flags", [])),
+        "ilmar_barca_aguanta": int("ilmar_zona5_abierta" in state.get("flags", [])),
+        "ilmar_dos_en_barca": int("ilmar_ojo_dos_en_barca" in state.get("flags", [])),
+        "ilmar_compas_faltaba": int("ilmar_ojo_misterio_cerrado" in state.get("flags", [])),
+        "ilmar_buenos_dias": int("ilmar_leviatan_despierto" in state.get("flags", [])),
         "fronda_entradas": len({room for room in ("fronda_umbral_piedra", "fronda_puente_copas", "fronda_claro_regreso") if room in state.get("visited", [])}),
         "fronda_acertijo": int("fronda_acertijo_resuelto" in state.get("flags", [])),
         "fronda_cierre": int("fronda_misterio_completado" in state.get("flags", []) and "participated:fronda_fiesta_compartida" in state.get("flags", [])),

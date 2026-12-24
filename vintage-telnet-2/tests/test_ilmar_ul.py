@@ -143,7 +143,7 @@ class UlTests(unittest.TestCase):
     for field in ('examine','brief','dawn','day','dusk','night','rain','clear','return'):
      for text in texts(variant.get(field,room.get(field))):self.assertFalse(own&grams(text),(rid,field,sorted(own&grams(text))))
    for state in room.get('states',[]):
-    self.assertTrue(set(state['overrides'])<={'description','brief','dawn','day','dusk','night','rain','clear','weather','return','examine','focus','art_variant'},rid)
+    self.assertTrue(set(state['overrides'])<={'description','brief','dawn','day','dusk','night','rain','clear','weather','return','examine','focus','art_variant','listen'},rid)
 
  def test_clue_chronicles_and_requests_paid(self):
   self.open_zone();self.state['flags']+=['ilmar_ul_misterio_cerrado'];self.go('escalera_honda');self.act('examinar','escalera')
@@ -161,8 +161,9 @@ class UlTests(unittest.TestCase):
   self.state['flags'].append(WON);self.go('rellano');self.act('escuchar');self.assertIn('ilmar_ul_latido_oido',self.state['flags'])
   self.act('ilmar_ul_intentar_bajar');self.assertEqual(self.state['location'],P+'rellano')
   self.go('ilmar_astillero');self.act('ilmar_contar_latido')
-  tiro=next(p for p in self.engine.people(self.content.rooms['ilmar_astillero'],self.state,self.world,{'time_of_day':'Día'}) if p['id']=='ilmar_tiro')
-  self.assertIn('Late. Tú lo oíste',tiro['topics']['leviatan']['text'])
+  self.assertIn('¿Late? ¿Entonces está vivo',self.texts()[0])
+  # Ya sabe qué late: deja el Astillero y espera con su barca en la Boya del Ojo (un solo Tiro a la vez).
+  self.assertFalse(any(p['id']=='ilmar_tiro' for p in self.engine.people(self.content.rooms['ilmar_astillero'],self.state,self.world,{'time_of_day':'Día'})))
   self.go('ilmar_nudo_mastil');self.assertIsNone(self.choice('ilmar_contar_ul'))
   self.state['flags'].append('ilmar_oleana_punto_pilares');self.act('ilmar_contar_ul')
   oleana=next(p for p in self.engine.people(self.content.rooms['ilmar_nudo_mastil'],self.state,self.world,{'time_of_day':'Día'}) if p['id']=='ilmar_oleana')
@@ -417,7 +418,7 @@ class UlTests(unittest.TestCase):
   self.assertIn('te deja el primero',self.engine.room(self.char,self.world)['description'])
   for direction,destination in (('oeste','rellano'),('norte','cuarto_sereno')):
    self.go('escalera_honda');self.act('mover',direction);self.assertEqual(self.state['location'],P+destination)
-  self.assertEqual(metrics(self.state,self.content,self.world)['ilmar_primer_escalon'],1);self.assertEqual(len(ACHIEVEMENTS),87)
+  self.assertEqual(metrics(self.state,self.content,self.world)['ilmar_primer_escalon'],1);self.assertEqual(len(ACHIEVEMENTS),91)
   self.go('umbral_losa');self.assertIn('entreabierta',self.engine.room(self.char,self.world)['description'])
 
  def test_every_preparation_comes_when_alternating_listening_and_attack_alone_and_in_pairs(self):
@@ -502,7 +503,7 @@ class UlTests(unittest.TestCase):
  # ── habitantes, rivales, pesca, hallazgos
  def test_residents_rivals_fishing_and_finds(self):
   ilmar=[npc for npc in self.content.npcs.values() if self.content.rooms[npc['home_room']]['region']=='ilmar']
-  self.assertEqual(len(ilmar),32)
+  self.assertEqual(len(ilmar),42)
   for npc_id in ('pabilo','quedita','nana_cobija','quinque','tiento','chispa','tio_sedal','gotera','calma'):
    self.assertGreaterEqual(len(self.content.npcs[npc_id]['topics']),3,npc_id)
   for rival in ('mazo','tintin','bostezo'):

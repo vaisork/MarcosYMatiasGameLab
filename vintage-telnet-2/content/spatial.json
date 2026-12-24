@@ -1821,6 +1821,166 @@
     "ilmar_ul_esquina_eco": [
       41,
       49
+    ],
+    "ilmar_ojo_faro_sin_luz": [
+      27,
+      50
+    ],
+    "ilmar_ojo_playa_llegan": [
+      28,
+      50
+    ],
+    "ilmar_ojo_rizo_granizo": [
+      29,
+      50
+    ],
+    "ilmar_ojo_rizo_arcoiris": [
+      30,
+      50
+    ],
+    "ilmar_ojo_rizo_cresta": [
+      31,
+      50
+    ],
+    "ilmar_ojo_corriente_norte": [
+      32,
+      50
+    ],
+    "ilmar_ojo_rizo_lluvia": [
+      33,
+      50
+    ],
+    "ilmar_ojo_puerta_nubes": [
+      34,
+      50
+    ],
+    "ilmar_ojo_bajo_tortuga": [
+      27,
+      51
+    ],
+    "ilmar_ojo_corriente_giro": [
+      28,
+      51
+    ],
+    "ilmar_ojo_vuelta_cosecha": [
+      29,
+      51
+    ],
+    "ilmar_ojo_vuelta_amarre": [
+      30,
+      51
+    ],
+    "ilmar_ojo_vuelta_cocina": [
+      31,
+      51
+    ],
+    "ilmar_ojo_vuelta_cuidados": [
+      32,
+      51
+    ],
+    "ilmar_ojo_ventana_calma": [
+      33,
+      51
+    ],
+    "ilmar_ojo_rizo_truenos": [
+      34,
+      51
+    ],
+    "ilmar_ojo_espejo": [
+      27,
+      52
+    ],
+    "ilmar_ojo_remanso_cintas": [
+      28,
+      52
+    ],
+    "ilmar_ojo_vuelta_timon": [
+      29,
+      52
+    ],
+    "ilmar_ojo_umbral_pupila": [
+      30,
+      52
+    ],
+    "ilmar_ojo_pupila": [
+      31,
+      52
+    ],
+    "ilmar_ojo_vuelta_recados": [
+      32,
+      52
+    ],
+    "ilmar_ojo_balsa_madrugadores": [
+      33,
+      52
+    ],
+    "ilmar_ojo_rizo_remolino": [
+      34,
+      52
+    ],
+    "ilmar_ojo_bajo_petreles": [
+      27,
+      53
+    ],
+    "ilmar_ojo_vado_boyas": [
+      28,
+      53
+    ],
+    "ilmar_ojo_vuelta_escuela": [
+      29,
+      53
+    ],
+    "ilmar_ojo_vuelta_plaza": [
+      30,
+      53
+    ],
+    "ilmar_ojo_vuelta_mirador": [
+      31,
+      53
+    ],
+    "ilmar_ojo_vuelta_pesca": [
+      32,
+      53
+    ],
+    "ilmar_ojo_jardin_velas": [
+      33,
+      53
+    ],
+    "ilmar_ojo_rizo_sombra": [
+      34,
+      53
+    ],
+    "ilmar_ojo_horizonte": [
+      27,
+      54
+    ],
+    "ilmar_ojo_boca_salida": [
+      28,
+      54
+    ],
+    "ilmar_ojo_rizo_espuma": [
+      29,
+      54
+    ],
+    "ilmar_ojo_aguas_dos_veleta": [
+      30,
+      54
+    ],
+    "ilmar_ojo_muelle_sur": [
+      31,
+      54
+    ],
+    "ilmar_ojo_aguas_dos_coro": [
+      32,
+      54
+    ],
+    "ilmar_ojo_aguas_dos_regata": [
+      33,
+      54
+    ],
+    "ilmar_ojo_rizo_sur": [
+      34,
+      54
     ]
   },
   "homes": {
@@ -19828,6 +19988,934 @@
         [
           136,
           180
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_arch_errante_mirador",
+      "to": "ilmar_ojo_corriente_norte",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          128,
+          176
+        ],
+        [
+          128,
+          200
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_aguas_dos_coro",
+      "to": "ilmar_ojo_aguas_dos_regata",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          128,
+          216
+        ],
+        [
+          132,
+          216
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_aguas_dos_coro",
+      "to": "ilmar_ojo_muelle_sur",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          128,
+          216
+        ],
+        [
+          124,
+          216
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_aguas_dos_regata",
+      "to": "ilmar_ojo_jardin_velas",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          132,
+          216
+        ],
+        [
+          132,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_aguas_dos_regata",
+      "to": "ilmar_ojo_rizo_sur",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          132,
+          216
+        ],
+        [
+          136,
+          216
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_aguas_dos_veleta",
+      "to": "ilmar_ojo_muelle_sur",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          120,
+          216
+        ],
+        [
+          124,
+          216
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_aguas_dos_veleta",
+      "to": "ilmar_ojo_rizo_espuma",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          120,
+          216
+        ],
+        [
+          116,
+          216
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_bajo_petreles",
+      "to": "ilmar_ojo_espejo",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          108,
+          212
+        ],
+        [
+          108,
+          208
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_bajo_petreles",
+      "to": "ilmar_ojo_horizonte",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          108,
+          212
+        ],
+        [
+          108,
+          216
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_bajo_petreles",
+      "to": "ilmar_ojo_vado_boyas",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          108,
+          212
+        ],
+        [
+          112,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_bajo_tortuga",
+      "to": "ilmar_ojo_corriente_giro",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          108,
+          204
+        ],
+        [
+          112,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_bajo_tortuga",
+      "to": "ilmar_ojo_espejo",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          108,
+          204
+        ],
+        [
+          108,
+          208
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_bajo_tortuga",
+      "to": "ilmar_ojo_faro_sin_luz",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          108,
+          204
+        ],
+        [
+          108,
+          200
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_balsa_madrugadores",
+      "to": "ilmar_ojo_jardin_velas",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          132,
+          208
+        ],
+        [
+          132,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_balsa_madrugadores",
+      "to": "ilmar_ojo_rizo_remolino",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          132,
+          208
+        ],
+        [
+          136,
+          208
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_balsa_madrugadores",
+      "to": "ilmar_ojo_ventana_calma",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          132,
+          208
+        ],
+        [
+          132,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_boca_salida",
+      "to": "ilmar_ojo_horizonte",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          112,
+          216
+        ],
+        [
+          108,
+          216
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_boca_salida",
+      "to": "ilmar_ojo_rizo_espuma",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          112,
+          216
+        ],
+        [
+          116,
+          216
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_boca_salida",
+      "to": "ilmar_ojo_vado_boyas",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          112,
+          216
+        ],
+        [
+          112,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_corriente_giro",
+      "to": "ilmar_ojo_playa_llegan",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          112,
+          204
+        ],
+        [
+          112,
+          200
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_corriente_giro",
+      "to": "ilmar_ojo_remanso_cintas",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          112,
+          204
+        ],
+        [
+          112,
+          208
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_corriente_giro",
+      "to": "ilmar_ojo_vuelta_cosecha",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          112,
+          204
+        ],
+        [
+          116,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_corriente_norte",
+      "to": "ilmar_ojo_rizo_cresta",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          128,
+          200
+        ],
+        [
+          124,
+          200
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_corriente_norte",
+      "to": "ilmar_ojo_rizo_lluvia",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          128,
+          200
+        ],
+        [
+          132,
+          200
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_espejo",
+      "to": "ilmar_ojo_remanso_cintas",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          108,
+          208
+        ],
+        [
+          112,
+          208
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_faro_sin_luz",
+      "to": "ilmar_ojo_playa_llegan",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          108,
+          200
+        ],
+        [
+          112,
+          200
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_jardin_velas",
+      "to": "ilmar_ojo_rizo_sombra",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          132,
+          212
+        ],
+        [
+          136,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_jardin_velas",
+      "to": "ilmar_ojo_vuelta_pesca",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          132,
+          212
+        ],
+        [
+          128,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_muelle_sur",
+      "to": "ilmar_ojo_vuelta_mirador",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          124,
+          216
+        ],
+        [
+          124,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_playa_llegan",
+      "to": "ilmar_ojo_rizo_granizo",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          112,
+          200
+        ],
+        [
+          116,
+          200
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_puerta_nubes",
+      "to": "ilmar_ojo_rizo_lluvia",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          136,
+          200
+        ],
+        [
+          132,
+          200
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_puerta_nubes",
+      "to": "ilmar_ojo_rizo_truenos",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          136,
+          200
+        ],
+        [
+          136,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_puerta_nubes",
+      "to": "ilmar_ul_boya_ojo",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          136,
+          200
+        ],
+        [
+          136,
+          196
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_pupila",
+      "to": "ilmar_ojo_umbral_pupila",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          124,
+          208
+        ],
+        [
+          120,
+          208
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_remanso_cintas",
+      "to": "ilmar_ojo_vado_boyas",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          112,
+          208
+        ],
+        [
+          112,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_remanso_cintas",
+      "to": "ilmar_ojo_vuelta_timon",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          112,
+          208
+        ],
+        [
+          116,
+          208
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_rizo_arcoiris",
+      "to": "ilmar_ojo_rizo_cresta",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          120,
+          200
+        ],
+        [
+          124,
+          200
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_rizo_arcoiris",
+      "to": "ilmar_ojo_rizo_granizo",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          120,
+          200
+        ],
+        [
+          116,
+          200
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_rizo_arcoiris",
+      "to": "ilmar_ojo_vuelta_amarre",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          120,
+          200
+        ],
+        [
+          120,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_rizo_granizo",
+      "to": "ilmar_ojo_vuelta_cosecha",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          116,
+          200
+        ],
+        [
+          116,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_rizo_lluvia",
+      "to": "ilmar_ojo_ventana_calma",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          132,
+          200
+        ],
+        [
+          132,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_rizo_remolino",
+      "to": "ilmar_ojo_rizo_sombra",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          136,
+          208
+        ],
+        [
+          136,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_rizo_remolino",
+      "to": "ilmar_ojo_rizo_truenos",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          136,
+          208
+        ],
+        [
+          136,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_rizo_sombra",
+      "to": "ilmar_ojo_rizo_sur",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          136,
+          212
+        ],
+        [
+          136,
+          216
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_rizo_truenos",
+      "to": "ilmar_ojo_ventana_calma",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          136,
+          204
+        ],
+        [
+          132,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_umbral_pupila",
+      "to": "ilmar_ojo_vuelta_plaza",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          120,
+          208
+        ],
+        [
+          120,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_vado_boyas",
+      "to": "ilmar_ojo_vuelta_escuela",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          112,
+          212
+        ],
+        [
+          116,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_ventana_calma",
+      "to": "ilmar_ojo_vuelta_cuidados",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          132,
+          204
+        ],
+        [
+          128,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_vuelta_amarre",
+      "to": "ilmar_ojo_vuelta_cocina",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          120,
+          204
+        ],
+        [
+          124,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_vuelta_amarre",
+      "to": "ilmar_ojo_vuelta_cosecha",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          120,
+          204
+        ],
+        [
+          116,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_vuelta_cocina",
+      "to": "ilmar_ojo_vuelta_cuidados",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          124,
+          204
+        ],
+        [
+          128,
+          204
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_vuelta_cosecha",
+      "to": "ilmar_ojo_vuelta_timon",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          116,
+          204
+        ],
+        [
+          116,
+          208
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_vuelta_cuidados",
+      "to": "ilmar_ojo_vuelta_recados",
+      "direction": "sur",
+      "reverse": "norte",
+      "points": [
+        [
+          128,
+          204
+        ],
+        [
+          128,
+          208
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_vuelta_escuela",
+      "to": "ilmar_ojo_vuelta_plaza",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          116,
+          212
+        ],
+        [
+          120,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_vuelta_escuela",
+      "to": "ilmar_ojo_vuelta_timon",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          116,
+          212
+        ],
+        [
+          116,
+          208
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_vuelta_mirador",
+      "to": "ilmar_ojo_vuelta_pesca",
+      "direction": "este",
+      "reverse": "oeste",
+      "points": [
+        [
+          124,
+          212
+        ],
+        [
+          128,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_vuelta_mirador",
+      "to": "ilmar_ojo_vuelta_plaza",
+      "direction": "oeste",
+      "reverse": "este",
+      "points": [
+        [
+          124,
+          212
+        ],
+        [
+          120,
+          212
+        ]
+      ]
+    },
+    {
+      "from": "ilmar_ojo_vuelta_pesca",
+      "to": "ilmar_ojo_vuelta_recados",
+      "direction": "norte",
+      "reverse": "sur",
+      "points": [
+        [
+          128,
+          212
+        ],
+        [
+          128,
+          208
         ]
       ]
     }
