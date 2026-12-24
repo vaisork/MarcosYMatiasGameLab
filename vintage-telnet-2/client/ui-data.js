@@ -1846,6 +1846,16 @@ export function capabilityReadingHint(action){
 
 // Lightweight views of illustrations already used by the authored bestiary.
 const bestiaryThumbnails=Object.freeze({
+  "/client/art/bestiary/cangrejo_castanuela-anime-v1.webp": "/client/art/bestiary/cangrejo_castanuela-anime-v1-thumb.webp",
+  "/client/art/bestiary/anguila_jardinera-anime-v1.webp": "/client/art/bestiary/anguila_jardinera-anime-v1-thumb.webp",
+  "/client/art/bestiary/pez_linterna_timido-anime-v1.webp": "/client/art/bestiary/pez_linterna_timido-anime-v1-thumb.webp",
+  "/client/art/bestiary/camaron_tronador-anime-v1.webp": "/client/art/bestiary/camaron_tronador-anime-v1-thumb.webp",
+  "/client/art/bestiary/estrella_canasta-anime-v1.webp": "/client/art/bestiary/estrella_canasta-anime-v1-thumb.webp",
+  "/client/art/bestiary/pulpo_imitador-anime-v1.webp": "/client/art/bestiary/pulpo_imitador-anime-v1-thumb.webp",
+  "/client/art/bestiary/calamar_capa-anime-v1.webp": "/client/art/bestiary/calamar_capa-anime-v1-thumb.webp",
+  "/client/art/bestiary/medusa_farola-anime-v1.webp": "/client/art/bestiary/medusa_farola-anime-v1-thumb.webp",
+  "/client/art/bestiary/pez_roncador-anime-v1.webp": "/client/art/bestiary/pez_roncador-anime-v1-thumb.webp",
+  "/client/art/bestiary/guardian_escalera_honda-anime-v1.webp": "/client/art/bestiary/guardian_escalera_honda-anime-v1-thumb.webp",
   "/client/art/bestiary/pez_trompeta_pilares-anime-v1.webp": "/client/art/bestiary/pez_trompeta_pilares-anime-v1-thumb.webp",
   "/client/art/bestiary/erizo_rodador-anime-v1.webp": "/client/art/bestiary/erizo_rodador-anime-v1-thumb.webp",
   "/client/art/bestiary/cangrejo_decorador-anime-v1.webp": "/client/art/bestiary/cangrejo_decorador-anime-v1-thumb.webp",

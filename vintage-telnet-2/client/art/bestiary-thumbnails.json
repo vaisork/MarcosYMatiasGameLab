@@ -1078,5 +1078,155 @@
     "sha256": "3c7291ee445e50b1a45436f83dfd694ff0e1ea2daa0c16c4d9720abfb83a6292",
     "parent_sha256": "a4eeffd0f85a2678b19bf26e4c823475891d55e49394739f5865ce457b2db65a",
     "parent_bytes": 392208
+  },
+  {
+    "target": "client/art/bestiary/cangrejo_castanuela-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/cangrejo_castanuela-anime-v1.webp",
+    "creatures": [
+      "cangrejo_castanuela"
+    ],
+    "bytes": 27304,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "1b3a9492ba72db6cce8ce85c4acfefc1a8927834ca7f3c2ed8e18333808090c8",
+    "parent_sha256": "703d9478f0e944de520eb8c083ff0980f03dcb049b85967089264f0aa9419b8d",
+    "parent_bytes": 222952
+  },
+  {
+    "target": "client/art/bestiary/anguila_jardinera-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/anguila_jardinera-anime-v1.webp",
+    "creatures": [
+      "anguila_jardinera"
+    ],
+    "bytes": 33996,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "db247cfa5ca1ce2fb267c7821093cf87c30ec4c7bc46fc26f39a8e553feab684",
+    "parent_sha256": "ea653e0ec499e1cd89126d34260d1c950d58a9eb167827570c8f88d87f8bcca2",
+    "parent_bytes": 317626
+  },
+  {
+    "target": "client/art/bestiary/pez_linterna_timido-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/pez_linterna_timido-anime-v1.webp",
+    "creatures": [
+      "pez_linterna_timido"
+    ],
+    "bytes": 16688,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "e84c1b426ca3e4c97a8c683fd0fba8ca230e515859683d25999938cd3018466b",
+    "parent_sha256": "3f1f29d381da363c2ddae8598883e35ea11a756b4108ee8fb5895eb5e6043745",
+    "parent_bytes": 134426
+  },
+  {
+    "target": "client/art/bestiary/camaron_tronador-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/camaron_tronador-anime-v1.webp",
+    "creatures": [
+      "camaron_tronador"
+    ],
+    "bytes": 25648,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "5ae851cdaa7d8b6f6715f6d70e84e91a6842cd8a6ec558a74f1123288414ccb5",
+    "parent_sha256": "d77a5eba75d44e5f1ff1197de68157408a41883b3aeb5954f4429265b2e4a39e",
+    "parent_bytes": 202500
+  },
+  {
+    "target": "client/art/bestiary/estrella_canasta-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/estrella_canasta-anime-v1.webp",
+    "creatures": [
+      "estrella_canasta"
+    ],
+    "bytes": 36876,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "6699dcb57be74ca6acf7985276aa249edc18d7570866f79d1a727444b4ecdda3",
+    "parent_sha256": "c6970c260c79ad0eda9a3ee95c21e6c239954dae4123bb4fa6438001252b0daf",
+    "parent_bytes": 304130
+  },
+  {
+    "target": "client/art/bestiary/pulpo_imitador-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/pulpo_imitador-anime-v1.webp",
+    "creatures": [
+      "pulpo_imitador"
+    ],
+    "bytes": 23860,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "6d917b9ba6d65da25314074799b68b62b6539f93713f4cded2f9dd78f572ea82",
+    "parent_sha256": "92968c27704d90064aa6db32119ade0d5bbcb0b829d38caad66899f626f8d520",
+    "parent_bytes": 217952
+  },
+  {
+    "target": "client/art/bestiary/calamar_capa-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/calamar_capa-anime-v1.webp",
+    "creatures": [
+      "calamar_capa"
+    ],
+    "bytes": 28056,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "6458edb278dcda0592efc38c5665d66f90413bf5481cc89d87fcfb15f4fcc58f",
+    "parent_sha256": "0edf4adec64fc37a490a9d8017f981c27afdbbf2d29cea84dace1290a5efa4ac",
+    "parent_bytes": 253330
+  },
+  {
+    "target": "client/art/bestiary/medusa_farola-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/medusa_farola-anime-v1.webp",
+    "creatures": [
+      "medusa_farola"
+    ],
+    "bytes": 20602,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "3e072ab51b0fdf4a67d73eb0741ad49ea08cfc077aa6300e279b75b8af2c0a39",
+    "parent_sha256": "96dd93e65bcee425fd13374c444e042fb602fa50ca6d2e27a8f070e899b9bcd5",
+    "parent_bytes": 168328
+  },
+  {
+    "target": "client/art/bestiary/pez_roncador-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/pez_roncador-anime-v1.webp",
+    "creatures": [
+      "pez_roncador"
+    ],
+    "bytes": 18464,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "602e87655c278da6746709041b519413b01db5c8f6400df7af40414d2d8c2cbc",
+    "parent_sha256": "95df5e450208421c69fdca4993de1b46a75dfb717a35a0e65a4c7ad43eb45fff",
+    "parent_bytes": 145846
+  },
+  {
+    "target": "client/art/bestiary/guardian_escalera_honda-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/guardian_escalera_honda-anime-v1.webp",
+    "creatures": [
+      "guardian_escalera_honda"
+    ],
+    "bytes": 28246,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "24e3a94001ba79cd3cde6199a053f51477a979e60ecf67571558bfd4c32ff7b0",
+    "parent_sha256": "04a4db00acc01585956b05c4e57379b45a6f1e0de9a3370797f69de5a29fd3e8",
+    "parent_bytes": 262020
   }
 ]

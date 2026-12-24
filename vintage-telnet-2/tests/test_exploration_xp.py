@@ -110,7 +110,8 @@ class ExplorationXPTests(unittest.TestCase):
    engine.apply(char,world,{'id':'balance_secret'})
    content.rooms[state['location']]['actions']=[{'id':'balance_end','label':'Cerrar','text':'Cierre aislado','set_flags':['balance_hilo_completado'],'journal':'El hilo ha terminado.'}]
    engine.apply(char,world,{'id':'balance_end'})
-   self.assertIn(state['level'],(2,3),species)
+   # Ilmar ya tiene cuatro zonas (160 salas): recorrerlo entero da un nivel más que una región inicial.
+   self.assertIn(state['level'],(2,3,4) if region=='ilmar' else (2,3),species)
    results[species]=(region,state['level'],state['xp'])
   print('Calibración aislada (salas, diarios, secretos + un cierre):',results)
 

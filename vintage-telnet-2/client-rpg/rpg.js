@@ -318,8 +318,9 @@ function renderBattleMenu(){
  const specializationName=specialization?.name||({'arcano_ecos':'Arcano de los Ecos','juramentado_heroico':'Juramentado Heroico'}[specialization?.id])||'Especialización';
  const groups=[
   ['Atacar',offered.filter(a=>a.id==='atacar'),'action-attack','swords'],
-  ['Capacidad',offered.filter(a=>!['atacar','huir','defender','usar','invocar_eco','velo_espectral','inspirar_valentia','respirar','agarrarse','dejarse_llevar'].includes(a.id)),'action-skill','spark'],
+  ['Capacidad',offered.filter(a=>!['atacar','huir','defender','usar','invocar_eco','velo_espectral','inspirar_valentia','respirar','agarrarse','dejarse_llevar','escuchar','alumbrar','tocar_campana'].includes(a.id)),'action-skill','spark'],
   ['Campana',offered.filter(a=>['respirar','agarrarse','dejarse_llevar'].includes(a.id)),'action-defend','shield'],
+  ['Eco',offered.filter(a=>['escuchar','alumbrar','tocar_campana'].includes(a.id)),'action-defend','shield'],
   ...(specializationActions.length?[[specializationName,specializationActions,'action-skill','spark']]:[]),
   ['Objeto',offered.filter(a=>a.id==='usar'),'action-item','flask'],
   ['Defender',offered.filter(a=>a.id==='defender'),'action-defend','shield']
@@ -450,7 +451,7 @@ function battleDraw(time){
  }
  fxDraw(time);
  const remaining=Math.max(0,b.next_round-(Date.now()/1000+serverOffset));
- $('turn').textContent=c.combat?`${c.combat.bell?c.combat.bell+' · ':''}${selectedRound===b.round?'Esperando turno…':'Ronda '+b.round} · ${remaining.toFixed(1)} s`:'';
+ $('turn').textContent=c.combat?`${c.combat.bell?c.combat.bell+' · ':''}${c.combat.eco?c.combat.eco+' · ':''}${selectedRound===b.round?'Esperando turno…':'Ronda '+b.round} · ${remaining.toFixed(1)} s`:'';
 }
 
 const requestId=()=>globalThis.crypto?.randomUUID?.()||`rpg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
@@ -1020,7 +1021,7 @@ function buildMapGeometry(){
  const xs=[...nodes.map(n=>n.x),...roads.flatMap(r=>r.map(p=>p[0]))];
  const ys=[...nodes.map(n=>n.y),...roads.flatMap(r=>r.map(p=>p[1]))];
  const bounds=xs.length?{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}:{x0:0,x1:0,y0:0,y1:0};
- const art={x:MAP_PAD_X-minX*MAP_CELL-MAP_CELL/2,y:MAP_PAD_Y-minY*MAP_CELL-MAP_CELL/2,w:42*MAP_CELL,h:45*MAP_CELL};
+ const art={x:MAP_PAD_X-minX*MAP_CELL-MAP_CELL/2,y:MAP_PAD_Y-minY*MAP_CELL-MAP_CELL/2,w:42*MAP_CELL,h:50*MAP_CELL};
  const cumbresArt={...art,y:art.y-24*MAP_CELL,h:24*MAP_CELL};
  return {nodes,roads,frontiers,holes,bounds,art,cumbresArt,currentId};
 }
