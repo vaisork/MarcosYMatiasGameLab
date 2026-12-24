@@ -4216,8 +4216,7 @@
           "requires_flags": [
             "ilmar_zona4_abierta"
           ],
-          "text": "Hacia el sur el agua se pone de un azul que casi es negro. Nácar niega con la cabeza: «Allá es Ul. Primero se baja con Pabilo, por el Borde. Luego ya vienes cuando quieras».",
-          "strict": true
+          "text": "Hacia el sur el agua se pone de un azul que casi es negro. Nácar niega con la cabeza: «Allá es Ul. Primero se baja con Pabilo, por el Borde. Luego ya vienes cuando quieras»."
         }
       },
       "one_way_exits": []
@@ -4790,7 +4789,8 @@
       "exit_requirements": {},
       "one_way_exits": [],
       "recovery_service": true,
-      "recovery_text": "Nácar te sienta en la balsa y te da caldo. Despiertas en las Hamacas de cuidados, envuelto en una toalla que huele a sol. No perdiste nada: conservas tu progreso."
+      "recovery_text": "Nácar te sienta en la balsa y te da caldo. Despiertas en las Hamacas de cuidados, envuelto en una toalla que huele a sol. No perdiste nada: conservas tu progreso.",
+      "recovery_air_prefix": "La campana te sube sola, como corcho. "
     },
     "ilmar_arr_plat_pesca": {
       "id": "ilmar_arr_plat_pesca",
@@ -6593,8 +6593,7 @@
           "requires_flags": [
             "ilmar_zona4_abierta"
           ],
-          "text": "Más abajo el agua se queda sin luz; hace falta una luz que no se apague y alguien que sepa escuchar. Arriba, en la balsa de la vela recogida, hay quien sabe de las dos cosas.",
-          "strict": true
+          "text": "Más abajo el agua se queda sin luz; hace falta una luz que no se apague y alguien que sepa escuchar. Arriba, en la balsa de la vela recogida, hay quien sabe de las dos cosas."
         }
       },
       "one_way_exits": [],
@@ -7015,9 +7014,9 @@
       "clear": "Con el agua limpia se distingue el arco entero, desde el piso hasta la piedra de arriba.",
       "return": "Pasas otra vez la mano por las olas del umbral, como quien toca madera.",
       "examine": {
-        "arco": "Los bloques están tan bien ajustados que no cabe una uña entre ellos. Nadie del Farolar sabe decir quién los puso; lo cuentan tranquilos y siguen bajando.",
+        "arco": "Los bloques están lisos y parejos, cada uno en su sitio. Nadie del Farolar sabe decir quién los puso; lo cuentan tranquilos y siguen bajando.",
         "esponjas": "Son amarillas, naranjas y moradas. Si aprietas una con el dedo te devuelve el empujón, despacito. En la más gorda vive un camarón que te mira con desconfianza.",
-        "último rayo de sol": "Un solo hilo de claridad alcanza a bajar hasta aquí y se acaba justo en el umbral, como si supiera que hasta ahí le toca. Del otro lado alumbra tu frasco."
+        "umbral": "Una raya de piedra gastada cruza el piso de lado a lado. Más acá se adivina aún el agua de arriba; más allá ya solo alumbra tu frasco."
       },
       "exits": {
         "oeste": "ilmar_ul_plaza_medusas",
@@ -10223,7 +10222,7 @@
         },
         "cuarta gota": {
           "label": "Preguntar por la cuarta gota",
-          "text": "«Cae un pelito tarde. Siempre.» Mueve una concha y escucha. «Ya probé con conchas grandes, chicas y medianas. Empiezo a creer que no está descompuesta: que así la quisieron.»"
+          "text": "«Cae un pelito tarde. Siempre.» Mueve una concha y escucha. «Ya probé con conchas grandes, chicas y medianas. Empiezo a creer que no está descompuesta.»"
         },
         "conchas": {
           "label": "Preguntar por las conchas",

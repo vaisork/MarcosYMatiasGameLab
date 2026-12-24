@@ -37,9 +37,9 @@ class UlTests(unittest.TestCase):
   self.now=12*3600;self.dice=Dice();self.engine=Engine(self.content,lambda:self.now,self.dice)
   self.world={'flags':[],'deaths':{},'version':0}
   self.char=self.person(921,'humano');self.state=self.char['state']
- def person(self,cid,species,room=BORDE):
-  state=m.new_state(species,'juramentado','home:test',self.now)
-  char={'id':cid,'name':f'Buzo{cid}','species':species,'class_id':'juramentado','status':'active','state':state}
+ def person(self,cid,species,room=BORDE,cls='juramentado'):
+  state=m.new_state(species,cls,'home:test',self.now)
+  char={'id':cid,'name':f'Buzo{cid}','species':species,'class_id':cls,'status':'active','state':state}
   self.engine.visit(state,room);return char
  def go(self,room,char=None):self.engine.visit((char or self.char)['state'],room if room.startswith('ilmar_') else P+room)
  def act(self,action,target=None,char=None):self.engine.apply(char or self.char,self.world,{'id':action,**({'target':target} if target is not None else {})})
@@ -225,6 +225,18 @@ class UlTests(unittest.TestCase):
   self.round('escuchar');self.round('atacar')
   snap=self.engine.snapshot(self.char,self.world)['character']['combat']
   self.assertEqual(snap['prepared_action']['id'],'tronido');self.assertIn(tell,self.texts());self.assertTrue(snap['eco'].startswith('La oyes: '))
+  # Tampoco los botones de clase delatan lo oculto: ni el juramentado con guardia ni el arcano con foco.
+  for cid,cls,move,leak in ((927,'juramentado','chorro_reversa','no es frontal'),(928,'arcano','vuelta_caracol','no puede interrumpirse')):
+   char=self.person(cid,'humano',cls=cls)
+   self.now+=600;self.world.pop('encounters',None);self.world.pop('creature_states',None)
+   combat=self.boss_fight(char);self.prepare(combat,move);combat['aviso_oculto']=True
+   hidden=json.dumps(self.engine.snapshot(char,self.world),ensure_ascii=False)
+   prep=combat['prepared_action']
+   self.assertNotIn(prep['tell'],hidden,cls);self.assertNotIn(prep['name'],hidden,cls)
+   self.assertNotIn('no es frontal',hidden,cls);self.assertNotIn('no puede interrumpirse',hidden,cls)
+   combat['aviso_oculto']=False;shown=json.dumps(self.engine.snapshot(char,self.world),ensure_ascii=False)
+   self.assertIn(prep['name'],shown,cls);self.assertIn(leak,shown,(cls,move))        # ubicada sí se dice, con su motivo
+   char['state']['combat']=None
 
  def test_blind_hit_interrupts_and_tricks_never_cost_life(self):
   self.open_zone();life=self.state['hp'];combat=self.fight('calle_tinajas','camaron_tronador',big=True)
@@ -270,7 +282,7 @@ class UlTests(unittest.TestCase):
   self.round('atacar');self.assertTrue(m.located(combat));self.round('atacar');self.round('atacar');self.assertTrue(m.located(combat))   # la luz dura todo el combate
   self.assertEqual(self.lights(),0)
   out=self.choice('alumbrar');self.assertTrue(out['disabled'])
-  self.state['combat']=None;self.now+=600;self.fight('puente_susurros','calamar_capa',big=True)
+  self.state['combat']=None;self.world.pop('encounters',None);self.world.pop('creature_states',None);self.now+=600;self.fight('puente_susurros','calamar_capa',big=True)
   out=self.choice('alumbrar');self.assertTrue(out['disabled']);self.assertEqual(out['reason'],'Buscas en la bolsa. No queda ni una luz. Toca escuchar.')
   self.assertEqual({self.content.creatures[c].get('light') for c in FAUNA}-{None},{'timida','curiosa','encandilada'})
 
@@ -444,6 +456,15 @@ class UlTests(unittest.TestCase):
   party=[self.char,other]
   self.act('alumbrar');self.act('atacar',char=other);self.now+=4;self.engine.tick_shared(party,self.world)
   self.assertTrue(other['state']['combat']['luz']);self.assertEqual(self.engine.snapshot(other,self.world)['character']['combat']['eco'],'Hay luz')
+  # Quien entra tarde al mismo combate hereda la luz de la sala, solo o en grupo, y lo que la luz ya decidió.
+  late=self.person(938,'dravak');self.open_zone(late['state']);joined=self.fight('puente_susurros','calamar_capa',late)
+  self.assertTrue(joined['luz'] and joined['luz_usada']);self.assertFalse(joined.get('aviso_oculto'))
+  for char in (self.char,other,late):char['state']['combat']=None
+  self.world.pop('encounters',None);self.world.pop('creature_states',None);self.now+=600
+  self.engine.add_item(self.state,'luz_medusa');mine=self.fight('patio_columnas','anguila_jardinera',big=True);self.round('alumbrar')
+  joined=self.fight('patio_columnas','anguila_jardinera',late)
+  self.assertEqual((joined['luz'],joined['luz_usada'],joined['se_va']),(True,True,mine['se_va']))
+  fresh=self.person(939,'humano');self.open_zone(fresh['state']);self.assertNotIn('luz',self.fight('calle_tinajas','camaron_tronador',fresh))
 
  def test_the_fallen_wake_in_nana_kitchen_of_their_own_zone(self):
   """El refugio lo elige Content.recovery_zone (prefijo ilmar_ul) y lo busca Engine.nearest_settlement, llamado por Engine.death."""
@@ -454,6 +475,13 @@ class UlTests(unittest.TestCase):
   self.open_zone();self.fight('patio_columnas','cangrejo_castanuela');self.state['hp']=1;self.dice.value=0;self.round('defender','resistir')
   self.assertEqual(self.state['location'],REFUGE);self.assertGreater(self.state['hp'],1)
   self.assertTrue(any('ella te sopla el caldo' in t for t in self.texts()))
+  # Caer en una sala de inmersión de Ul tampoco antepone la campana: el texto de Nana va solo.
+  self.fight('pozo_cuerdas','medusa_farola');self.assertIn('air',self.state['combat']);self.state['hp']=1;self.round('defender','resistir')
+  fall=next(t for t in self.texts() if 'manta de alga' in t)
+  self.assertTrue(fall.startswith('Te sientas en el suelo, mareado.'));self.assertNotIn('campana te sube',fall)
+  for rid in (BORDE,'ilmar_arr_primer_pilar'):self.assertNotIn('strict',self.content.rooms[rid]['exit_requirements']['sur'])
+  strict=[(rid,d) for rid,room in self.content.rooms.items() if room['region']=='ilmar' and rid.startswith(P) for d,g in room['exit_requirements'].items() if g.get('strict')]
+  self.assertEqual(len(strict),10)
   self.assertIsNotNone(self.choice('recuperacion') or self.choice('descansar'))
 
  # ── habitantes, rivales, pesca, hallazgos

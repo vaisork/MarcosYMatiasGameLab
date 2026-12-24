@@ -474,6 +474,7 @@ class Engine:
                         if other is player or not shared:continue
                         if combat.get('luz'):shared.update(luz=True,luz_usada=True,aviso_oculto=False,**({'se_va':combat['se_va']} if 'se_va' in combat else {}))
                         else:shared.pop('luz',None)
+                if combat.get('dark'):animal['eco']=m.eco_shared(combat)
                 if index_round == 0:state['events']=[]
                 state['events'].extend(lines)
                 state['last_active']=now;changed=True
@@ -597,7 +598,7 @@ class Engine:
                 state.pop('_class',None);state.pop('_now',None)
                 self.withdraw_animal(character,world,combat['creature']);changed=True;break
             lines,outcome=m.resolve_round(state,creature,self.rng);state.pop('_class',None);state.pop('_now',None);state['events'].extend(lines);changed=True
-            world.setdefault('creature_states',{}).setdefault(f"{state['location']}:{combat['creature']}",{}).update(hp=max(0,combat['hp']))
+            world.setdefault('creature_states',{}).setdefault(f"{state['location']}:{combat['creature']}",{}).update(hp=max(0,combat['hp']),**({'eco':m.eco_shared(combat)} if combat.get('dark') else {}))
             if combat['creature']=='dragon_aguas_antiguas':
                 if character['id'] not in world.setdefault('dragon_participants',[]):
                     world['dragon_participants'].append(character['id'])
@@ -779,7 +780,7 @@ class Engine:
         state['hp']=.6*m.hp_max(state);state['fatigue']=40;state['rest_budget']=None
         state['wound']={'grave':'moderada','moderada':'leve','leve':None,None:None}[state['wound']]
         own=self.content.rooms[destination].get('recovery_text')
-        if own:own=('La campana te sube sola, como corcho. ' if 'air' in state['combat'] else '')+own
+        if own:own=(self.content.rooms[destination].get('recovery_air_prefix','') if 'air' in state['combat'] else '')+own
         state['combat']=None
         self.visit(state,destination,mark_route=False);state['events'].append(event('danger',own or f"Caes en {room['name']}. Recuperas el conocimiento en {recovery['to_name']}, el pueblo más cercano, a {distance} tramos del lugar de la derrota. Es un traslado de recuperación; conservas tu progreso."))
         active_numen=m.get_active_numen(state)
@@ -952,7 +953,7 @@ class Engine:
             for defense in actions:
                 if defense['id']=='defender':defense['reason']=reasons[defense['target']]
             cls=character['class_id'];context=room.get('combat_context',{})
-            prepared=m.preparation(combat)
+            prepared=m.visible_preparation(combat)   # lo que el jugador no ve tampoco decide motivos ni botones
             class_acts=[]
             for act in m.class_actions(state,cls):
                 aid=act['id']
@@ -2022,8 +2023,8 @@ class Engine:
                              **({'boarding':True} if room.get('combat_context',{}).get('in_boat') else {}),
                              **({'companion':True} if any(i.get('companion') and i['creature']==target and self.allowed(i,state,world) for i in room.get('signals',[])) else {}),
                              **({'air':m.AIR_MAX,'ritmo':0,'current':room['combat_context'].get('current_every',0)} if room.get('combat_context',{}).get('immersion') else {}),
-                             # Eco: en sala oscura la criatura empieza sin ubicar; los rivales suenan solos.
-                             **({'dark':True,**({'fijo':True} if creature.get('combatant_kind')=='human' else {})} if room.get('combat_context',{}).get('dark') else {}),
+                             # Eco: en sala oscura la criatura empieza sin ubicar; los rivales suenan solos. Quien llega tarde hereda la luz de la sala.
+                             **({'dark':True,**({'fijo':True} if creature.get('combatant_kind')=='human' else {}),**world.get('creature_states',{}).get(ckey,{}).get('eco',{})} if room.get('combat_context',{}).get('dark') else {}),
                              **({'illustration':creature['illustration']} if creature.get('combatant_kind')=='human' and creature.get('illustration') else {})}
             if target=='gaviota_ladrona':
                 common=next((i for i in state['inventory'] if i.get('kind') in ('material','consumable') and i.get('id') not in ('bocado_numen',)),None)

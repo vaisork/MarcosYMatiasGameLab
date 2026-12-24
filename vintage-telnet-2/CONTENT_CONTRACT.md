@@ -235,7 +235,7 @@ Pruebas: `tests/test_ilmar_zone.py` (sala sin `recovery_zone`, zona sin refugio,
 - Una criatura común se va sin premio ni castigo a la tercera subida por jugador (`mechanics.BORED_SURFACES`); los jefes de `LEGEND_BOSSES` esperan y conservan su preparación. En grupo la criatura solo golpea a quien está abajo.
 - `PROFILES[...]['efecto']` (`rueda`, `vuelo`, `anclado`, `tinta`, `destello`, `bostezo`) da la maña de inmersión de cada criatura; ninguna quita vida de más.
 - `exit_requirements.<dir>.strict: true` impide que la puerta se abra solo por conocer ya el destino (atajos de especie y puertas de historia entre salas alcanzables por otro lado).
-- `rooms.<id>.recovery_text` reemplaza el texto de despertar del refugio de una zona.
+- `rooms.<id>.recovery_text` reemplaza el texto de despertar del refugio de una zona; `recovery_air_prefix` (opcional) se antepone solo si la caída fue en inmersión.
 - `regions.<id>.search_zones.<zona>` reemplaza la tabla `search` de la región dentro de esa zona de recuperación.
 - `fishing.<sala>.fish[].requires_time` filtra el pez por franja horaria igual que `requires_tide` por marea.
 - Mapa: la pintura `mundo-anime-v1.webp` cubre 42×45 celdas (2880×3086 px); `client/app.js` y `client-rpg/rpg.js` aplican la misma escala, alineación y niebla. Las escenas RPG nuevas declaran `background` y cada fondo tiene sidecar con hash, bytes, dimensiones y prompt.
