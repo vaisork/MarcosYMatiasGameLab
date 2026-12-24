@@ -1228,5 +1228,155 @@
     "sha256": "24e3a94001ba79cd3cde6199a053f51477a979e60ecf67571558bfd4c32ff7b0",
     "parent_sha256": "04a4db00acc01585956b05c4e57379b45a6f1e0de9a3370797f69de5a29fd3e8",
     "parent_bytes": 262020
+  },
+  {
+    "target": "client/art/bestiary/pez_volador_rizo-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/pez_volador_rizo-anime-v1.webp",
+    "creatures": [
+      "pez_volador_rizo"
+    ],
+    "bytes": 16240,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "b032b8bb5ee7aa7bfd81ef851e658ddb35c00546dbf005c4f3b638577cda9840",
+    "parent_sha256": "d272516489c32aa4166715f390a0b62dda0262b5f3a5b37640bf0e17f8ea5a41",
+    "parent_bytes": 126436
+  },
+  {
+    "target": "client/art/bestiary/petrel_bailarin-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/petrel_bailarin-anime-v1.webp",
+    "creatures": [
+      "petrel_bailarin"
+    ],
+    "bytes": 15298,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "3dc6d8e613180a93acb322fa4b56a8dce51dca60194fd8d230ea51f3cef73bf8",
+    "parent_sha256": "0a904bdcf9381cc136b27b98939c9010a7563711db86bfb8bc06bc96c90ddf69",
+    "parent_bytes": 108620
+  },
+  {
+    "target": "client/art/bestiary/medusa_vela-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/medusa_vela-anime-v1.webp",
+    "creatures": [
+      "medusa_vela"
+    ],
+    "bytes": 14948,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "8312beb73a98f76b5a10ca3884a5ea120ad97528e16a43d7c44e96349163cc21",
+    "parent_sha256": "9f71edfd64d927a51120c5c6193798a818e4fe2869df551be9a3a5512cae6cd5",
+    "parent_bytes": 121106
+  },
+  {
+    "target": "client/art/bestiary/pez_tambor-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/pez_tambor-anime-v1.webp",
+    "creatures": [
+      "pez_tambor"
+    ],
+    "bytes": 18092,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "e401e311f11e0d93b52b522c8bb3ef905021c7b559a1eee43fa70f78c5d2c2f3",
+    "parent_sha256": "dd1b8ad87f44e317c8c63a8d1a77df5f24b31f75eba23556f37d7c71d84ec64f",
+    "parent_bytes": 136062
+  },
+  {
+    "target": "client/art/bestiary/anguila_chispa-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/anguila_chispa-anime-v1.webp",
+    "creatures": [
+      "anguila_chispa"
+    ],
+    "bytes": 13236,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "ab749ea99e0132ffbed18f5d7c89e67e85dcb335f0529474808776002fbb20e7",
+    "parent_sha256": "b7048abf23577b570c815046c73af6a679b1f4d4dbad2fd7586a2c30f44964e7",
+    "parent_bytes": 80670
+  },
+  {
+    "target": "client/art/bestiary/delfin_bromista-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/delfin_bromista-anime-v1.webp",
+    "creatures": [
+      "delfin_bromista"
+    ],
+    "bytes": 12152,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "9208fa7afae79157be0f32b02f8776e8bc6d889f5e27ebc443641a8815b3c4c3",
+    "parent_sha256": "c21c4c07c78fd72b145d63d1081b47c165035ff625c0d92a6d17a80fccf80502",
+    "parent_bytes": 74624
+  },
+  {
+    "target": "client/art/bestiary/tortuga_boya-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/tortuga_boya-anime-v1.webp",
+    "creatures": [
+      "tortuga_boya"
+    ],
+    "bytes": 16080,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "2fd6cf468f55d6bcdef94c69fc009b4843acfaa961382a3d5093fc2b95a2fdb9",
+    "parent_sha256": "d0573327f19f64f6a4311c66c80b1db0bd401ff994dcf0445929226bb24beebe",
+    "parent_bytes": 101144
+  },
+  {
+    "target": "client/art/bestiary/pez_vela_relampago-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/pez_vela_relampago-anime-v1.webp",
+    "creatures": [
+      "pez_vela_relampago"
+    ],
+    "bytes": 13266,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "fdfef8b67e4c7da98c11e9cdd2ff7b9073c42af368a2c98f393ee7a469bfff4d",
+    "parent_sha256": "26880d7fc829aecf611502c999aed35a69603dfeaadae6f66b19f7d626202480",
+    "parent_bytes": 86766
+  },
+  {
+    "target": "client/art/bestiary/narval_veleta-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/narval_veleta-anime-v1.webp",
+    "creatures": [
+      "narval_veleta"
+    ],
+    "bytes": 21246,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "3dcf2843e3bbd24344250de49e15d0d99fb86fbceec7027fa62d04e8e121e1d8",
+    "parent_sha256": "fc7be21728bf32252d3634a08ec9dbe4d9e58aef1859237c3a41659a73c1cd32",
+    "parent_bytes": 138142
+  },
+  {
+    "target": "client/art/bestiary/leviatan_ilmar-anime-v1-thumb.webp",
+    "illustration": "/client/art/bestiary/leviatan_ilmar-anime-v1.webp",
+    "creatures": [
+      "leviatan_ilmar"
+    ],
+    "bytes": 26464,
+    "dimensions": [
+      384,
+      256
+    ],
+    "sha256": "f925463d8a5ce5aec6a1ebece21341c24ed9bc1a4a7d3edcaa1c00e210dba4ce",
+    "parent_sha256": "eb432605bd556bef5233191e544e33fd32f01e2e670e76cb2592383c6e5a88f3",
+    "parent_bytes": 175990
   }
 ]

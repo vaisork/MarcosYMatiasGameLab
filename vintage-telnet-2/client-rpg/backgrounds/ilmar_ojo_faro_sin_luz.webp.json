@@ -1,0 +1,11 @@
+{
+  "asset_id": "ilmar_ojo_faro_sin_luz",
+  "sha256": "31088bf9c672391ff626457f5540d25e749f8e6d57aa1c255272b780d2b375b3",
+  "bytes": 79340,
+  "dimensions": [
+    1280,
+    960
+  ],
+  "review": "Lluvia tibia, nubes perladas, madera y luz cálida de aldea.",
+  "prompt": "Mar azul profundo con nubes perladas, barcas de madera, lluvia tibia y luz cálida de aldea."
+}

@@ -1,152 +1,52 @@
 [
   {
-    "room": "hoshai_cajas_camino",
-    "flag": "hoshai_polea_recogida",
-    "variant": "sin-polea",
+    "room": "ilmar_ojo_pupila",
+    "variant": "despierto",
     "files": [
       {
-        "path": "client/art/places/hoshai_cajas_camino-anime-v1-sin-polea.webp",
-        "sha256": "af3b27529ba6594a4b91910cf5c43676916c37934a37e803b27336703078e9ea",
-        "bytes": 319612,
+        "path": "client/art/places/ilmar_ojo_pupila-anime-v1-despierto.webp",
+        "sha256": "b9dd32a7bfed31b35338f30e9e6961ab432c125d6c884cface67ed4a8e4602b6",
+        "bytes": 180660,
         "dimensions": [
           1200,
           800
         ]
       },
       {
-        "path": "client/art/places/hoshai_cajas_camino-anime-v1-sin-polea-thumb.webp",
-        "sha256": "b19bdad546d127123084b657b1569102de34c7fd250361146b6a1d7b9d7eb7a5",
-        "bytes": 22978,
+        "path": "client/art/places/ilmar_ojo_pupila-anime-v1-despierto-thumb.webp",
+        "sha256": "3d693ab203ba2e75ddfa5b03df1989cac742e675892d442efc5254938bd01305",
+        "bytes": 19792,
         "dimensions": [
-          300,
-          200
+          360,
+          240
         ]
       }
-    ]
+    ],
+    "flag": "ilmar_leviatan_despierto"
   },
   {
-    "room": "korven_almacen_fondo",
-    "flag": "korven_placa_recogida",
-    "variant": "sin-placa",
+    "room": "ilmar_ojo_vuelta_plaza",
+    "variant": "cielo",
     "files": [
       {
-        "path": "client/art/places/korven_almacen_fondo-anime-v1-sin-placa.webp",
-        "sha256": "5e648d001ac63867be5c2a98a34bab808a1f3e363e4d7f28bd4a8fd9ec7e49a6",
-        "bytes": 227926,
+        "path": "client/art/places/ilmar_ojo_vuelta_plaza-anime-v1-cielo.webp",
+        "sha256": "34f52a9bbcaa91d013c75e2e76352649363ff74e019c14db8f28c737e37122b5",
+        "bytes": 145912,
         "dimensions": [
           1200,
           800
         ]
       },
       {
-        "path": "client/art/places/korven_almacen_fondo-anime-v1-sin-placa-thumb.webp",
-        "sha256": "b58032506d558b5338dbaa1b674dea94c0780ecea8eacb32ce91dedb2b8d6d92",
-        "bytes": 14456,
+        "path": "client/art/places/ilmar_ojo_vuelta_plaza-anime-v1-cielo-thumb.webp",
+        "sha256": "11bd68f3448db39aa4a56cb0d2f406c1b6508c74a61d72715931eefc77332426",
+        "bytes": 25298,
         "dimensions": [
-          300,
-          200
+          360,
+          240
         ]
       }
-    ]
-  },
-  {
-    "room": "korven_almacen_balanzas",
-    "flag": "korven_placa_devuelta",
-    "variant": "placa-devuelta",
-    "files": [
-      {
-        "path": "client/art/places/korven_almacen_balanzas-anime-v1-placa-devuelta.webp",
-        "sha256": "ff11634a6d31fcebbab7036019aaba00da9967647a07f0862abc7a83951fb086",
-        "bytes": 175032,
-        "dimensions": [
-          1200,
-          800
-        ]
-      },
-      {
-        "path": "client/art/places/korven_almacen_balanzas-anime-v1-placa-devuelta-thumb.webp",
-        "sha256": "4d251cf0b47bed86de67be2ca3805d693c2dce68e078050dbbdc3ce83c9ec1fd",
-        "bytes": 13658,
-        "dimensions": [
-          300,
-          200
-        ]
-      }
-    ]
-  },
-  {
-    "room": "veyra_mazmorra_boveda_guardian",
-    "flag": "dragon_vencido",
-    "variant": "agua-libre",
-    "files": [
-      {
-        "path": "client/art/places/veyra_mazmorra_boveda_guardian-anime-v1-agua-libre.webp",
-        "sha256": "6bafdf153f9732f24a66cea6e8c831429a56bfeac95dfaf14150f6920b0fcce5",
-        "bytes": 278578,
-        "dimensions": [
-          1200,
-          800
-        ]
-      },
-      {
-        "path": "client/art/places/veyra_mazmorra_boveda_guardian-anime-v1-agua-libre-thumb.webp",
-        "sha256": "2320b81999ccaa36e4fe4b00255fef9dd4ce7c16def26ce71bdeb1ec61366339",
-        "bytes": 19764,
-        "dimensions": [
-          300,
-          200
-        ]
-      }
-    ]
-  },
-  {
-    "room": "veyra_mazmorra_recorridos_fin",
-    "flag": "dragon_vencido",
-    "variant": "agua-libre",
-    "files": [
-      {
-        "path": "client/art/places/veyra_mazmorra_recorridos_fin-anime-v1-agua-libre.webp",
-        "sha256": "63e6e69bf2016a8fe9d7eee846c1d5985cdddb6241a4079938fd4d379ba4dd55",
-        "bytes": 238272,
-        "dimensions": [
-          1200,
-          800
-        ]
-      },
-      {
-        "path": "client/art/places/veyra_mazmorra_recorridos_fin-anime-v1-agua-libre-thumb.webp",
-        "sha256": "bcb977fc6a5f766b3e87f2a1948a958514b9b0b90aa2e9a819eacbe894a0bbd2",
-        "bytes": 18078,
-        "dimensions": [
-          300,
-          200
-        ]
-      }
-    ]
-  },
-  {
-    "room": "veyra_acequia_exterior",
-    "flag": "dragon_vencido",
-    "variant": "agua-libre",
-    "files": [
-      {
-        "path": "client/art/places/veyra_acequia_exterior-anime-v1-agua-libre.webp",
-        "sha256": "c655372c71acd28050b5ad82323c6c90daf395643a1cf4300a7e8693a8f0278b",
-        "bytes": 293070,
-        "dimensions": [
-          1200,
-          800
-        ]
-      },
-      {
-        "path": "client/art/places/veyra_acequia_exterior-anime-v1-agua-libre-thumb.webp",
-        "sha256": "8b81af38f5aa48a098a2b5258620259ef99943ec3d5ddb3fe40e141bf1f7176d",
-        "bytes": 21106,
-        "dimensions": [
-          300,
-          200
-        ]
-      }
-    ]
+    ],
+    "flag": "ilmar_leviatan_despierto"
   }
 ]

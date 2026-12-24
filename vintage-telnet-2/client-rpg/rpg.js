@@ -1022,7 +1022,7 @@ function buildMapGeometry(){
  const xs=[...nodes.map(n=>n.x),...roads.flatMap(r=>r.map(p=>p[0]))];
  const ys=[...nodes.map(n=>n.y),...roads.flatMap(r=>r.map(p=>p[1]))];
  const bounds=xs.length?{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}:{x0:0,x1:0,y0:0,y1:0};
- const art={x:MAP_PAD_X-minX*MAP_CELL-MAP_CELL/2,y:MAP_PAD_Y-minY*MAP_CELL-MAP_CELL/2,w:42*MAP_CELL,h:50*MAP_CELL};
+ const art={x:MAP_PAD_X-minX*MAP_CELL-MAP_CELL/2,y:MAP_PAD_Y-minY*MAP_CELL-MAP_CELL/2,w:42*MAP_CELL,h:55*MAP_CELL};
  const cumbresArt={...art,y:art.y-24*MAP_CELL,h:24*MAP_CELL};
  return {nodes,roads,frontiers,holes,bounds,art,cumbresArt,currentId};
 }
