@@ -933,8 +933,8 @@ def storm_line(combat):
  return line+(' · Viene una ola' if combat.get('ola_vista') else '')
 
 def storm_shake(combat, amount=1):
- """Quita `firme` a la barca sin bajar de 0; amarrada a Doña Ancla no se mueve. Devuelve si quitó algo."""
- if combat.get('amarrada') or combat.get('firme',0)<=0:return False
+ """Quita `firme` a la barca sin bajar de 0. Devuelve si quitó algo."""
+ if combat.get('firme',0)<=0:return False
  combat['firme']=max(0,combat['firme']-amount);return True
 
 def storm_round_end(combat, events, flags=()):
@@ -1368,7 +1368,7 @@ def resolve_round(state, creature, rng, respond=True):
     shook=target_here and storm_shake(combat)
     if target_here:combat.pop('acercado',None)
     events.append({'kind':'combat','text':'La aleta cae del otro lado y el mar entero cambia de lugar.'+(' La barca se ladea.' if shook else '')})
-  elif mid=='bostezo_de_mar' and target_here and not held and not rode and not combat.get('amarrada'):
+  elif mid=='bostezo_de_mar' and target_here and not held and not rode:
    combat['firme']=0;events.append({'kind':'combat','text':'El bostezo jala el agua y la barca se va de lado: baila sola.'})
   elif mid=='resoplido':
    skip=True
@@ -1971,7 +1971,7 @@ _OJO_PROFILES = {
  'pez_tambor': (124, 61, 16, 0.12, 43, 'tambor', 3),
  'anguila_chispa': (110, 62, 16, 0.05, 43, 'anguila', 3),
  'delfin_bromista': (120, 62, 16, 0.08, 44, 'delfin', 2),
- 'tortuga_boya': (160, 58, 16, 0.2, 44, 'tortuga', None),
+ 'tortuga_boya': (160, 58, 16, 0.2, 44, None, None),
  'pez_vela_relampago': (126, 64, 17, 0.06, 44, 'pez_vela', 3),
  'narval_veleta': (140, 63, 17, 0.12, 45, 'narval', 3),
 }
@@ -1989,7 +1989,7 @@ _OJO_PROSE = {
  'delfin_bromista': (['{n} te salpica de lleno y se ríe.', '{n} te da un empujoncito de nariz en el codo.'],['{n} salta por encima de tu barca, nomás por presumir.', '{n} se distrae persiguiendo su propia burbuja.'],
   'No quiere pelear: empuja tu barca y le quita firmeza. Si montas bien dos olas, da el juego por ganado y se va riendo.','Le dices adiós con la mano. El delfín te contesta con la aleta y se va a molestar a otra barca.'),
  'tortuga_boya': (['{n} te empuja con la aleta, sin prisa.', '{n} da medio giro y te mueve la barca entera.'],['{n} bosteza a medio golpe.', '{n} se acomoda y se le olvida que estaba peleando.'],
-  'Mientras peleas junto a ella, tu barca va amarrada a su argolla y no pierde firmeza. Es lenta y paciente.','Te alejas remando quedito. Doña Ancla cierra el ojo que tenía abierto.'),
+  'Es lenta y paciente: aguanta mucho y no tiene ninguna prisa.','Te alejas remando quedito. Doña Ancla cierra el ojo que tenía abierto.'),
  'pez_vela_relampago': (['{n} pasa rozando tu barca y te despeina.', '{n} te da un aletazo al rebasarte.'],['{n} pasa tan rápido que no le da tiempo de tocarte.', '{n} corre la ola equivocada.'],
   'Avisa su embestida de frente. Si alguien pone la proa, pasa de largo; si alguien monta la ola, queda junto a él.','No lo retas. El pez vela da otra vuelta por puro gusto y sigue su carrera.'),
  'narval_veleta': (['{n} te da un empujoncito con el costado.', '{n} gira y te mueve la barca con la cola.'],['{n} gira para disculparse y se le pasa el golpe.', '{n} apunta al centro en vez de a ti.'],

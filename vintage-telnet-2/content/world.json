@@ -2908,7 +2908,9 @@
         "recompensa": "Despiertas con calma a",
         "felicitacion": "Despertó con calma a"
       },
-      "companion_victory": "Sostuviste la barca hasta el final. Hoy los buenos días son de quien vino contigo."
+      "companion_victory": "Sostuviste la barca hasta el final. Hoy los buenos días son de quien vino contigo.",
+      "combat_label": "Despertar con calma al ",
+      "companion_label": "Acompañar a quien lo está despertando"
     },
     "fanfarria": {
       "id": "fanfarria",

@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import re
+import unicodedata
 import unittest
 
 from server import mechanics as m
@@ -140,7 +141,12 @@ class OjoTests(unittest.TestCase):
   self.go(BOYA);self.assertIsNone(self.choice(P+'zarpar'))                         # sin barca
   self.act(P+'ver_barca');self.assertIn('ilmar_ojo_barca_lista',self.state['flags'])
   self.assertIsNone(self.choice(P+'zarpar'))                                       # barca sin la regla
-  self.go('ilmar_ul_farolar_vigia');self.act(P+'regla_de_frente');self.act(P+'regla_esperar')
+  # Las respuestas de Calma no salen sin su pregunta, y la pregunta no sale sin que Tiro sepa qué late.
+  stranger=self.person(957,'felaryn','ilmar_ul_farolar_vigia')
+  self.assertFalse({a['id'] for a in self.choices(stranger)}&{P+'pregunta_regla',P+'regla_de_frente',P+'regla_a_favor',P+'regla_esperar'})
+  self.go('ilmar_ul_farolar_vigia');self.assertIsNone(self.choice(P+'regla_a_favor'))
+  self.act(P+'pregunta_regla');self.assertIn('¿Cómo se le entra?',self.texts()[0]);self.assertIsNone(self.choice(P+'pregunta_regla'))
+  self.act(P+'regla_de_frente');self.act(P+'regla_esperar')
   self.assertNotIn('ilmar_ojo_regla_vuelta',self.state['flags'])
   self.act(P+'regla_a_favor');self.assertIsNone(self.choice(P+'regla_de_frente'))
   self.go(BOYA);self.act(P+'zarpar');self.assertIn('ilmar_zona5_abierta',self.state['flags'])
@@ -186,16 +192,67 @@ class OjoTests(unittest.TestCase):
   self.assertEqual(m.ola_adelanto(4,{'ilmar_ojo_ve_venir'}),2);self.assertEqual([m.ola_adelanto(n,{'ilmar_ojo_ve_venir'}) for n in (4,3,2,1)],[2,2,1,0])
   self.assertEqual(m.ola_adelanto(4,()),0)
 
- def test_drum_roll_hides_the_wave_also_from_the_json(self):
-  self.open_zone();self.state['flags'].append('ilmar_ojo_ve_venir')
-  combat=self.fight('rizo_truenos','pez_tambor',big=True);combat['gust_every']=2
-  while not m.storm_gust(combat,combat['round']):combat['prepared']=False;self.round('defender','resistir')
-  self.prepare(combat,'redoble');events=[];m.storm_round_end(combat,events,self.state['flags'])
-  snapshot=json.dumps(self.engine.snapshot(self.char,self.world),ensure_ascii=False)
-  self.assertNotIn('Viene una ola',snapshot);self.assertFalse(events)
-  self.assertEqual(self.choice('sostener') is None,combat['firme']>=m.FIRME_MAX)
-  combat['prepared']=False;m.storm_round_end(combat,events,self.state['flags'])
-  self.assertIn('Viene una ola',self.engine.snapshot(self.char,self.world)['character']['combat']['barca'])
+ def test_drum_roll_hides_the_wave_from_events_json_and_actions_for_every_class(self):
+  for cls in ('juramentado','arcano','sombra','artifice'):
+   char=self.person(970,'humano',cls=cls);self.open_zone(char['state']);char['state']['flags'].append('ilmar_ojo_ve_venir')
+   combat=self.fight('rizo_truenos','pez_tambor',char,big=True);hidden=0
+   for _ in range(14):
+    self.round('defender','resistir',char)
+    prep=combat.get('prepared_action') or {}
+    if combat.get('prepared') and prep.get('id')=='redoble' and m.storm_gust(combat,combat['round']):
+     hidden+=1;seen=json.dumps(self.engine.snapshot(char,self.world),ensure_ascii=False)+json.dumps(self.choices(char),ensure_ascii=False)
+     for word in ('Viene una ola','Una ola larga','la que sigue es la grande','ola_vista','gust'):self.assertNotIn(word,seen,(cls,combat['round']))
+     if combat['firme']>=m.FIRME_MAX:self.assertIsNone(self.choice('sostener',char=char),cls)
+   self.assertGreater(hidden,0,cls)
+   char['state']['combat']=None;self.engine.end_encounter(self.world,P+'rizo_truenos:pez_tambor')
+
+ def test_seeing_waves_come_warns_as_many_rounds_ahead_as_the_storm_allows(self):
+  for flags in ((),('ilmar_ojo_ve_venir',)):
+   for room,cid in (('rizo_lluvia','pez_volador_rizo'),('rizo_cresta','petrel_bailarin'),('rizo_truenos','pez_volador_rizo'),('aguas_dos_regata','pez_vela_relampago')):
+    char=self.person(971,'marevyn');self.open_zone(char['state']);char['state']['flags']+=list(flags)
+    combat=self.fight(room,cid,char,big=True);every=combat['gust_every'];warned=wave=None
+    for tick in range(8):
+     combat['prepared']=False
+     if wave is None and m.storm_gust(combat,combat['round']) and warned is not None:wave=tick
+     self.round('defender','resistir',char)
+     if warned is None and any('la que sigue es la grande' in t for t in self.texts(char)):warned=tick
+    lead=m.ola_adelanto(every,char['state']['flags'])
+    if lead:self.assertEqual(wave-warned,lead+1,(room,flags))
+    else:self.assertIsNone(warned,(room,flags))
+    char['state']['combat']=None;self.engine.end_encounter(self.world,f'{P}{room}:{cid}')
+
+ def test_jellyfish_and_flying_fish_tricks_and_the_dolphin_game(self):
+  self.open_zone();self.dice.value=0
+  combat=self.fight('rizo_espuma','medusa_vela',big=True);combat['gust_every']=1;combat['prepared']=False;life=self.state['hp']
+  self.round('defender','resistir');self.assertEqual(self.state['hp'],life);self.assertTrue(any('Pierden su turno' in t for t in self.texts()))
+  self.state['combat']=None;self.engine.end_encounter(self.world,P+'rizo_espuma:medusa_vela')
+  combat=self.fight('rizo_lluvia','pez_volador_rizo',big=True);combat['gust_every']=1;combat['prepared']=False;combat['firme']=1
+  self.round('sostener');self.assertEqual(self.state['hp'],life);self.assertTrue(any('por encima de la vela' in t for t in self.texts()))
+  combat['prepared']=False;self.round('defender','resistir');self.assertLess(self.state['hp'],life)          # sin responder a la ola, sí pega
+  self.state['hp']=m.hp_max(self.state);self.state['combat']=None;self.engine.end_encounter(self.world,P+'rizo_lluvia:pez_volador_rizo')
+  # El delfín se va contento a la segunda ola bien montada: sin botín, sin experiencia y con su entrada de bestiario.
+  self.dice.value=.99;combat=self.fight('rizo_sur','delfin_bromista',big=True);combat['gust_every']=1
+  items,xp=len(self.state['inventory']),self.state['xp']
+  for _ in range(2):combat['prepared']=False;self.round('montar_ola')
+  self.assertIsNone(self.state['combat']);self.assertEqual((len(self.state['inventory']),self.state['xp']),(items,xp))
+  self.assertTrue(any('da el juego por ganado' in t for t in self.texts()));self.assertEqual(self.state['bestiary']['delfin_bromista']['status'],'encontrado')
+  self.assertNotIn(P+'rizo_sur:delfin_bromista',self.world.get('encounters',{}));self.assertNotIn(P+'rizo_sur:delfin_bromista',self.world.get('creature_states',{}))
+
+ def test_a_party_that_flees_leaves_no_encounter_nor_shared_boat_or_echo(self):
+  for room,creature,flags in ((P+'rizo_cresta','petrel_bailarin',['ilmar_zona5_abierta']),('ilmar_ul_calle_tinajas','camaron_tronador',['ilmar_ul_farol','ilmar_ul_sabe_escuchar','ilmar_zona4_abierta'])):
+   party=[self.person(980,'humano',room),self.person(981,'dravak',room)];key=f'{room}:{creature}'
+   self.world.setdefault('wildlife',{})[room]={'signal':{'creature':creature,'level':m.PROFILES[creature]['level'],'text':'x'},'until':self.now+900}
+   for char in party:char['state']['flags']+=flags;self.act('combatir',creature,char);char['state']['combat']['profile']['hp']=10**6;char['state']['combat']['hp']=10**6
+   self.world['creature_states'][key]['hp']=10**6;self.dice.value=0
+   for _ in range(8):
+    fighting=[c for c in party if c['state']['combat']]
+    if not fighting:break
+    for char in fighting:char['state']['combat']['prepared']=False;self.act('huir',char=char)
+    self.now+=4;self.engine.tick_shared(fighting,self.world)
+   self.assertFalse([c for c in party if c['state']['combat']],room)
+   self.assertNotIn(key,self.world.get('encounters',{}),room)
+   self.assertFalse({'firme','eco'}&set(self.world.get('creature_states',{}).get(key,{})),room)
+   self.dice.value=.99
 
  def test_in_a_group_firm_is_one_and_holding_saves_everyone(self):
   other=self.person(953,'dravak');self.open_zone();self.open_zone(other['state']);party=[self.char,other]
@@ -246,7 +303,8 @@ class OjoTests(unittest.TestCase):
  def test_chronicle_riddle_and_party_actions(self):
   self.open_zone();self.go('vuelta_timon');self.act(P+'cronica_vueltas')
   self.assertTrue(self.state['journal'][-1].startswith('La cuenta de las vueltas'));self.assertIsNone(self.choice(P+'cronica_vueltas'))
-  self.go('vuelta_amarre');self.act(P+'olas_descanso');self.act(P+'olas_regreso');self.assertNotIn('ilmar_ojo_ve_venir',self.state['flags'])
+  self.go('vuelta_amarre');self.assertIsNone(self.choice(P+'olas_proa'))
+  self.act(P+'pregunta_olas');self.assertIn('¿Qué haces?',self.texts()[0]);self.act(P+'olas_descanso');self.act(P+'olas_regreso');self.assertNotIn('ilmar_ojo_ve_venir',self.state['flags'])
   self.act(P+'olas_proa');self.assertIn('ilmar_ojo_ve_venir',self.state['flags']);self.assertIsNone(self.choice(P+'olas_proa'))
   self.state['flags']+=['ilmar_ojo_cuenta_hecha','ilmar_campana_afinada']
   for action,room in zip(PARTY,('vuelta_timon','vuelta_mirador','umbral_pupila')):
@@ -254,8 +312,9 @@ class OjoTests(unittest.TestCase):
    other=self.person(955,'marevyn',P+room);self.together(self.char,other);self.assertFalse(self.choice(action).get('disabled'),action)
   self.go('vuelta_mirador');self.go('vuelta_mirador',other);self.together(self.char,other);self.act(P+'banca_de_dos');self.assertIn('ilmar_ojo_dos_en_barca',self.state['flags'])
   self.assertEqual(metrics(self.state,self.content,self.world)['ilmar_dos_en_barca'],1)
-  self.go('vuelta_recados');self.act(P+'caja_recados');self.act(P+'caja_recados')
-  self.assertEqual(len({t for t in self.texts() if t.startswith('Tío Corcho mete la mano')}),1)
+  self.go('vuelta_recados');read=[]
+  for _ in range(7):self.act(P+'caja_recados');read+=[t for t in self.texts() if t.startswith('Tío Corcho mete la mano')]
+  self.assertEqual(len(read),7);self.assertEqual(len(set(read[:6])),6);self.assertEqual(read[6],read[0])
 
  # ── el Leviatán
  def test_boss_is_prepared_changes_dream_is_kind_and_written_in_three_squares(self):
@@ -323,6 +382,40 @@ class OjoTests(unittest.TestCase):
   self.assertNotIn(WON,self.state['flags']);self.assertIn(WON,other['state']['flags'])
   legends=json.dumps(self.world['legends'],ensure_ascii=False);self.assertIn('Remero956',legends);self.assertNotIn('Remero951',legends)
   self.assertFalse([t for t in self.texts()+self.texts(other) if 'venc' in t.casefold()])
+
+ def test_boss_labels_and_the_accompanied_one_wins_by_holding_the_boat(self):
+  self.open_zone();self.state['flags'].append('ilmar_ojo_misterio_cerrado');self.go('pupila');self.act('acercarse',BOSS)
+  label=next(a['label'] for a in self.choices() if a['id']=='combatir' and a['target']==BOSS)
+  self.assertTrue(label.startswith('Despertar con calma al Leviatán de Ilmar'));self.assertNotRegex(label,r'(?i)contra|enfrent')
+  self.state['flags'].append(f'victoria:{P}pupila:{BOSS}')
+  other=self.person(958,'vesperi');self.open_zone(other['state']);self.boss_fight(other)
+  label=next(a['label'] for a in self.choices() if a['id']=='combatir' and a['target']==BOSS)
+  self.assertTrue(label.startswith('Acompañar a quien lo está despertando'));self.assertNotIn('contra',label)
+  self.act('combatir',BOSS);party=[self.char,other]
+  for char in party:char['state']['combat']['prepared']=False
+  self.act('defender','resistir');self.act('defender','resistir',char=other);self.now+=4;self.engine.tick_shared(party,self.world)
+  self.world['creature_states'][P+'pupila:'+BOSS].update(hp=1,firme=1)
+  for char in party:char['state']['combat'].update(hp=1,firme=1,prepared=False)
+  self.dice.value=0;self.act('atacar');self.act('sostener',char=other);self.now+=4;self.engine.tick_shared(party,self.world)
+  self.assertIsNone(other['state']['combat']);self.assertIn(WON,other['state']['flags']);self.assertNotIn(WON,self.state['flags'])
+  self.assertFalse(any(i['id']=='cinta_del_grande' for i in self.state['inventory']))
+
+ def test_descriptions_do_not_repeat_the_room_own_texts(self):
+  stop=set('el la de que y en un una se con por los las del al su sus lo como mas a o e ni no es son esta estan hay para muy tan sin sobre entre desde hasta donde cuando si ya le les aqui'.split())
+  def grams(text):
+   plain=''.join(c for c in unicodedata.normalize('NFD',text.casefold()) if unicodedata.category(c)!='Mn')
+   w=[x for x in re.findall(r'[a-zñ]+',plain) if x not in stop];return {tuple(w[i:i+3]) for i in range(len(w)-2)}
+  def texts(value):
+   if isinstance(value,str):yield value
+   elif isinstance(value,dict) and 'text' in value:yield value['text']
+   else:
+    for item in (value.values() if isinstance(value,dict) else value):yield from texts(item)
+  for rid,room in self.rooms().items():
+   for variant in [room,*[state['overrides'] for state in room.get('states',[])]]:
+    description=variant.get('description',room['description']);own=grams(description)
+    self.assertNotRegex(description,r'(?i)\b(de día|de noche|el sol|la luna)\b',rid)
+    for field in ('examine','brief','dawn','day','dusk','night','rain','clear','return'):
+     for text in texts(variant.get(field,room.get(field))):self.assertFalse(own&grams(text),(rid,field,sorted(own&grams(text))))
 
  # ── refugio, habitantes, pesca y búsqueda
  def test_the_fallen_wake_under_the_awning(self):
