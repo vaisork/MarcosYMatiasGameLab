@@ -41,6 +41,6 @@ El escritor redactó C009 en [#705](https://github.com/vaisork/MatiasGameLab/pul
 5. Para edición final, co-decisión de canon Arquitectura Editorial + VT2, créditos y autorización de publicación por propietario. **No inferir permiso final del permiso de prelectura privada.**
 
 ## Conexión con entrega
-- [EPUB v02 completo, prosa sin ilustraciones](prelecturas/CV_L1_PRELECTURA_V02_PROLOGO_C001_C008.epub).
+- [EPUB v02 completo, prosa sin ilustraciones](PRELECTURAS-EN-DRIVE.md).
 - [Acta v02 con fuentes SHA y QA](06_ACTA_PRELECTURA_V02_C001_C008_2026-10-15.md).
 - [Guion visual V01–V08 previamente inspeccionados](04_REVISION_VISUAL_Y_GUION_DE_ILUSTRACIONES_LIBRO_I.md).

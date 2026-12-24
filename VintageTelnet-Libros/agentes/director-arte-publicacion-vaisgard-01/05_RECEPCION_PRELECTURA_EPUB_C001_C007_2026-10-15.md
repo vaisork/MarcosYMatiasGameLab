@@ -3,7 +3,7 @@
 **Fecha:** 2026-10-15 (México).  
 **Estado:** **PRELECTURA INTERNA / BORRADOR / NO CANON FINAL**.  
 **Formato principal:** EPUB 3 reajustable, texto completo.  
-**Archivo:** [`CV_L1_PRELECTURA_BORRADOR_PR705_PROLOGO_C001_C007.epub`](prelecturas/CV_L1_PRELECTURA_BORRADOR_PR705_PROLOGO_C001_C007.epub).  
+**Archivo:** [`CV_L1_PRELECTURA_BORRADOR_PR705_PROLOGO_C001_C007.epub`](PRELECTURAS-EN-DRIVE.md).  
 **Git blob del EPUB:** `1eddba4e64dc05311d93ea18188d4c84c6b3677c`.  
 **Tamaño:** 126,397 bytes.  
 **Fuente única:** [PR #705](https://github.com/vaisork/MatiasGameLab/pull/705) (`editorial/cronicas-vaisgard-agente-01-voz`). Manuscritos leídos íntegros desde GitHub.  
