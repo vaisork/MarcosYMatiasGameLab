@@ -58,7 +58,7 @@ class IlmarZoneTests(unittest.TestCase):
 
     def test_complete_route_entry_return_coordinates_and_rpg_parity(self):
         rooms = self.content.rooms
-        self.assertTrue(set(ROOM_IDS).issubset(rooms)); self.assertEqual(sum(rid.startswith('ilmar_') for rid in rooms), 160)
+        self.assertTrue(set(ROOM_IDS).issubset(rooms)); self.assertEqual(sum(rid.startswith('ilmar_') for rid in rooms), 200)
         self.assertEqual(rooms['lethra_muelle_vecinal']['exits']['sur'], 'ilmar_canal_salida')
         self.assertEqual(rooms['ilmar_canal_salida']['exits']['norte'], 'lethra_muelle_vecinal')
         self.now = 7 * 3600

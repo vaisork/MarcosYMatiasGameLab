@@ -355,7 +355,7 @@ class ArrecifeTests(unittest.TestCase):
   self.go('paso_cortinas');self.assertIn('dos payasos hacen de porteros',self.engine.room(self.char,self.world)['description'])
   marisma=next(p for p in self.engine.people(self.content.rooms[P+'plat_plaza'],self.state,self.world,{'time_of_day':'Día'}) if p['id']=='marisma')
   self.assertIn('pedir permiso todos los días',marisma['topics']['quedarse']['text'])
-  self.assertEqual(metrics(self.state,self.content,self.world)['ilmar_senora_abre_jardin'],1);self.assertEqual(len(ACHIEVEMENTS),87)
+  self.assertEqual(metrics(self.state,self.content,self.world)['ilmar_senora_abre_jardin'],1);self.assertEqual(len(ACHIEVEMENTS),91)
 
  def boss_fight(self,char):
   state=char['state'];self.open_zone(state);state['flags'].append('ilmar_arr_misterio_cerrado');self.go('glorieta',char)
@@ -432,7 +432,7 @@ class ArrecifeTests(unittest.TestCase):
  # ── habitantes, rivales, pesca, hallazgos
  def test_residents_rivals_fishing_and_finds(self):
   ilmar=[npc for npc in self.content.npcs.values() if self.content.rooms[npc['home_room']]['region']=='ilmar']
-  self.assertEqual(len(ilmar),32)
+  self.assertEqual(len(ilmar),42)
   for npc_id in ('nacar','maestro_burbuja','dona_percebe','marisma','timon','greda','velo_escucha','kiru','capitan_remolino'):
    self.assertGreaterEqual(len(self.content.npcs[npc_id]['topics']),3,npc_id)
   self.assertEqual(self.content.npcs['nacar']['home_room'],BORDE)

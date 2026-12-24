@@ -899,6 +899,64 @@ def eco_round_end(combat, events, action):
  combat['ubicado']-=1
  if not combat['ubicado'] and not combat.get('luz'):events.append({'kind':'info','text':'La pierdes: sus pasos se mezclan con el goteo.'})
 
+# Tormenta (El Ojo de la Marea, Zona 5 de Ilmar): las olas llegan avisando y la barca va más o menos firme.
+# Con `firme` en 0 se pelea como un combate normal de su nivel. Ninguna de estas reglas quita vida ni sube el daño de nadie.
+FIRME_MAX = 3        # barca derechita
+FIRME_AIM = 3        # precisión propia por punto de `firme`
+STORM_HOLD = 20      # la criatura falla más si alguien sostiene en ronda de ola (igual que cavar)
+STORM_RIDE = 40      # montar la ola esquiva (igual que remar para esquivar)
+STORM_FOOT = 10      # pegar a pie firme mientras otro sostiene (igual que «acercado»)
+STORM_WET = 10       # precisión que quita el Resoplido una ronda
+STORM_LEAVE = 12     # ronda en que se van las criaturas fijas de las aguas de dos
+STORM_TIRED = 85     # fatiga a la que ya no se puede montar olas
+ESTIRON_2 = {'id':'estiron_2','name':'Estirón (segunda ola)','accuracy':72,'interruptible':False,'frontal':True,'ola':True}
+ATTACK_CHOICES = ('atacar','capacidad','paso_ruptura','impulso_arcano','golpe_apertura','tiro_interrupcion','guardia_comprometida','borrar_foco','inspirar_valentia')
+
+def ola_adelanto(every, flags=()):
+ """Rondas de adelanto del aviso con `ilmar_ojo_ve_venir`: min(2, N−1); sin la flag o con ola cada ronda, ninguna."""
+ return max(0,min(2,every-1)) if every and 'ilmar_ojo_ve_venir' in flags else 0
+
+def storm_gust(combat, round_number):
+ every=combat.get('gust_every',0)
+ return bool(every and round_number%every==every-1)
+
+def storm_wave(combat):
+ """¿Cae una ola en la ronda que se está resolviendo? Del Rizo o de una preparación que cuenta como ola."""
+ prep=preparation(combat)
+ return storm_gust(combat,combat['round']) or bool(prep and prep.get('ola'))
+
+def storm_line(combat):
+ """«Barca: ▲▲△» para MUD y RPG; None fuera de la Tormenta. Nunca dice una ola que el jugador no oyó venir."""
+ if not combat.get('storm'):return None
+ firme=combat.get('firme',0)
+ line='La barca baila' if firme<=0 else 'Barca: '+'▲'*firme+'△'*(FIRME_MAX-firme)
+ return line+(' · Viene una ola' if combat.get('ola_vista') else '')
+
+def storm_shake(combat, amount=1):
+ """Quita `firme` a la barca sin bajar de 0. Devuelve si quitó algo."""
+ if combat.get('firme',0)<=0:return False
+ combat['firme']=max(0,combat['firme']-amount);return True
+
+def storm_round_end(combat, events, flags=()):
+ """Avisos de la ronda que viene. El redoble del pez tambor los tapa, también en la respuesta del servidor."""
+ if not combat.get('storm'):return
+ prep=preparation(combat);r=combat['round'];every=combat.get('gust_every',0)
+ hidden=bool(prep and prep.get('id')=='redoble')
+ combat['ola_vista']=bool(storm_wave(combat) and not hidden)
+ if hidden:return
+ if storm_gust(combat,r):events.append({'kind':'danger','text':'Una ola larga se levanta por la proa.'})
+ lead=ola_adelanto(every,flags)
+ if lead and storm_gust(combat,r+lead):events.append({'kind':'info','text':'Ya viste la mediana: la que sigue es la grande.'})
+ if not every and 'ilmar_ojo_ve_venir' in flags and combat.get('prepared'):
+  preps=preparations_for(combat['profile'],combat['hp'])
+  following=preps[(combat.get('prep_i',0)+1)%len(preps)] if preps else None
+  if following and following.get('ola') and prep and prep.get('id')!='estiron':events.append({'kind':'info','text':'Ya viste la mediana: la que sigue es la grande.'})
+
+def storm_next(combat, preps, prep_i):
+ """Siguiente preparación: tras el Estirón viene su segunda ola sin aviso nuevo y sin avanzar la rotación."""
+ if combat.pop('estiron_2',False):return ESTIRON_2,prep_i-1
+ return preps[prep_i%len(preps)],prep_i
+
 def resolve_round(state, creature, rng, respond=True):
  combat=state['combat']; profile=combat['profile']; intervention=combat.pop('intervention',None) or {'id':'atacar'}
  if combat.pop('dormido',False):intervention={'id':'dormido'}   # el Arrullo se lleva una sola acción
@@ -986,7 +1044,28 @@ def resolve_round(state, creature, rng, respond=True):
    if prepared and prepared.get('frontal') and profile.get('category')!='abrumador':
     skip=True;events.append({'kind':'combat','text':f"{name} embiste hacia donde sonó la campana, que fue en todos lados. No te encuentra."})
   elif located(combat) and not combat.get('fijo'):accuracy=min(90,accuracy+ECO_AIM)
- if action not in ('remar','dejarse_llevar') and combat.pop('acercado',False):accuracy=min(90,accuracy+10)
+ storm=bool(combat.get('storm'));wave=storm and storm_wave(combat);grupo=state.get('_grupo');held=False
+ if storm:
+  # Tormenta: `firme` da tino; en ronda de ola se sostiene, se monta o la barca hace su reverencia.
+  held=action=='sostener' or bool(grupo and grupo.get('sostiene'))
+  accuracy=clamp(accuracy+FIRME_AIM*combat.get('firme',0)-(STORM_WET if combat.pop('empapado',False) else 0),25,90)
+  if action=='sostener':
+   combat.update(firme=FIRME_MAX,sostuvo_ronda=combat['round'])
+   events.append({'kind':'action','text':'Pones la proa derechita. La ola te sube, te enseña el mar entero y te baja del otro lado.' if wave else 'Enderezas la proa y acomodas los remos. La barca vuelve a ir derechita.'})
+  elif action=='montar_ola':
+   if wave:
+    enemy_accuracy-=STORM_RIDE;combat['acercado']=True;combat['montadas']=combat.get('montadas',0)+1
+    events.append({'kind':'action','text':'Bajas la ola como resbaladilla. La barca llega abajo derechita y quedas justo junto a tu rival.'})
+   else:events.append({'kind':'action','text':'Remas con todo hacia una ola que no viene. Un petrel te mira con lástima.'})
+  elif wave and held:
+   accuracy=min(90,accuracy+STORM_FOOT)
+   events.append({'kind':'action','text':'Alguien sostiene la proa por los dos: la ola pasa por debajo y tú te quedas a pie firme.'})
+  elif wave:
+   combat.pop('acercado',None)
+   if not grupo:storm_shake(combat)
+   events.append({'kind':'action','text':'La ola pasa por debajo y la barca hace una reverencia que nadie le pidió.'})
+  if wave and held:enemy_accuracy-=STORM_HOLD
+ if action not in ('remar','dejarse_llevar','montar_ola') and combat.pop('acercado',False):accuracy=min(90,accuracy+10)
  if curious:combat['acercado']=True   # el curioso se arrima: tu siguiente golpe atina mejor
  costs={'atacar':4,'esquivar':6,'bloquear':5,'resistir':3,'huir':8,'capacidad':5,'usar':2,
         'remar':3,
@@ -996,7 +1075,8 @@ def resolve_round(state, creature, rng, respond=True):
         'tiro_interrupcion':5,'traba_campo':5,'balsamo_campo':2,
         'apoyo_numen':0,'invocar_eco':6,'velo_espectral':5,'inspirar_valentia':4,'subir_a_roca':0,'cavar':0,
         'respirar':0,'agarrarse':0,'dejarse_llevar':3,
-        'escuchar':0,'alumbrar':0,'tocar_campana':3,'dormido':0}
+        'escuchar':0,'alumbrar':0,'tocar_campana':3,'dormido':0,
+        'sostener':0,'montar_ola':3}
  if action=='defender':action=target
  if action=='subir_a_roca':
   combat['rock_guard']=True;enemy_accuracy=profile['accuracy'];events.append({'kind':'action','text':'Subes a una roca firme; el agua pasa por debajo sin alcanzarte.'})
@@ -1255,6 +1335,49 @@ def resolve_round(state, creature, rng, respond=True):
     had=combat.pop('luz',None);lost=target_here and lose_ear(combat)
     events.append({'kind':'combat','text':('Todas las medusas se encogen a la vez. '+('Tu luz destapada se apaga. ' if had else '')+('Pierdes de dónde venía el tarareo. ' if lost else '') if had or lost else 'El Guardián infla el manto, pero no había nada que apagar. ')+'Tu farol de los pies ni lo toca: ese te lo deja. Es luz de andar.'})
    else:events.append({'kind':'combat','text':'El Guardián infla el manto y las medusas dudan. No se apaga nada.'})
+ if storm:
+  # Mañas del Ojo: quitan `firme`, `acercado` o un aviso; nunca vida de más.
+  name=creature['name'];target_here=state.get('_blanco',True)
+  move=prepared if prepared and combat.get('prepared') else None
+  if move and move.get('interruptible') and combat['hp']<previous_creature_hp:
+   combat['prepared']=False;skip=True;move=None
+   events.append({'kind':'combat','text':f"Tu golpe llega a tiempo: {name} pierde el hilo de lo que preparaba."})
+  mid=move.get('id') if move else None;efecto=profile.get('efecto');rode=wave and action=='montar_ola'
+  lands=lambda:rng.random()*100<clamp(enemy_accuracy,20,90)
+  if efecto=='volador' and wave and (held or rode):
+   skip=True;events.append({'kind':'combat','text':f"{name} llega con la ola, muy seguro de sí mismo, y pasa volando por encima de la vela."})
+  elif efecto=='medusa' and wave:
+   skip=True;events.append({'kind':'combat','text':'La ola se lleva a las medusas de la proa, muy formales. Pierden su turno.'})
+  if mid=='baile':
+   skip=True;lost=target_here and combat.pop('acercado',None) is not None
+   events.append({'kind':'combat','text':f"{name} te baila alrededor de la barca"+(' hasta marearte: ya no estás tan cerca.' if lost else '. Te mareas tantito y nada más.')})
+  elif mid in ('chispa','empujon'):
+   skip=True;shook=target_here and storm_shake(combat)
+   events.append({'kind':'combat','text':(f"{name} te hace cosquillas con sus chispitas y se te para el pelo." if mid=='chispa' else f"{name} empuja la barca con la nariz, para ver qué cara pones.")+(' La barca se ladea.' if shook else ' La barca ni se mueve.')})
+  elif mid=='redoble':
+   skip=True;events.append({'kind':'combat','text':f"{name} redobla con la panza: bum, bum, bum. No se oye otra cosa."})
+  elif mid=='embestida_de_meta':
+   if held:skip=True;events.append({'kind':'combat','text':f"Con la proa derechita, {name} pasa de largo como quien corre su propia carrera."})
+   elif rode:events.append({'kind':'combat','text':f"Bajas la ola junto a {name}. Por un momento corren parejos."})
+  elif mid=='estocada_veleta' and rode:
+   skip=True;events.append({'kind':'combat','text':f"Bajas la ola y el colmillo de {name} apunta a donde estabas. Se disculpa girando."})
+  elif mid=='vuelta_en_cama':
+   skip=True
+   if action=='remar' and target!='acercar':events.append({'kind':'combat','text':'Remas a tiempo y la aleta cae lejos. El mar se acomoda sin ti.'})
+   else:
+    shook=target_here and storm_shake(combat)
+    if target_here:combat.pop('acercado',None)
+    events.append({'kind':'combat','text':'La aleta cae del otro lado y el mar entero cambia de lugar.'+(' La barca se ladea.' if shook else '')})
+  elif mid=='bostezo_de_mar' and target_here and not held and not rode:
+   combat['firme']=0;events.append({'kind':'combat','text':'El bostezo jala el agua y la barca se va de lado: baila sola.'})
+  elif mid=='resoplido':
+   skip=True
+   if target_here and lands():combat['empapado']=True;events.append({'kind':'combat','text':'Cae una lluvia tibia tan cerrada que no ves bien la proa. Tu próximo golpe será con menos tino.'})
+   else:events.append({'kind':'combat','text':'El chorrito de vapor se va para otro lado y llueve tibio sobre el agua.'})
+  elif mid in ('estiron','estiron_2'):
+   skip=True
+   if mid=='estiron':combat['estiron_2']=True
+   events.append({'kind':'combat','text':'Se estira y el mar se levanta de un lado.' if mid=='estiron' else 'Ahora la ola llega del otro lado, como avisó la cola.'})
  if action in DEFENSE_PROSE:events.append({'kind':'action','text':defense_prose(action,creature['name'],combat['round'])})
  if action=='esquivar':enemy_accuracy-=.48*(a['agilidad']-10)+.12*(a['percepcion']-10)-penalty
  elif action=='bloquear':
@@ -1302,12 +1425,13 @@ def resolve_round(state, creature, rng, respond=True):
  if preps and state['hp']>0 and combat['hp']>0:
   combat['prepared']=True
   # Avanza por la última preparación resuelta, no por la ronda: subir a respirar no se salta ninguna.
-  combat['prep_i']=combat.get('prep_i',0)+1;next_prep=preps[combat['prep_i']%len(preps)]
+  next_prep,combat['prep_i']=storm_next(combat,preps,combat.get('prep_i',0)+1)
   combat['prepared_action']=next_prep
   told=tell_event(combat,next_prep,creature)
   if told:events.append(told)
  else:
   combat['prepared']=False
+ storm_round_end(combat,events,state.get('flags',()))
  if 'cooldowns' in combat:combat['cooldowns']={k:max(0,v-1) for k,v in combat['cooldowns'].items() if v>1}
  if is_vaisork(state):
   return events,'ongoing'
@@ -1830,6 +1954,80 @@ LEGEND_BOSSES=tuple(dict.fromkeys((*LEGEND_BOSSES,'guardian_escalera_honda')))
 THREAT_OBSERVATIONS['guardian_escalera_honda']='El Guardián avisa cada movimiento, pero en lo oscuro solo ves sus avisos si lo tienes ubicado o hay luz. Un golpe a tiempo corta su arrullo y su apagón; la campana le estorba la vuelta de caracol.'
 PEACEFUL_WITHDRAWALS['guardian_escalera_honda']='Te retiras de puntitas, sin darle la espalda. El Guardián vuelve a acomodarse en su escalón y sigue tarareando.'
 CREATURE_PROSE['guardian_escalera_honda']={'hit':['{n} da la vuelta entera y su concha te empuja escalón arriba.','{n} te aparta con tres brazos a la vez, firme y sin enojo.'],'miss':['{n} da su vuelta y solo mueve agua.','{n} choca de espaldas con una columna y murmura una disculpa.']}
+
+# El Ojo de la Marea (Zona 5, niveles 42-45): un paso sobre Ul. `efecto` da a cada criatura su maña de Tormenta (ver resolve_round).
+_OJO_PREPARATIONS = {
+ 'pez_tambor': {'id':'redoble','name':'Redoble','interruptible':True,'frontal':False,'tell':'El pez tambor se infla y empieza a redoblar con la panza. Con tanto ruido no se oye nada más.'},
+ 'pez_vela_relampago': {'id':'embestida_de_meta','name':'Embestida de meta','interruptible':False,'frontal':True,'tell':'El pez vela se aleja, da la vuelta y apunta derechito a tu proa. Va a embestir de frente, montado en la ola.'},
+ 'narval_veleta': {'id':'estocada_veleta','name':'Estocada veleta','interruptible':False,'frontal':True,'tell':'El colmillo del narval, por una vez, deja de apuntar al centro y te apunta a ti. Viene de frente.'},
+ 'petrel_bailarin': {'id':'baile','name':'Baile alrededor','interruptible':False,'frontal':False,'tell':'El petrel empieza a caminar en círculo alrededor de tu barca, muy serio.'},
+ 'anguila_chispa': {'id':'chispa','name':'Chispitas','interruptible':False,'frontal':False,'tell':'El lomo de la anguila se llena de chispitas azules. Va a hacer cosquillas a la barca.'},
+ 'delfin_bromista': {'id':'empujon','name':'Empujón de nariz','interruptible':False,'frontal':False,'tell':'El delfín se hunde, se acomoda y apunta la nariz a tu casco. Se está aguantando la risa.'},
+}
+_OJO_PROFILES = {
+ 'pez_volador_rizo': (112, 61, 16, 0.06, 42, 'volador', None),
+ 'petrel_bailarin': (104, 60, 15, 0.04, 42, 'petrel', 3),
+ 'medusa_vela': (108, 58, 15, 0.05, 43, 'medusa', None),
+ 'pez_tambor': (124, 61, 16, 0.12, 43, 'tambor', 3),
+ 'anguila_chispa': (110, 62, 16, 0.05, 43, 'anguila', 3),
+ 'delfin_bromista': (120, 62, 16, 0.08, 44, 'delfin', 2),
+ 'tortuga_boya': (160, 58, 16, 0.2, 44, None, None),
+ 'pez_vela_relampago': (126, 64, 17, 0.06, 44, 'pez_vela', 3),
+ 'narval_veleta': (140, 63, 17, 0.12, 45, 'narval', 3),
+}
+_OJO_PROSE = {
+ 'pez_volador_rizo': (['{n} cae en tu barca de panza y te empuja al rebotar.', '{n} te da un aletazo al pasar volando.'],['{n} calcula mal y cae al agua del otro lado.', '{n} pasa zumbando sobre tu cabeza.'],
+  'Llega con la ola: su golpe fuerte cae en la ronda de la ola. Si pones la proa o montas la ola, se pasa de largo.','Lo dejas con sus saltos. El pez volador da otro, más alto, para que veas lo que te perdiste.'),
+ 'petrel_bailarin': (['{n} te picotea el remo y te desacomoda.', '{n} te pasa rozando la oreja con un ala.'],['{n} da una vuelta de más y se marea solito.', '{n} hace una reverencia en vez de picar.'],
+  'No quita vida de más: baila alrededor de la barca y te aleja de tu rival. Si estabas cerca, te lo deshace.','Le das la espalda con calma. El petrel termina su baile solo, para nadie.'),
+ 'medusa_vela': (['{n} te hace cosquillas en la mano con sus hilitos.', 'Una docena de {n} te empuja la barca a la vez.'],['{n} se va de lado con el viento.', '{n} se enreda con su vecina y se le olvida a qué venía.'],
+  'No pelean de verdad: se te amontonan en la proa. En la ronda de la ola, el agua se las lleva y pierden su turno.','Apartas la barca con un remo. Las velitas pasan de largo, en fila, sin voltear.'),
+ 'pez_tambor': (['{n} te da un panzazo que retumba en las tablas.', '{n} choca contra tu barca y suena como tambor.'],['{n} retumba al lado de tu barca, sin tocarla.', '{n} se infla tanto que flota de lado.'],
+  'Cuando redobla, no se oye venir la ola. Si lo golpeas en la ronda del redoble, se calla.','Lo dejas tocar. El pez tambor redobla un rato más, para nadie, y se va contento.'),
+ 'anguila_chispa': (['{n} te toca la mano y se te para todo el pelo.', '{n} te da un coletazo con cosquillas.'],['{n} chisporrotea en el agua, lejos de ti.', '{n} se enreda en su propia cola.'],
+  'Su toque no quita vida de más: le quita firmeza a tu barca. Ponle la proa a la ola para recuperarla.','Te apartas despacio. La anguila apaga sus chispitas, una por una, y se va.'),
+ 'delfin_bromista': (['{n} te salpica de lleno y se ríe.', '{n} te da un empujoncito de nariz en el codo.'],['{n} salta por encima de tu barca, nomás por presumir.', '{n} se distrae persiguiendo su propia burbuja.'],
+  'No quiere pelear: empuja tu barca y le quita firmeza. Si montas bien dos olas, da el juego por ganado y se va riendo.','Le dices adiós con la mano. El delfín te contesta con la aleta y se va a molestar a otra barca.'),
+ 'tortuga_boya': (['{n} te empuja con la aleta, sin prisa.', '{n} da medio giro y te mueve la barca entera.'],['{n} bosteza a medio golpe.', '{n} se acomoda y se le olvida que estaba peleando.'],
+  'Es lenta y paciente: aguanta mucho y no tiene ninguna prisa.','Te alejas remando quedito. Doña Ancla cierra el ojo que tenía abierto.'),
+ 'pez_vela_relampago': (['{n} pasa rozando tu barca y te despeina.', '{n} te da un aletazo al rebasarte.'],['{n} pasa tan rápido que no le da tiempo de tocarte.', '{n} corre la ola equivocada.'],
+  'Avisa su embestida de frente. Si alguien pone la proa, pasa de largo; si alguien monta la ola, queda junto a él.','No lo retas. El pez vela da otra vuelta por puro gusto y sigue su carrera.'),
+ 'narval_veleta': (['{n} te da un empujoncito con el costado.', '{n} gira y te mueve la barca con la cola.'],['{n} gira para disculparse y se le pasa el golpe.', '{n} apunta al centro en vez de a ti.'],
+  'Cuando el colmillo, por una vez, apunta hacia ti, viene su estocada de frente. Montar la ola la esquiva.','Te apartas con respeto. El narval suspira, aliviado, y sigue señalando el centro.'),
+}
+for _cid, (_hp, _accuracy, _damage, _reduction, _level, _efecto, _every) in _OJO_PROFILES.items():
+ PROFILES[_cid] = {'hp':_hp,'accuracy':_accuracy,'damage':_damage,'reduction':_reduction,'evasion':6,'level':_level,'category':'comparable','family':_cid,'efecto':_efecto}
+ if _cid in _OJO_PREPARATIONS:PROFILES[_cid].update(preparations=[dict(_OJO_PREPARATIONS[_cid],accuracy=_accuracy)],prep_every=_every)
+ _hit,_miss,THREAT_OBSERVATIONS[_cid],PEACEFUL_WITHDRAWALS[_cid] = _OJO_PROSE[_cid]
+ CREATURE_PROSE[_cid] = {'hit':_hit,'miss':_miss}
+_MADRUGADORES = {
+ 'fanfarria': ((128, 62, 16),['{n} te da un empujón con el hombro.', '{n} te desacomoda con un codazo de corneta.'],['{n} se tropieza con el rollo de boletos.', '{n} se queda sin aire a medio empujón.'],'Fanfarria acepta un reto limpio y sabe rendirse. Pelea en la balsa, en calma, sin olas.','Te apartas con calma. Fanfarria limpia la corneta con la manga y suspira.'),
+ 'tambora': ((134, 60, 16),['{n} te da un empujón de hombro, firme como piedra.', '{n} te alcanza con el antebrazo blindado.'],['{n} le pega al tambor por costumbre.', '{n} se queda escuchando a medio golpe.'],'Tambora es fuerte y lenta. Acepta un reto limpio y sabe rendirse. Pelea en la balsa, en calma, sin olas.','Te apartas con calma. Tambora pone la mano en el tambor, como quien calma a un perro.'),
+ 'chiflo': ((118, 63, 15),['{n} te da un toque rápido con la mano abierta.', '{n} te empuja con la punta del pie.'],['{n} se tapa los oídos y se le pasa el golpe.', '{n} silba en vez de pegar.'],'Chiflo es rápido y tímido. Acepta un reto limpio y sabe rendirse. Pelea en el campo de velas, en calma, sin olas.','Te apartas con calma. Chiflo te dice adiós con el silbato, sin soplarlo.'),
+}
+for _cid,((_hp,_accuracy,_damage),_hit,_miss,_threat,_withdrawal) in _MADRUGADORES.items():
+ PROFILES[_cid]={'hp':_hp,'accuracy':_accuracy,'damage':_damage,'reduction':0,'evasion':6,'level':43,'category':'comparable','family':'madrugadores'}
+ THREAT_OBSERVATIONS[_cid]=_threat;PEACEFUL_WITHDRAWALS[_cid]=_withdrawal;CREATURE_PROSE[_cid]={'hit':_hit,'miss':_miss}
+
+# Leviatán de Ilmar: jefe de leyenda mayor. Dos sueños (1-2 y 3-5), seis desgastes; solo Cinco minutitos y Bostezo de mar dan golpe; lo demás mueve la barca.
+_LEVIATAN_PREPARATIONS = [
+ {'id':'cinco_minutitos','name':'Cinco minutitos más','accuracy':76,'interruptible':False,'frontal':True,'ola':True,'tell':'El lomo entero se hunde un palmo, como quien se tapa con la cobija. El agua, que es la cobija, viene para acá.'},
+ {'id':'vuelta_en_cama','name':'Vuelta en la cama','accuracy':72,'interruptible':False,'frontal':False,'ola':False,'tell':'Una aleta como vela sale del agua, escurre y empieza a caer hacia el otro lado.'},
+ {'id':'bostezo_de_mar','name':'Bostezo de mar','accuracy':74,'interruptible':False,'frontal':False,'ola':True,'tell':'Abre la boca despacio, despacio. Cabría el Nudo de Ama con todo y plaza.'},
+ {'id':'resoplido','name':'Resoplido','accuracy':72,'interruptible':True,'frontal':False,'ola':False,'tell':'Arriba de su cabeza empieza a silbar un chorrito de vapor, como olla que va a hervir.'},
+ {'id':'estiron','name':'Estirón','accuracy':72,'interruptible':False,'frontal':True,'ola':True,'tell':'Las dos aletas se abren hasta donde dan y la cola, allá lejos, se levanta. Se está estirando.'},
+]
+_LEVIATAN_WEAR = ['El lomo ya no se hunde tanto. La cobija le queda corta.', 'Resopla, y te parece que con menos ganas de seguir dormido.', 'Un ojo se abre a medias, te busca, no te encuentra y se cierra.', 'Las cintas de sus barbas se mecen: está moviendo la boca, como quien sueña que desayuna.', 'El ojo se abre otra vez. Ahora sí te ve. Parpadea despacio, que en su tamaño es un atardecer.', 'El Leviatán deja de taparse. Está quieto, con los dos ojos entrecerrados, decidiendo si el día vale la pena.']
+PROFILES['leviatan_ilmar']={'hp':460,'accuracy':68,'damage':24,'reduction':.22,'evasion':5,'level':45,'category':'abrumador','family':'leviatan_ilmar',
+                             'prepared':True,'preparations':_LEVIATAN_PREPARATIONS[:2],'preparations_fase2':_LEVIATAN_PREPARATIONS[2:],'fase2_umbral':.5,
+                             'aviso_fase2':'El lomo sube un poco más. Un párpado del tamaño de una vela se levanta apenas, deja ver una raya dorada y se vuelve a cerrar. Ya no está dormido. Tampoco despierto. Está en lo de «ya voy».',
+                             'prepared_action':_LEVIATAN_PREPARATIONS[0],'escala_jugador':True,'desgaste':_LEVIATAN_WEAR}
+PARTY_HP['leviatan_ilmar']=2.9
+LEGEND_BOSSES=tuple(dict.fromkeys((*LEGEND_BOSSES,'leviatan_ilmar')))
+THREAT_OBSERVATIONS['leviatan_ilmar']='No está enojado: tiene sueño. Avisa cada movimiento. Sus olas se aguantan poniendo la proa o montándolas; un golpe a tiempo corta su resoplido. Despiértalo despacio.'
+PEACEFUL_WITHDRAWALS['leviatan_ilmar']='Remas de regreso al umbral, despacito. El Leviatán se vuelve a acomodar, a medio despertar.'
+CREATURE_PROSE['leviatan_ilmar']={'hit':['{n} se da la vuelta en sueños y la ola te alcanza.', '{n} jala la cobija de agua y te sacude la barca.'],'miss':['{n} ronca, y la ola pasa por debajo de tu barca.', '{n} se acomoda de lado y el agua se va para otro rumbo.']}
+
 
 # Fronda Honda fauna: un paso sobre Ilmar (36) y bajo Cumbres; Marcos nivel 38 gana ~2 de 3 (crítica 12/12).
 # Arrecife de los Pilares (Zona 3, niveles 36-39): un paso sobre el Archipiélago y a la par de Fronda Honda.

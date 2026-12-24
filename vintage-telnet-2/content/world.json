@@ -2680,6 +2680,328 @@
           "max": 1
         }
       ]
+    },
+    "pez_volador_rizo": {
+      "id": "pez_volador_rizo",
+      "name": "Pez volador del Rizo",
+      "region": "ilmar",
+      "description": "Pez plateado de aletas largas como alas de papel. Salta de cresta en cresta con las aletas abiertas y aterriza donde no pensaba, siempre muy orgulloso.",
+      "presagio": "Algo plateado cruza por encima de la vela, muy seguro de sí mismo.",
+      "warning": "El pez volador se acomoda en la cresta de la ola que viene. Espera la ola para lucirse; todavía puedes remar a otro lado.",
+      "habitat": "Salta en las olas del norte del Rizo, sobre todo cuando la ola es grande.",
+      "combat_intro": "El pez volador sale del agua con todo y salpicadero y se queda flotando en el aire un momento, calculando.",
+      "defeat_text": "Sale volando hacia el suroeste, como siempre.",
+      "sound": "Un «fiuuu» y un «plaf» que casi nunca caen donde uno espera.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "illustration": "/client/art/bestiary/pez_volador_rizo-anime-v1.webp",
+      "material": "material_pez_volador_rizo",
+      "loot": [
+        {
+          "item": "material_pez_volador_rizo",
+          "chance": 0.5
+        }
+      ]
+    },
+    "petrel_bailarin": {
+      "id": "petrel_bailarin",
+      "name": "Petrel bailarín",
+      "region": "ilmar",
+      "description": "Pajarito oscuro de patas largas que camina sobre el agua, muy serio. Le gusta bailar alrededor de las barcas hasta marear a quien va adentro.",
+      "presagio": "Pasitos sobre el agua. Hacen un círculo. Tú estás en medio.",
+      "warning": "El petrel empieza a dar vueltas alrededor de tu barca con pasitos chiquitos. Si te vas, se aburre.",
+      "habitat": "Camina sobre el agua de la calma y del Rizo suave, donde la ola es mansa.",
+      "combat_intro": "El petrel bailarín se planta frente a tu proa, levanta una pata y empieza su baile.",
+      "defeat_text": "Una última vueltecita y se va caminando, que es lo raro.",
+      "sound": "Plic, plic, plic: pasitos sobre el agua.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "illustration": "/client/art/bestiary/petrel_bailarin-anime-v1.webp",
+      "material": "material_petrel_bailarin",
+      "loot": [
+        {
+          "item": "material_petrel_bailarin",
+          "chance": 0.5
+        }
+      ]
+    },
+    "medusa_vela": {
+      "id": "medusa_vela",
+      "name": "Medusa vela",
+      "region": "ilmar",
+      "description": "Una velita azul y transparente del tamaño de una mano. Nunca va sola: navega en flotas enteras, todas para el mismo lado.",
+      "presagio": "Una flota entera, chiquita, cambia de rumbo hacia ti.",
+      "warning": "Las velitas se juntan frente a tu proa, muy decididas. Si apartas la barca, siguen su rumbo.",
+      "habitat": "Navegan en el Campo de las medusas vela, el Vado de las boyas y la Corriente de la vuelta.",
+      "combat_intro": "La flota de medusas vela se te amontona en la proa, como gente que quiere subirse a la misma barca.",
+      "defeat_text": "El viento gira y se van todas, muy formales.",
+      "sound": "Un roce de papel de china, muchas veces.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "illustration": "/client/art/bestiary/medusa_vela-anime-v1.webp",
+      "material": "material_medusa_vela",
+      "loot": [
+        {
+          "item": "material_medusa_vela",
+          "chance": 0.5
+        }
+      ]
+    },
+    "pez_tambor": {
+      "id": "pez_tambor",
+      "name": "Pez tambor",
+      "region": "ilmar",
+      "description": "Pez gordo y redondo que hace «bum, bum» con la panza. Suena tan parecido al trueno que uno no sabe a quién oyó.",
+      "presagio": "Un trueno. Abajo de la barca.",
+      "warning": "Algo hace «bum» debajo de tu barca, y no es el cielo. Todavía puedes remar a donde no retumba.",
+      "habitat": "Vive bajo los truenos y el remolino del Rizo, donde nadie distingue su ruido.",
+      "combat_intro": "El pez tambor sube a flor de agua, infla la panza y te mira muy satisfecho de sí mismo.",
+      "defeat_text": "Un último «bum», satisfecho, y a lo hondo.",
+      "sound": "Bum. Bum. ¿O fue el cielo?",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "illustration": "/client/art/bestiary/pez_tambor-anime-v1.webp",
+      "material": "material_pez_tambor",
+      "loot": [
+        {
+          "item": "material_pez_tambor",
+          "chance": 0.5
+        }
+      ]
+    },
+    "anguila_chispa": {
+      "id": "anguila_chispa",
+      "name": "Anguila chispa",
+      "region": "ilmar",
+      "description": "Anguila delgada con chispitas azules en el lomo. Su toque no duele: hace cosquillas y te para el pelo.",
+      "presagio": "El agua zumba como abeja mojada.",
+      "warning": "Una raya de chispitas azules cruza bajo tu barca. Si no la buscas, sigue su camino.",
+      "habitat": "Nada bajo la nube negra y en la cola del Rizo, donde los relámpagos la encienden.",
+      "combat_intro": "La anguila chispa se enrosca junto a tu borda y todas sus chispitas se prenden a la vez.",
+      "defeat_text": "Se apaga de pena y se escurre.",
+      "sound": "Un zumbidito, como de abeja mojada.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "illustration": "/client/art/bestiary/anguila_chispa-anime-v1.webp",
+      "material": "material_anguila_chispa",
+      "loot": [
+        {
+          "item": "material_anguila_chispa",
+          "chance": 0.5
+        }
+      ]
+    },
+    "delfin_bromista": {
+      "id": "delfin_bromista",
+      "name": "Delfín bromista",
+      "region": "ilmar",
+      "description": "Delfín gris de sonrisa permanente que empuja las barcas con la nariz para ver qué cara pones. Para él, todo es un juego.",
+      "presagio": "Un chorrito de agua te da justo en la oreja. Alguien se ríe.",
+      "warning": "El delfín asoma la nariz junto a tu borda y se ríe con clics. Si le sigues el juego, empieza.",
+      "habitat": "Juega en el sur del Rizo y en el Campo de espuma; en el Coro vive con su manada.",
+      "combat_intro": "El delfín bromista empuja tu barca con la nariz, nomás para ver qué haces.",
+      "defeat_text": "Un salto, una voltereta y un chapuzón que te moja igual.",
+      "sound": "Clics, chillidos y algo que, con perdón, es una carcajada.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "illustration": "/client/art/bestiary/delfin_bromista-anime-v1.webp",
+      "material": "material_delfin_bromista",
+      "loot": [
+        {
+          "item": "material_delfin_bromista",
+          "chance": 0.5
+        }
+      ]
+    },
+    "tortuga_boya": {
+      "id": "tortuga_boya",
+      "name": "Tortuga boya, «Doña Ancla»",
+      "region": "ilmar",
+      "description": "Tortuga del tamaño de una balsa que duerme a flor de agua, con una argolla en el caparazón. La Vuelta se amarra a ella desde hace generaciones, y ella lo permite.",
+      "presagio": "La isla más chica del mundo tiene ojos, y los abre de uno en uno.",
+      "warning": "Doña Ancla abre un ojo y te mira sin prisa. Si no la molestas, sigue dormida.",
+      "habitat": "Duerme en el Bajo de la tortuga boya. No es leyenda: es la vecina que nunca se muda.",
+      "combat_intro": "Doña Ancla saca la cabeza, despacio, y resopla. Tu barca sigue amarrada a su argolla y no se mueve.",
+      "defeat_text": "Mete la cabeza al caparazón y vuelve a dormirse, como si nada.",
+      "sound": "Una respiración lenta, con burbujitas al final.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "illustration": "/client/art/bestiary/tortuga_boya-anime-v1.webp",
+      "material": "material_tortuga_boya",
+      "loot": [
+        {
+          "item": "material_tortuga_boya",
+          "chance": 0.5
+        }
+      ]
+    },
+    "pez_vela_relampago": {
+      "id": "pez_vela_relampago",
+      "name": "Pez vela relámpago",
+      "region": "ilmar",
+      "description": "Pez vela con rayas en zigzag, rapidísimo, que corre las olas por deporte. Su vela azul corta el agua como cuchillo de mantequilla.",
+      "presagio": "Una vela azul corta el agua. No es de ninguna barca.",
+      "warning": "El pez vela pasa a tu lado, da la vuelta y se te queda viendo. No ataca si no lo retas.",
+      "habitat": "Corre las olas en fila de Aguas de dos: la Regata.",
+      "combat_intro": "El pez vela relámpago levanta la vela y se acomoda en la línea de salida, como si tú fueras su rival de carreras.",
+      "defeat_text": "Te saluda con la vela y gana la carrera que nadie más corría.",
+      "sound": "Un «fiuuu» que pasa, y cuando volteas ya pasó.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "illustration": "/client/art/bestiary/pez_vela_relampago-anime-v1.webp",
+      "material": "material_pez_vela_relampago",
+      "loot": [
+        {
+          "item": "material_pez_vela_relampago",
+          "chance": 0.5
+        }
+      ],
+      "recuerdo_flag": "ilmar_ojo_recuerdo_pez_vela"
+    },
+    "narval_veleta": {
+      "id": "narval_veleta",
+      "name": "Narval veleta",
+      "region": "ilmar",
+      "description": "Narval pinto cuyo colmillo apunta siempre al centro del Ojo, quiera o no quiera. Le da pena y se disculpa girando.",
+      "presagio": "Algo largo y derecho sale del agua y señala. No a ti: al centro.",
+      "warning": "El narval saca la cabeza y su colmillo señala al centro, muy apenado. No ataca si no lo buscas.",
+      "habitat": "Vive en Aguas de dos: la Veleta, donde las olas vienen de todos lados.",
+      "combat_intro": "El narval veleta se disculpa con un suspiro y gira despacio hacia ti.",
+      "defeat_text": "Se hunde despacio, apuntando.",
+      "sound": "Un suspiro apenado. Luego otro.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "illustration": "/client/art/bestiary/narval_veleta-anime-v1.webp",
+      "material": "material_narval_veleta",
+      "loot": [
+        {
+          "item": "material_narval_veleta",
+          "chance": 0.5
+        }
+      ],
+      "recuerdo_flag": "ilmar_ojo_recuerdo_narval"
+    },
+    "leviatan_ilmar": {
+      "id": "leviatan_ilmar",
+      "name": "Leviatán de Ilmar",
+      "region": "ilmar",
+      "description": "Nadie lo ha visto entero: se ve por partes. Un lomo azul pizarra, ancho como colina, con manchas claras que parecen constelaciones y un jardincito de algas donde viven peces. Dos aletas como velas de barca grande. Barbas larguísimas, verdes, con docenas de cintas azules enredadas. Un ojo dorado y tranquilo del tamaño de una plaza. Y una cola que nadie ha visto al mismo tiempo que la cabeza. No es un dragón ni una serpiente: es el vecino más viejo del mar.",
+      "presagio": "El latido, tan cerca que te lleva el compás del pecho.",
+      "warning": "El agua del centro se abomba como masa de pan. Algo enorme está subiendo, medio dormido. Todavía puedes remar de regreso al umbral y esperar.",
+      "habitat": "Duerme bajo la Pupila, el centro del Ojo de la Marea, y le toca despertar.",
+      "combat_intro": "El lomo sale del agua como una isla que se acuerda de algo. En Ul conociste a uno que no deja que nadie se quede despierto. Este es al revés. Tiro se acomoda el remo y te dice bajito: «Mi tía me despierta así: primero me jala la cobija, luego me hace cosquillas y luego me pone el desayuno enfrente. Vamos en las cosquillas».",
+      "defeat_text": "El Leviatán deja de pelear con el sueño. Abre un ojo, dorado y tranquilo, del tamaño de la plaza. Luego el otro. Te mira. Mira la barca chata. Mira a Tiro, que tenía preparado un discurso y solo alcanza a decir: «Hola». Entonces respira. Toma aire despacio, y la pared de nubes entera se inclina hacia él y se le va metiendo por la nariz, como el humo cuando regresa a la olla. Por primera vez desde que hay rayas en el poste, encima de La Vuelta hay cielo. Completo. Nube, la niña, lo señala con el dedo y no dice nada. Suelta el aire despacio, y sale un viento limpio hacia los cuatro lados. Lejos, muy lejos, el agua vuelve a subir por todos los postes de todas las orillas, sin prisa, hasta la raya de los abuelos. En las barbas trae enredadas docenas de cintas azules. Baja la cabeza hasta tu borda y se queda quieto mientras desatas una. Luego levanta la cola, que nadie había visto nunca al mismo tiempo que la cabeza, y le da al agua dos golpes. Tum-tum. No son para ti. Van río arriba, por los canales, por debajo de los campos, hacia alguien que lleva mucho tiempo esperando oírlos. El Leviatán se queda arriba, despierto, mirando a la gente chica y sus barcas tan bonitas. Buenos días.",
+      "sound": "Tum… … … tum. Y en medio, un hueco que espera.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "victory_name": "el Leviatán de Ilmar",
+      "final_blow": "Tu último toque llega justo a tiempo: el Leviatán deja de taparse con el agua y abre un ojo, despacio. Ya está despertando. {d} de daño.",
+      "illustration": "/client/art/bestiary/leviatan_ilmar-anime-v1.webp",
+      "loot": [
+        {
+          "item": "cinta_del_grande",
+          "chance": 1.0
+        }
+      ],
+      "victory_flags": [
+        "ilmar_leviatan_despierto"
+      ],
+      "legend_rooms": [
+        "ilmar_ojo_vuelta_plaza",
+        "ilmar_nudo_plaza"
+      ],
+      "legend_verb": {
+        "leyenda": [
+          "despertó con calma a",
+          "despertaron con calma a"
+        ],
+        "recompensa": "Despiertas con calma a",
+        "felicitacion": "Despertó con calma a"
+      },
+      "companion_victory": "Sostuviste la barca hasta el final. Hoy los buenos días son de quien vino contigo.",
+      "combat_label": "Despertar con calma al ",
+      "companion_label": "Acompañar a quien lo está despertando",
+      "retreat_label": "Dejarlo dormir y alejarte"
+    },
+    "fanfarria": {
+      "id": "fanfarria",
+      "name": "Fanfarria",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Fanfarria es una humana de Valdren, flaca y alta, con una corneta abollada y un rollo de boletos en la bolsa. La idea de despertar al Grande a puro ruido fue suya. No es mala: nadie le explicó que a nadie se le despierta a sombrerazos.",
+      "warning": "Fanfarria se lleva la corneta a la boca y te mira de reojo. Todavía puedes explicarle con calma lo del sueño del Grande.",
+      "combat_intro": "Fanfarria acepta el reto y deja la corneta en la banca: «Nomás porque estoy ronca».",
+      "defeat_text": "Fanfarria se rinde, resoplando, y se sienta en el tambor. Mira el agua quieta un buen rato. Promete tocar quedito, de buenos días, y nunca más para despertar a nadie.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/fanfarria-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_fanfarria_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Soy Fanfarria, de Valdren. Boletos para ver al Grande, pronto. Bueno, cuando despierte.",
+        "rendirse": "Me rindo. Tocamos quedito. Y los boletos los regalo, para cuando haya algo que ver.",
+        "retirarse": "Está bien, hoy no toco. Me duele la boca de tanto soplar, de todos modos."
+      },
+      "sound": "Fanfarria suena sola: ta-ta-rá, aunque esté ronca.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "loot": [
+        {
+          "item": "perla_marea",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "tambora": {
+      "id": "tambora",
+      "name": "Tambora",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Tambora es una dravak de Brumak, bajita y compacta, con plaquitas de piedra en los brazos y un tambor del tamaño de una mesa. Siente en las placas que abajo algo contesta a destiempo, y no ha sabido decirlo.",
+      "warning": "Tambora levanta los mazos del tambor y te mide con la mirada. Todavía puedes dejarla tocar y seguir tu camino.",
+      "combat_intro": "Tambora deja los mazos cruzados sobre el tambor y se arremanga: esto es a manos limpias.",
+      "defeat_text": "Tambora se rinde y le pone al tambor una cobija encima. Pone la palma en la tabla y se queda quieta, escuchando. Promete tocar quedito y contar lo que siente en las placas.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/tambora-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_tambora_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Soy Tambora, de Brumak. Yo toco el tambor. Lo demás lo siento en las placas.",
+        "rendirse": "Yo lo sentía. Tocábamos nosotras y abajo alguien contestaba un golpe, uno solo, a destiempo. No nos contestaba a nosotras, ¿verdad?",
+        "retirarse": "Ándale, vete. Yo me quedo oyendo, a ver si contesta otra vez."
+      },
+      "sound": "Tambora suena sola: ¡PUM!",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "loot": [
+        {
+          "item": "perla_marea",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "chiflo": {
+      "id": "chiflo",
+      "name": "Chiflo",
+      "region": "ilmar",
+      "combatant_kind": "human",
+      "description": "Chiflo es un vesperi de Velmora, de ojos grandes y sin alas, con tapones de cera en los oídos porque el ruido de sus compañeras le duele. Toca el silbato bajito, a propósito.",
+      "warning": "Chiflo te ve, se quita un tapón y se lo vuelve a poner. Todavía puedes dejarlo ensayar en paz.",
+      "combat_intro": "Chiflo guarda el silbato y acepta el reto con una reverencia corta.",
+      "defeat_text": "Chiflo se rinde, aliviado, y se saca los tapones de cera. Escucha el silencio de la calma como quien oye música. Promete tocar los buenos días, bajito, y nada más.",
+      "seal_reward": 4,
+      "illustration": "/client/art/rivals/chiflo-anime-v1.webp",
+      "victory_flags": [
+        "ilmar_chiflo_promesa"
+      ],
+      "dialogue": {
+        "presentarse": "Soy Chiflo, de Velmora. Toco el silbato. Bajito. Lo más bajito que se pueda.",
+        "rendirse": "Me rindo, y gracias. ¿Oyes eso? Es nada. Hace tres semanas que no oía nada.",
+        "retirarse": "Gracias. Me quedo ensayando aquí, donde no molesto."
+      },
+      "sound": "Chiflo suena solo: fiu, muy bajito.",
+      "source": "Ampliación canónica Mar de Ilmar, zona 5 (2026-12-23)",
+      "loot": [
+        {
+          "item": "perla_marea",
+          "chance": 0.35,
+          "min": 1,
+          "max": 1
+        }
+      ]
     }
   },
   "items": {
@@ -4577,6 +4899,121 @@
       "description": "Salta fuera del agua, siempre hacia el suroeste.",
       "sell_price": 9,
       "source": "Mar de Ilmar, zona 4 (2026-12-23)"
+    },
+    "material_pez_volador_rizo": {
+      "id": "material_pez_volador_rizo",
+      "name": "Aleta de pez volador",
+      "kind": "material",
+      "description": "Una aleta delgada como papel encerado. Si la soplas, zumba.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
+    },
+    "material_petrel_bailarin": {
+      "id": "material_petrel_bailarin",
+      "name": "Pluma de petrel",
+      "kind": "material",
+      "description": "Una pluma oscura y lisa. Si la pones en el agua, camina sola un ratito.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
+    },
+    "material_medusa_vela": {
+      "id": "material_medusa_vela",
+      "name": "Velita de medusa",
+      "kind": "material",
+      "description": "Una velita azul, seca y tiesa. Ya nadie navega en ella, pero sigue apuntando al mismo rumbo.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
+    },
+    "material_pez_tambor": {
+      "id": "material_pez_tambor",
+      "name": "Escama de tambor",
+      "kind": "material",
+      "description": "Una escama redonda y gruesa. Si le das con el dedo, hace «bum» chiquito.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
+    },
+    "material_anguila_chispa": {
+      "id": "material_anguila_chispa",
+      "name": "Chispa de anguila",
+      "kind": "material",
+      "description": "Una pielecita que todavía hace cosquillas. Te para un pelo, nomás uno.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
+    },
+    "material_delfin_bromista": {
+      "id": "material_delfin_bromista",
+      "name": "Silbido de delfín",
+      "kind": "material",
+      "description": "Una conchita que el delfín te dejó en la borda. Si la soplas, suena a risa.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
+    },
+    "material_tortuga_boya": {
+      "id": "material_tortuga_boya",
+      "name": "Percebe de Doña Ancla",
+      "kind": "material",
+      "description": "Un percebe que se soltó del caparazón. Lleva generaciones agarrado y no tiene prisa por soltarse de tu mano.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
+    },
+    "material_pez_vela_relampago": {
+      "id": "material_pez_vela_relampago",
+      "name": "Raya de pez vela",
+      "kind": "material",
+      "description": "Un pedacito de vela azul con una raya en zigzag. Parece que corre aunque esté quieto.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
+    },
+    "material_narval_veleta": {
+      "id": "material_narval_veleta",
+      "name": "Pinta de narval",
+      "kind": "material",
+      "description": "Una escamita pinta que, pongas como la pongas, apunta para el mismo lado.",
+      "sell_price": 9,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
+    },
+    "cinta_del_grande": {
+      "id": "cinta_del_grande",
+      "name": "Cinta del Grande",
+      "kind": "accessory",
+      "slot": "amuleto",
+      "description": "Una cinta azul, descolorida de tanto mar. Estuvo en una barca de la Bahía, se soltó una mañana y viajó hasta las barbas del Leviatán. Él te dejó desatarla. Huele a lluvia tibia.",
+      "price": 0,
+      "activated": true,
+      "bonus": {
+        "esquiva": 1
+      }
+    },
+    "mapa_cinco_zonas": {
+      "id": "mapa_cinco_zonas",
+      "name": "Mapa del Mar de Ilmar",
+      "kind": "quest",
+      "description": "El mapa del Mar de Ilmar, completo y firmado por Oleana. En la orilla, pegada con cera, hay una hoja casi en blanco con unos cuantos puntitos.",
+      "price": 0
+    },
+    "caballa_vuelta": {
+      "id": "caballa_vuelta",
+      "name": "Caballa de la vuelta",
+      "kind": "material",
+      "description": "Caballa rayada y redondita. Está acostumbrada a dar vueltas.",
+      "sell_price": 5,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
+    },
+    "pez_arcoiris_rizo": {
+      "id": "pez_arcoiris_rizo",
+      "name": "Pez arcoíris del Rizo",
+      "kind": "material",
+      "description": "Pez de escamas que cambian de color según de dónde lo mires, como el arco que nunca se quita.",
+      "sell_price": 12,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
+    },
+    "pez_luna_ojo": {
+      "id": "pez_luna_ojo",
+      "name": "Pez luna del Ojo",
+      "kind": "material",
+      "description": "Pez redondo y plateado que flota de lado mirando para arriba. Los niños dicen que busca el cielo.",
+      "sell_price": 12,
+      "source": "Mar de Ilmar, zona 5 (2026-12-23)"
     }
   },
   "quests": {
@@ -5422,6 +5859,43 @@
           "item": "sardina_honda",
           "rarity": "comun",
           "text": "El hilo se va chueco, como todos aquí, y aun así sube una sardina honda."
+        }
+      ]
+    },
+    "ilmar_ojo_vuelta_pesca": {
+      "id": "ilmar_ojo_vuelta_pesca",
+      "fish": [
+        {
+          "item": "pez_arcoiris_rizo",
+          "rarity": "raro",
+          "requires_time": [
+            "amanecer",
+            "atardecer"
+          ],
+          "text": "La rueda pasa junto al arco de los siete colores y algo pica con todos ellos: un pez arcoíris del Rizo. En la cubeta sigue cambiando de color."
+        },
+        {
+          "item": "caballa_vuelta",
+          "rarity": "comun",
+          "text": "Pica, da una vuelta entera a la cubeta y se queda quieta: ya llegó."
+        }
+      ]
+    },
+    "ilmar_ojo_bajo_petreles": {
+      "id": "ilmar_ojo_bajo_petreles",
+      "fish": [
+        {
+          "item": "pez_luna_ojo",
+          "rarity": "raro",
+          "requires_time": [
+            "noche"
+          ],
+          "text": "Sube un pez redondo y plateado, de lado, mirando para arriba. Un pez luna del Ojo. Los niños dicen que busca el cielo."
+        },
+        {
+          "item": "sardina_honda",
+          "rarity": "comun",
+          "text": "Una sardina honda pica tranquila, como si la vuelta la hubiera traído hasta tu anzuelo."
         }
       ]
     }

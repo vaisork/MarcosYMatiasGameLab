@@ -4,7 +4,7 @@
     "ilmar": {
       "id": "ilmar",
       "name": "Archipiélago de las Mareas",
-      "identity": "Mar abierto al sur de Narevia: canales, pueblos flotantes, bajos y una media luna de islas luminosas.",
+      "identity": "Mar abierto al sur de Narevia: canales, pueblos flotantes, bajos, una media luna de islas luminosas, los Pilares, la ciudad dormida de Ul y el Ojo de la Marea.",
       "settlement": "ilmar_nudo_plaza",
       "species": [
         "marevyn",
@@ -17,7 +17,7 @@
         "lluvia": "La lluvia dibuja anillos pequeños en el agua y moja las cuerdas.",
         "viento": "El viento llena las velas y empuja nubes claras sobre la bahía."
       },
-      "source": "Ampliación canónica Mar de Ilmar, zonas 1, 2, 3 y 4 (2026-12-23)",
+      "source": "Ampliación canónica Mar de Ilmar, zonas 1, 2, 3, 4 y 5 (2026-12-23)",
       "home": {
         "name": "Rincón del Nudo",
         "introduction": "Una cubierta seca entre barcas-casa, con una manta doblada y una lámpara protegida.",
@@ -129,6 +129,35 @@
             "Buscas con el farol pegado al piso. Todo está en su lugar, que en Ul es lo normal.",
             "Nada suelto. Aquí hasta el polvo parece acomodado.",
             "No encuentras nada, pero te quedas con la sensación de que alguien ya barrió."
+          ]
+        },
+        "ilmar_ojo": {
+          "finds": [
+            {
+              "item": "cinta_azul_ilmar",
+              "weight": 4,
+              "text": "Una cinta azul da vueltas despacio junto a la borda. Es del mismo trenzado que las de la Bahía."
+            },
+            {
+              "item": "perla_marea",
+              "weight": 3,
+              "text": "La lluvia lavó un corcho viejo y en su hueco quedó una perlita."
+            },
+            {
+              "item": "material_medusa_vela",
+              "weight": 2,
+              "text": "Una velita azul, seca y tiesa, se quedó pegada a la cuerda del ancla. Ya nadie navega en ella."
+            }
+          ],
+          "traces": [
+            "Una raya de espuma dibuja en el agua media vuelta exacta.",
+            "Un corcho pintado por un niño pasa flotando. Dice algo, pero la lluvia ya lo borró.",
+            "El agua se hunde un dedo y vuelve a subir, como si alguien respirara debajo."
+          ],
+          "empty": [
+            "Buscas entre las cuerdas mojadas. Nada: la vuelta se lo llevó a pasear y luego lo trae.",
+            "Solo lluvia, y esa no se guarda.",
+            "No hay nada suelto. Aquí todo lo que flota ya tiene a dónde ir."
           ]
         }
       }
@@ -437,7 +466,18 @@
           "journal": "Tiro ya sabe que algo late hacia el suroeste. Va a necesitar muchas tablas."
         }
       ],
-      "wildlife_pool": []
+      "wildlife_pool": [],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_tiro_sabe_latido"
+          ],
+          "overrides": {
+            "description": "Cascos de barcas largas descansan sobre soportes de madera, con las costillas al aire, y el suelo sigue tapizado de virutas rizadas. Donde estaba el casco de Tiro solo quedan los soportes vacíos y una tabla clavada con letra grande y chueca: «Me fui a ver. Vuelvo con cuento».",
+            "brief": "El astillero, con un hueco donde estaba el casco de Tiro."
+          }
+        }
+      ]
     },
     "ilmar_nudo_pasarela": {
       "id": "ilmar_nudo_pasarela",
@@ -809,6 +849,25 @@
             "ilmar_oleana_punto_ul"
           ],
           "journal": "Oleana borró otra línea de puntos de su mapa y dibujó una escalerita: Ul ya tiene trazo firme."
+        },
+        {
+          "id": "ilmar_ojo_oleana_final",
+          "label": "Llevarle a Oleana la tormenta",
+          "text": "Llegas todavía escurriendo lluvia tibia. Oleana se ríe: «Con todo y tormenta, dije, y me la trajiste puesta». Borra la última línea de puntos y dibuja un ojo con el párpado abierto. Mira su mapa: cinco zonas, cinco líneas firmes. Luego lo voltea hacia el sur, y hacia el este, y hacia el oeste, y frunce la boca. «Se me acabó el papel.» Saca una hoja en blanco, la pega en la orilla con cera, y empieza a poner puntitos.",
+          "requires_flags": [
+            "ilmar_leviatan_despierto",
+            "ilmar_oleana_punto_ul"
+          ],
+          "forbids_flags": [
+            "ilmar_oleana_mapa_completo"
+          ],
+          "set_flags": [
+            "ilmar_oleana_mapa_completo"
+          ],
+          "give_items": {
+            "mapa_cinco_zonas": 1
+          },
+          "journal": "Oleana terminó su mapa de cinco zonas y pegó una hoja nueva en la orilla, con puntitos."
         }
       ],
       "wildlife_pool": []
@@ -961,7 +1020,19 @@
           "journal": "Las marcas nuevas del poste están más bajas que nunca."
         }
       ],
-      "wildlife_pool": []
+      "wildlife_pool": [],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "examine": {
+              "rayas": "El agua tapa las rayas nuevas, las bajitas. Llega otra vez a la raya gruesa de arriba, la de Avel."
+            }
+          }
+        }
+      ]
     },
     "ilmar_sargazo_borde": {
       "id": "ilmar_sargazo_borde",
@@ -4020,12 +4091,14 @@
       "exits": {
         "oeste": "ilmar_arch_errante_guarida",
         "este": "ilmar_arch_borde_arrecife",
-        "norte": "ilmar_arch_bajo_restos"
+        "norte": "ilmar_arch_bajo_restos",
+        "sur": "ilmar_ojo_corriente_norte"
       },
       "look": {
         "oeste": "Hacia el oeste el casco se ensancha alrededor de una abertura.",
         "este": "Hacia el este el oleaje dibuja una frontera blanca.",
-        "norte": "Hacia el norte flotan astillas junto a una quilla vieja."
+        "norte": "Hacia el norte flotan astillas junto a una quilla vieja.",
+        "sur": "Hacia el sur se ve, muy lejos, un anillo de nubes que da vueltas sin moverse de su lugar."
       },
       "arrivals": {},
       "npcs": [],
@@ -4034,7 +4107,14 @@
       "search": null,
       "safe": false,
       "brief": "Sobre la popa se abre una vista lejana de los pilares.",
-      "exit_requirements": {},
+      "exit_requirements": {
+        "sur": {
+          "requires_flags": [
+            "ilmar_zona5_abierta"
+          ],
+          "text": "Al sur, lejos, un anillo de nubes da vueltas sin moverse de su lugar. Desde aquí no hay quien te lleve: primero se entra por la Boya del Ojo, con barca y con guía."
+        }
+      },
       "one_way_exits": []
     },
     "ilmar_arch_borde_arrecife": {
@@ -7786,7 +7866,33 @@
       },
       "combat_context": {
         "dark": true
-      }
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "forbids_flags": [
+            "dragon_vencido"
+          ],
+          "overrides": {
+            "listen": {
+              "text": "tum… tum. Parejo, sin el hueco largo de antes. El Guardián pierde el compás un momento, de la sorpresa. Luego lo agarra otra vez, y te parece que tararea más contento."
+            }
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto",
+            "dragon_vencido"
+          ],
+          "overrides": {
+            "listen": {
+              "text": "tum-tum… tum-tum. Ahora son dos. El Guardián pierde el compás un momento, de la sorpresa. Luego lo agarra otra vez, y te parece que tararea más contento."
+            }
+          }
+        }
+      ]
     },
     "ilmar_ul_escalera_honda": {
       "id": "ilmar_ul_escalera_honda",
@@ -8717,26 +8823,71 @@
       },
       "exits": {
         "este": "ilmar_ul_farolar_vigia",
-        "norte": "ilmar_ul_farolar_cocina"
+        "norte": "ilmar_ul_farolar_cocina",
+        "sur": "ilmar_ojo_puerta_nubes"
       },
       "look": {
         "este": "Hacia el este alguien vigila sentado en la última balsa.",
-        "norte": "Hacia el norte sube el humo delgado de un fogón."
+        "norte": "Hacia el norte sube el humo delgado de un fogón.",
+        "sur": "Hacia el sur el mar da la vuelta despacio y, lejos, un anillo de nubes no se quita nunca."
       },
       "arrivals": {},
-      "npcs": [],
+      "npcs": [
+        "tiro_capitan"
+      ],
       "signals": [],
       "actions": [
         {
           "id": "ilmar_ul_intentar_ojo",
           "label": "Intentar pasar la boya",
-          "text": "Remas tres brazadas más allá de la boya y la balsa se pone de lado sola, muy educada, y te regresa. Más allá el mar da la vuelta despacio alrededor de un ojo de agua quieta, y encima la tormenta no se quita nunca. Una balsa no pasa: hace falta una barca que aguante tormenta y saber qué es lo que late allá abajo."
+          "text": "Remas tres brazadas más allá de la boya y la balsa se pone de lado sola, muy educada, y te regresa. Más allá el mar da la vuelta despacio alrededor de un ojo de agua quieta, y encima la tormenta no se quita nunca. Una balsa no pasa: hace falta una barca que aguante tormenta y saber qué es lo que late allá abajo.",
+          "forbids_flags": [
+            "ilmar_zona5_abierta"
+          ]
+        },
+        {
+          "id": "ilmar_ojo_ver_barca",
+          "label": "Ver la barca de Tiro",
+          "text": "Tiro le da una palmada al casco: «No me salió larga. Me salió ancha. Pero aguanta: la probé contra la ola del Rompeolas y contra mi tía, que es peor. Las tablas son de todos lados: unas del Nudo, unas de los Errantes, unas de la Isla, dos de los Pilares y una, la más negra, me la mandaron del Farolar. La vela tiene tantos parches que ya no sé cuál era la vela». Y entonces dice el nombre que guardaba desde el astillero, porque ya flota: «Se llama La Ya Merito. Porque cada tabla que pegaba estaba una tabla más cerca. Y ya merito».",
+          "requires_flags": [
+            "ilmar_tiro_sabe_latido"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_barca_lista"
+          ],
+          "set_flags": [
+            "ilmar_ojo_barca_lista"
+          ],
+          "journal": "Tiro llegó a la Boya del Ojo con su barca: se llama La Ya Merito. Aguanta tormenta."
+        },
+        {
+          "id": "ilmar_ojo_zarpar",
+          "label": "Zarpar con Tiro hacia el Ojo",
+          "text": "La Ya Merito se pone de lado a las nubes y se deja agarrar por la vuelta. La lluvia empieza de golpe, tibia, como regadera. Tiro grita de pura felicidad y luego pide perdón por gritar. Al sur de la boya, el Ojo de la Marea te deja pasar.",
+          "requires_flags": [
+            "ilmar_ojo_barca_lista",
+            "ilmar_ojo_regla_vuelta"
+          ],
+          "forbids_flags": [
+            "ilmar_zona5_abierta"
+          ],
+          "set_flags": [
+            "ilmar_zona5_abierta"
+          ],
+          "journal": "Zarpaste con Tiro en La Ya Merito hacia el Ojo de la Marea, de lado y para el mismo lado que giran las nubes."
         }
       ],
       "search": null,
       "safe": false,
       "brief": "Una boya blanca donde se acaba el mapa.",
-      "exit_requirements": {},
+      "exit_requirements": {
+        "sur": {
+          "requires_flags": [
+            "ilmar_zona5_abierta"
+          ],
+          "text": "Más allá de la boya el mar da la vuelta despacio y la tormenta no se quita nunca. Una balsa no pasa: hace falta una barca que aguante tormenta y saber qué es lo que late allá abajo."
+        }
+      },
       "one_way_exits": [],
       "listen": {
         "text": "El agua, que aquí no va y viene: da la vuelta."
@@ -8782,7 +8933,63 @@
         "calma"
       ],
       "signals": [],
-      "actions": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_pregunta_regla",
+          "label": "Preguntarle a Calma por dónde se entra al Ojo",
+          "text": "Calma no quita los ojos de las nubes: «Yo te digo por dónde no. Esa tormenta da vueltas, despacio, siempre para el mismo lado. ¿Cómo se le entra?»",
+          "requires_flags": [
+            "ilmar_tiro_sabe_latido"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_pregunta_regla",
+            "ilmar_ojo_regla_vuelta"
+          ],
+          "set_flags": [
+            "ilmar_ojo_pregunta_regla"
+          ]
+        },
+        {
+          "id": "ilmar_ojo_regla_de_frente",
+          "label": "Calma: «De frente y remando duro, para acabar pronto»",
+          "text": "Calma se ríe sin dejar de mirar. «Llevo toda la vida esperando a que se quite: no se quita. Y de frente te regresa, muy educada, a donde empezaste. Otra vez: ¿cómo se le entra?»",
+          "forbids_flags": [
+            "ilmar_ojo_regla_vuelta"
+          ],
+          "requires_flags": [
+            "ilmar_tiro_sabe_latido",
+            "ilmar_ojo_pregunta_regla"
+          ]
+        },
+        {
+          "id": "ilmar_ojo_regla_a_favor",
+          "label": "Calma: «De lado, para el mismo lado que ella gira»",
+          "text": "«Eso. No se le entra peleando. Se le entra acompañando. Lo dijo el primero que salió de los canales, y sigue sirviendo.» Calma vuelve a mirar las nubes, contenta.",
+          "forbids_flags": [
+            "ilmar_ojo_regla_vuelta"
+          ],
+          "set_flags": [
+            "ilmar_ojo_regla_vuelta"
+          ],
+          "journal": "Calma te enseñó la regla de la vuelta: a la tormenta del Ojo se le entra de lado, para el mismo lado que gira. No se le entra peleando.",
+          "requires_flags": [
+            "ilmar_tiro_sabe_latido",
+            "ilmar_ojo_pregunta_regla"
+          ]
+        },
+        {
+          "id": "ilmar_ojo_regla_esperar",
+          "label": "Calma: «Espero a que se quite»",
+          "text": "Calma se ríe sin dejar de mirar. «Llevo toda la vida esperando a que se quite: no se quita. Y de frente te regresa, muy educada, a donde empezaste. Otra vez: ¿cómo se le entra?»",
+          "forbids_flags": [
+            "ilmar_ojo_regla_vuelta"
+          ],
+          "requires_flags": [
+            "ilmar_tiro_sabe_latido",
+            "ilmar_ojo_pregunta_regla"
+          ]
+        }
+      ],
       "search": null,
       "safe": true,
       "brief": "La última balsa, de cara a un anillo de nubes lejano.",
@@ -9192,6 +9399,2811 @@
       "combat_context": {
         "dark": true
       }
+    },
+    "ilmar_ojo_faro_sin_luz": {
+      "id": "ilmar_ojo_faro_sin_luz",
+      "name": "Peñón del faro sin luz",
+      "region": "ilmar",
+      "kind": "landmark",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Una roca grande en la esquina del Ojo, y encima una torre chaparra de piedra y madera que nunca ha tenido fuego. No le hace falta: aquí alumbran los relámpagos del Rizo. La torre tiene una escalerita de palos, una banca arriba para quien cuenta, y en la roca, a la altura de la mano, hay marcas talladas muy viejas y un ojo en espiral.",
+      "dawn": "Vigía Claro sube la escalerita bostezando y se sienta a esperar el primer relámpago.",
+      "day": "Claro cuenta en voz alta y los niños que vienen de visita cuentan con él, a gritos.",
+      "dusk": "Los relámpagos se ven más gordos contra el cielo que oscurece, y Claro sonríe con cada uno.",
+      "night": "Cada relámpago prende la torre entera un instante, y Claro grita «¡ya!» justo antes del trueno.",
+      "rain": "Una llovizna se mete hasta la banca de arriba y Claro se pone su sombrero de lona.",
+      "clear": "Arriba se ve un círculo de cielo, y Claro dice que así no tiene chiste.",
+      "return": "Claro te saluda sin dejar de contar. Ni un número se le cae.",
+      "examine": {
+        "torre": "Piedra abajo, madera arriba, y un techito de lona. Nunca le han puesto lumbre: arriba solo hay una banca y un clavo para colgar el sombrero.",
+        "marcas talladas": "Rayas cortas y largas, una argolla y una tortuga dibujada con cuatro palitos. Las tallaron los primeros de la flotilla, con paciencia, hace mucho.",
+        "ojo en espiral": "Un ojo tallado en espiral, como caracol, junto a las otras marcas. Debajo tiene un letrero raspado: «Aquí lo dejamos dormir»."
+      },
+      "exits": {
+        "este": "ilmar_ojo_playa_llegan",
+        "sur": "ilmar_ojo_bajo_tortuga"
+      },
+      "look": {
+        "este": "Hacia el este hay arena con tablas y corchos tirados.",
+        "sur": "Hacia el sur la roca cae derecho al agua."
+      },
+      "arrivals": {},
+      "npcs": [
+        "claro"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_leer_faro",
+          "label": "Leer las marcas del faro",
+          "text": "Rayas, una argolla, una tortuga dibujada con cuatro palitos. Así apunta tu gente las cargas: «bajar por la cuerda, amarrar a la que no se mueve». Detrás de la torre hay una cuerda vieja con nudos, y abajo, la que no se mueve abre un ojo.",
+          "requires_species": [
+            "humano"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_signos_faro"
+          ],
+          "set_flags": [
+            "ilmar_ojo_signos_faro"
+          ],
+          "journal": "Leíste las marcas de los primeros marinos en el Peñón del faro sin luz: una cuerda con nudos baja hasta Doña Ancla."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "La torre sin fuego del Vigía Claro, sobre su roca.",
+      "exit_requirements": {
+        "sur": {
+          "requires_flags": [
+            "ilmar_ojo_signos_faro"
+          ],
+          "text": "El peñón cae derecho al agua. En la roca hay marcas.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Claro, contando: «…cuatro, cinco, ¡ya!». Y el trueno, puntual."
+      }
+    },
+    "ilmar_ojo_playa_llegan": {
+      "id": "ilmar_ojo_playa_llegan",
+      "name": "Playa de lo que llega",
+      "region": "ilmar",
+      "kind": "landmark",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Un banco de arena donde la vuelta deja lo que sí pesa. Hay tablas de barcas que nadie conoce, corchos de todos tamaños, un remo sin dueño clavado de punta como si esperara turno, y entre todo eso unas placas de pizarra oscuras, amarradas juntas con cuerda de tres hilos. La arena guarda una raya mojada donde la corriente toca y se va.",
+      "dawn": "La corriente trae una tabla nueva y la acomoda junto a las otras, como quien deja el periódico.",
+      "day": "Un niño de La Vuelta junta corchos en una cubeta y los separa por tamaños.",
+      "dusk": "Las pizarras se oscurecen todavía más y las rayas que tienen se ven mejor.",
+      "night": "La arena clarea un poco en lo oscuro y las tablas parecen costillas de una barca dormida.",
+      "rain": "La llovizna que se cuela del Rizo hace brillar las pizarras como recién lavadas.",
+      "clear": "Un círculo de cielo se abre arriba y la arena se ve casi blanca.",
+      "return": "Todo sigue tirado donde estaba, más o menos. La vuelta acomoda a su gusto.",
+      "examine": {
+        "tablas": "Tablas de muchas barcas: una pintada de verde, otra con un nudo en forma de corazón, otra con un número borrado. Ninguna dice de dónde vino.",
+        "remo huérfano": "Un remo bueno, con la pala gastada de un solo lado. Quien lo usaba remaba siempre con la misma mano. Nadie ha venido por él.",
+        "pizarras": "Nueve placas de pizarra delgadas, del tamaño de una mano abierta, atadas una con otra con un cordel trenzado de tres. Tienen letras raspadas con algo fino, renglón tras renglón, y algunos renglones vacíos. Se pueden leer, despacio, una por una."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_faro_sin_luz",
+        "este": "ilmar_ojo_rizo_granizo",
+        "sur": "ilmar_ojo_corriente_giro"
+      },
+      "look": {
+        "oeste": "Hacia el oeste se ve una torre chaparra encima de una roca.",
+        "este": "Hacia el este cae lluvia helada, en bolitas.",
+        "sur": "Hacia el sur el agua da vueltas como río redondo."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_leer_recado_1",
+          "label": "Leer el recado de las pizarras",
+          "text": "Desatas la cuerda de tres hilos con cuidado y acomodas las nueve placas en la arena, en orden. La letra está raspada hondo.",
+          "requires_flags": [
+            "dragon_vencido"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_recado_dragon"
+          ],
+          "set_flags": [
+            "ilmar_ojo_recado_dragon"
+          ],
+          "journal": "Recado del Dragón de las Aguas Antiguas para el que duerme en el Ojo\n\n*(Nota de la escriba, raspada chiquito en la orilla de la primera placa.)* Yo no compongo: yo raspo. Lo que sigue lo dijo el Dragón de las Aguas Antiguas en su bóveda, despacio, con descansos largos. Donde él descansó dejé un renglón vacío. Amarramos las placas con cuerda de tres hilos y las echamos al agua que baja, como él pidió. Las cartas de la gente a veces no se mandan. Esta se mandó; lo que no sé es cuánto tarde.\n\nPara el que duerme en el ojo del agua larga. Y para quien encuentre esto antes que él, que será lo más seguro, porque él no sabe leer.\n\nTe voy a contar tu propia historia, viejo amigo, porque siempre se te olvida.\n\nYo era joven y no sabía estarme quieto. En mi clan guardamos las aguas, y un día pregunté a dónde iban. Me dijeron: «Bajan». Pregunté: «¿Y luego?». Me dijeron: «Siguen bajando». Así que seguí un río para ver dónde se acababa. Volé muchos días. El río se hizo canal, el canal se hizo orilla, y la orilla se acabó. Del otro lado no había más que agua. Me pareció una exageración.\n\nEn medio de toda esa agua había un remolino de nubes, y debajo del remolino estabas tú.\n\nNo te vi entero. Nadie te ha visto entero; yo creo que ni tú. Vi un lomo. Creí que era una isla y me paré encima a descansar las alas. Los marinos tienen un cuento de una isla que camina; la mía resopló. Me mojaste hasta el último colmillo, y fue la primera vez en mi vida que alguien me ganó en tamaño. No me gustó. Luego sí.\n\nTe pregunté quién eras. No contestaste, porque tú no hablas: tú lates. Un golpe, lento, que se siente en el agua antes que en el oído. Tardé una estación entera en entender que ese golpe quería decir «aquí estoy». Yo te contesté con la cola en el agua: otro golpe. «Aquí estoy también.» Y así nos quedamos platicando hasta que se hizo de noche: tum, tú; tum, yo. No es una plática muy variada. Es la mejor que he tenido.\n\nCon los inviernos aprendí tus costumbres, que son dos. La primera: duermes. Duermes más que una montaña. La segunda: cada muchísimos inviernos tienes que subir a respirar, igual que la gente de las barcas, igual que las tortugas. Y cuando tú tomas aire, el mar entero se inclina hacia ti, como la sopa cuando alguien ladea el plato.\n\nLa primera vez que te vi hacerlo, las orillas se quedaron secas y la gente chica de las orillas se llevó un susto que todavía cuentan. No lo hiciste por malo. Tú no sabes de qué tamaño eres.\n\nPor eso hicimos el trato. ¿Te acuerdas? No, claro que no. Te lo repito.\n\nEl trato es este: tú no subes solo. Cuando sientas que te toca, me esperas. Yo aviso primero a los de las orillas, para que amarren sus barcas con nudo flojo y suban sus cosas. Y luego te toco: dos golpes juntos. Tum-tum. Uno es el tuyo y otro es el mío, pegaditos, para que sepas que soy yo y no un trueno cualquiera. Entonces subes despacio, respiras despacio, y a nadie se le voltea la sopa.\n\nLo cumpliste siempre. Eres olvidadizo para todo menos para eso.\n\n\n\nLuego me tocó bajar a mí. No te cuento a dónde ni por qué: es largo, es cosa de mi clan y de la piedra, y a ti las cosas de la piedra te dan sueño. Te digo nada más que acá hay un agua que cuidar, que alguien tenía que sentarse junto a ella, y que yo era el más grande. Tú entiendes de quedarse en un lugar.\n\nDesde aquí no puedo ir a verte. Pero descubrí que la piedra y el agua llevan los golpes más lejos que el aire. Cuando descanso, te oigo: tum. Y cuando te toca, te contesto desde mi bóveda, y mi golpe baja con el agua, por los ríos, por los canales, hasta ti. Llega tarde y llega quedito, pero llega. Así llevamos tres veces cien inviernos: tú allá, yo acá, y el trato entero.\n\n\n\nAhora viene lo que me cuesta decir, y por eso mandé llamar a la escriba, para que no se me quede adentro.\n\nMe cansé. Estuve cansado mucho tiempo, más de lo que un dragón debe. El agua que cuido dejó de correr hacia los pueblos, y con el agua se detuvo mi golpe. Yo te oía. Tum… y luego tu silencio, esperándome. Tum… y tu silencio. Quise contestar y no pude. No hay cosa más pesada que oír a un amigo tocar la puerta y no alcanzar a abrirle.\n\nHace poco bajó hasta mí alguien del camino. De gente chica, pero de mirada grande. No vino a apagarme. Me midió, lo medí, y cuando terminamos yo pesaba menos. Me hice a un lado y el agua volvió a correr. Ya descanso. Ya respiro parejo.\n\nPero mi golpe todavía es flojo, y el camino es largo, y tú llevas mucho esperando a medio despertar, que es la peor manera de dormir. Sé que estarás jalando el mar sin darte cuenta, como quien jala la cobija. Sé que las barcas de los chicos han de amanecer mirándote.\n\nAsí que esto es lo que pido, y que lo raspen hondo.\n\nA quien encuentre estas placas: toca tú. No hace falta ser grande. Espera su golpe, y en el hueco que deja, pon el tuyo. Con lo que tengas: una mano en el agua, un remo en el casco, una campana. Sin prisa y sin gritos; a él los gritos no lo despiertan, lo confunden. Dos golpes juntos, el suyo y el tuyo. Él va a creer que soy yo. No lo saques del error hasta que esté bien despierto, que recién levantado es de pocas pulgas.\n\nY cuando abra el ojo, dile de mi parte tres cosas. Que estoy bien. Que el agua volvió a correr. Y que no se me ha olvidado el trato, aunque a él sí.\n\nA ti, viejo amigo: sube despacio. Respira despacio. Fíjate en los chicos antes de darte la vuelta, que ahora hay más que antes y hacen barcas muy bonitas.\n\nCuando ya estés arriba, dale al agua dos golpes con la cola. Yo los voy a oír. Tardarán en llegar, pero aquí ya no tengo prisa.\n\nTum-tum.\n\n*(Nota de la escriba, al pie de la última placa.)* Cuando acabó de hablar cerró los ojos. Creí que dormía. Luego dio dos golpecitos en la piedra con una garra, muy quedo, y sonrió como sonríen ellos, que es casi nada. Lo raspo porque también es parte del recado."
+        },
+        {
+          "id": "ilmar_ojo_leer_recado_2",
+          "label": "Leer el recado de las pizarras",
+          "text": "Desatas la cuerda de tres hilos con cuidado y acomodas las nueve placas en la arena, en orden. La letra está raspada hondo.",
+          "forbids_flags": [
+            "dragon_vencido",
+            "ilmar_ojo_recado_dragon"
+          ],
+          "set_flags": [
+            "ilmar_ojo_recado_dragon"
+          ],
+          "journal": "Recado del Dragón de las Aguas Antiguas para el que duerme en el Ojo\n\n*(Nota de la escriba, raspada chiquito en la orilla de la primera placa.)* Yo no compongo: yo raspo. Lo que sigue lo dijo el Dragón de las Aguas Antiguas en su bóveda, despacio, con descansos largos. Donde él descansó dejé un renglón vacío. Amarramos las placas con cuerda de tres hilos y las echamos al agua que baja, como él pidió. Las cartas de la gente a veces no se mandan. Esta se mandó; lo que no sé es cuánto tarde.\n\nPara el que duerme en el ojo del agua larga. Y para quien encuentre esto antes que él, que será lo más seguro, porque él no sabe leer.\n\nTe voy a contar tu propia historia, viejo amigo, porque siempre se te olvida.\n\nYo era joven y no sabía estarme quieto. En mi clan guardamos las aguas, y un día pregunté a dónde iban. Me dijeron: «Bajan». Pregunté: «¿Y luego?». Me dijeron: «Siguen bajando». Así que seguí un río para ver dónde se acababa. Volé muchos días. El río se hizo canal, el canal se hizo orilla, y la orilla se acabó. Del otro lado no había más que agua. Me pareció una exageración.\n\nEn medio de toda esa agua había un remolino de nubes, y debajo del remolino estabas tú.\n\nNo te vi entero. Nadie te ha visto entero; yo creo que ni tú. Vi un lomo. Creí que era una isla y me paré encima a descansar las alas. Los marinos tienen un cuento de una isla que camina; la mía resopló. Me mojaste hasta el último colmillo, y fue la primera vez en mi vida que alguien me ganó en tamaño. No me gustó. Luego sí.\n\nTe pregunté quién eras. No contestaste, porque tú no hablas: tú lates. Un golpe, lento, que se siente en el agua antes que en el oído. Tardé una estación entera en entender que ese golpe quería decir «aquí estoy». Yo te contesté con la cola en el agua: otro golpe. «Aquí estoy también.» Y así nos quedamos platicando hasta que se hizo de noche: tum, tú; tum, yo. No es una plática muy variada. Es la mejor que he tenido.\n\nCon los inviernos aprendí tus costumbres, que son dos. La primera: duermes. Duermes más que una montaña. La segunda: cada muchísimos inviernos tienes que subir a respirar, igual que la gente de las barcas, igual que las tortugas. Y cuando tú tomas aire, el mar entero se inclina hacia ti, como la sopa cuando alguien ladea el plato.\n\nLa primera vez que te vi hacerlo, las orillas se quedaron secas y la gente chica de las orillas se llevó un susto que todavía cuentan. No lo hiciste por malo. Tú no sabes de qué tamaño eres.\n\nPor eso hicimos el trato. ¿Te acuerdas? No, claro que no. Te lo repito.\n\nEl trato es este: tú no subes solo. Cuando sientas que te toca, me esperas. Yo aviso primero a los de las orillas, para que amarren sus barcas con nudo flojo y suban sus cosas. Y luego te toco: dos golpes juntos. Tum-tum. Uno es el tuyo y otro es el mío, pegaditos, para que sepas que soy yo y no un trueno cualquiera. Entonces subes despacio, respiras despacio, y a nadie se le voltea la sopa.\n\nLo cumpliste siempre. Eres olvidadizo para todo menos para eso.\n\n\n\nLuego me tocó bajar a mí. No te cuento a dónde ni por qué: es largo, es cosa de mi clan y de la piedra, y a ti las cosas de la piedra te dan sueño. Te digo nada más que acá hay un agua que cuidar, que alguien tenía que sentarse junto a ella, y que yo era el más grande. Tú entiendes de quedarse en un lugar.\n\nDesde aquí no puedo ir a verte. Pero descubrí que la piedra y el agua llevan los golpes más lejos que el aire. Cuando descanso, te oigo: tum. Y cuando te toca, te contesto desde mi bóveda, y mi golpe baja con el agua, por los ríos, por los canales, hasta ti. Llega tarde y llega quedito, pero llega. Así llevamos tres veces cien inviernos: tú allá, yo acá, y el trato entero.\n\n\n\nAhora viene lo que me cuesta decir, y por eso mandé llamar a la escriba, para que no se me quede adentro.\n\nEstoy cansado. Llevo cansado mucho tiempo, más de lo que un dragón debe. El agua que cuido ya no corre como antes, y con el agua se detuvo mi golpe. Yo te oigo. Tum… y luego tu silencio, esperándome. Tum… y tu silencio. Quiero contestar y no me sale. No hay cosa más pesada que oír a un amigo tocar la puerta y no alcanzar a abrirle.\n\nNo sé cuándo voy a poder. Puede que pronto; puede que no. Y tú llevas mucho esperando a medio despertar, que es la peor manera de dormir. Sé que estarás jalando el mar sin darte cuenta, como quien jala la cobija. Sé que las barcas de los chicos han de amanecer mirándote.\n\nNo quiero que esperes por mi culpa.\n\nAsí que esto es lo que pido, y que lo raspen hondo.\n\nA quien encuentre estas placas: toca tú. No hace falta ser grande. Espera su golpe, y en el hueco que deja, pon el tuyo. Con lo que tengas: una mano en el agua, un remo en el casco, una campana. Sin prisa y sin gritos; a él los gritos no lo despiertan, lo confunden. Dos golpes juntos, el suyo y el tuyo. Él va a creer que soy yo. No lo saques del error hasta que esté bien despierto, que recién levantado es de pocas pulgas.\n\nY cuando abra el ojo, dile de mi parte tres cosas. Que sigo en mi lugar. Que no se me ha olvidado el trato, aunque a él sí. Y que en cuanto pueda, le contesto.\n\nA ti, viejo amigo: sube despacio. Respira despacio. Fíjate en los chicos antes de darte la vuelta, que ahora hay más que antes y hacen barcas muy bonitas.\n\nCuando ya estés arriba, dale al agua dos golpes con la cola. Yo los voy a oír. Tardarán en llegar, pero aquí ya no tengo prisa.\n\nTum-tum.\n\n*(Nota de la escriba, al pie de la última placa.)* Cuando acabó de hablar cerró los ojos. Creí que dormía. Luego dio dos golpecitos en la piedra con una garra, muy quedo, y sonrió como sonríen ellos, que es casi nada. Lo raspo porque también es parte del recado."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Tablas, corchos y pizarras que trajo la corriente.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "La vuelta, que llega, deja algo en la arena y sigue su camino."
+      }
+    },
+    "ilmar_ojo_rizo_granizo": {
+      "id": "ilmar_ojo_rizo_granizo",
+      "name": "Chubasco frío",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "En este rincón del Rizo la lluvia cambia de humor y cae helada, a ratos en bolitas blancas que rebotan sobre la cubierta y ruedan hasta los rincones. Los remos se ponen tiesos y a todos les dan ganas de abrazarse a sí mismos. Casi todas las barcas dan media vuelta aquí, castañeteando.",
+      "dawn": "Al amanecer las bolitas de hielo brillan plateadas un momento y luego se ponen blancas.",
+      "day": "De día el chubasco es blanco como harina, y los relámpagos lo hacen centellear.",
+      "dusk": "Al atardecer el hielo se ve color miel antes de derretirse en la cubierta.",
+      "night": "De noche cada relámpago enseña millones de bolitas quietas en el aire, como estrellas que se cayeron.",
+      "rain": "Afuera la lluvia es de la buena, tibia. Aquí el chubasco sigue haciéndose el frío.",
+      "clear": "Fuera del Rizo hay cielo limpio, dicen. Este rincón no se enteró y sigue tirando hielo.",
+      "return": "Te vuelven a rebotar las bolitas en la cabeza, como bienvenida.",
+      "examine": {
+        "bolitas de hielo": "Son chiquitas como frijoles y no lastiman: rebotan y ruedan. Se deshacen en la mano en lo que dices «brrr».",
+        "vaho": "Te sale vapor de la boca cada vez que respiras. Al sur, detrás del chubasco, también sale vapor de algún lado.",
+        "cuerda escarchada": "La cuerda de la vela está blanca y tiesa, como si la hubieran pasado por azúcar."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_playa_llegan",
+        "este": "ilmar_ojo_rizo_arcoiris",
+        "sur": "ilmar_ojo_vuelta_cosecha"
+      },
+      "look": {
+        "oeste": "Hacia el oeste se ve un banco de arena con tablas y corchos.",
+        "este": "Hacia el este los colores de un arcoíris se meten entre la lluvia.",
+        "sur": "Hacia el sur el chubasco helado lo tapa todo con su cortina blanca."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_aguantar_granizo",
+          "label": "Quedarse bajo el chubasco helado",
+          "text": "Donde otros dan media vuelta con los dientes sonando, tú te quedas. Las bolitas de hielo te rebotan en las placas y ni cosquillas. Al rato lo notas: el chubasco es una cortina delgada, de tres brazadas, y detrás hay velas tendidas boca arriba y alguien con una aguja en la boca que te mira muy sorprendida.",
+          "requires_species": [
+            "dravak"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_paso_frio"
+          ],
+          "set_flags": [
+            "ilmar_ojo_paso_frio"
+          ],
+          "journal": "Aguantaste el Chubasco frío y detrás hallaste las Velas de lluvia de Hilván."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un chubasco helado que suena a maracas.",
+      "exit_requirements": {
+        "sur": {
+          "requires_flags": [
+            "ilmar_ojo_paso_frio"
+          ],
+          "text": "El chubasco helado tapa el sur. Nadie se queda a ver si se abre.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Maracas. Miles de maracas chiquitas sobre las tablas."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 3
+      },
+      "wildlife_pool": [
+        {
+          "creature": "pez_volador_rizo",
+          "text": "Algo plateado cruza por encima de la vela, muy seguro de sí mismo.",
+          "level": 42
+        },
+        {
+          "creature": "petrel_bailarin",
+          "text": "Pasitos sobre el agua. Hacen un círculo. Tú estás en medio.",
+          "level": 42
+        }
+      ],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Ahora el chubasco cae más delgado y las bolitas son poquitas, pero el frío sigue ahí, terco."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_rizo_arcoiris": {
+      "id": "ilmar_ojo_rizo_arcoiris",
+      "name": "Arco de los siete colores",
+      "region": "ilmar",
+      "kind": "landmark",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Justo donde la lluvia del Rizo se topa con la claridad de la calma, el agua tiene un arcoíris que no se quita nunca y se queda parado como puerta de feria. La gente de La Vuelta pasa por debajo para entrar y salir, y nadie se cansa de mirarlo, aunque lo vean diario.",
+      "dawn": "Al amanecer el arcoíris se ve pálido, como recién despierto, y se va pintando poco a poco.",
+      "day": "De día los siete colores se ven completos y la lluvia de este lado brilla como chaquira.",
+      "dusk": "Al atardecer el naranja y el amarillo se ponen más gordos que los demás colores.",
+      "night": "De noche el arco casi no se ve, pero cada relámpago lo vuelve a encender un segundito.",
+      "rain": "Llueve también afuera; al arcoíris le da igual, que para eso es arcoíris.",
+      "clear": "Dicen que fuera del Rizo no hay nubes hoy. Aquí sigue la lluvia y sigue el arco.",
+      "return": "Pasas otra vez por debajo de los colores y te dan ganas de saludar.",
+      "examine": {
+        "arcoíris": "Rojo, naranja, amarillo, verde, azul, añil y violeta. Uno de los niños de La Vuelta jura que hay un octavo color, pero no sabe decir cuál.",
+        "raya de luz en el agua": "En el mar, debajo del arco, hay una raya brillante que marca dónde se acaba la lluvia y empieza la calma.",
+        "poste de bienvenida": "Un poste de madera con trapitos de colores amarrados. Cada barca que llega le cuelga uno."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_rizo_granizo",
+        "este": "ilmar_ojo_rizo_cresta",
+        "sur": "ilmar_ojo_vuelta_amarre"
+      },
+      "look": {
+        "oeste": "Hacia el oeste la lluvia cae más blanca y suena distinta, como a maraca.",
+        "este": "Hacia el este el mar sube y baja en lomas anchas.",
+        "sur": "Hacia el sur, por debajo del arco, se ven barcas atadas en rueda y ropa tendida."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un arcoíris que no se quita, a la entrada de La Vuelta.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "La lluvia, que se va quedando atrás, y adelante voces, ollas, una gaviota que hace de gallo."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 4
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Con el Rizo más delgado el arcoíris quedó más grande que nunca, y ahora le cabe un pedazo de cielo azul arriba."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_rizo_cresta": {
+      "id": "ilmar_ojo_rizo_cresta",
+      "name": "Cresta de las olas largas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Aquí el mar se levanta en lomas anchas y lisas, sin una pizca de espuma, que pasan una tras otra como borregos gordos en fila. La barca sube despacito, se queda un momento arriba y luego baja como en resbaladilla. Desde lo más alto se alcanza a ver, por un instante nomás, que allá adentro hay calma.",
+      "dawn": "Al amanecer las lomas de agua tienen la punta color de mamey.",
+      "day": "De día la lluvia es azul acero y los relámpagos alumbran el lomo de cada ola que viene.",
+      "dusk": "Al atardecer cada loma lleva una franja dorada en la cima.",
+      "night": "De noche las olas se sienten más de lo que se ven; un relámpago te enseña de golpe cuál toca.",
+      "rain": "Allá afuera también está lloviendo, pero estas lomas siguen con su paso de borrego.",
+      "clear": "Afuera, cuentan, el cielo está limpio. Las olas no lo creen y siguen subiendo.",
+      "return": "La primera loma te levanta como saludo y te vuelve a bajar.",
+      "examine": {
+        "olas largas": "Llegan de tres en tres: chica, mediana y grande. Ninguna rompe; nomás pasan.",
+        "círculo de cielo": "Desde arriba de la ola se ve un redondel claro allá en medio, y luego la ola baja y lo esconde.",
+        "valle entre olas": "Abajo, entre dos lomas, el agua queda lisa y quieta un momento, como hondonada de pasto."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_rizo_arcoiris",
+        "este": "ilmar_ojo_corriente_norte"
+      },
+      "look": {
+        "oeste": "Hacia el oeste, entre la lluvia, brillan siete colores que no se quitan.",
+        "este": "Hacia el este una corriente recta se va hacia el norte."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Olas como lomas, que suben y bajan la barca.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un \"uuuf\" larguísimo cada vez que la barca baja. Es la barca. O eres tú."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 3
+      },
+      "wildlife_pool": [
+        {
+          "creature": "pez_volador_rizo",
+          "text": "Algo plateado cruza por encima de la vela, muy seguro de sí mismo.",
+          "level": 42
+        },
+        {
+          "creature": "petrel_bailarin",
+          "text": "Pasitos sobre el agua. Hacen un círculo. Tú estás en medio.",
+          "level": 42
+        }
+      ],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Las lomas siguen llegando de tres en tres, pero arriba de cada una ya se ve el cielo entero, blanco de nubes delgadas."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_corriente_norte": {
+      "id": "ilmar_ojo_corriente_norte",
+      "name": "Corriente del norte",
+      "region": "ilmar",
+      "kind": "road",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Un brazo de la vuelta se escapa del Rizo hacia el norte, recto y largo, y luego regresa como quien sale a la tienda por pan. La barca se deja llevar por esa cinta de agua apurada sin que nadie reme. Por aquí se viaja entre el Ojo y la Isla de visita, en una sola tirada.",
+      "dawn": "Al amanecer la corriente lleva lluvia color de avena y hojas de palma.",
+      "day": "De día la lluvia es gris clarito y un relámpago enseña, muy lejos, la orilla de la Isla.",
+      "dusk": "Al atardecer el agua apurada se pone cobriza y los charcos de la cubierta también.",
+      "night": "De noche los relámpagos prenden la cinta de agua como si fuera camino pintado.",
+      "rain": "Afuera llueve igual que aquí, y la corriente ni se da cuenta de la diferencia.",
+      "clear": "Hacia el norte se ve claro, eso sí; aquí encima, la nube no se ha enterado.",
+      "return": "La corriente te agarra otra vez de la mano y te lleva sin preguntar.",
+      "examine": {
+        "estela": "La barca deja una raya blanca detrás. La corriente la borra al ratito, como pizarrón.",
+        "palmas lejanas": "Al norte, chiquitas, se ven palmas despeinadas. Es la Isla de visita, con su mirador.",
+        "espuma en fila": "Bolitas de espuma navegan una detrás de otra, ordenaditas, como patitos siguiendo a su mamá."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_rizo_cresta",
+        "este": "ilmar_ojo_rizo_lluvia",
+        "norte": "ilmar_arch_errante_mirador"
+      },
+      "look": {
+        "oeste": "Hacia el oeste las olas se levantan anchas y lentas, como lomas.",
+        "este": "Hacia el este cae un aguacero tan parejo que suena a aplauso.",
+        "norte": "Hacia el norte el agua sube larguísima, recta, hasta unas palmas y un mirador."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un brazo de agua veloz que sale hacia el norte y regresa.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "El agua, que aquí tiene prisa por regresar a dar la vuelta."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 4
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "La nube sobre la cinta de agua quedó delgadita, y la Isla se ve completa con sus palmas, sin que pare la lluvia tibia."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_rizo_lluvia": {
+      "id": "ilmar_ojo_rizo_lluvia",
+      "name": "Lluvia tibia",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Aquí el Rizo llueve como si alguien sostuviera una regadera gigante encima de la barca y se le olvidara bajarla. El agua del mar hierve de burbujas donde pegan las gotas, y la borda se vuelve resbalosa como jabón. Nadie tiene frío: la lluvia de este rincón cae tibia, igualita a un baño.",
+      "dawn": "Al amanecer las gotas traen un brillo de durazno y la barca humea poquito.",
+      "day": "De día la lluvia es plateada y los relámpagos alumbran a los peces a medio brinco.",
+      "dusk": "Al atardecer el aguacero se tiñe de naranja y suena más quedito.",
+      "night": "De noche solo se oye; cuando relampaguea, cada gota se queda quieta en el aire un instante.",
+      "rain": "Llueve afuera también, aunque aquí eso no se nota: más lluvia no le cabe a este rincón.",
+      "clear": "Que si afuera está despejado, dicen. El aguacero ni pregunta y sigue cayendo.",
+      "return": "La regadera gigante te recibe de nuevo, tibia y sin prisa.",
+      "examine": {
+        "gotas gordas": "Cada gota es del tamaño de una uva y revienta en la madera con un plop gracioso.",
+        "cubeta": "La cubeta de achicar se llena sola en lo que cuentas hasta poquito. Hay que vaciarla, y vaciarla, y reírse.",
+        "peces que saltan": "Peces voladores chiquitos brincan entre las gotas. A veces uno calcula mal y cae adentro de la barca, muy apenado."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_corriente_norte",
+        "este": "ilmar_ojo_puerta_nubes",
+        "sur": "ilmar_ojo_ventana_calma"
+      },
+      "look": {
+        "oeste": "Hacia el oeste el agua corre de prisa, toda en una dirección, como río.",
+        "este": "Hacia el este dos nubes gordas hacen un arco.",
+        "sur": "Hacia el sur, entre la lluvia, se adivina un agua lisa color de té."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un rincón donde llueve a cántaros y tibio.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Mil gotas diciendo lo mismo, y de vez en cuando un \"plaf\": un pez volador que calculó mal."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 4
+      },
+      "wildlife_pool": [
+        {
+          "creature": "pez_volador_rizo",
+          "text": "Algo plateado cruza por encima de la vela, muy seguro de sí mismo.",
+          "level": 42
+        },
+        {
+          "creature": "petrel_bailarin",
+          "text": "Pasitos sobre el agua. Hacen un círculo. Tú estás en medio.",
+          "level": 42
+        }
+      ],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Ahora la regadera cae más fina y blanca, y entre gota y gota se asoma el azul; la cubeta tarda un poquito más en llenarse."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_puerta_nubes": {
+      "id": "ilmar_ojo_puerta_nubes",
+      "name": "Puerta de las nubes",
+      "region": "ilmar",
+      "kind": "landmark",
+      "recovery_zone": "ilmar_ojo",
+      "description": "De cerca, la pared del Rizo resulta ser una cortina: lluvia colgada de dos nubes enormes que se juntan arriba como los brazos de alguien que abraza. Por debajo del abrazo cabe una barca de lado, si entra despacito y para el mismo rumbo que da vuelta todo. Las tablas mojadas rechinan contentas.",
+      "dawn": "Al amanecer la lluvia se pone color de leche con canela y gotea más despacio.",
+      "day": "De día la cortina es gris perla, y un relámpago la prende de vez en cuando como quien revisa si dejó la lámpara encendida.",
+      "dusk": "Al atardecer las gotas se ven doradas por un ratito, como hilos de miel colgando del arco.",
+      "night": "De noche no se ve el arco: se ve cuando un relámpago lo dibuja entero y lo vuelve a guardar.",
+      "rain": "Afuera también llueve, pero la cortina sigue en lo suyo, como si nadie le hubiera avisado.",
+      "clear": "Dicen que del lado de la Boya el cielo está limpio. A la cortina esa noticia no le llegó.",
+      "return": "El abrazo de nubes te deja pasar otra vez, de ladito, igual que la primera vez.",
+      "examine": {
+        "cortina de lluvia": "No es una pared: si le metes la mano, la mano sale mojada y tibia del otro lado. Es lluvia que no se cansa de caer en el mismo lugar.",
+        "arco de nubes": "Dos nubes panzonas que se tocan la frente. Entre las dos queda un hueco por donde la corriente se mete dando vuelta.",
+        "última boya blanca": "Una boya pintada de cal, con un moño de cuerda. Alguien de adentro la puso aquí para decir: hasta aquí llega lo de afuera."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_rizo_lluvia",
+        "sur": "ilmar_ojo_rizo_truenos",
+        "norte": "ilmar_ul_boya_ojo"
+      },
+      "look": {
+        "oeste": "Hacia el oeste la lluvia cae tan pareja que parece regadera abierta.",
+        "sur": "Hacia el sur ruedan unos truenos largos, de un lado a otro, sin caer nunca.",
+        "norte": "Hacia el norte se ve la Boya del Ojo, chiquita, cabeceando en agua tranquila."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "El arco de dos nubes por donde se entra al Rizo.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Lluvia en la vela, como dedos tamborileando en una mesa. Y lejos, un trueno que no termina de decidirse."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 4
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Desde que el Grande respiró, el arco quedó flaquito y blanco, y por los huecos se cuelan pedazos de cielo; la lluvia sigue tibia."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_bajo_tortuga": {
+      "id": "ilmar_ojo_bajo_tortuga",
+      "name": "Bajo de la tortuga boya",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Un bajo de agua clara donde flota, a flor de agua, una tortuga del tamaño de una balsa. Se llama Doña Ancla, y La Vuelta se amarra a ella desde hace generaciones porque ella nunca se muda. En el caparazón tiene una argolla gastada, tan lisa de tantas cuerdas que parece hueso pulido, y alrededor le crece un jardincito de percebes.",
+      "dawn": "Doña Ancla saca la nariz, respira largo y la vuelve a meter, sin abrir los ojos.",
+      "day": "Una barca chica se amarra a la argolla para que su dueño coma tranquilo, y la tortuga ni se entera.",
+      "dusk": "El caparazón agarra un brillo de cobre y los percebes parecen piedritas de colores.",
+      "night": "Se oye a la tortuga respirar bajito, y cada respiración hace un anillo en el agua oscura.",
+      "rain": "La llovizna que se cuela del Rizo le escurre por el caparazón como por un techo.",
+      "clear": "Un círculo de cielo se refleja junto a la tortuga y ella flota en medio, como isla en un plato.",
+      "return": "La tortuga sigue en su mismo lugar. Es lo que mejor sabe hacer.",
+      "examine": {
+        "caparazón": "Ancho como mesa de fiesta, con placas que parecen mapas. En una orilla tiene una muesca vieja, de algún golpe de hace muchísimo, ya cerrada.",
+        "argolla": "Una argolla de madera dura, amarrada al caparazón con cuerdas que alguien cambia cada tanto. Está lisa de tantas barcas que se han detenido aquí a descansar.",
+        "percebes": "Racimos de percebes chiquitos que abren y cierran sus plumitas para comer lo que pasa. Hacen cosquillas si les acercas el dedo."
+      },
+      "exits": {
+        "este": "ilmar_ojo_corriente_giro",
+        "norte": "ilmar_ojo_faro_sin_luz",
+        "sur": "ilmar_ojo_espejo"
+      },
+      "look": {
+        "este": "Hacia el este el agua corre en redondo, sin apuro.",
+        "norte": "Hacia el norte se levanta una roca que cae lisa hasta el agua.",
+        "sur": "Hacia el sur el agua se pone tan quieta que parece de otro material."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "tortuga_boya",
+          "text": "Doña Ancla duerme a flor de agua con la argolla brillando de tanto uso. Si no la molestas, sigue dormida.",
+          "level": 44,
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Doña Ancla, la tortuga que no se muda, dormida a flor de agua.",
+      "exit_requirements": {
+        "norte": {
+          "requires_flags": [
+            "ilmar_ojo_signos_faro"
+          ],
+          "text": "La roca del faro sube lisa. Desde abajo no se le ve por dónde.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Una respiración lenta, con burbujitas al final."
+      },
+      "combat_context": {
+        "in_boat": true
+      }
+    },
+    "ilmar_ojo_corriente_giro": {
+      "id": "ilmar_ojo_corriente_giro",
+      "name": "Corriente de la vuelta",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Por aquí pasa un río redondo dentro del mar: una franja de agua que da vueltas y vueltas alrededor del centro sin salirse de su carril. Si dejas caer una hoja, se aleja flotando y al rato vuelve a pasar enfrente de ti. Alguien pintó en la borda de una boya una raya para saber cuánto tarda en regresar.",
+      "dawn": "Al amanecer la corriente trae cáscaras de fruta que tiraron en la rueda la noche anterior.",
+      "day": "Hoy el agua no pasa parejita: pasa a tirones, como si alguien la jalara de a ratos.",
+      "dusk": "Al atardecer la corriente lleva reflejos dorados que dan la vuelta junto con ella.",
+      "night": "En lo oscuro se oye correr el agua, y a veces se detiene un momento, como tomando aire.",
+      "rain": "Una llovizna se cuela y deja anillitos que la corriente se lleva de paseo.",
+      "clear": "Arriba se ve un redondel de cielo, y la corriente gira debajo, como si lo imitara.",
+      "return": "Vuelves al río redondo, y una hoja que ya conoces pasa saludando.",
+      "examine": {
+        "río redondo": "El agua del carril corre más rápido que la de los lados. Si metes el remo, se lo quiere llevar a dar la vuelta.",
+        "hoja que regresa": "Una hoja de palma pasa enfrente. La reconoces por un mordisco en la orilla: ya pasó antes.",
+        "raya de pintura en el agua": "Una raya de pintura azul en un corcho atado. Pasa, se va, y tarda más que la vez pasada."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_bajo_tortuga",
+        "este": "ilmar_ojo_vuelta_cosecha",
+        "norte": "ilmar_ojo_playa_llegan",
+        "sur": "ilmar_ojo_remanso_cintas"
+      },
+      "look": {
+        "oeste": "Al oeste flota una tortuga enorme, dormida a flor de agua.",
+        "este": "Al este hay velas viejas tendidas boca arriba, como hamacas.",
+        "norte": "Al norte hay un banco de arena con tablas y corchos.",
+        "sur": "Al sur flotan cintas azules en un recodo tranquilo."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un río redondo que da vueltas dentro del mar.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "El agua pasando parejita… no. Hoy pasa a tirones."
+      },
+      "combat_context": {
+        "in_boat": true
+      },
+      "wildlife_pool": [
+        {
+          "creature": "medusa_vela",
+          "text": "Una flota entera, chiquita, cambia de rumbo hacia ti.",
+          "level": 43
+        },
+        {
+          "creature": "petrel_bailarin",
+          "text": "Pasitos sobre el agua. Hacen un círculo. Tú estás en medio.",
+          "level": 42
+        }
+      ]
+    },
+    "ilmar_ojo_vuelta_cosecha": {
+      "id": "ilmar_ojo_vuelta_cosecha",
+      "name": "Velas de lluvia",
+      "region": "ilmar",
+      "kind": "settlement",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Velas viejas, ya sin barca, están tendidas boca arriba sobre marcos de caña, panzonas como hamacas. Juntan la lluvia y la mandan por canalitos de madera hasta una fila de cántaros de barro. De aquí bebe toda La Vuelta, y Hilván cuida que ninguna vela tenga un hoyo por donde se escape el agua.",
+      "dawn": "Hilván revisa las velas una por una, con la aguja en la boca y el hilo en la oreja.",
+      "day": "Llegan vecinos con jarras a llenarlas en los cántaros, y Hilván les avisa cuál está más fresco.",
+      "dusk": "Los cántaros llenos se tapan con hojas, y Hilván cose el último remiendo del día.",
+      "night": "Las velas tendidas se ven como lomas pálidas, y los canalitos siguen haciendo glu glu.",
+      "rain": "La llovizna apenas moja las velas, y Hilván la mira con cara de que eso no alcanza.",
+      "clear": "Las velas reflejan un círculo de cielo y se calientan tantito, como espaldas al sol.",
+      "return": "Hilván te ofrece agua en un jarrito de barro, sin quitarse la aguja de la boca.",
+      "examine": {
+        "velas tendidas": "Lona remendada con parches de todos los tamaños. Algunos remiendos tienen remiendos encima, y Hilván los conoce todos por su nombre.",
+        "canalitos": "Tablas con una zanja en medio, unidas punta con punta. Bajan desde las velas, dan una vuelta y caen en cada cántaro por turno.",
+        "cántaros": "Barro rojo y panzón, con tapa de hoja. El agua de adentro está fría y sabe a nube."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_corriente_giro",
+        "este": "ilmar_ojo_vuelta_amarre",
+        "norte": "ilmar_ojo_rizo_granizo",
+        "sur": "ilmar_ojo_vuelta_timon"
+      },
+      "look": {
+        "oeste": "Hacia el oeste el agua corre en redondo, como río que se muerde la cola.",
+        "este": "Hacia el este se amarran las barcas que vienen de visita.",
+        "norte": "Hacia el norte baja un aire frío que huele a hielo. Hilván dice que por ahí no viene nadie.",
+        "sur": "Hacia el sur se ve un timón alto dentro de una casita."
+      },
+      "arrivals": {},
+      "npcs": [
+        "hilvan"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Velas boca arriba que juntan la lluvia.",
+      "exit_requirements": {
+        "norte": {
+          "requires_flags": [
+            "ilmar_ojo_paso_frio"
+          ],
+          "text": "De ese lado baja un aire frío que huele a hielo. Hilván dice que por ahí no viene nadie.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Agua corriendo por un canalito y cayendo en barro: glu, glu, glu."
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Hilván remienda despacito y deja las velas tendidas al cielo abierto, nomás para que lo vean."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_vuelta_amarre": {
+      "id": "ilmar_ojo_vuelta_amarre",
+      "name": "Amarre de la Vuelta",
+      "region": "ilmar",
+      "kind": "settlement",
+      "recovery_zone": "ilmar_ojo",
+      "description": "La primera cubierta de la rueda tiene una fila de argollas atornilladas a la borda, gastadas de tanto recibir cabos ajenos. Aquí se atan las barcas que vienen de visita, y Proa no deja pasar una sola sin revisarle el nudo con los dedos, como quien revisa que un niño lleve bien abrochada la chamarra.",
+      "dawn": "Proa ya está de pie junto a la borda, contando las barcas amarradas como quien cuenta pollitos.",
+      "day": "Llega una balsa de pesca, Proa le deshace el nudo y lo vuelve a hacer a su modo.",
+      "dusk": "Los cascos amarrados se mecen juntos y se dan golpecitos de buenas noches.",
+      "night": "Una linterna de lona cuelga sobre las argollas para que ninguna visita se quede sin ver su cuerda.",
+      "rain": "Se cuela una llovizna finita que pone brillantes los cabos y hace sonar las tablas.",
+      "clear": "Arriba se abre un redondel de cielo, y los cabos mojados echan vapor tibio.",
+      "return": "Proa te ve llegar y, antes del saludo, ya te está revisando el nudo.",
+      "examine": {
+        "argollas": "Son de madera dura, lisas por dentro. Cada una tiene una muesca chiquita por cada visita que ha detenido, y algunas ya casi no tienen lugar.",
+        "nudo de visita": "Proa te enseña el suyo: aguanta todo el día y se suelta de un solo jalón. «Así nadie se queda atado sin querer.»",
+        "La Ya Merito": "Corta, panzona, de tablas de muchos colores. Amarrada entre las barcas de la rueda parece un pato que se metió a una fila de garzas, y se ve contentísima."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_vuelta_cosecha",
+        "este": "ilmar_ojo_vuelta_cocina",
+        "norte": "ilmar_ojo_rizo_arcoiris"
+      },
+      "look": {
+        "oeste": "Hacia el oeste hay velas tendidas boca arriba, como hamacas para la lluvia.",
+        "este": "Hacia el este sale humo de una olla grande bajo un toldo.",
+        "norte": "Hacia el norte, detrás de la cortina de lluvia, se asoman siete colores."
+      },
+      "arrivals": {},
+      "npcs": [
+        "proa",
+        "tiro_capitan"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_pregunta_olas",
+          "label": "Preguntarle a Proa cómo llegan las olas",
+          "text": "Proa marca el ritmo en la borda: «El Rizo es ordenado: manda las olas de tres en tres. Chica, mediana, grande. Chica, mediana, grande. Vas remando y te acaba de pasar la mediana. ¿Qué haces?»",
+          "forbids_flags": [
+            "ilmar_ojo_pregunta_olas",
+            "ilmar_ojo_ve_venir"
+          ],
+          "set_flags": [
+            "ilmar_ojo_pregunta_olas"
+          ]
+        },
+        {
+          "id": "ilmar_ojo_olas_descanso",
+          "label": "Proa: «Descanso: ya pasó lo peor»",
+          "text": "Proa levanta tres dedos y baja dos. «Chica. Mediana. ¿Y luego?» Espera a que lo digas tú.",
+          "forbids_flags": [
+            "ilmar_ojo_ve_venir"
+          ],
+          "requires_flags": [
+            "ilmar_ojo_pregunta_olas"
+          ]
+        },
+        {
+          "id": "ilmar_ojo_olas_proa",
+          "label": "Proa: «Pongo la proa: la que sigue es la grande»",
+          "text": "Proa asiente una sola vez, que en ella es como un aplauso. «Eso. El Rizo es ordenado: todo lo que hace, lo avisa. Ya viste la mediana: la que sigue es la grande.» Desde hoy ves venir las olas un poco antes.",
+          "forbids_flags": [
+            "ilmar_ojo_ve_venir"
+          ],
+          "set_flags": [
+            "ilmar_ojo_ve_venir"
+          ],
+          "journal": "Proa te enseñó a contar las olas de tres en tres: después de la mediana viene la grande. Ahora las ves venir antes.",
+          "requires_flags": [
+            "ilmar_ojo_pregunta_olas"
+          ]
+        },
+        {
+          "id": "ilmar_ojo_olas_regreso",
+          "label": "Proa: «Me regreso»",
+          "text": "Proa levanta tres dedos y baja dos. «Chica. Mediana. ¿Y luego?» Ni se inmuta: espera a que lo digas tú.",
+          "forbids_flags": [
+            "ilmar_ojo_ve_venir"
+          ],
+          "requires_flags": [
+            "ilmar_ojo_pregunta_olas"
+          ]
+        }
+      ],
+      "search": null,
+      "safe": true,
+      "brief": "Las argollas donde se amarran las visitas.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Cascos que se saludan con un «toc» cuando la rueda gira."
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Proa amarra las visitas sin prisa y de vez en cuando se queda mirando el cielo destapado."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_vuelta_cocina": {
+      "id": "ilmar_ojo_vuelta_cocina",
+      "name": "Fogón de la lluvia",
+      "region": "ilmar",
+      "kind": "settlement",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Una olla tan ancha que cabrían tres niños sentados hierve sobre un fogón de barro, bajo un toldo que tiene un agujero justo encima. No es descuido: si cae agua de más, la sopa crece y alcanza para todos. Alrededor hay bancos chaparros y una repisa de tazones desparejados.",
+      "dawn": "Tía Escampa sopla las brasas y prueba el agua de la noche con la punta del cucharón.",
+      "day": "Hay fila de tazones, y cada quien dice de qué nube cree que salió su sopa.",
+      "dusk": "El vapor sube por el hoyo del toldo y se junta con las nubes como si fuera de la familia.",
+      "night": "Queda un rescoldo bajito y la olla tapada con una tabla, para que nadie la extrañe.",
+      "rain": "La lluvia entra por el agujero, y Tía Escampa mueve la olla tantito para atinarle.",
+      "clear": "Por el agujero del toldo se ve un pedazo de cielo, y Tía Escampa se queja de que así la sopa no crece.",
+      "return": "Te dan un tazón antes de que puedas decir que no tienes hambre.",
+      "examine": {
+        "olla": "Barro grueso, negro por fuera de tanto fogón. Por dentro tiene rayitas que marcan hasta dónde llegó la sopa los días de chubasco.",
+        "toldo con agujero": "El hoyo está cosido por la orilla para que no se haga más grande. Lo hicieron a propósito, y lo remiendan con mucho cuidado para que siga siendo hoyo.",
+        "cucharón": "Largo como un remo chico. Tiene el mango mordido: dicen que es de cuando un niño muy chiquito lo usaba de juguete."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_vuelta_amarre",
+        "este": "ilmar_ojo_vuelta_cuidados"
+      },
+      "look": {
+        "oeste": "Hacia el oeste hay argollas en la borda y barcas de visita.",
+        "este": "Hacia el este cuelgan hamacas secas bajo una lona encerada."
+      },
+      "arrivals": {},
+      "npcs": [
+        "escampa"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "La olla grande bajo el toldo agujereado.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "La sopa, que hierve, y una gota necia que cae justo adentro."
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Tía Escampa sirve sopa de nube respirada y todos juran que sabe a menta."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_vuelta_cuidados": {
+      "id": "ilmar_ojo_vuelta_cuidados",
+      "name": "Toldo de cuidados",
+      "region": "ilmar",
+      "kind": "settlement",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Bajo una lona encerada y bien estirada cuelgan hamacas secas, una junto a otra, con cobijas dobladas a los pies que huelen a sol aunque aquí casi no hay. Es la barca más callada de la rueda. Quien llega empapado o cansado se acuesta aquí, y nadie le pregunta nada hasta que se le quita el frío.",
+      "dawn": "Toldo sacude las cobijas una por una y las vuelve a doblar en cuadrito.",
+      "day": "Alguien se mece en una hamaca con los ojos cerrados y Toldo le tapa los pies sin despertarlo.",
+      "dusk": "Toldo cuelga un farol de barro y revisa que ninguna hamaca tenga goteras.",
+      "night": "Se oyen respiraciones tranquilas y, de vez en cuando, el crujido de una hamaca que se acomoda.",
+      "rain": "La llovizna resbala por la lona y cae en una canaleta, lejos de las hamacas.",
+      "clear": "Por la orilla de la lona se ve un círculo de cielo, y Toldo saca las cobijas a que agarren tantito de luz.",
+      "return": "Toldo levanta la vista, ve que vienes seco, y la vuelve a bajar contento.",
+      "examine": {
+        "hamacas": "Tejidas con cuerda de vela vieja. Cada una tiene un nudo distinto en la punta, y Toldo sabe de memoria cuál aguanta a quién.",
+        "lona encerada": "Está tan untada de cera que el agua se le resbala en gotas redondas, como canicas. Huele a vela de cumpleaños.",
+        "cobijas": "Gruesas, remendadas, suavecitas. Toldo las tiende cada vez que se abre un pedazo de cielo, y por eso guardan ese olor."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_vuelta_cocina",
+        "este": "ilmar_ojo_ventana_calma",
+        "sur": "ilmar_ojo_vuelta_recados"
+      },
+      "look": {
+        "oeste": "Hacia el oeste humea la olla grande del fogón.",
+        "este": "Hacia el este el agua se pone lisa y la lluvia se queda afuera.",
+        "sur": "Hacia el sur se oye una lija y un silbido."
+      },
+      "arrivals": {},
+      "npcs": [
+        "toldo"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "Hamacas secas, a salvo de la lluvia.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "La lluvia lejos, y aquí nada. Un toldo es eso."
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Toldo deja las cobijas tendidas al aire todo el día, porque ahora sí hay cielo para secarlas."
+          }
+        }
+      ],
+      "recovery_service": true,
+      "recovery_npc": "toldo",
+      "recovery_text": "Una ola gorda te levanta con todo y barca y te deja, sin romper nada, del lado de la calma. Cuando abres los ojos hay un toldo arriba, y Toldo abajo, soplándote la sopa."
+    },
+    "ilmar_ojo_ventana_calma": {
+      "id": "ilmar_ojo_ventana_calma",
+      "name": "Ventana de la calma",
+      "region": "ilmar",
+      "kind": "landmark",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Atraviesas la última cortina de lluvia y de pronto ya no llueve, como quien cierra la puerta de su casa. Detrás queda el Rizo, gris y retumbando. Enfrente se abre un agua lisa, color de té, y a lo lejos gira despacio una rueda de barcas-casa con ropa tendida entre los mástiles. Te escurren gotas de la nariz.",
+      "dawn": "La rueda de barcas amanece con humo de fogón saliendo de varias chimeneas.",
+      "day": "En la rueda alguien sacude un tapete y otro cuelga calcetines a secar.",
+      "dusk": "Las ventanitas de las barcas-casa se encienden una por una, color naranja.",
+      "night": "De la rueda llegan voces bajitas y el olor de una sopa que ya se acabó.",
+      "rain": "Una llovizna fina se cuela por encima de la cortina y cae aquí, tímida, sin ganas.",
+      "clear": "Arriba, en medio de las nubes, se ve un círculo de cielo limpio.",
+      "return": "Vuelves a salir de la lluvia, y la calma te recibe igual que la primera vez.",
+      "examine": {
+        "cortina a tu espalda": "Una pared de lluvia gris que sube hasta el cielo. Del otro lado truena. De este, nada.",
+        "agua lisa": "Tan lisa que tu barca deja una sola raya y nada más. Tiene color de té con leche.",
+        "la rueda de barcas": "Diez barcas-casa amarradas en círculo, girando todas juntas, sin remos ni velas, como juguete de cuerda."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_vuelta_cuidados",
+        "este": "ilmar_ojo_rizo_truenos",
+        "norte": "ilmar_ojo_rizo_lluvia",
+        "sur": "ilmar_ojo_balsa_madrugadores"
+      },
+      "look": {
+        "oeste": "Al oeste, bajo una lona encerada, se ven hamacas secas.",
+        "este": "Al este la cortina de lluvia se ve igual de cerrada que en todas partes.",
+        "norte": "Al norte llueve tanto que parece regadera.",
+        "sur": "Al sur, en una balsa, hay un tambor enorme y un letrero."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Donde termina la lluvia y empieza la calma color de té.",
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_ojo_cuenta_truenos"
+          ],
+          "text": "Por ese lado la cortina de lluvia se ve igual de cerrada que en todas partes.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Nada de lluvia. Tus propias gotas, cayendo de tu ropa."
+      },
+      "combat_context": {
+        "in_boat": true
+      }
+    },
+    "ilmar_ojo_rizo_truenos": {
+      "id": "ilmar_ojo_rizo_truenos",
+      "name": "Callejón de los truenos",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Las nubes se aprietan en este pasillo de agua y los truenos ruedan por encima de un lado a otro, largos y redondos, como barriles bajando una rampa que no se acaba. Ninguno cae: todos pasan. La barca tiembla bonito con cada uno, como tambor que alguien toca con la palma.",
+      "dawn": "Al amanecer la lluvia es color de humo de canela y los truenos suenan medio dormidos.",
+      "day": "De día la lluvia es gris oscuro y cada relámpago alumbra la panza de las nubes.",
+      "dusk": "Al atardecer las nubes del callejón se encienden moradas y doradas por dentro.",
+      "night": "De noche los relámpagos van y vienen detrás de los truenos, alumbrando el agua a pedacitos.",
+      "rain": "Llueve también afuera, pero aquí los truenos hablan tan fuerte que nadie lo nota.",
+      "clear": "Afuera estará despejado; el callejón sigue rodando sus barriles como si nada.",
+      "return": "El primer trueno rueda justo encima de ti, como para avisar que ya llegaste.",
+      "examine": {
+        "truenos que ruedan": "Van de lado a lado, nunca hacia abajo. Si cierras los ojos parece que alguien mueve muebles en el piso de arriba.",
+        "nube panzona": "Una nube gordísima, de panza gris oscuro, que parece la dueña del callejón.",
+        "eco": "Cada trueno se oye dos veces: la de verdad y una repetición más bajita. La repetición siempre llega del mismo lado, y eso es raro."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_ventana_calma",
+        "norte": "ilmar_ojo_puerta_nubes",
+        "sur": "ilmar_ojo_rizo_remolino"
+      },
+      "look": {
+        "oeste": "Entre trueno y trueno hay un hueco. No alcanzas a saber de qué tamaño.",
+        "norte": "Hacia el norte se ve un arco de dos nubes.",
+        "sur": "Hacia el sur algo grande da vueltas en el agua, despacio."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_oir_truenos",
+          "label": "Contar lo que repite el trueno",
+          "text": "Cada trueno rueda, y el agua lo repite un momento después. Entre el trueno y su repetición hay un silencio, y ese silencio siempre cae en el mismo lugar: al oeste. Ahí no llueve. Remas hacia donde no suena y sales a la calma con el pelo seco.",
+          "requires_species": [
+            "vesperi"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_cuenta_truenos"
+          ],
+          "set_flags": [
+            "ilmar_ojo_cuenta_truenos"
+          ],
+          "journal": "Tu oído vesperi halló en el Callejón de los truenos el silencio que lleva a la Ventana de la calma."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un callejón donde los truenos ruedan sin caer.",
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_ojo_cuenta_truenos"
+          ],
+          "text": "Entre trueno y trueno hay un hueco. No alcanzas a saber de qué tamaño.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Brrrum… y su eco. Brrrum… y su eco. Entre uno y otro cabe justo un respiro."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 2
+      },
+      "wildlife_pool": [
+        {
+          "creature": "pez_tambor",
+          "text": "Un trueno. Abajo de la barca.",
+          "level": 43
+        },
+        {
+          "creature": "pez_volador_rizo",
+          "text": "Algo plateado cruza por encima de la vela, muy seguro de sí mismo.",
+          "level": 42
+        }
+      ],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "El callejón quedó con nubes más blancas y delgadas, y los truenos ruedan ahora más quedito, como barriles vacíos."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_espejo": {
+      "id": "ilmar_ojo_espejo",
+      "name": "Espejo del Ojo",
+      "region": "ilmar",
+      "kind": "landmark",
+      "recovery_zone": "ilmar_ojo",
+      "description": "El agua más quieta de toda la calma. No se mueve ni un pelo: es tan lisa que la tormenta entera del Rizo aparece de cabeza, con todo y sus vueltas, y en medio de ese anillo al revés quedas tú, chiquito, sentado en tu barca como encima de un plato. Si dejas caer una gota, la onda viaja lejísimos antes de acabarse.",
+      "dawn": "Las nubes del reflejo se pintan de naranja antes que las de arriba, o eso parece.",
+      "day": "Un petrel se para a mirarse, se asusta de sí mismo y se va caminando ofendido.",
+      "dusk": "En el agua quieta el anillo de nubes se pone dorado y rojo, al revés y sin hacer ruido.",
+      "night": "Los relámpagos del Rizo prenden dos veces: arriba y abajo, al mismo tiempo.",
+      "rain": "Llovizna perdida: cada gotita rompe el reflejo en un montón de anillos que se cruzan.",
+      "clear": "En medio del reflejo hay un círculo de cielo limpio, como un ojo abierto en el agua.",
+      "return": "Remas con muchísimo cuidado para no despeinar el agua.",
+      "examine": {
+        "reflejo": "Ves tu barca, tus manos en el remo y tu cara asomándose. El reflejo te devuelve la mirada sin parpadear, cosa que tú no logras.",
+        "anillo de nubes al revés": "Visto en el agua, el Rizo parece una corona de algodón puesta en el fondo, girando para el lado contrario.",
+        "ondas": "De vez en cuando nace un anillo en el centro de la calma, sin que nada haya caído, y llega hasta tu borda muy despacio."
+      },
+      "exits": {
+        "este": "ilmar_ojo_remanso_cintas",
+        "norte": "ilmar_ojo_bajo_tortuga",
+        "sur": "ilmar_ojo_bajo_petreles"
+      },
+      "look": {
+        "este": "Hacia el este flotan cintas azules en el agua mansa.",
+        "norte": "Hacia el norte duerme algo grande y redondo a flor de agua.",
+        "sur": "Hacia el sur unos pajaritos caminan muy serios sobre el agua."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "El agua más quieta del Ojo, donde todo sale de cabeza.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "El agua está tan quieta que el golpe se ve antes de oírse: un anillo que nace en el centro y llega hasta tu barca. tum. Luego nada. Cuentas. Mucho. tum. Te acuerdas de Quedita: lo que suena siempre igual es la casa; lo que cambia es alguien. Aquí lo que suena siempre igual es el silencio de en medio: mide lo mismo cada vez, exacto, como un lugar apartado en una banca. No es un latido lento. Es un latido al que le falta la mitad.",
+        "set_flags": [
+          "ilmar_ojo_medio_latido"
+        ],
+        "journal": "En el Espejo del Ojo viste el latido antes de oírlo: no es un latido lento, es un latido al que le falta la mitad."
+      },
+      "combat_context": {
+        "in_boat": true
+      }
+    },
+    "ilmar_ojo_remanso_cintas": {
+      "id": "ilmar_ojo_remanso_cintas",
+      "name": "Remanso de las cintas",
+      "region": "ilmar",
+      "kind": "landmark",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Un recodo tranquilo donde la vuelta deja todo lo que no pesa. Aquí flotan cintas azules por docenas, enredadas entre sí, del mismo azul y con el mismo trenzado que las que amarran las barcas de la Bahía. Nadie sabe cómo llegaron tan lejos, pero llegan, y se quedan dando vueltecitas en el agua mansa.",
+      "dawn": "Al amanecer las cintas amanecen más juntas, como si se hubieran arrimado por el frío.",
+      "day": "Una niña de la rueda pesca cintas con un palo y las cuelga a secar en su ventana.",
+      "dusk": "Al atardecer las cintas se ven casi moradas y el remanso entero se queda quieto.",
+      "night": "De noche las cintas se mecen tan despacito que parece que respiran.",
+      "rain": "Se cuela una llovizna ligera que hace bailar las puntas de las cintas.",
+      "clear": "Arriba se abre un círculo de cielo, y las cintas lo reflejan con su azul.",
+      "return": "Vuelves al remanso, y las cintas te rodean la barca como gatos contentos.",
+      "examine": {
+        "cintas azules": "Cintas de amarrar barcas, trenzadas en tres. Son idénticas a las de la Bahía, hasta en el nudito de la punta.",
+        "nudos flojos": "Muchas cintas conservan su nudo, pero flojito, de los que se deshacen de un jalón.",
+        "la cinta más descolorida": "Una cinta casi blanca de tanto mar. Debe llevar muchísimo tiempo dando vueltas por aquí."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_espejo",
+        "este": "ilmar_ojo_vuelta_timon",
+        "norte": "ilmar_ojo_corriente_giro",
+        "sur": "ilmar_ojo_vado_boyas"
+      },
+      "look": {
+        "oeste": "Al oeste el agua está tan quieta que parece espejo.",
+        "este": "Al este se ve un timón altísimo en una casa de madera.",
+        "norte": "Al norte el agua da vueltas en un carril, como río redondo.",
+        "sur": "Al sur esperan boyas pintadas, en fila, su turno de salir."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un recodo lleno de cintas azules del mismo trenzado que las de la Bahía.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Las cintas, que se rozan y casi platican."
+      },
+      "combat_context": {
+        "in_boat": true
+      }
+    },
+    "ilmar_ojo_vuelta_timon": {
+      "id": "ilmar_ojo_vuelta_timon",
+      "name": "Casa del timón grande",
+      "region": "ilmar",
+      "kind": "interior",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Una casita de tablas guarda un timón más alto que una persona, con dos cabillas para agarrarlo: una arriba y otra abajo, a la altura de un niño. Junto a él se levanta el poste de las vueltas, de madera vieja, rayado de abajo hasta arriba, y en una banquita espera el Abuelo Giro con su navaja.",
+      "dawn": "El Abuelo Giro hace la raya del día, sopla las virutas y se sienta muy satisfecho.",
+      "day": "Unos niños tratan de mover el timón entre todos y el Abuelo Giro los mira de reojo.",
+      "dusk": "El Abuelo Giro pasa el dedo por el poste, de abajo hacia arriba, como quien reza.",
+      "night": "Una vela chiquita alumbra la última raya del poste, y la navaja descansa junto a ella.",
+      "rain": "La llovizna se mete por la puerta y el Abuelo Giro tapa el poste con su sombrero.",
+      "clear": "Entra un rayo de cielo y le pega al poste justo donde la madera está más clara.",
+      "return": "El Abuelo Giro te señala la raya de hoy, por si no la habías visto.",
+      "examine": {
+        "timón de dos cabillas": "La rueda es de madera gruesa y gastada. La cabilla de arriba está lisa de tantas manos grandes; la de abajo, pulida por manos chiquitas.",
+        "poste de las vueltas": "Rayas y más rayas, de abajo hasta arriba, cada una un día. Algunas tienen dibujitos: una barquita, once barquitas como frijoles, un ojo cerrado, un ojo abierto con dos puntos.",
+        "hueco sin rayar": "Junto a la última raya hay un espacio limpio, sin una sola marca, del tamaño justo para un ojo abierto y dos puntos."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_remanso_cintas",
+        "norte": "ilmar_ojo_vuelta_cosecha",
+        "sur": "ilmar_ojo_vuelta_escuela"
+      },
+      "look": {
+        "oeste": "Hacia el oeste flotan cintas azules en un recodo quieto.",
+        "norte": "Hacia el norte hay velas tendidas que juntan lluvia.",
+        "sur": "Hacia el sur cuelgan dibujos de nubes de un cordel."
+      },
+      "arrivals": {},
+      "npcs": [
+        "abuelo_giro"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_cronica_vueltas",
+          "label": "Pedirle al Abuelo Giro que te lea el poste",
+          "text": "El Abuelo Giro te toma la mano, te pone el dedo en la raya de hasta abajo y empieza a leer, sin apuro.",
+          "forbids_flags": [
+            "ilmar_ojo_cronica_vueltas_oida"
+          ],
+          "set_flags": [
+            "ilmar_ojo_cronica_vueltas_oida"
+          ],
+          "journal": "La cuenta de las vueltas\n\nPon el dedo aquí, en la raya de hasta abajo. Así se lee este poste: de abajo para arriba y con el dedo, porque los ojos se brincan rayas y el dedo no.\n\nCada raya es una vuelta. Una vuelta es un día: salimos del amarre al amanecer, el Ojo nos pasea alrededor de sí mismo, y al otro amanecer estamos donde empezamos. No remamos. Nomás nos dejamos. Mi trabajo es hacer la raya. Es un trabajo fácil y lo hago muy bien.\n\nLas rayas con dibujo son las que importan. Te leo unas.\n\nEsta, la primera, tiene una barquita. Es la barca de la abuela Deriva. Venía con la flotilla, de las que nunca se quedan, y vio la pared de nubes. Todos dijeron: «Por ahí no». Ella dijo: «¿Y por qué esas nubes dan vuelta y no se van?». Nadie supo. Y a la abuela Deriva una pregunta sin contestar le quitaba el sueño peor que un mosquito. Entró de lado, para el mismo lado que giraban las nubes, y la tormenta la dejó pasar como se deja pasar a quien saluda.\n\nAdentro no llovía. Eso fue lo primero que apuntó. Lo segundo: que soltó los remos para rascarse la nariz y la barca siguió andando sola, en redondo. Lo tercero lo apuntó al otro amanecer: «Estoy donde empecé. No me moví de mi lugar y no he parado de moverme. Esto les va a gustar a todos».\n\nTenía razón, que era su costumbre. En la flotilla había dos clases de gente, como en todas partes: los que decían que el mar se lleva a quien deja de moverse, y los que ya estaban cansados de moverse. Esa discusión es más vieja que todos los pueblos del mar, y cada pueblo la ha arreglado a su modo. La abuela salió por los suyos y les dijo: «Encontré un lugar donde los dos tienen razón al mismo tiempo». Entraron once barcas. Las amarramos en rueda. Esa es esta raya, la de las once barquitas, que me quedaron como frijoles.\n\nEsta raya tiene un ojo cerrado. Es de cuando oímos al Grande. Una noche sin truenos, que las hay, un niño pegó la oreja al fondo de su barca y dijo: «Abajo hay alguien roncando». Lo regañaron por inventar. Luego pegaron todos la oreja. Tum… tum. Desde esa noche sabemos encima de quién damos vueltas. No nos fuimos. ¿Tú te irías de tu casa nomás porque el vecino de abajo duerme mucho? Hicimos lo que se hace: no echar anclas, no tirar cosas, y dar la vuelta parejito para no despertarlo a jalones.\n\nMira esta: un ojo abierto y dos puntos. Es la primera vez que lo vimos despertar, y no despertó solo. Esa temporada el Ojo andaba raro: la vuelta jalaba y soltaba, y cada amanecer estábamos un tantito más adentro. Entonces llegaron dos golpes. Tum-tum. Juntitos. No del cielo ni de la tormenta: de abajo. De abajo y de lejos, como cuando alguien toca del otro lado de una pared. Y el Grande subió.\n\nNo te voy a decir cómo es el Grande. Yo no lo vi: lo vio gente tan de antes que ya no sé ni cómo decirle, la abuela de la abuela de alguna abuela, y cada quien que lo cuenta lo hace más largo. Te digo lo que sí está apuntado: que subió despacio, que respiró una sola vez, y que con esa respiración el mar de afuera se fue lejos de todas las orillas y luego volvió, limpio, como sábana recién sacudida. Y que antes de bajar le dio al agua dos golpes con la cola, tum-tum, como quien contesta.\n\nLuego el Grande se volvió a dormir.\n\nAl que toca nunca lo hemos visto. Nadie vino: ni barca, ni sombra, ni nada. Le decimos el del agua dulce, porque sus golpes llegan con la corriente que baja de los ríos, y el agua, si la pruebas en ese momento, sabe menos salada. Quién es, no sabemos. En mi casa siempre se dijo que ha de tener un trabajo de esos a los que no se puede faltar, y que por eso toca desde donde está.\n\nOjo abierto y dos puntos. Sale dos veces en todo el poste: aquí, y acá arriba. Entre una y otra hay tantas rayas que para contarlas se me duerme el dedo. Las dos veces igual: el mar se pone raro una temporada, las barcas de afuera amanecen mirando para acá, llegan los dos golpes desde abajo, él sube, respira, el mar regresa.\n\nEsta chiquita, con una barca de lado, es de cuando salió Lenta a llevar noticias afuera. Era prima de mi madre. Salir es fácil: la corriente te saca. Entrar, si nadie te enseñó por dónde, no. Se quedó afuera, mirando para acá. Una boya nos trajo el recado de que tuvo una nieta y le puso Calma, por nosotros.\n\nY ahora sube el dedo hasta acá, donde la madera está más clara. Estas son las mías.\n\n¿Ves que van chuecas? No es mi pulso. Es que la vuelta ya no dura lo mismo. Unos días el Ojo nos jala y llegamos antes de que cante el gallo, que aquí es una gaviota. Otros días nos suelta y llegamos tarde al desayuno. Y cada amanecer estamos un tantito más adentro. El mar anda raro otra vez. Afuera las barcas han de estar mirando para acá.\n\nLe toca despertar. Se le nota como se le nota a cualquiera: se revuelve, jala la cobija, hace ruiditos.\n\nPero cuento rayas, y cuento rayas, y los dos golpes no llegan. Ni fuertes ni quedito. Ya van más rayas de espera que nunca, y él sigue ahí abajo, a medio despertar, que es la manera más cansada de dormir.\n\nEn La Vuelta hay quien dice que toquemos nosotros. Yo siempre he dicho que no. No por miedo: por respeto. Uno no se mete a despertar al amigo de otro. Los golpes son cosa de ellos dos, y nosotros somos nomás los vecinos de arriba.\n\nEso digo. Aunque te confieso una cosa, ya que tienes el dedo en mi poste: dejé un espacio. Aquí, ¿lo ves?, junto a la última raya. Cabe un ojo abierto y caben dos puntos.\n\nSi un día alguien me trae una buena razón, yo mismo los dibujo."
+        },
+        {
+          "id": "ilmar_ojo_tres_noticias",
+          "label": "Llevarle las tres noticias al Abuelo Giro",
+          "text": "Giro pone el dedo en su poste: ojo abierto y dos puntos, una vez abajo y otra más arriba, y al final el hueco sin rayar. Lee las pizarras moviendo los labios. Se queda callado un rato largo. «Yo decía que tocar no nos correspondía. Y aquí su amigo, de su propia boca, dice que toque quien llegue.» Saca la navaja y no raya nada todavía. «Primero toca. Luego rayo. Así es el orden.»",
+          "requires_flags": [
+            "ilmar_ojo_vuelta_coja",
+            "ilmar_ojo_medio_latido",
+            "ilmar_ojo_recado_dragon"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_cuenta_hecha"
+          ],
+          "set_flags": [
+            "ilmar_ojo_cuenta_hecha"
+          ],
+          "journal": "El Abuelo Giro leyó las pizarras y dijo: «Primero toca. Luego rayo». Toca contestar el latido en el Umbral de la Pupila."
+        },
+        {
+          "id": "ilmar_ojo_timon_de_dos",
+          "label": "Girar el timón grande entre dos",
+          "text": "Uno agarra la cabilla de arriba y el otro la de abajo. A la de tres. El timón grande, que solo no lo mueve nadie, da media vuelta rechinando, y por un rato la rueda entera de La Vuelta va derechita, sin tirones. El Abuelo Giro los mira de reojo: «Así se hizo para eso. Para que nadie gire solo algo tan grande».",
+          "requires_party_action": true,
+          "forbids_flags": [
+            "ilmar_ojo_timon_girado"
+          ],
+          "set_flags": [
+            "ilmar_ojo_timon_girado",
+            "ilmar_ojo_dos_en_barca"
+          ]
+        }
+      ],
+      "search": null,
+      "safe": true,
+      "brief": "El timón de dos cabillas y el poste rayado.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Una navaja haciendo una raya en madera, con muchísima calma."
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_ojo_vuelta_confia"
+          ],
+          "overrides": {
+            "examine": {
+              "hueco sin rayar": "En el espacio limpio ya hay dos puntos rayados con navaja, chuecos de la emoción. Junto a ellos queda lugar para un ojo, todavía sin hacer."
+            }
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "El Abuelo Giro hace su raya del día y luego se queda mirando el ojo nuevo, nomás por gusto.",
+            "examine": {
+              "hueco sin rayar": "Ya no es hueco: junto a los dos puntos chuecos hay un ojo abierto, rayado con cuidado. Es el primero que hace el Abuelo Giro con su propia mano."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_umbral_pupila": {
+      "id": "ilmar_ojo_umbral_pupila",
+      "name": "Umbral de la Pupila",
+      "region": "ilmar",
+      "kind": "landmark",
+      "recovery_zone": "ilmar_ojo",
+      "description": "El agua del centro de la rueda: quieta, tibia, color de té cargado. Aquí ya no se rema, se espera. De vez en cuando sube desde muy abajo una burbuja del tamaño de una olla y revienta despacio, soltando un vapor que huele a lluvia guardada. Las barcas de La Vuelta giran alrededor sin acercarse, como quien rodea una cuna.",
+      "dawn": "El vapor de las burbujas se queda flotando bajito, como neblina de cocina.",
+      "day": "Los niños de La Vuelta se asoman desde la plaza y señalan cada burbuja que revienta.",
+      "dusk": "El agua color de té se pone de un tono ámbar, casi de miel.",
+      "night": "Cada burbuja que sube trae un poquito de calor, y el agua humea en lo oscuro.",
+      "rain": "Una llovizna se cuela del Rizo y cada gota levanta un hilito de vapor.",
+      "clear": "Un círculo de cielo justo arriba, redondo como el agua, y los dos se miran.",
+      "return": "El agua tibia te recibe igual que siempre: sin prisa.",
+      "examine": {
+        "agua tibia": "Metes la mano y está tibia como baño de bebé. El calor no viene de arriba: sube desde el fondo, parejito.",
+        "burbujas lentas": "Suben gordas, tardadas, y al reventar hacen «plop» con mucha educación. Entre una y otra pasa siempre el mismo rato.",
+        "borde de la rueda": "Desde aquí se ven las diez barcas-casa de La Vuelta dando la vuelta alrededor, con ropa tendida y humo de fogón."
+      },
+      "exits": {
+        "este": "ilmar_ojo_pupila",
+        "sur": "ilmar_ojo_vuelta_plaza"
+      },
+      "look": {
+        "este": "Hacia el este el agua se abomba apenas, como masa de pan.",
+        "sur": "Hacia el sur se ve la plaza grande de La Vuelta."
+      },
+      "arrivals": {},
+      "npcs": [
+        "tiro_capitan"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_contestar_latido",
+          "label": "Contestar el latido con la campana",
+          "text": "Esperas. tum. Cuentas el hueco, que ya te lo sabes. Y justo ahí, donde iba el golpe del otro, das un toque. Tun. La campana que salió de una forja de dragones suena gorda y lenta en el agua tibia. Nada. Y luego, desde abajo: tum… y tú, tun. Tum-tun. Otra vez. Tum-tun. Más junto. La rueda entera de La Vuelta deja de crujir. En el centro, el agua se abomba como masa de pan. Tiro te agarra la manga: «Ya viene. Ya merito».",
+          "requires_flags": [
+            "ilmar_ojo_cuenta_hecha",
+            "ilmar_campana_afinada"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_misterio_cerrado"
+          ],
+          "set_flags": [
+            "ilmar_ojo_misterio_cerrado",
+            "ilmar_ojo_vuelta_confia"
+          ],
+          "journal": "Contestaste el latido con la campana: tum-tun. En el centro del Ojo el agua se abombó. Ya viene."
+        },
+        {
+          "id": "ilmar_ojo_contestar_de_dos",
+          "label": "Contestar el latido entre dos",
+          "text": "Uno da el toque de campana. El otro, con la palma, le da al casco de La Ya Merito. Tun-toc. Abajo tardan en contestar, como si no lo creyeran. Luego: tum. Y ustedes: tun-toc. Son tres ahora. Nunca habían sido tres. En el centro, el agua se abomba como masa de pan.",
+          "requires_party_action": true,
+          "requires_flags": [
+            "ilmar_ojo_cuenta_hecha",
+            "ilmar_campana_afinada"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_misterio_cerrado"
+          ],
+          "set_flags": [
+            "ilmar_ojo_misterio_cerrado",
+            "ilmar_ojo_vuelta_confia",
+            "ilmar_ojo_dos_en_barca"
+          ],
+          "journal": "Contestaron el latido entre dos: tun-toc. Abajo contestaron. Nunca habían sido tres."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "El agua tibia del centro, donde suben burbujas lentas.",
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_ojo_misterio_cerrado"
+          ],
+          "text": "El agua del centro está quieta y tibia. Abajo alguien late y espera. No se entra a despertar a nadie sin saber cómo se le toca."
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "tum… … … tum. Aquí ya no hace falta pegar la oreja a nada."
+      },
+      "combat_context": {
+        "in_boat": true
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "description": "El centro de la rueda ya no humea de espera. El agua sigue tibia y color de té, pero ahora está en paz, y al este, a flor de agua, se ve un lomo azul pizarra con manchas claras como estrellitas. Las barcas de La Vuelta pasan más cerca que antes, y la gente saluda con la mano a quien está ahí.",
+            "brief": "El agua del centro, en paz, con el lomo del Grande al este."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_pupila": {
+      "id": "ilmar_ojo_pupila",
+      "name": "La Pupila",
+      "region": "ilmar",
+      "kind": "landmark",
+      "recovery_zone": "ilmar_ojo",
+      "description": "El centro del centro del Ojo. El agua aquí no es de nadie: es redonda, honda y tibia, y bajo la superficie se adivina algo enorme, tan ancho que no tiene orilla. A veces el agua se abomba entera y vuelve a bajar, como el pecho de alguien dormido. Unas barbas verdes larguísimas flotan a ratos, con cintas azules enredadas.",
+      "dawn": "El agua del centro sube y baja despacio, y con la luz nueva se ven sombras de algas debajo.",
+      "day": "Ninguna barca de La Vuelta se acerca hasta aquí; desde lejos, los niños hacen como que no miran.",
+      "dusk": "El agua se pone dorada encima de la sombra grande y parece que alguien prendió una lámpara abajo.",
+      "night": "En lo oscuro el agua brilla tantito donde se abomba, como si debajo hubiera brasas tibias.",
+      "rain": "Una llovizna se cuela del Rizo y cae sobre el agua tibia sin hacer anillos, de tan quieta.",
+      "clear": "Arriba, un círculo de cielo exacto, del mismo tamaño que la Pupila.",
+      "return": "Vuelves al centro remando quedito. El agua se abomba una vez, como quien se acomoda.",
+      "examine": {
+        "lomo": "Bajo el agua se ve una loma azul pizarra, con manchas claras como constelaciones y un jardincito de algas donde nadan peces chiquitos. No se le ve el final.",
+        "ojo": "Por un momento, bajo el agua, pasa una raya dorada del tamaño de una plaza. Es un párpado cerrado. Tiene pestañas de alga.",
+        "barbas con cintas": "Barbas verdes, largas como cuerdas de ancla, flotando suaves. Traen enredadas docenas de cintas azules, del mismo trenzado que las de la Bahía."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_umbral_pupila"
+      },
+      "look": {
+        "oeste": "Hacia el oeste las burbujas suben lentas en el agua tibia."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "leviatan_ilmar",
+          "text": "Un lomo azul pizarra, ancho como colina, sube y baja con el latido. Las barbas se mecen con sus cintas. Está a medio despertar.",
+          "level": 45,
+          "persistent_trace": false,
+          "requires_flags": [
+            "ilmar_ojo_misterio_cerrado"
+          ],
+          "forbids_flags": [
+            "victoria:ilmar_ojo_pupila:leviatan_ilmar"
+          ]
+        },
+        {
+          "creature": "leviatan_ilmar",
+          "text": "Tú ya le diste los buenos días una vez. Hoy vienes a sostenerle la barca a alguien más.",
+          "level": 45,
+          "persistent_trace": false,
+          "companion": true,
+          "requires_encounter": true,
+          "requires_flags": [
+            "victoria:ilmar_ojo_pupila:leviatan_ilmar"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "ilmar_ojo_dar_recado",
+          "label": "Darle el recado y las buenas noches",
+          "text": "Te acercas a la borda. El ojo dorado te sigue, despacio. Le dices las tres cosas del recado, una por una, como venían raspadas. No sabes cuánto entiende: él no habla. Pero a la tercera cierra el ojo un momento largo, y el agua junto a la barca da un golpe solo, suave. Tum. «Aquí estoy.» Tiro te susurra: «Dile buenas noches. Mi tía dice que sin eso no cuenta». Se las dices. El Leviatán bosteza, y esta vez nadie tiene que agarrarse de nada: para su tamaño, es un bostezo chiquito. Luego baja despacio, sin llevarse el mar, hasta quedar con el puro lomo afuera. Estuvo despierto una vuelta entera. Para él, eso es desvelarse.",
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "forbids_flags": [
+            "ilmar_leviatan_arrullado"
+          ],
+          "set_flags": [
+            "ilmar_leviatan_arrullado"
+          ],
+          "journal": "Le diste al Leviatán el recado y las buenas noches. Se durmió parejo, con el lomo afuera."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "El centro del Ojo, donde algo enorme late bajo el agua.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "El latido, tan cerca que te lleva el compás del pecho."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 0
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "forbids_flags": [
+            "ilmar_leviatan_arrullado",
+            "dragon_vencido"
+          ],
+          "overrides": {
+            "description": "El Leviatán flota a flor de agua con los ojos a medio abrir, como quien ya despertó y todavía no se levanta. De vez en cuando resopla y llueve tibio sobre toda la rueda. Los niños de La Vuelta le avientan saludos.",
+            "brief": "El Grande, despierto, mirando la rueda con calma.",
+            "listen": {
+              "text": "tum… tum. Parejo y descansado. El hueco de en medio ya no espera a nadie: es nomás silencio, del bueno."
+            },
+            "art_variant": "despierto"
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto",
+            "dragon_vencido"
+          ],
+          "forbids_flags": [
+            "ilmar_leviatan_arrullado"
+          ],
+          "overrides": {
+            "description": "El Leviatán flota a flor de agua con los ojos a medio abrir, como quien ya despertó y todavía no se levanta. De vez en cuando resopla y llueve tibio sobre toda la rueda. Los niños de La Vuelta le avientan saludos. A ratos se queda muy quieto, con la cabeza ladeada hacia el norte, como quien oye que le contestan.",
+            "brief": "El Grande, despierto, oyendo algo que llega de lejos.",
+            "listen": {
+              "text": "tum-tum. tum-tum. Ya son dos. El segundo viene de muy lejos, de río arriba, y llega tarde, pero llega."
+            },
+            "art_variant": "despierto"
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_leviatan_arrullado"
+          ],
+          "forbids_flags": [
+            "dragon_vencido"
+          ],
+          "overrides": {
+            "description": "El Leviatán duerme a flor de agua con el lomo apenas afuera, como quien por fin encontró postura. Las cintas de sus barbas se mecen despacio. Los niños de La Vuelta ya no le gritan saludos: se los dicen bajito.",
+            "brief": "El Grande duerme parejo, por fin.",
+            "listen": {
+              "text": "tum… tum. Parejo, sin tirones. Duerme como se debe."
+            }
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_leviatan_arrullado",
+            "dragon_vencido"
+          ],
+          "overrides": {
+            "description": "El Leviatán duerme a flor de agua con el lomo apenas afuera, como quien por fin encontró postura. Las cintas de sus barbas se mecen despacio. Los niños de La Vuelta ya no le gritan saludos: se los dicen bajito.",
+            "brief": "El Grande duerme parejo, por fin.",
+            "listen": {
+              "text": "tum-tum… tum-tum. Dos golpes parejos: el suyo y, tarde y quedito, uno que viene de río arriba."
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_vuelta_recados": {
+      "id": "ilmar_ojo_vuelta_recados",
+      "name": "Taller de recados",
+      "region": "ilmar",
+      "kind": "settlement",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Una barca angosta llena hasta el techo de corchos, botes de pintura y madejas de cordel. En una mesa de tablas esperan boyas a medio hacer, y en un rincón hay una caja con tapa donde se guardan los recados que la corriente devolvió sin abrir. De aquí sale una boya cada luna con noticias para los de afuera.",
+      "dawn": "Tío Corcho destapa los botes de pintura y huele cada uno para ver cuál se secó.",
+      "day": "Un par de niños pintan boyas en el suelo, con la lengua de fuera de tanto concentrarse.",
+      "dusk": "Tío Corcho enrolla un recado nuevo y lo mete en el hueco de una boya, cerrándolo con cera.",
+      "night": "Las boyas recién pintadas cuelgan del techo a secar, y se mecen como farolitos apagados.",
+      "rain": "La llovizna se mete por una rendija y Tío Corcho le pone abajo una boya, para que se lave sola.",
+      "clear": "Entra un chorro de luz por la puerta y Tío Corcho saca las boyas a que se les seque la pintura.",
+      "return": "Tío Corcho te enseña la boya que está pintando, aunque no se la pidas.",
+      "examine": {
+        "boyas a medio pintar": "Corchos gordos con rayas, estrellas y un pez que más bien parece zapato. Cada niño pinta la suya como quiere.",
+        "cordel": "Hilo encerado, en madejas de todos los colores. Con él se amarra el recado adentro del corcho para que el agua no lo encuentre.",
+        "caja de recados que volvieron": "Una caja de tablas con la tapa gastada. Adentro hay rollitos secos, todavía cerrados con cera, que la vuelta trajo de regreso."
+      },
+      "exits": {
+        "norte": "ilmar_ojo_vuelta_cuidados",
+        "sur": "ilmar_ojo_vuelta_pesca"
+      },
+      "look": {
+        "norte": "Hacia el norte hay hamacas bajo una lona.",
+        "sur": "Hacia el sur unas cañas asoman por la borda."
+      },
+      "arrivals": {},
+      "npcs": [
+        "tio_corcho"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_caja_recados",
+          "label": "Pedirle a Tío Corcho un recado de la caja",
+          "text": "Tío Corcho mete la mano en la caja de los recados que volvieron, saca un corcho al azar y lo destapa.",
+          "texts": [
+            "Tío Corcho mete la mano en la caja, saca un corcho y lo lee en voz alta: «A quien encuentre esta boya: aquí llueve tibio y la sopa sale buena. Si tienes frío, ven. Firma: un niño de La Vuelta.»",
+            "Tío Corcho mete la mano en la caja, saca un corcho y lo lee en voz alta: «¿Allá afuera también hay gaviotas que cantan como gallo? Aquí sí. Contéstame con otra boya, por favor.»",
+            "Tío Corcho mete la mano en la caja, saca un corcho y lo lee en voz alta: «Hoy aprendí a leer la nube de trueno rodado. Ya no me da miedo: nomás pasea. Te lo cuento por si te sirve.»",
+            "Tío Corcho mete la mano en la caja, saca un corcho y lo lee en voz alta: «Se me cayó un diente y lo guardé en este corcho. No es para ti, era para enseñártelo. Devuélvemelo, porfa.»",
+            "Tío Corcho mete la mano en la caja, saca un corcho y lo lee en voz alta: «Querido mar de afuera: ¿de qué tamaño eres? Aquí todos dicen que muy grande, pero nadie te ha medido.»",
+            "Tío Corcho mete la mano en la caja, saca un corcho y lo lee en voz alta: «A mi prima Lenta, si la ves: la abuela dice que te guarda una hamaca seca. Que no se te olvide la entrada.»"
+          ]
+        }
+      ],
+      "search": null,
+      "safe": true,
+      "brief": "El taller de las boyas de recado.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Una lija, y un silbido que no se sabe la canción completa."
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Tío Corcho escribe recados nuevos que empiezan con «Buenos días» y los manda con ganas."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_balsa_madrugadores": {
+      "id": "ilmar_ojo_balsa_madrugadores",
+      "name": "Balsa de los Madrugadores",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Una balsa ancha amarrada a la orilla de la calma, con un tambor del tamaño de una mesa, una matraca y tres cornetas colgadas de un clavo. Un letrero pintado a mano anuncia: «Boletos para ver al Grande. Pronto». Hay rollos de boletos sin vender y una banca con tres cojines aplastados de tanto sentarse a esperar.",
+      "dawn": "Al amanecer alguien le da al tambor, muy temprano, y en toda la rueda se oyen quejas.",
+      "day": "Fanfarria practica con la corneta y Tambora le pega al tambor con las dos manos.",
+      "dusk": "Las dos se sientan, roncas, a contar boletos que nadie ha comprado.",
+      "night": "La balsa está callada; solo una corneta se mece colgada del clavo.",
+      "rain": "Una llovizna tímida pasa por encima del Rizo y moja el letrero, que se corre tantito.",
+      "clear": "Por encima de la balsa se abre un redondel de cielo, y Fanfarria lo señala como si fuera suyo.",
+      "return": "Regresas a la balsa ruidosa, y alguien sopla la corneta para recibirte.",
+      "examine": {
+        "tambor": "Es de madera y piel tensa. Tiene marcas de tantos golpes que el centro ya está más claro.",
+        "letrero de boletos": "Letras gordas pintadas con brocha. La última palabra ya la repintaron dos veces, y la pintura de abajo se asoma.",
+        "cornetas": "Tres cornetas de caracol. Una está abollada y otra tiene un tapón de cera en la boca."
+      },
+      "exits": {
+        "este": "ilmar_ojo_rizo_remolino",
+        "norte": "ilmar_ojo_ventana_calma",
+        "sur": "ilmar_ojo_jardin_velas"
+      },
+      "look": {
+        "este": "Al este el agua lisa se acaba en una raya de espuma. Parece cerrada con hilo.",
+        "norte": "Al norte la lluvia se corta de golpe, como cortina de ventana.",
+        "sur": "Al sur flotan cientos de velitas azules, muy formales."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "fanfarria",
+          "text": "Fanfarria, ronca de tanto soplar, levanta la corneta y te mira de arriba abajo. «¿Vienes por boleto o vienes a retarme?»",
+          "level": 43,
+          "persistent_trace": false,
+          "forbids_flags": [
+            "ilmar_fanfarria_promesa"
+          ]
+        },
+        {
+          "creature": "tambora",
+          "text": "Tambora tiene las dos manos sobre el tambor y la cabeza ladeada, como quien oye algo muy lejos. Puedes hablar, apartarte o retarla.",
+          "level": 43,
+          "persistent_trace": false,
+          "forbids_flags": [
+            "ilmar_tambora_promesa"
+          ]
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "La balsa del tambor y el letrero de boletos.",
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_ojo_costura_agua"
+          ],
+          "text": "El agua lisa se acaba en una raya de espuma. Parece cerrada con hilo.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "¡PUM! ¡Ta-ta-rá! Silencio. «¿Se movió?» «No.» ¡PUM!"
+      },
+      "combat_context": {
+        "in_boat": true
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_fanfarria_promesa",
+            "ilmar_tambora_promesa",
+            "ilmar_chiflo_promesa"
+          ],
+          "overrides": {
+            "description": "La balsa ancha sigue amarrada a la orilla de la calma, pero el letrero ahora dice «Banda de la Vuelta. Se toca quedito». Tambora le echó una cobija gruesa encima al tambor, y Fanfarria reparte boletos gratis a quien pase, «para cuando haya algo que ver». Las cornetas cuelgan con trapitos metidos en la boca.",
+            "brief": "La balsa de la Banda de la Vuelta, con el tambor tapado."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_rizo_remolino": {
+      "id": "ilmar_ojo_rizo_remolino",
+      "name": "Remolino chico",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Un remolino del tamaño de una plaza gira aquí sin ningún apuro, y en su orilla pasea en redondo todo lo que flota: corchos, hojas, palitos y un sombrero que nadie ha reclamado. La barca da la vuelta con ellos si te descuidas, y entonces hay que remar para salirse de la ronda.",
+      "dawn": "Al amanecer el agua del remolino tiene vetas color de chocolate con leche.",
+      "day": "De día la lluvia cae gris y los relámpagos alumbran el fondo del embudo de agua.",
+      "dusk": "Al atardecer el remolino gira color cobre, como si fuera cazo de dulce.",
+      "night": "De noche solo se ven los corchos blancos dando vueltas cuando relampaguea.",
+      "rain": "Afuera también cae agua, y al remolino le da lo mismo: él sigue dando su vuelta.",
+      "clear": "Cuentan que fuera del Rizo el cielo está limpio. El remolino ni pregunta.",
+      "return": "El sombrero pasa otra vez frente a ti, como si te estuviera esperando.",
+      "examine": {
+        "remolino": "Gira para un lado, despacito. Pero en la orilla de afuera, si te fijas, el agua tironea para el otro.",
+        "corchos": "Corchos de pesca, de boya y de botella, todos dando la misma vuelta, como en carrusel.",
+        "sombrero que da vueltas": "Un sombrero de palma con una pluma. Lleva tanto tiempo girando que ya tiene una ruta favorita."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_balsa_madrugadores",
+        "norte": "ilmar_ojo_rizo_truenos",
+        "sur": "ilmar_ojo_rizo_sombra"
+      },
+      "look": {
+        "oeste": "Al oeste el remolino da vueltas y vueltas; detrás se adivina agua lisa, pero no por dónde se llega.",
+        "norte": "Hacia el norte ruedan truenos largos de un lado a otro.",
+        "sur": "Hacia el sur hay una nube negrísima, mucho más gorda que las demás."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_sentir_costura",
+          "label": "Sentir la costura del agua",
+          "text": "Metes la mano con los dedos abiertos. El remolino jala para un lado, la vuelta para el otro, y entre los dos hay una raya de agua que no jala para ninguno: una costura. La sigues con la barca como quien sigue un hilo, y te deja en agua lisa, junto a una balsa con un tambor enorme.",
+          "requires_species": [
+            "marevyn"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_costura_agua"
+          ],
+          "set_flags": [
+            "ilmar_ojo_costura_agua"
+          ],
+          "journal": "Tus manos marevyn hallaron una costura en el Remolino chico que lleva a la Balsa de los Madrugadores."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Un remolino grande y tranquilo que pasea corchos.",
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_ojo_costura_agua"
+          ],
+          "text": "El remolino da vueltas y no suelta para ningún lado.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un sorbo larguísimo, como de alguien que se acaba la sopa."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 2
+      },
+      "wildlife_pool": [
+        {
+          "creature": "pez_tambor",
+          "text": "Un trueno. Abajo de la barca.",
+          "level": 43
+        },
+        {
+          "creature": "pez_volador_rizo",
+          "text": "Algo plateado cruza por encima de la vela, muy seguro de sí mismo.",
+          "level": 42
+        }
+      ],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "El remolino gira igual, pero el cielo de encima ya es blanco y delgado, y el sombrero se ve pasear con más luz."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_bajo_petreles": {
+      "id": "ilmar_ojo_bajo_petreles",
+      "name": "Bajo de los petreles",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Un bajo de arena donde el agua apenas cubre los tobillos de una garza. Aquí viven los petreles: pajaritos oscuros que caminan sobre el agua con las patas colgando, muy serios, como señores que van tarde. Los de La Vuelta vienen a pescar en las orillas del banco, donde el fondo se hunde de golpe y los peces suben a ver qué pasa.",
+      "dawn": "Los petreles salen en fila, uno detrás de otro, a pasear sobre el agua todavía fría.",
+      "day": "Dos pescadores de La Vuelta discuten en voz baja quién de los dos espantó al pez.",
+      "dusk": "Las patitas de los petreles dejan puntitos de luz naranja donde pisan.",
+      "night": "Los petreles se juntan sobre el banco, hechos bolita, y alguien pesca en silencio a su lado.",
+      "rain": "La llovizna que se mete de la tormenta hace bailar a los petreles, que creen que es fiesta.",
+      "clear": "Un círculo de cielo azul se refleja en el agua bajita y los petreles caminan encima de él.",
+      "return": "Un petrel te hace una reverencia rapidísima y sigue en lo suyo.",
+      "examine": {
+        "petreles": "Son del tamaño de un puño, cafés casi negros, con una rayita blanca en la cola. Aletean nomás para no hundirse y van golpeando el agua con las patas: tap, tap, tap.",
+        "huellitas en el agua": "Por un momento se ven anillos chiquitos en fila, de dos en dos, y luego el agua los borra como si nada.",
+        "banco de arena": "Arena clara y fina, llena de conchitas rotas. En la orilla donde se hunde el fondo, el agua cambia de color de golpe."
+      },
+      "exits": {
+        "este": "ilmar_ojo_vado_boyas",
+        "norte": "ilmar_ojo_espejo",
+        "sur": "ilmar_ojo_horizonte"
+      },
+      "look": {
+        "este": "Hacia el este esperan en fila unas boyas pintadas.",
+        "norte": "Hacia el norte el agua se queda lisa como cuchara.",
+        "sur": "Hacia el sur la tormenta baja como telón y no deja ver nada."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un banco de arena con petreles que caminan sobre el agua.",
+      "exit_requirements": {
+        "sur": {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "text": "El Rizo cierra el suroeste como telón de teatro. Detrás no se ve nada. Todavía."
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Pasitos. Sobre el agua. Sí."
+      },
+      "combat_context": {
+        "in_boat": true
+      },
+      "wildlife_pool": [
+        {
+          "creature": "medusa_vela",
+          "text": "Una flota entera, chiquita, cambia de rumbo hacia ti.",
+          "level": 43
+        },
+        {
+          "creature": "petrel_bailarin",
+          "text": "Pasitos sobre el agua. Hacen un círculo. Tú estás en medio.",
+          "level": 42
+        }
+      ]
+    },
+    "ilmar_ojo_vado_boyas": {
+      "id": "ilmar_ojo_vado_boyas",
+      "name": "Vado de las boyas",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Un recodo de agua mansa donde la vuelta afloja el paso. Aquí se forman en fila las boyas de recado, cada una pintada por un niño distinto: hay una con un pez de tres colores, otra con un sol de bigotes y otra que nadie sabe qué es, pero se ve feliz. Se empujan despacito, como en la cola de las tortillas, esperando su turno para salir.",
+      "dawn": "La primera boya de la fila se despega un poquito, nerviosa, como si supiera que hoy le toca.",
+      "day": "Un niño de La Vuelta rema hasta aquí, revisa que su boya siga en la fila y se regresa satisfecho.",
+      "dusk": "Las boyas proyectan sombras largas y chuecas sobre el agua color de té.",
+      "night": "Alguien colgó una lamparita de aceite en la boya más chica, para que no le dé miedo esperar.",
+      "rain": "Una llovizna fina se cuela desde el Rizo y les lava la pintura nueva a las boyas, que no se dejan.",
+      "clear": "Arriba se abre un círculo de cielo y las boyas lo reflejan en sus panzas redondas.",
+      "return": "Las boyas te reciben dándose topecitos, como diciendo que ya te conocían.",
+      "examine": {
+        "boyas pintadas": "Corcho gordo, forrado de lona y pintado a mano. En una dice «para quien la encuentre» con letra muy apretada, y en otra solo hay un dibujo de una barca sonriendo.",
+        "recados enrollados": "Cada boya trae un tubito de caña tapado con cera. Adentro va un papelito enrollado; no se abren, porque los recados son de quien los encuentra.",
+        "fila": "Van atadas una tras otra con cordel flojo. Cuando la corriente jala, sale la de adelante y las demás se recorren un lugar, muy ordenadas."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_bajo_petreles",
+        "este": "ilmar_ojo_vuelta_escuela",
+        "norte": "ilmar_ojo_remanso_cintas",
+        "sur": "ilmar_ojo_boca_salida"
+      },
+      "look": {
+        "oeste": "Hacia el oeste se ven pajaritos oscuros caminando sobre el agua.",
+        "este": "Hacia el este hay una cubierta con dibujos de nubes colgados a secar.",
+        "norte": "Hacia el norte flotan cintas azules en un recodo quieto.",
+        "sur": "Hacia el sur la corriente se va derechita, hacia afuera del Ojo."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "La fila de boyas pintadas que esperan su turno.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Tío Corcho, lejos, silbando mientras lija."
+      },
+      "combat_context": {
+        "in_boat": true
+      },
+      "wildlife_pool": [
+        {
+          "creature": "medusa_vela",
+          "text": "Una flota entera, chiquita, cambia de rumbo hacia ti.",
+          "level": 43
+        },
+        {
+          "creature": "petrel_bailarin",
+          "text": "Pasitos sobre el agua. Hacen un círculo. Tú estás en medio.",
+          "level": 42
+        }
+      ]
+    },
+    "ilmar_ojo_vuelta_escuela": {
+      "id": "ilmar_ojo_vuelta_escuela",
+      "name": "Escuela de leer nubes",
+      "region": "ilmar",
+      "kind": "settlement",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Una barca con techo de lona y paredes llenas de dibujos de nubes, colgados con pinzas de un cordel. Los niños de La Vuelta no aprenden nudos: aprenden nubes, cuál trae lluvia gorda, cuál trae trueno rodado y cuál no trae nada. Hay una ventana recortada en la lona, de cara al cielo tapado, que les sirve de pizarrón.",
+      "dawn": "Nube llega antes que nadie y cuelga un dibujo nuevo en la punta del cordel.",
+      "day": "Los niños señalan por la ventana y discuten a gritos si esa nube es borrego o es sopa.",
+      "dusk": "Se borran las discusiones y cada niño se lleva su dibujo enrollado debajo del brazo.",
+      "night": "Los dibujos se quedan colgados, y con los relámpagos de afuera parece que las nubes de papel también truenan.",
+      "rain": "La llovizna entra por la ventana y los niños apuntan qué nube la mandó.",
+      "clear": "Por la ventana se asoma un pedacito de cielo, y los niños se amontonan a dibujarlo antes de que se cierre.",
+      "return": "Un niño te pregunta, muy serio, qué nube trajiste.",
+      "examine": {
+        "dibujos de nubes": "Hay nubes redondas, nubes con patas, nubes con cara de enojo. Debajo de cada una alguien escribió qué trae: «aguacero gordo», «nada», «trueno que pasea».",
+        "lista de Nube": "Un rollo de papel largo con letra chiquita. Nube apunta cada pedazo de cielo que ha visto: «un azul de este tamaño», «un pedacito con una estrella», «medio sol».",
+        "ventana al cielo tapado": "Un hueco cuadrado en la lona, con marco de caña. Siempre muestra nubes, pero nunca las mismas."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_vado_boyas",
+        "este": "ilmar_ojo_vuelta_plaza",
+        "norte": "ilmar_ojo_vuelta_timon"
+      },
+      "look": {
+        "oeste": "Hacia el oeste esperan boyas pintadas en fila.",
+        "este": "Hacia el este hay una cubierta ancha con un poste en medio.",
+        "norte": "Hacia el norte se ve un timón más alto que una persona."
+      },
+      "arrivals": {},
+      "npcs": [
+        "nube"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "La escuela con dibujos de nubes en cordeles.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Niños discutiendo si esa nube es borrego o es sopa."
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Los niños de la escuela dibujan cielo completo y se les acaba el azul."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_vuelta_plaza": {
+      "id": "ilmar_ojo_vuelta_plaza",
+      "name": "Plaza del medio giro",
+      "region": "ilmar",
+      "kind": "settlement",
+      "recovery_zone": "ilmar_ojo",
+      "description": "La cubierta más ancha de la rueda está hecha de tablas anchas y parejas. En medio se levanta un poste con una cuerda anudada que marca cuánto falta para completar la vuelta, y junto a la borda hay un tablón donde se clavan los avisos. Doña Remanso tiene aquí su banco, de cara al centro.",
+      "dawn": "Todos miran el poste del amarre para ver cuánto se acercó la rueda, y nadie lo dice en voz alta.",
+      "day": "Hay avisos nuevos en el tablón y la gente se para a leerlos con las manos en la espalda.",
+      "dusk": "Doña Remanso cuenta los nudos de la cuerda moviendo los labios y frunce tantito la frente.",
+      "night": "Un farol de barro alumbra el tablón y la cuerda se queda quieta, esperando la mañana.",
+      "rain": "La llovizna moja los avisos y la tinta se corre un poquito, pero se siguen entendiendo.",
+      "clear": "Arriba se abre un círculo de cielo y la cuerda echa una sombra delgadita sobre las tablas.",
+      "return": "Doña Remanso te saluda con la mano sin dejar de contar.",
+      "examine": {
+        "cuerda de la vuelta": {
+          "text": "La cuerda tiene un nudo por cada pedazo de día que la rueda ha caminado. Los nudos viejos están parejos como dientes; los nuevos, unos apretados y otros flojos. Y en el poste del amarre hay rayas de pintura, una por mañana, cada una un largo de barca más cerca del centro.",
+          "flag": "ilmar_ojo_vuelta_coja"
+        },
+        "tablón": "Hay avisos de toda clase: «Se busca cucharón», «La sopa de hoy es de chubasco», «No se avienta nada al agua, gracias».",
+        "marcas del amarre": "Rayas de pintura blanca en un poste, una arriba de otra. Las de abajo están casi borradas; las de arriba están frescas y muy juntas."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_vuelta_escuela",
+        "este": "ilmar_ojo_vuelta_mirador",
+        "norte": "ilmar_ojo_umbral_pupila"
+      },
+      "look": {
+        "oeste": "Hacia el oeste hay dibujos de nubes colgados en un cordel.",
+        "este": "Hacia el este una banca larga mira hacia la tormenta.",
+        "norte": "Hacia el norte el agua del centro está quieta y color de té cargado."
+      },
+      "arrivals": {},
+      "npcs": [
+        "remanso"
+      ],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "La cubierta ancha con el poste de la cuerda.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Gente contando en voz baja: «…ya debíamos haber llegado»."
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Doña Remanso cuenta los nudos y ya no frunce la frente: le salen parejos.",
+            "description": "El poste del medio giro tiene otra vez su cuerda con nudos iguales, uno tras otro, sin apretados ni flojos. Encima de la rueda entera de barcas hay un círculo de cielo limpio, completo, y la gente se para en las tablas anchas con la cabeza echada para atrás, como si nunca hubiera visto tanto azul.",
+            "brief": "La plaza bajo un cielo completo.",
+            "art_variant": "cielo"
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_vuelta_mirador": {
+      "id": "ilmar_ojo_vuelta_mirador",
+      "name": "Mirador de adentro",
+      "region": "ilmar",
+      "kind": "settlement",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Una banca larga, de una sola pieza de madera, mira de frente hacia la pared de nubes que encierra la calma. Desde aquí la tormenta se ve como se ve por la ventana cuando llueve y uno está seco: entera, gris y bonita, sin que una sola gota alcance a los que se sientan.",
+      "dawn": "Un abuelo se sienta solo en la orilla de la banca a ver cómo se pone blanca la pared de nubes.",
+      "day": "Los niños se turnan la banca y dicen qué forma tiene cada pedazo de la tormenta.",
+      "dusk": "Las nubes de la orilla se ponen color de té, y la banca se llena de gente que no dice nada.",
+      "night": "Los relámpagos prenden la pared de nubes de puntita a puntita, y alguien los cuenta en voz baja.",
+      "rain": "Una llovizna perdida alcanza la banca y la gente se recorre hacia en medio, riéndose.",
+      "clear": "Encima de la banca se abre un redondel de cielo, y la pared de nubes queda de marco.",
+      "return": "La banca tiene un lugar libre, como si alguien te lo hubiera apartado.",
+      "examine": {
+        "banca": "Es un tronco largo partido a la mitad. Tiene el asiento pulido y, en la orilla, nombres rayados con navaja de quienes se han sentado.",
+        "pared de nubes": "Vista desde adentro, la tormenta da vueltas despacio, siempre para el mismo lado, y nunca se acerca ni un palmo.",
+        "relámpagos lejanos": "Se prenden dentro de las nubes, como lámparas detrás de una cortina, y el trueno llega tarde y cansado."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_vuelta_plaza",
+        "este": "ilmar_ojo_vuelta_pesca",
+        "sur": "ilmar_ojo_muelle_sur"
+      },
+      "look": {
+        "oeste": "Hacia el oeste hay un poste con una cuerda y gente contando bajito.",
+        "este": "Hacia el este alguien pesca sentado en una banca corrida.",
+        "sur": "Hacia el sur baja una escalerita a un tablado con remos colgados."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_banca_de_dos",
+          "label": "Sentarse juntos en la banca",
+          "text": "Se sientan los dos en la banca, de cara a la pared de nubes. Llueve allá y aquí no. Un trueno rueda de izquierda a derecha y ninguno de los dos dice nada, porque no hace falta. Es de esas veces que uno se acuerda después.",
+          "requires_party_action": true,
+          "forbids_flags": [
+            "ilmar_ojo_banca_compartida"
+          ],
+          "set_flags": [
+            "ilmar_ojo_banca_compartida",
+            "ilmar_ojo_dos_en_barca"
+          ],
+          "journal": "En el Mirador de adentro se sentaron dos en la banca a ver llover desde lo seco. Nadie dijo nada, y estuvo bien."
+        }
+      ],
+      "search": null,
+      "safe": true,
+      "brief": "La banca larga de cara a la tormenta.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "La tormenta, del lado de afuera, que es de donde suena mejor."
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "En la banca se sientan más que nunca, a ver cómo la tormenta se adelgaza de a poquito.",
+            "description": "La banca larga de una sola pieza sigue de frente a la tormenta, que ahora se ve más delgada y más blanca. A ratos hay alguien nuevo sentado en ella: una señora mayor de trenza gris, con una taza entre las manos, que mira la tormenta desde adentro por primera vez y no deja de sonreír.",
+            "brief": "La banca larga, y a veces una señora nueva mirando la tormenta."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_vuelta_pesca": {
+      "id": "ilmar_ojo_vuelta_pesca",
+      "name": "Borda de las cañas",
+      "region": "ilmar",
+      "kind": "settlement",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Una barca de borda baja con una banca corrida y cañas recargadas en horquetas de madera. Aquí se pesca sentado y sin moverse: como la rueda gira, el agua que pasa por debajo nunca es la misma, y cada pez sale de un rincón distinto del Ojo sin que nadie se levante a buscarlo.",
+      "dawn": "Los primeros pescadores llegan con su taza y ceban los anzuelos todavía bostezando.",
+      "day": "Hay tantas cañas que los hilos se cruzan, y los vecinos los desenredan riéndose.",
+      "dusk": "La rueda pasa junto al arcoíris del borde y todos se callan, por si pica el pez de colores.",
+      "night": "Quedan dos o tres pescadores con un farol a los pies, esperando a ver qué sube.",
+      "rain": "Cae llovizna en los hilos y cada gota hace temblar la punta de las cañas.",
+      "clear": "Se refleja un círculo de cielo en el agua y los pescadores dicen que así los peces se distraen.",
+      "return": "Te hacen lugar en la banca sin decir nada, que es como se saluda aquí.",
+      "examine": {
+        "cañas": "Varas largas y flexibles, cada una con su dueño grabado en el mango. Hay una sin nombre que se presta a quien llegue.",
+        "cubeta": "Una cubeta de madera con agua de mar. Los peces chicos se regresan; los grandes se quedan a cenar.",
+        "agua que pasa": "Si te fijas, el agua no se queda debajo de la barca: va pasando, parejita o a tirones, y se lleva los hilos de lado."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_vuelta_mirador",
+        "este": "ilmar_ojo_jardin_velas",
+        "norte": "ilmar_ojo_vuelta_recados"
+      },
+      "look": {
+        "oeste": "Hacia el oeste hay una banca larga frente a la pared de nubes.",
+        "este": "Hacia el este navegan cientos de velitas azules.",
+        "norte": "Hacia el norte cuelgan boyas pintadas en una puerta."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "La banca de los que pescan sentados.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un carrete, un «ya picó» y alguien que le dice «shh» con cariño."
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Los pescadores ya no tienen que adivinar de dónde vendrá el pez: la vuelta pasa parejita otra vez."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_jardin_velas": {
+      "id": "ilmar_ojo_jardin_velas",
+      "name": "Campo de las medusas vela",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Cientos de medusas chiquitas, del tamaño de una mano, flotan aquí con una velita azul y transparente encima del cuerpo. Navegan todas juntas hacia el mismo lado, empujadas por un vientecito que solo se siente en la mejilla. Cuando tu barca se acerca, la flotilla entera se abre con mucha educación y se vuelve a juntar detrás.",
+      "dawn": "Al amanecer las velitas están cubiertas de rocío y brillan como cuentas de collar.",
+      "day": "Un niño de la rueda cuenta velitas desde lejos y se equivoca a cada rato.",
+      "dusk": "Las velitas se ponen moradas con el último resplandor y la flotilla cambia de rumbo junta.",
+      "night": "De noche las medusas dan una lucecita azul, muy suave, y el campo parece cielo estrellado al revés.",
+      "rain": "Una llovizna menuda se cuela hasta aquí; las velitas la reciben y se doblan tantito.",
+      "clear": "Encima del campo se ve un círculo de cielo, y las velitas parecen ir hacia él.",
+      "return": "Vuelves al campo, y las velitas se apartan otra vez, formaditas.",
+      "examine": {
+        "velitas azules": "Cada medusa tiene su vela, delgadita como papel de china, y la mueve sola cuando cambia el viento.",
+        "viento chico": "Un aire tan suave que no mueve tu pelo, pero a ellas les basta para navegar.",
+        "rumbo": "Todas apuntan al mismo lado. Si sigues su dirección con el dedo, llegas al centro de la rueda."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_vuelta_pesca",
+        "este": "ilmar_ojo_rizo_sombra",
+        "norte": "ilmar_ojo_balsa_madrugadores",
+        "sur": "ilmar_ojo_aguas_dos_regata"
+      },
+      "look": {
+        "oeste": "Al oeste hay cañas de pescar asomando por una borda.",
+        "este": "Al este las velitas azules se desvían todas antes de llegar a la nube negra. Algo saben.",
+        "norte": "Al norte una balsa con un tambor enorme espera, callada por ahora.",
+        "sur": "Al sur las olas corren en surcos, derechitas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "chiflo",
+          "text": "Chiflo ensaya solito entre las velitas, tan bajito que casi no se oye. Trae cera en los oídos y se sonroja si lo miras.",
+          "level": 43,
+          "persistent_trace": false,
+          "forbids_flags": [
+            "ilmar_chiflo_promesa"
+          ]
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un campo de velitas azules que navegan todas al mismo rumbo.",
+      "exit_requirements": {
+        "este": {
+          "requires_flags": [
+            "ilmar_ojo_paso_sombra"
+          ],
+          "text": "Las velitas azules se desvían todas antes de llegar a la nube negra. Algo saben.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un roce de papel de china cuando el viento las junta."
+      },
+      "combat_context": {
+        "in_boat": true
+      },
+      "wildlife_pool": [
+        {
+          "creature": "medusa_vela",
+          "text": "Una flota entera, chiquita, cambia de rumbo hacia ti.",
+          "level": 43
+        },
+        {
+          "creature": "petrel_bailarin",
+          "text": "Pasitos sobre el agua. Hacen un círculo. Tú estás en medio.",
+          "level": 42
+        }
+      ]
+    },
+    "ilmar_ojo_rizo_sombra": {
+      "id": "ilmar_ojo_rizo_sombra",
+      "name": "Bajo la nube negra",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Encima de este rincón se acomoda la nube más gorda del Rizo, tan grande que parece techo de casa. Debajo de ella todo se queda en penumbra, hasta que un relámpago prende el agua entera como lámpara de buró y la vuelve a apagar. El aire hace cosquillas en los brazos.",
+      "dawn": "Al amanecer la orilla de la nube negra se pinta de gris perla, pero debajo sigue oscuro.",
+      "day": "De día, aunque afuera haya luz, aquí la lluvia es gris carbón y cada relámpago enseña todo de un jalón.",
+      "dusk": "Al atardecer un hilito dorado se cuela por la orilla de la nube y se apaga pronto.",
+      "night": "De noche es tan oscuro que la barca se adivina con las manos, hasta el siguiente relámpago.",
+      "rain": "Afuera también llueve, pero bajo esta nube cualquier lluvia se siente más cerquita.",
+      "clear": "Fuera del Rizo hay sol, dicen. Debajo de la nube negra no lo ha visto nadie.",
+      "return": "La nube gorda te tapa otra vez, como cobija oscura.",
+      "examine": {
+        "nube gorda": "Tan gorda que no se le ve la orilla. Abajo, al ras del agua, parece que se le levanta un poquito el borde, pero con tanta penumbra quién sabe.",
+        "relámpagos": "Prenden y apagan como alguien jugando con el interruptor. En lo prendido ves todo; en lo apagado, casi nada.",
+        "chispitas en el agua": "Chispas azules diminutas corren por las olas, como luciérnagas de agua. Dan cosquillas si metes el dedo."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_jardin_velas",
+        "norte": "ilmar_ojo_rizo_remolino",
+        "sur": "ilmar_ojo_rizo_sur"
+      },
+      "look": {
+        "oeste": "Entre relámpago y relámpago no se ve ni la proa.",
+        "norte": "Hacia el norte un remolino da vueltas sin apuro.",
+        "sur": "Hacia el sur la tormenta se adelgaza y se deshilacha."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [
+        {
+          "id": "ilmar_ojo_ver_sombra",
+          "label": "Mirar entre relámpagos",
+          "text": "Los demás ven cuando el relámpago prende y se quedan ciegos cuando apaga. Tú, al revés: es en lo apagado donde ves, en gris, y ves que la nube negra tiene un hueco bajito al ras del agua, como gatera. Del otro lado brillan cientos de velitas.",
+          "requires_species": [
+            "felaryn"
+          ],
+          "forbids_flags": [
+            "ilmar_ojo_paso_sombra"
+          ],
+          "set_flags": [
+            "ilmar_ojo_paso_sombra"
+          ],
+          "journal": "Tus ojos felaryn vieron bajo la nube negra una gatera al ras del agua que sale al Campo de las medusas vela."
+        }
+      ],
+      "search": null,
+      "safe": false,
+      "brief": "Penumbra bajo el nubarrón mayor de la tormenta.",
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_ojo_paso_sombra"
+          ],
+          "text": "Entre relámpago y relámpago no se ve ni la proa.",
+          "strict": true
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un zumbidito en el agua, como de abeja mojada, y el pelo que se te para solo."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 3
+      },
+      "wildlife_pool": [
+        {
+          "creature": "anguila_chispa",
+          "text": "El agua zumba como abeja mojada.",
+          "level": 43
+        },
+        {
+          "creature": "delfin_bromista",
+          "text": "Un chorrito de agua te da justo en la oreja. Alguien se ríe.",
+          "level": 44
+        }
+      ],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "La nube negra quedó gris clarito y menos gorda; ahora los relámpagos alumbran poco porque casi no hace falta."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_horizonte": {
+      "id": "ilmar_ojo_horizonte",
+      "name": "Punta del horizonte",
+      "region": "ilmar",
+      "kind": "landmark",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Una lengua de roca en la esquina suroeste del Ojo, pelona y lisa, que entra al mar como dedo que señala. Por aquí el Rizo dejó un hueco al abrirse, y el agua que sale tiene otro olor, más limpio. Al final de la roca hay un poste sin bandera y un escalón donde caben dos personas sentadas mirando para afuera.",
+      "dawn": "Por el hueco entra una luz amarilla que no se parece a ninguna de las de Ilmar.",
+      "day": "Tiro viene a ratos, se sienta en el escalón y hace cuentas con los dedos.",
+      "dusk": "El cielo de afuera se pone de un color que nadie en La Vuelta sabe cómo llamar.",
+      "night": "Por el hueco se ven estrellas que desde el Ojo nunca se habían visto.",
+      "rain": "La llovizna se queda adentro, en el Rizo; del otro lado del hueco está seco.",
+      "clear": "Por el hueco y por arriba hay cielo, mucho, y el viento trae olor a lejos.",
+      "return": "El poste sin bandera sigue ahí, esperando que alguien le invente una.",
+      "examine": {
+        "lo de más allá": "Por el hueco del Rizo se ve lo que nunca se había visto desde Ilmar. Muy al este, pegada al cielo, una raya amarilla, y sobre ella nubes paradas en fila, como tormentas formadas para un desfile. Muy al oeste, una mancha de un verde tan oscuro que parece hoyo. Las nubes que sopló el Grande van para allá, despacio, repartiéndose. Nadie en La Vuelta sabe qué hay. Tiro ya está contando tablas.",
+        "raya amarilla": "De cerca la raya no se acaba nunca: corre a lo largo de todo el borde, quieta, y las nubes de arriba no se mueven de su fila. Ni una se sale.",
+        "mancha verde": "Entre más la miras, más oscura se pone. No brilla y no se mueve. Las nubes sopladas van entrando en ella, una por una, y ya no salen."
+      },
+      "exits": {
+        "este": "ilmar_ojo_boca_salida",
+        "norte": "ilmar_ojo_bajo_petreles"
+      },
+      "look": {
+        "este": "Hacia el este la corriente sale con sus boyas en fila.",
+        "norte": "Hacia el norte unos pajaritos caminan sobre un banco de arena."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "La punta de roca que mira por el hueco del Rizo.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Viento limpio. Viene de lejos y no trae nada conocido."
+      }
+    },
+    "ilmar_ojo_boca_salida": {
+      "id": "ilmar_ojo_boca_salida",
+      "name": "Boca de salida",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Por esta boca el agua del Ojo se escapa hacia afuera, con su prisa de río. Aquí sueltan su carga las boyas de recado de La Vuelta: se forman en hilera y la corriente se las lleva una tras otra, cabeceando. Hacia el suroeste el Rizo cuelga cerrado, pesado y quieto, como un telón de teatro que nadie ha jalado.",
+      "dawn": "Al amanecer la lluvia es color avena y las boyas salen con rocío encima.",
+      "day": "La lluvia baja blanca como hilo de coser, y cada relámpago alumbra las boyas pintadas, que parecen saludar.",
+      "dusk": "Al atardecer las gotas se ponen naranjas y la corriente de salida brilla como caramelo derretido.",
+      "night": "En lo oscuro un relámpago enseña la fila entera de boyas, todas en orden, y luego se las vuelve a tapar.",
+      "rain": "Afuera llueve también, eso cuentan. El Rizo sigue con su propia lluvia, sin hacer caso.",
+      "clear": "Dicen que del otro lado brilla el sol. Aquí esa novedad se quedó en el camino.",
+      "return": "Regresas a la boca, y la corriente te jala tantito, como invitándote a irte con las boyas.",
+      "examine": {
+        "boyas en fila": "Cada una lleva un recado enrollado y amarrado con cordel. Van formaditas, como niños saliendo al recreo.",
+        "corriente que sale": "Metes la mano y el agua te la empuja hacia afuera, firme pero sin jalarte la barca.",
+        "telón del sur": "Una cortina de nubes gruesas que baja hasta el mar. No se mueve. Detrás no se ve nada, ni un pedacito."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_horizonte",
+        "este": "ilmar_ojo_rizo_espuma",
+        "norte": "ilmar_ojo_vado_boyas"
+      },
+      "look": {
+        "oeste": "Al oeste las nubes cierran el paso como telón. Detrás no se ve nada.",
+        "este": "Al este el agua se pone blanca y espesa, como nata batida.",
+        "norte": "Al norte, en agua más quieta, unas boyas pintadas esperan su turno."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Donde el agua del Ojo sale, y las boyas de recado se van en hilera.",
+      "exit_requirements": {
+        "oeste": {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "text": "El Rizo cierra el suroeste como telón de teatro. Detrás no se ve nada. Todavía."
+        }
+      },
+      "one_way_exits": [],
+      "listen": {
+        "text": "Corchos chocando bajito entre ellos, como gente que se despide en la puerta."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 4
+      },
+      "wildlife_pool": [
+        {
+          "creature": "delfin_bromista",
+          "text": "Un chorrito de agua te da justo en la oreja. Alguien se ríe.",
+          "level": 44
+        },
+        {
+          "creature": "medusa_vela",
+          "text": "Una flota entera, chiquita, cambia de rumbo hacia ti.",
+          "level": 43
+        },
+        {
+          "creature": "petrel_bailarin",
+          "text": "Pasitos sobre el agua. Hacen un círculo. Tú estás en medio.",
+          "level": 42
+        }
+      ],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "El telón del Rizo quedó más ralo y más claro; sigue lloviendo tibio sobre la fila de boyas, y las olas no han perdido su orden de tres en tres."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_rizo_espuma": {
+      "id": "ilmar_ojo_rizo_espuma",
+      "name": "Campo de espuma",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Aquí el Rizo bate el agua hasta volverla nata. La espuma sube hasta la borda, blanca y espesa, y la barca avanza abriendo una zanja que se vuelve a tapar en cuanto pasas. Huele a sal batida, y cada ola que llega trae otra capa encima de la anterior, como merengue que nadie se atreve a probar.",
+      "dawn": "La espuma amanece gris perla, y la lluvia que cae encima apenas se distingue de ella.",
+      "day": "La lluvia cae plateada sobre la espuma, y cada relámpago la deja tan blanca que hay que entrecerrar los ojos.",
+      "dusk": "Las gotas se ponen color miel y la espuma se tiñe de dorado viejo, como leche con canela.",
+      "night": "De noche la espuma brilla sola un instante cuando un relámpago la prende, y luego queda azulita, como sábana bajo la luna.",
+      "rain": "Afuera también llueve, dicen. Aquí la espuma ni se entera: sigue creciendo igual.",
+      "clear": "Alguien jura que afuera hay cielo limpio. Al campo de espuma esa noticia todavía no le llega.",
+      "return": "Vuelves a meter la proa en la nata blanca, y la espuma te recibe hasta los codos.",
+      "examine": {
+        "espuma": "Tomas un puño. Es tibia, ligera, y se te deshace entre los dedos con un suspiro de burbujas.",
+        "burbujas": "De cerca cada burbuja tiene un arcoíris chiquito que gira. Revientan una por una, sin prisa, y siempre hay más.",
+        "camino que se cierra": "Volteas: el surco de tu barca ya no está. La espuma lo tapó como quien alisa una cobija."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_boca_salida",
+        "este": "ilmar_ojo_aguas_dos_veleta"
+      },
+      "look": {
+        "oeste": "Al oeste el agua corre hacia afuera, y unas boyas pintadas se van en fila.",
+        "este": "Al este las olas se cruzan de todos lados alrededor de algo largo y derecho."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Un campo de espuma blanca que se cierra detrás de tu barca.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un chisporroteo finito: millones de burbujas tronando una por una."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 3
+      },
+      "wildlife_pool": [
+        {
+          "creature": "delfin_bromista",
+          "text": "Un chorrito de agua te da justo en la oreja. Alguien se ríe.",
+          "level": 44
+        },
+        {
+          "creature": "medusa_vela",
+          "text": "Una flota entera, chiquita, cambia de rumbo hacia ti.",
+          "level": 43
+        },
+        {
+          "creature": "petrel_bailarin",
+          "text": "Pasitos sobre el agua. Hacen un círculo. Tú estás en medio.",
+          "level": 42
+        }
+      ],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Desde que el Grande respiró, la espuma del campo salió más delgada y más blanca; la lluvia sigue tibia y las olas siguen llegando de tres en tres."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_aguas_dos_veleta": {
+      "id": "ilmar_ojo_aguas_dos_veleta",
+      "name": "Aguas de dos: la Veleta",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Aquí las olas llegan de todos los rumbos a la vez y se topan en medio, levantando cruces de espuma. Entre ellas flota un narval pinto con un colmillo larguísimo que apunta siempre hacia el centro del Ojo, aunque él quiera ver para otro lado. Parece apenado de eso. No ataca si no lo buscas; se puede atravesar solo, pero con compañero la barca se sostiene mejor.",
+      "dawn": "La lluvia amanece lila grisáceo y el colmillo del narval sale del agua escurriendo gotas.",
+      "day": "Las gotas son de plata y cada relámpago hace brillar el colmillo como una aguja de coser gigante.",
+      "dusk": "Al atardecer la lluvia se pone ámbar y la espuma en cruz parece dibujada con crayón dorado.",
+      "night": "De noche solo se ve el colmillo cuando relampaguea: una raya clara que señala hacia adentro.",
+      "rain": "Llueve afuera también, según cuentan. Las olas de la Veleta ni voltean a ver.",
+      "clear": "Dicen que allá afuera no hay ni una nube. Aquí esa noticia no ha entrado.",
+      "return": "Vuelves entre las olas cruzadas, y el narval te hace una reverencia con todo y colmillo.",
+      "examine": {
+        "colmillo": "Largo, en espiral, color hueso. Por más que el narval gira, la punta vuelve a apuntar al mismo lugar, como aguja de brújula.",
+        "olas cruzadas": "Una viene del norte, otra del sur, otra de lado. Se encuentran, se saludan y se deshacen.",
+        "espuma en cruz": "Donde chocan las olas queda una cruz blanca que flota un momento y se borra."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_rizo_espuma",
+        "este": "ilmar_ojo_muelle_sur"
+      },
+      "look": {
+        "oeste": "Al oeste el agua se ve espesa y blanca, llena de burbujas.",
+        "este": "Al este hay un muelle bajito y una banca para dos."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "narval_veleta",
+          "text": "Un narval pinto flota en medio de las olas cruzadas. Su colmillo apunta al centro del Ojo; cuando te ve, se disculpa con la mirada.",
+          "level": 45,
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Olas cruzadas y un narval cuyo colmillo apunta siempre al centro.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un suspiro apenado. Luego otro."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 1,
+        "leave_round": 12
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "La Veleta tiene encima un Rizo más fino y más blanco; las olas siguen cruzándose de tres en tres bajo una lluvia tibia.",
+            "adversary_prose": {
+              "narval_veleta": {
+                "description": "Narval pinto con un colmillo largo que ahora gira para donde él quiere. Apunta a una gaviota, a una nube, a su propia cola, y no sabe qué hacer con tanta libertad."
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_muelle_sur": {
+      "id": "ilmar_ojo_muelle_sur",
+      "name": "Muelle del sur",
+      "region": "ilmar",
+      "kind": "settlement",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Un tablado bajo que sale del mirador de La Vuelta hacia las olas de afuera. De unos ganchos cuelgan remos por parejas, siempre de dos en dos, y junto al borde hay una banca ancha para dos personas. Un letrero de tabla, clavado al poste del fondo, avisa con letras grandotas a quien rema hacia las olas.",
+      "dawn": "Alguien deja dos tazas de té en la banca doble y se va a buscar a su compañero.",
+      "day": "Dos primos de La Vuelta descuelgan un par de remos, se pelean por cuál es cuál y salen remando juntos.",
+      "dusk": "El tablado se pone tibio y los remos colgados hacen sombras de rejas.",
+      "night": "Una lámpara chica cuelga del poste y alumbra el letrero, por si alguien llega solo.",
+      "rain": "Llovizna que se cuela: las tablas del muelle se oscurecen y huelen a madera mojada.",
+      "clear": "Un círculo de cielo asoma sobre el muelle y el agua de enfrente se ve verde.",
+      "return": "Las tablas del muelle crujen dos veces, como contando a los que llegan.",
+      "examine": {
+        "letrero": "Tabla vieja, letras pintadas con brea: «De aquí para allá, de dos en dos». Abajo alguien añadió chiquito: «solo también se puede, pero se cansa uno».",
+        "remos en pareja": "Cada par está amarrado con un listón del mismo color: rojo con rojo, verde con verde. Si alguien se lleva uno solo, el otro se queda colgando, triste.",
+        "banca doble": "Una banca de tabla ancha, con el respaldo gastado en dos lugares, uno al lado del otro."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_aguas_dos_veleta",
+        "este": "ilmar_ojo_aguas_dos_coro",
+        "norte": "ilmar_ojo_vuelta_mirador"
+      },
+      "look": {
+        "oeste": "Hacia el oeste las olas vienen cruzadas de todos lados.",
+        "este": "Hacia el este unas olas redondas brincan como columpio.",
+        "norte": "Hacia el norte hay una banca larga de cara a las nubes."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": true,
+      "brief": "El tablado de los remos en pareja y su letrero.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Dos remos que alguien dejó mal colgados y se dan golpecitos."
+      }
+    },
+    "ilmar_ojo_aguas_dos_coro": {
+      "id": "ilmar_ojo_aguas_dos_coro",
+      "name": "Aguas de dos: el Coro",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Una manada de delfines tiene aquí su patio de juegos. Las olas salen redondas, juguetonas, y ellos se suben a cada una como a un columpio, chillando de gusto. Si no los molestas, nomás te salpican; si los buscas, te retan a ver quién aguanta más la barca derecha. Pasar solo se puede, pero entre dos se rema y se ríe mejor.",
+      "dawn": "La lluvia del amanecer cae color perla y los delfines salen a saludar con la nariz.",
+      "day": "Las gotas caen claras, y cada relámpago enseña de golpe a todos los delfines en el aire, quietos como dibujo.",
+      "dusk": "Al atardecer la lluvia se vuelve dorada y los chorritos de los delfines salen color naranja.",
+      "night": "En lo oscuro solo se oyen sus clics, hasta que un relámpago los enseña brincando en fila.",
+      "rain": "Dicen que afuera también llueve. Al Coro le da igual: aquí la lluvia es de ellos.",
+      "clear": "Se cuenta que allá afuera está despejado. Los delfines no se han enterado, y la lluvia tampoco.",
+      "return": "Vuelves al patio de los delfines, y uno te avienta un chorrito de bienvenida.",
+      "examine": {
+        "olas redondas": "Suben como lomitas de pan y bajan sin romper. Son perfectas para resbalarse en barca, o en delfín.",
+        "aletas": "Media docena de aletas grises dan vueltas alrededor de tu barca, despacito, para ver qué haces.",
+        "chorritos": "Uno salta a tu izquierda, otro a tu derecha. Te están mojando a propósito, y se nota que lo disfrutan."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_muelle_sur",
+        "este": "ilmar_ojo_aguas_dos_regata"
+      },
+      "look": {
+        "oeste": "Al oeste hay un tablado con remos colgados por parejas.",
+        "este": "Al este las olas corren en hileras y algo azul pasa zumbando por ellas."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "delfin_bromista",
+          "text": "Una manada de delfines se columpia en las olas redondas. Uno se queda atrás mirándote de reojo, con cara de tener una idea.",
+          "level": 44,
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Olas redondas y una manada de delfines que las usa de columpio.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Chillidos, clics y algo que, con perdón, es una carcajada."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 1,
+        "leave_round": 12
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Sobre el Coro la nube quedó blanca y ligera; los delfines siguen columpiándose en olas que llegan de tres en tres, bajo una lluvia tibia."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_aguas_dos_regata": {
+      "id": "ilmar_ojo_aguas_dos_regata",
+      "name": "Aguas de dos: la Regata",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Las olas aquí corren en hileras paralelas, como surcos que alguien hubiera arado sobre el mar. Por en medio pasa a cada rato una vela azul que no es de ninguna barca: es un pez vela relámpago que corre los surcos de punta a punta por puro gusto. No busca pleito; si no lo retas, nomás te rebasa. Las olas no descansan nunca, y se puede cruzar solo, aunque con compañero se rema mejor.",
+      "dawn": "La lluvia amanece color agua de arroz y el pez vela hace su primera carrera, todavía desperezándose.",
+      "day": "Las gotas caen grises y brillantes, y cuando relampaguea se ve la vela azul con sus rayas en zigzag.",
+      "dusk": "Al atardecer la lluvia es cobriza y la estela del pez queda dorada un buen rato.",
+      "night": "De noche solo se sabe por dónde va el pez cuando un relámpago prende su vela, como farolito que corre.",
+      "rain": "Afuera, según dicen, también llueve. Aquí la Regata sigue con su aguacero, muy en lo suyo.",
+      "clear": "Allá afuera dicen que despejó. A la Regata nadie le avisó.",
+      "return": "Regresas a los surcos, y la vela azul pasa zumbando, como si te hubiera estado esperando para la revancha.",
+      "examine": {
+        "surcos de agua": "Olas largas, derechitas, una junto a otra. Si te pones entre dos, la barca va como en riel.",
+        "estela recta": "Una raya de espuma tan derecha que parece trazada con regla. La dejó el pez vela, y ya va de regreso.",
+        "boya de meta": "Un corcho grande pintado de amarillo, amarrado a una piedra del fondo. Alguien le escribió «META» con letra chueca."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_aguas_dos_coro",
+        "este": "ilmar_ojo_rizo_sur",
+        "norte": "ilmar_ojo_jardin_velas"
+      },
+      "look": {
+        "oeste": "Al oeste las olas son redondas y se oyen risas que no son de gente.",
+        "este": "Al este la lluvia cae de lado y la nube se adelgaza.",
+        "norte": "Al norte flotan cientos de velitas azules, todas rumbo al mismo lado."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [
+        {
+          "creature": "pez_vela_relampago",
+          "text": "Una vela azul con rayas en zigzag corta las olas de punta a punta, sola, por puro gusto. No te busca: si quieres carrera, tú la retas.",
+          "level": 44,
+          "persistent_trace": false
+        }
+      ],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "Olas en surcos y un pez vela que las corre todas.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "Un «fiuuu» que pasa, y cuando volteas ya pasó."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 1,
+        "leave_round": 12
+      },
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "Los surcos de la Regata siguen en fila bajo una nube más delgada y más blanca; la lluvia es tibia y las olas vienen de tres en tres, como siempre."
+          }
+        }
+      ]
+    },
+    "ilmar_ojo_rizo_sur": {
+      "id": "ilmar_ojo_rizo_sur",
+      "name": "Cola del Rizo",
+      "region": "ilmar",
+      "kind": "wilderness",
+      "recovery_zone": "ilmar_ojo",
+      "description": "Aquí la tormenta se va haciendo delgadita y termina en una punta deshilachada, como cola de papalote. El viento sopla de lado y empuja la lluvia en hilos chuecos que se meten por debajo del toldo. En el agua, a lo lejos, de vez en cuando asoma una aleta curiosa y se vuelve a esconder.",
+      "dawn": "Al amanecer la cola de nube se pinta de durazno y las gotas chuecas brillan.",
+      "day": "De día la lluvia es gris clara y los relámpagos alumbran la punta de la cola, allá lejos.",
+      "dusk": "Al atardecer los hilos de lluvia se ponen dorados y se ven más chuecos que nunca.",
+      "night": "De noche un relámpago de vez en cuando dibuja la aleta lejana, y luego ya no.",
+      "rain": "Afuera también está lloviendo; la cola ni lo sabe, ocupada en sacudirse.",
+      "clear": "Por aquí casi se ve lo despejado de afuera, pero la cola sigue lloviendo, necia.",
+      "return": "La lluvia de lado te vuelve a mojar la oreja derecha nomás.",
+      "examine": {
+        "cola de nube": "La nube se va adelgazando en jirones, como algodón de azúcar que alguien estiró demasiado.",
+        "lluvia de lado": "Cae tan ladeada que se te mete por la manga. Si abres la boca, te llega de lado también.",
+        "aleta lejana": "Una aleta asoma, se queda viéndote un momento y se esconde. Parece que alguien se ríe."
+      },
+      "exits": {
+        "oeste": "ilmar_ojo_aguas_dos_regata",
+        "norte": "ilmar_ojo_rizo_sombra"
+      },
+      "look": {
+        "oeste": "Hacia el oeste las olas corren en fila, como surcos de un campo.",
+        "norte": "Hacia el norte una nube negrísima tapa todo el cielo."
+      },
+      "arrivals": {},
+      "npcs": [],
+      "signals": [],
+      "actions": [],
+      "search": null,
+      "safe": false,
+      "brief": "La punta deshilachada de la tormenta, con lluvia de lado.",
+      "exit_requirements": {},
+      "one_way_exits": [],
+      "listen": {
+        "text": "El viento silbando entre las cuerdas una canción de dos notas."
+      },
+      "combat_context": {
+        "in_boat": true,
+        "storm": true,
+        "gust_every": 3
+      },
+      "wildlife_pool": [
+        {
+          "creature": "anguila_chispa",
+          "text": "El agua zumba como abeja mojada.",
+          "level": 43
+        },
+        {
+          "creature": "delfin_bromista",
+          "text": "Un chorrito de agua te da justo en la oreja. Alguien se ríe.",
+          "level": 44
+        }
+      ],
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "day": "La cola se volvió blanca y finita como pluma, y la lluvia de lado ya parece rocío."
+          }
+        }
+      ]
     }
   },
   "npcs": {
@@ -9215,7 +12227,22 @@
         }
       },
       "id": "ilmar_ama",
-      "portrait": "/client/art/residents/ilmar_ama-anime-v1.webp"
+      "portrait": "/client/art/residents/ilmar_ama-anime-v1.webp",
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "topics": {
+              "misterio": {
+                "label": "Preguntar por las barcas desatadas",
+                "text": "«Anoche até las barcas con nudo flojo, a propósito, para ver. Ahí amanecieron las tres. No miraban a ningún lado. Miraban para donde las dejé.» Ama sonríe hacia el sur. «Desde hoy, el día que el mar se incline otra vez, las vamos a desatar nosotros y a ponerlas mirando al sur. Para que sepa que lo saludamos.»"
+              }
+            }
+          }
+        }
+      ]
     },
     "ilmar_tiro": {
       "name": "Tiro",
@@ -9238,20 +12265,8 @@
       },
       "id": "ilmar_tiro",
       "portrait": "/client/art/residents/ilmar_tiro-anime-v1.webp",
-      "states": [
-        {
-          "requires_flags": [
-            "ilmar_tiro_sabe_latido"
-          ],
-          "overrides": {
-            "topics": {
-              "leviatan": {
-                "label": "Preguntar qué quiere ver",
-                "text": "«Late. Tú lo oíste.» Tiro mide una tabla dos veces antes de cortarla. «Antes quería ver al Leviatán. Ahora quiero llegar. Para eso la barca tiene que aguantar tormenta, y todavía no aguanta ni a mi hermano.»"
-              }
-            }
-          }
-        }
+      "forbids_flags": [
+        "ilmar_tiro_sabe_latido"
       ]
     },
     "ilmar_oleana": {
@@ -9305,6 +12320,19 @@
               "mapa": {
                 "label": "Preguntar por el mapa",
                 "text": "«Cuatro zonas con línea firme, y una escalerita donde antes había puntos.» Oleana le sopla al papel. «Queda una. Esa me la tienes que traer con todo y tormenta.»"
+              }
+            }
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_oleana_mapa_completo"
+          ],
+          "overrides": {
+            "topics": {
+              "mapa": {
+                "label": "Preguntar por el mapa",
+                "text": "«Ya no es un mapa de cinco zonas. Es la primera hoja de un mapa que no sé cuántas hojas va a tener.»"
               }
             }
           }
@@ -10263,9 +13291,438 @@
           "requires_flags": [
             "ilmar_ul_latido_oido"
           ]
+        },
+        "abuela": {
+          "label": "Preguntar por Lenta",
+          "text": "«¿Lenta? Así se llamaba mi abuela. Decía que venía de adentro y nadie le creyó. Yo sí. Por eso miro.»",
+          "requires_flags": [
+            "ilmar_ojo_cronica_vueltas_oida"
+          ]
         }
       },
       "portrait": "/client/art/residents/calma-anime-v1.webp"
+    },
+    "remanso": {
+      "id": "remanso",
+      "name": "Doña Remanso",
+      "species": "marevyn",
+      "role": "Patrona de La Vuelta",
+      "home_room": "ilmar_ojo_vuelta_plaza",
+      "description": "Doña Remanso es una marevyn de brazos fuertes y risa fácil, con un delantal lleno de bolsillos y una cuerda enrollada al hombro. Mide el día por cuánto falta para llegar a donde ya está.",
+      "day": "Doña Remanso revisa la cuerda de la vuelta con dos dedos, como quien le toma el pulso a un niño. «Aquí nadie llega tarde: llegamos todos juntos, cuando la vuelta nos trae. Bueno. Llegábamos.»",
+      "night": "Doña Remanso cuenta en voz baja, sentada junto al poste. Cuando te ve, se ríe sin ganas de reírse. «Ya debíamos haber llegado. Siéntate, que el agua no se apura por nadie.»",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "vuelta": {
+          "label": "Preguntar cómo viven en La Vuelta",
+          "text": "«Ni nos fuimos ni nos quedamos. Mareo y Coral llevan toda la vida discutiendo eso; diles que acá encontramos cómo darles la razón a los dos.»"
+        },
+        "grande": {
+          "label": "Preguntar por el Grande",
+          "text": "«Abajo duerme. Arriba cocinamos. Nunca nos hemos estorbado.» Doña Remanso golpea el piso con el talón, muy suave, como quien toca la puerta de un vecino que duerme."
+        },
+        "tirones": {
+          "label": "Preguntar por los tirones",
+          "text": "«El Ojo nos jala y nos suelta, nos jala y nos suelta. Unos días llegamos antes del desayuno y otros después de la siesta.» Se aprieta el delantal. «Así respira uno cuando está por despertar y no acaba. Mira la cuerda, si no me crees.»"
+        }
+      },
+      "portrait": "/client/art/residents/remanso-anime-v1.webp",
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_agua_todos_cerrado"
+          ],
+          "overrides": {
+            "topics": {
+              "vuelta": {
+                "label": "Preguntar cómo viven en La Vuelta",
+                "text": "«¿Tú los sentaste en la misma arena? Entonces ya sabes que la gente del mar se arregla caminando hacia en medio.» Doña Remanso te da una palmada en el hombro, contenta, como si le hubieras traído noticias de parientes."
+              }
+            }
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "topics": {
+              "tirones": {
+                "label": "Preguntar por los tirones",
+                "text": "«¿Cuáles tirones?» Doña Remanso enseña la cuerda: marcas parejitas, como dientes de peine. «Hoy llegamos justo cuando cantó la gaviota. Ni antes ni después. Ya se me había olvidado lo que se siente.»"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "abuelo_giro": {
+      "id": "abuelo_giro",
+      "name": "Abuelo Giro",
+      "species": "marevyn",
+      "role": "Guardián del poste de las vueltas",
+      "home_room": "ilmar_ojo_vuelta_timon",
+      "description": "El Abuelo Giro es un marevyn muy viejo, de piel verde arrugada como hoja seca y barba que le llega al cinturón. Trae una navaja chica en la mano y el dedo siempre puesto en su poste rayado.",
+      "day": "El Abuelo Giro le sacude el polvo al poste con un trapito, raya por raya. «Mi trabajo es hacer una raya al día. Es fácil y lo hago muy bien.»",
+      "night": "El Abuelo Giro dormita sentado junto al timón, con la navaja guardada y una mano sobre la cabilla de abajo, por si acaso.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "poste": {
+          "label": "Preguntar por el poste",
+          "text": "«Cada raya es una vuelta, y cada vuelta es un día.» El Abuelo pasa el dedo de abajo para arriba, despacito. «Si quieres que te lo lea entero, siéntate. Va para largo.»"
+        },
+        "golpes": {
+          "label": "Preguntar por los dos golpes",
+          "text": "«Eso es entre ellos dos. Uno no se mete a despertar al amigo de otro.»"
+        },
+        "timón": {
+          "label": "Preguntar por el timón",
+          "text": "«Tiene dos cabillas porque nadie debe girar solo algo tan grande. La de abajo es para quien todavía no alcanza la de arriba.»"
+        }
+      },
+      "portrait": "/client/art/residents/abuelo_giro-anime-v1.webp",
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_ojo_vuelta_confia"
+          ],
+          "overrides": {
+            "topics": {
+              "golpes": {
+                "label": "Preguntar por los dos golpes",
+                "text": "«Rayé los dos puntos. Me quedaron chuecos, de la emoción. El ojo lo rayo cuando lo abra.»"
+              }
+            }
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "topics": {
+              "golpes": {
+                "label": "Preguntar por los dos golpes",
+                "text": "«Ya está el ojo. Abierto. Nunca había rayado uno yo.»"
+              }
+            }
+          }
+        },
+        {
+          "requires_flags": [
+            "ilmar_leviatan_arrullado"
+          ],
+          "overrides": {
+            "topics": {
+              "golpes": {
+                "label": "Preguntar por los dos golpes",
+                "text": "«Junto al ojo abierto rayé un ojo cerrado. Ese sí me quedó derecho.»"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "nube": {
+      "id": "nube",
+      "name": "Nube",
+      "species": "marevyn",
+      "role": "Lleva la lista de la escuela",
+      "home_room": "ilmar_ojo_vuelta_escuela",
+      "description": "Nube es una niña marevyn de nueve inviernos, con un rollo de dibujos bajo el brazo y los dedos manchados de carbón. Nunca ha visto el cielo entero: solo pedazos, cuando una ola larga levanta la rueda.",
+      "day": "Nube señala las nubes una por una y los demás niños repiten. «Tengo un azul de este tamaño, un pedacito con una estrella y medio sol. Me falta juntarlos.»",
+      "night": "Nube duerme abrazada a su rollo de dibujos. Si un relámpago alumbra el toldo, abre un ojo, mira y vuelve a cerrarlo, satisfecha.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "cielo": {
+          "label": "Preguntar por el cielo",
+          "text": "Nube desenrolla sus dibujos sobre la tabla: un pedazo azul, uno con una estrella, uno con medio sol. «Los junto así y así, pero no me cuadran las orillas. Ha de ser que el cielo es más grande de lo que cabe en una hoja.»"
+        },
+        "nubes": {
+          "label": "Preguntar por las nubes",
+          "text": "«Esa es borrego. Esa es sopa. Esa de allá es de trueno rodado: no cae, nomás pasea.»"
+        },
+        "tiro": {
+          "label": "Preguntar por el de la barca gorda",
+          "text": "«El de la barca gorda dice que afuera el cielo no tiene orilla. Yo creo que exagera. Los de afuera exageran.»",
+          "requires_flags": [
+            "ilmar_zona5_abierta"
+          ]
+        }
+      },
+      "portrait": "/client/art/residents/nube-anime-v1.webp",
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "topics": {
+              "cielo": {
+                "label": "Preguntar por el cielo",
+                "text": "«Ya lo vi entero. Es más grande que todos mis pedazos juntos. Voy a necesitar una hoja más grande.»"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "escampa": {
+      "id": "escampa",
+      "name": "Tía Escampa",
+      "species": "marevyn",
+      "role": "Cocinera de La Vuelta",
+      "home_room": "ilmar_ojo_vuelta_cocina",
+      "description": "Tía Escampa es una marevyn chaparrita y redonda, con un cucharón colgado del cinturón como espada. Cocina con agua de lluvia y jura que cada nube sabe distinto.",
+      "day": "Tía Escampa prueba la sopa, frunce la boca y le echa una pizca de alga. «Esta sopa es de chubasco de ayer. La de anteayer salió más salada: era nube de mar adentro.»",
+      "night": "Tía Escampa tapa la olla con una tabla y se sienta encima, para que nadie se sirva a escondidas. «A estas horas solo se sirve a los que tienen frío.»",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "sopa": {
+          "label": "Preguntar por la sopa",
+          "text": "«La lluvia de tormenta sabe a prisa. La de llovizna sabe a nada, y por eso sirve para todo.» Te sirve un plato hondo. «Esta es de nube gorda. Sóplale, que quema.»"
+        },
+        "madrugadores": {
+          "label": "Preguntar por el ruido",
+          "text": "«Llevan tres semanas tocando. El Grande ni se ha movido. Los que no dormimos somos nosotros.»"
+        }
+      },
+      "portrait": "/client/art/residents/escampa-anime-v1.webp",
+      "states": [
+        {
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ],
+          "overrides": {
+            "topics": {
+              "sopa": {
+                "label": "Preguntar por la sopa",
+                "text": "Tía Escampa levanta el cucharón como trofeo. «Hoy es sopa de nube que se respiró el Grande. Pruébala: sabe a menta. No me preguntes por qué, yo nomás la junté.»"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "proa": {
+      "id": "proa",
+      "name": "Proa",
+      "species": "marevyn",
+      "role": "La que sale al Rizo",
+      "home_room": "ilmar_ojo_vuelta_amarre",
+      "description": "Proa es una marevyn delgada y morena de sol, con las manos llenas de callos de remo y la mirada de quien siempre está contando olas. Es la única de La Vuelta que entra y sale del Rizo cada luna.",
+      "day": "Proa revisa los nudos de las barcas que llegan, sin pedir permiso, y los vuelve a hacer mejor. «El Rizo no es malo. Es ordenado. Todo lo que hace, lo avisa.»",
+      "night": "Proa se sienta en la borda con los pies colgando y cuenta los relámpagos del Rizo, moviendo los labios. «Chica, mediana, grande. Así se duerme una.»",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "olas": {
+          "label": "Preguntar por las olas del Rizo",
+          "text": "«Llegan de tres en tres, siempre. Chica, mediana, grande.» Proa marca el ritmo con la mano en la borda. «El que se fija, nunca se moja de más.»"
+        },
+        "barca": {
+          "label": "Preguntar por la barca de Tiro",
+          "text": "«¿Esa cosa gorda es de tu amigo? Flota bien. Quien la hizo no sabía hacer barcas bonitas y por eso le salió una buena.»",
+          "requires_flags": [
+            "ilmar_zona5_abierta"
+          ]
+        },
+        "calma": {
+          "label": "Preguntar por la señora de la banca",
+          "text": "«La traigo yo, a ratos. No preguntó por dónde: se sabía la entrada de memoria, de tanto mirarla.»",
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ]
+        }
+      },
+      "portrait": "/client/art/residents/proa-anime-v1.webp"
+    },
+    "toldo": {
+      "id": "toldo",
+      "name": "Toldo",
+      "species": "humano",
+      "role": "Cuidador del Toldo",
+      "home_room": "ilmar_ojo_vuelta_cuidados",
+      "description": "Toldo es un humano grandote y callado, bisnieto de un marino de Valdren que entró a La Vuelta siguiendo una boya de recado y no vio motivo para salir. Tapa a todo el mundo con lo que tenga a la mano.",
+      "day": "Toldo sacude las cobijas una por una y las cuelga a orear. «Mojado no se piensa bien. Sécate. Luego me cuentas, o no me cuentes.»",
+      "night": "Toldo pasa entre las hamacas con una cobija extra al hombro, por si alguien la pide. No hace ruido; para su tamaño, es una hazaña.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "secarse": {
+          "label": "Pedirle una cobija",
+          "text": "Toldo te echa una cobija en los hombros sin preguntar. Huele a sol, aunque aquí casi no hay. «Ahí está. Ahora sí. Ya puedes pensar.»"
+        },
+        "valdren": {
+          "label": "Preguntar por Valdren",
+          "text": "«Dicen que allá la tierra se queda quieta toda la noche. No sé cómo duermen.»"
+        }
+      },
+      "portrait": "/client/art/residents/toldo-anime-v1.webp"
+    },
+    "tio_corcho": {
+      "id": "tio_corcho",
+      "name": "Tío Corcho",
+      "species": "marevyn",
+      "role": "Hace las boyas de recado",
+      "home_room": "ilmar_ojo_vuelta_recados",
+      "description": "Tío Corcho es un marevyn bigotón con pintura en todos los dedos y un lápiz detrás de cada oreja. Es optimista sin remedio: para él, toda boya va a llegar a alguien.",
+      "day": "Tío Corcho lija un corcho y silba una canción que no se sabe completa. «Mando una cada luna. Regresan casi todas, con la vuelta. Pero \"casi todas\" no es \"todas\": alguna llegó.»",
+      "night": "Tío Corcho pinta a la luz de un relámpago, y entre relámpago y relámpago espera con la brocha en el aire.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "recados": {
+          "label": "Preguntar por los recados",
+          "text": "«Una boya, un recado, un niño que la pinta.» Tío Corcho te enseña una a medio pintar. «La corriente las saca solita. Lo difícil es que alguien de afuera se agache a recogerlas.»"
+        },
+        "cintas": {
+          "label": "Preguntar por las cintas azules",
+          "text": "«Las azules no son mías. Llegan de afuera, sueltas, cada vez más. Antes llegaba una por estación; ahora las saco a cubetadas.»"
+        },
+        "caja": {
+          "label": "Pedirle que lea un recado que volvió",
+          "text": "Tío Corcho mete la mano en la caja de los recados que volvieron, saca uno al azar y lo desenrolla con cuidado, como si fuera la primera vez."
+        }
+      },
+      "portrait": "/client/art/residents/tio_corcho-anime-v1.webp"
+    },
+    "hilvan": {
+      "id": "hilvan",
+      "name": "Hilván",
+      "species": "marevyn",
+      "role": "Remendona de las velas de lluvia",
+      "home_room": "ilmar_ojo_vuelta_cosecha",
+      "description": "Hilván es una marevyn flaquita de dedos rápidos, con una aguja siempre en la boca y un carrete de hilo encerado en cada bolsillo. Remienda las velas que juntan el agua de beber.",
+      "day": "Hilván cose un parche sin quitarse la aguja de la boca. «Fuefe uno feber llufia toda la fida. Perdón. Que puede uno beber lluvia toda la vida, si le remienda los hoyos a tiempo.»",
+      "night": "Hilván tantea las velas en lo oscuro, buscando hoyos con la yema de los dedos. Dice que de noche se encuentran mejor, porque por ahí se cuela el relámpago.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "lluvia": {
+          "label": "Preguntar por el agua de lluvia",
+          "text": "«Cada vela junta, cada canalito lleva, cada cántaro guarda.» Hilván se saca la aguja para hablar claro, cosa rara. «Aquí nadie tiene sed nunca. Nomás hay que coser.»"
+        },
+        "velas": {
+          "label": "Preguntar por las velas",
+          "text": "Hilván mira la vela de La Ya Merito con un ojo cerrado. «Esa vela la cosió alguien con más ganas que hilo. Así se empieza.»",
+          "requires_flags": [
+            "ilmar_zona5_abierta"
+          ]
+        }
+      },
+      "portrait": "/client/art/residents/hilvan-anime-v1.webp"
+    },
+    "claro": {
+      "id": "claro",
+      "name": "Vigía Claro",
+      "species": "marevyn",
+      "role": "Cuida el faro sin luz",
+      "home_room": "ilmar_ojo_faro_sin_luz",
+      "description": "Vigía Claro es un marevyn mayor, de hombros anchos y voz pausada, que cuida un faro que nunca ha tenido fuego. Cuenta entre el relámpago y el trueno, y nunca falla.",
+      "day": "Vigía Claro mira el Rizo con los brazos cruzados y cuenta en voz baja. «¿Para qué le pongo lumbre, si aquí el cielo prende solo? Yo nomás aviso cuánto falta para el ruido.»",
+      "night": "Vigía Claro cuenta en lo oscuro, y cuando dice «¡ya!», el trueno llega. Lo hace por gusto, porque a esta hora no hay barcas que avisar.",
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "topics": {
+        "faro": {
+          "label": "Preguntar por el faro",
+          "text": "«Nunca ha tenido fuego y nunca le ha hecho falta.» Claro le da unas palmadas a la torre. «Aquí arriba se ve cuando prende el cielo, y abajo se oye cuando yo grito. Entre los dos, nadie se pierde.»"
+        },
+        "contar": {
+          "label": "Preguntar por la cuenta",
+          "text": "«Los truenos de aquí son puntuales. El que anda impuntual es otro, y no lo digo por ofender.»"
+        },
+        "marcas": {
+          "label": "Preguntar por las marcas de la roca",
+          "text": "«Esas no son mías: ya estaban cuando llegó mi abuelo.» Claro pasa la mano por una raya. «Son de gente que apuntaba las cosas con dibujitos. Hay quien todavía sabe leerlas. Yo nomás sé cuidarlas.»"
+        }
+      },
+      "portrait": "/client/art/residents/claro-anime-v1.webp"
+    },
+    "tiro_capitan": {
+      "id": "tiro_capitan",
+      "name": "Tiro",
+      "role": "capitán de La Ya Merito",
+      "home_room": "ilmar_ul_boya_ojo",
+      "guest_rooms": [
+        "ilmar_ojo_vuelta_amarre",
+        "ilmar_ojo_umbral_pupila"
+      ],
+      "requires_flags": [
+        "ilmar_tiro_sabe_latido"
+      ],
+      "schedule": [
+        "día",
+        "noche"
+      ],
+      "description": "Tiro está parado en una barca corta, panzona y llena de parches, con serrín hasta en las cejas y una sonrisa que no le cabe en la cara.",
+      "day": "Tiro le da palmaditas al casco de su barca, como quien acaricia a un caballo.",
+      "night": "Tiro duerme hecho bolita en el fondo de su barca, con una mano en el remo por si se va.",
+      "topics": {
+        "saludo": {
+          "label": "Saludar a Tiro",
+          "text": "«¡Tú! Desde que me dijiste que late no dormí. Pegué tablas tres días. Bueno, dos. Uno me quedé dormido encima del casco.»"
+        },
+        "barca": {
+          "label": "Preguntar por la barca",
+          "text": "«Ancha, panzona y de tablas de todos lados.» Tiro golpea la borda con los nudillos y suena hueco y contento. «No es bonita. Pero cuando la ola la levanta, se ríe, te lo juro.»"
+        },
+        "vuelta": {
+          "label": "Preguntar qué le parece La Vuelta",
+          "text": "«Les enseñé mi barca a los de aquí. Una señora la revisó toda y dijo \"flota bien\". ¡Flota bien! Lo voy a grabar en la proa.»",
+          "requires_flags": [
+            "ilmar_zona5_abierta"
+          ]
+        },
+        "discurso": {
+          "label": "Preguntar qué le va a decir",
+          "text": "«Tenía preparado lo que le iba a decir. Lo ensayé con el casco. Ya se me olvidó la mitad.»",
+          "requires_flags": [
+            "ilmar_ojo_cuenta_hecha"
+          ],
+          "forbids_flags": [
+            "ilmar_leviatan_despierto"
+          ]
+        },
+        "lo_vi": {
+          "label": "Preguntar si lo vio",
+          "text": "«Lo vi. LO VI. Es más grande que mi barca. Es más grande que todas las barcas. Y me vio él a mí, ¿viste que me vio?»",
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ]
+        },
+        "siguiente": {
+          "label": "Preguntar qué sigue",
+          "text": "«Ya sé qué sigue. Una barca más larga. No para verlo a él: para ver qué hay del otro lado de ese hueco. Ya le tengo nombre, pero no lo digo hasta que flote.»",
+          "requires_flags": [
+            "ilmar_leviatan_despierto"
+          ]
+        }
+      },
+      "portrait": "/client/art/residents/ilmar_tiro-anime-v1.webp"
     }
   },
   "stories": {
@@ -10365,6 +13822,34 @@
         }
       ],
       "source": "Guion Zona 4 CM-87"
+    },
+    "ilmar_compas_que_falta": {
+      "id": "ilmar_compas_que_falta",
+      "title": "El compás que falta",
+      "premise": "En La Vuelta la rueda de barcas ya no gira parejo: unos días el Ojo jala y otros suelta, y cada amanecer están un largo de barca más cerca del centro.",
+      "steps": [
+        {
+          "flag": "ilmar_ojo_vuelta_coja",
+          "text": "La cuerda de la plaza marca la vuelta chueca y el poste del amarre tiene rayas cada vez más adentro."
+        },
+        {
+          "flag": "ilmar_ojo_medio_latido",
+          "text": "En el Espejo del Ojo el latido se ve antes de oírse: le falta la mitad."
+        },
+        {
+          "flag": "ilmar_ojo_recado_dragon",
+          "text": "Unas pizarras amarradas con cuerda de tres hilos traen un recado: que toque quien lo encuentre."
+        },
+        {
+          "flag": "ilmar_ojo_cuenta_hecha",
+          "text": "El Abuelo Giro lee el recado y dice: «Primero toca. Luego rayo»."
+        },
+        {
+          "flag": "ilmar_ojo_misterio_cerrado",
+          "text": "En el Umbral de la Pupila, tum-tun: el latido completo, y el agua se abomba."
+        }
+      ],
+      "source": "Guion Zona 5 CM-87"
     }
   }
 }
