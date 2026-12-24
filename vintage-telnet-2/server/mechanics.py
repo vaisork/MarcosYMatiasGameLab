@@ -885,6 +885,10 @@ def due_preparations(profile, hp, round_number):
  every=profile.get('prep_every')
  return preparations_for(profile,hp) if not every or round_number%every==every-1 else []
 
+def eco_shared(combat):
+ """Lo del Eco que es de la sala y no de cada jugador: quien entra tarde al mismo combate lo hereda."""
+ return {key:combat[key] for key in ('luz','luz_usada','se_va') if key in combat}
+
 def lose_ear(combat):
  """Quita «ubicado» si lo había; con luz o con rival que suena solo no quita nada."""
  if combat.get('luz') or combat.get('fijo') or combat.get('ubicado',0)<=0:return False
