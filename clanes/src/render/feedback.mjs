@@ -223,7 +223,8 @@ export class Feedback {
         const [u,v]=view.project(px,pz,0);
         const r=14+14*t;
         ctx.beginPath();ctx.ellipse(u,v,r,r*.48,0,0,6.29);
-        ctx.lineWidth=5;ctx.strokeStyle='#59381fa6';ctx.stroke();
+        ctx.lineWidth=6;ctx.strokeStyle='#f1d2a2';ctx.stroke();
+        ctx.lineWidth=3;ctx.strokeStyle='#59381fa6';ctx.stroke();
         ctx.lineWidth=3;ctx.strokeStyle='#B08048';ctx.stroke();
         for(let j=0;j<7;j++){
           const a=j*2.4+event.id, dx=u+r*Math.cos(a), dy=v+r*.48*Math.sin(a);

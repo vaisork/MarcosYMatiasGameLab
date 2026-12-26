@@ -280,7 +280,8 @@ def soldier(name):
         if tank or (scout and s==1):
             rot=(0,s*16,0)
             shoulder=len(verts)
-            loft((x,-.01,2.124+lift),'metal',[(-.13,.275,.28),(-.05,.27,.28),(.139,.225,.23),(.21,.101,.128)],8,rot)
+            loft((x,-.01,2.124+lift),'silver' if scout else 'metal',
+                 [(-.13,.275,.28),(-.05,.27,.28),(.139,.225,.23),(.21,.101,.128)],8,rot)
             pole((x,-.01,2.001+lift),(x,-.01,2.066+lift),.302,'silver',8)
             if scout:
                 pivot=Vector((x,0,2.001+lift))
