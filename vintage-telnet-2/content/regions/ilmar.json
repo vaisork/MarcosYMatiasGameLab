@@ -6,13 +6,7 @@
       "name": "Archipiélago de las Mareas",
       "identity": "Mar abierto al sur de Narevia: canales, pueblos flotantes, bajos, una media luna de islas luminosas, los Pilares, la ciudad dormida de Ul y el Ojo de la Marea.",
       "settlement": "ilmar_nudo_plaza",
-      "species": [
-        "marevyn",
-        "humano",
-        "felaryn",
-        "dravak",
-        "vesperi"
-      ],
+      "species": "mixta",
       "weather": {
         "lluvia": "La lluvia dibuja anillos pequeños en el agua y moja las cuerdas.",
         "viento": "El viento llena las velas y empuja nubes claras sobre la bahía."
