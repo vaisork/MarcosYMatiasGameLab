@@ -4321,7 +4321,11 @@
       "kind": "weapon",
       "description": "Foco de madera mineralizada con una escama azul en el centro. El aro deja pasar el calor sin quemar los dedos.",
       "chronicle": "La corriente termal de la Sala de los Ecos llevó hasta Sarka una astilla azul, pulida por el agua. No era un trozo del canal ni una joya de la cámara: era una escama caída que el Clan Quellor había guardado para estudiar cómo viajaba el calor por la piedra. Sarka pidió permiso para usarla como centro de un foco.\n\nLa vara se hizo alrededor de una rama de basalto poroso. Su mango es ancho para que una mano no resbale y el aro permite que el calor salga poco a poco. La escama no contiene un hechizo. Solo recuerda la forma en que el agua encuentra su paso entre las rocas y puede ayudar a quien concentra su voluntad.\n\nLa primera vara se agrietó cuando Sarka enfrió el aro demasiado rápido. Un archivero Quellor le enseñó a esperar a que el vapor bajara por sí solo. Desde entonces, el aprendiz que ayuda en la forja cuenta sus respiraciones mientras enfría una pieza.\n\nLa Maestra explica que una pieza buena no presume de su fuerza. Debe acompañar a quien la lleva, dejarle elegir cómo actuar y seguir entera cuando regrese a casa. Cada visitante puede aprender su historia al examinarla; nadie recibe el mérito de otra persona. En la galería, el objeto queda junto a los demás como recuerdo de una tarea compartida entre fuego, paciencia y cuidado.",
-      "damage": 14,
+      "damage": 22,
+      "bonus": {
+        "vida": 20,
+        "precision": 4
+      },
       "focus": true,
       "class_id": "arcano",
       "price": 820,
